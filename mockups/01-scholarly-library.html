@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contradicting Bible Contradictions — Digital Reference Edition</title>
+<meta name="description" content="A digital reference edition of the writings of B.J.E. (Ben) Van Noort, originally published at contradictingbiblecontradictions.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --vellum:#F7F3EB;
+  --card:#EFE9DC;
+  --card-deep:#E6DECD;
+  --ink:#1F1B16;
+  --umber:#5C5245;
+  --rubric:#8C2D19;
+  --brass:#9A7B3E;
+  --olive:#2E5A3E;
+  --rule:rgba(154,123,62,.55);
+  --rule-soft:rgba(92,82,69,.2);
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --serif:'EB Garamond', Georgia, 'Times New Roman', serif;
+  --sans:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gutter:clamp(16px, 4vw, 48px);
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--vellum);color:var(--ink);
+  font-family:var(--serif);font-size:18px;line-height:1.6;
+  font-variant-numeric:oldstyle-nums proportional-nums;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(140,45,25,.18);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rubric);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--vellum);padding:8px 14px;z-index:10;font-family:var(--sans);font-size:13px}
+.skip:focus{left:16px;top:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.meta,.kicker{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:lining-nums tabular-nums}
+.kicker{color:var(--rubric)}
+.muted{color:var(--umber)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── Provenance bar ── */
+.provenance{border-bottom:1px solid var(--rule-soft);background:var(--card)}
+.provenance .wrap{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;text-align:center}
+.provenance span{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--umber)}
+.provenance .dot{color:var(--brass)}
+
+/* ── Masthead ── */
+.masthead{text-align:center;padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,28px)}
+.masthead .kicker{display:block;margin-bottom:14px}
+.masthead h1{
+  font-family:var(--display);font-weight:600;margin:0;
+  font-size:clamp(2.25rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:.005em;text-wrap:balance;
+}
+.masthead h1 a{text-decoration:none}
+.masthead .subtitle{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.1rem,2vw,1.4rem);color:var(--umber);margin:12px auto 0;max-width:52ch;text-wrap:balance}
+.masthead .subtitle span{white-space:nowrap}
+body:not([data-view="home"]) .masthead{padding:22px 0 18px}
+body:not([data-view="home"]) .masthead h1{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+body:not([data-view="home"]) .masthead .subtitle,body:not([data-view="home"]) .ornament{display:none}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px auto 0;max-width:440px;color:var(--brass)}
+.ornament::before,.ornament::after{content:"";flex:1;height:0;border-top:1px solid var(--rule)}
+.ornament svg{flex:none}
+
+/* ── Navigation ── */
+.nav{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative}
+.nav::before{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--rule-soft)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:58px}
+.nav-edition{font-family:var(--display);font-style:italic;font-size:16px;color:var(--umber)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,3vw,40px)}
+.nav a.navlink{
+  display:inline-block;padding:18px 2px 16px;text-decoration:none;
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--umber);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s ease,border-color .15s ease;
+}
+.nav a.navlink:hover{color:var(--ink)}
+.nav a.navlink[aria-current="page"]{color:var(--rubric);border-bottom-color:var(--rubric)}
+.search{justify-self:end;position:relative;width:min(280px,100%)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--umber);pointer-events:none}
+.search input,.field input,.field select{
+  width:100%;font-family:var(--serif);font-size:16px;color:var(--ink);
+  background:var(--vellum);border:1px solid var(--rule);border-radius:2px;padding:8px 10px 8px 32px;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.search input::placeholder,.field input::placeholder{color:#7d7263;font-style:italic}
+.search input:focus,.field input:focus,.field select:focus{outline:none;border-color:var(--rubric);box-shadow:0 0 0 3px rgba(140,45,25,.12)}
+
+main{min-height:60vh}
+.view[hidden]{display:none}
+.section{padding:clamp(40px,6vw,72px) 0}
+.section + .section{border-top:1px solid var(--rule-soft)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.section-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.1;margin:6px 0 0;text-wrap:balance}
+.section-head p{margin:0;max-width:52ch;color:var(--umber)}
+
+/* ── Home: preface ── */
+.preface{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.preface h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:8px 0 20px;text-wrap:balance}
+.preface .prose p{margin:0 0 1em;max-width:62ch;hyphens:auto}
+.preface .prose p:first-of-type::first-letter{
+  font-family:var(--display);font-weight:600;float:left;font-size:4.1em;line-height:.82;padding:6px 10px 0 0;color:var(--rubric)
+}
+.preface .source{font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;color:var(--umber);margin-top:8px}
+.motto{
+  background:var(--card);border:1px solid var(--rule);padding:clamp(24px,3vw,40px);position:relative;
+}
+.motto::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule-soft);pointer-events:none}
+.motto blockquote{margin:0}
+.motto blockquote p{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;margin:10px 0 18px;text-wrap:balance}
+.motto blockquote p::before{content:"“";color:var(--rubric)}
+.motto blockquote p::after{content:"”";color:var(--rubric)}
+.motto cite{font-style:normal}
+.motto .secondary{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--rule-soft);font-size:16.5px;color:var(--umber)}
+
+/* ── Ledger ── */
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:clamp(40px,6vw,64px)}
+.ledger div{padding:22px 20px 20px;border-left:1px solid var(--rule-soft)}
+.ledger div:first-child{border-left:0}
+.ledger .num{display:block;font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.5vw,3.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.ledger .meta{display:block;margin-top:10px;color:var(--ink)}
+.ledger .note{display:block;font-style:italic;color:var(--umber);font-size:16px;margin-top:4px;line-height:1.35}
+
+/* ── Featured shelf ── */
+.shelf{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.lead{
+  display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);padding:clamp(24px,3.4vw,40px);position:relative;
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.lead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rubric)}
+.lead:hover{background:var(--card-deep);border-color:var(--brass)}
+.lead h3{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.05;margin:10px 0 18px;text-wrap:balance}
+.lead .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);margin:0 0 18px}
+.lead .pair div{padding:14px 16px 14px 0;font-style:italic;font-size:16.5px;line-height:1.45}
+.lead .pair div + div{padding:14px 0 14px 16px;border-left:1px solid var(--rule)}
+.lead .pair b{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rubric);margin-bottom:6px}
+.lead .pair small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--umber);margin-top:6px;font-variant-numeric:lining-nums}
+.lead .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.lead .cta{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rubric)}
+.lead .cta span{display:inline-block;transition:transform .2s ease}
+.lead:hover .cta span{transform:translateX(3px)}
+.shelf-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.shelf-list li{border-bottom:1px solid var(--rule-soft)}
+.shelf-list a{display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px;padding:16px 0;text-decoration:none}
+.shelf-list .n{font-family:var(--display);font-weight:600;font-size:22px;color:var(--brass);line-height:1.1}
+.shelf-list .t{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2}
+.shelf-list a:hover .t{color:var(--rubric)}
+.shelf-list .meta{grid-column:2;color:var(--umber);font-size:10.5px}
+
+/* ── Collections ── */
+.collections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-soft)}
+.collection{
+  text-align:left;background:none;border:0;border-left:1px solid var(--rule-soft);padding:22px 18px 22px;cursor:pointer;
+  display:flex;flex-direction:column;gap:8px;transition:background-color .15s ease;
+}
+.collection:first-child{border-left:0}
+.collection:hover{background:var(--card)}
+.collection[aria-pressed="true"]{background:var(--card)}
+.collection[aria-pressed="true"] .roman{color:var(--rubric)}
+.collection .roman{font-family:var(--display);font-weight:600;font-size:15px;color:var(--brass);letter-spacing:.08em}
+.collection h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.15;margin:0}
+.collection p{margin:0;font-size:16px;line-height:1.45;color:var(--umber)}
+.collection .meta{margin-top:auto;padding-top:8px;color:var(--ink)}
+
+/* ── Catalog ── */
+.controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px;position:relative}
+.field label{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--umber)}
+.field select{padding-left:10px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--umber) 50%),linear-gradient(135deg,var(--umber) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px;cursor:pointer}
+.field .icon{position:absolute;left:10px;bottom:12px;color:var(--umber);pointer-events:none}
+.tally{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.tally .meta{color:var(--umber)}
+.linkbtn{background:none;border:0;padding:4px 0;cursor:pointer;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rubric);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.linkbtn:hover{color:var(--ink)}
+.catalog{list-style:none;margin:0;padding:0}
+.entry{display:grid;grid-template-columns:7.5em minmax(0,1fr) 11em;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+.entry .date{color:var(--umber)}
+.entry h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.2;margin:0}
+.entry h3 a{text-decoration:none;background-image:linear-gradient(var(--rubric),var(--rubric));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s ease,color .15s ease}
+.entry h3 a:hover{color:var(--rubric);background-size:100% 1px}
+.entry h3 .ext{font-family:var(--sans);font-size:11px;color:var(--brass);margin-left:4px;vertical-align:2px}
+.entry .excerpt{margin:4px 0 0;color:var(--umber);font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry .side{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.entry .books{font-style:italic;font-size:15.5px;color:var(--umber);line-height:1.35}
+.entry.featured{background:linear-gradient(90deg,rgba(140,45,25,.06),transparent 70%)}
+.entry.featured .date::before{content:"✦ ";color:var(--rubric)}
+.sab{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rubric);border:1px solid rgba(140,45,25,.4);padding:2px 7px;border-radius:1px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.cat-tag{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:var(--olive);font-weight:600;text-transform:uppercase}
+.more{display:flex;justify-content:center;padding:24px 0 0}
+.btn{
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  background:var(--ink);color:var(--vellum);border:1px solid var(--ink);padding:12px 22px;border-radius:2px;transition:background-color .15s ease,color .15s ease;
+}
+.btn:hover{background:var(--rubric);border-color:var(--rubric)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--vellum)}
+.empty{padding:40px 0;text-align:center;color:var(--umber);font-style:italic}
+
+/* ── Article ── */
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:22px 0 0;color:var(--umber)}
+.crumbs a{text-decoration:none;color:var(--umber)}
+.crumbs a:hover{color:var(--rubric)}
+.crumbs .sep{color:var(--brass)}
+.study{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,72px);padding:28px 0 72px;align-items:start}
+.sidebar{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.sidebar section{padding:18px 0;border-top:1px solid var(--rule-soft)}
+.sidebar section:first-child{border-top:2px solid var(--ink)}
+.sidebar h2{margin:0 0 12px;color:var(--rubric)}
+.sidebar dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15.5px}
+.sidebar dt{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--umber);padding-top:3px;font-weight:600}
+.sidebar dd{margin:0;line-height:1.35}
+.sidebar dd a{text-decoration-color:var(--rule);text-underline-offset:3px}
+.sab-badge{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(140,45,25,.45);background:rgba(140,45,25,.05)}
+.sab-badge .no{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;color:var(--rubric);font-variant-numeric:lining-nums}
+.sab-badge .lbl{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;line-height:1.45;color:var(--ink)}
+.toc{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{counter-increment:toc}
+.toc button{
+  display:grid;grid-template-columns:1.8em 1fr;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;
+  padding:6px 0 6px 10px;cursor:pointer;font-size:16px;line-height:1.3;color:var(--umber);transition:color .15s ease,border-color .15s ease;
+}
+.toc button::before{content:counter(toc,upper-roman) ".";font-family:var(--display);font-weight:600;color:var(--brass);font-size:14px;padding-top:1px}
+.toc button:hover{color:var(--ink)}
+.toc button.active{color:var(--ink);border-left-color:var(--rubric)}
+.toc button.active::before{color:var(--rubric)}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dotted var(--rule-soft);font-size:16px}
+.refs li:last-child{border-bottom:0}
+.refs .use{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--umber);font-weight:600;padding-top:4px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--serif);font-size:15px;background:var(--card);border:1px solid var(--rule-soft);padding:3px 10px;border-radius:2px;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.tag:hover{border-color:var(--rubric);color:var(--rubric)}
+
+.reading{max-width:720px}
+.reading header h1{font-family:var(--display);font-weight:600;font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.04;margin:10px 0 14px;text-wrap:balance}
+.byline{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--umber);padding-bottom:26px}
+.byline .who{font-family:var(--display);font-style:italic;font-size:19px;color:var(--ink);letter-spacing:0;text-transform:none;font-weight:500}
+
+.apparatus{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 10px}
+.apparatus .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--rule-soft)}
+.apparatus .cols{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.apparatus .cols::after{content:"";position:absolute;top:18px;bottom:18px;left:50%;border-left:1px solid var(--rule)}
+.apparatus figure{margin:0;padding:24px 28px 22px 0}
+.apparatus figure + figure{padding:24px 0 22px 28px}
+.apparatus .who{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--rubric);margin:0 0 14px;letter-spacing:.02em}
+.apparatus .who small{display:block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--umber);margin-top:8px}
+.apparatus blockquote{margin:0;font-style:italic;font-size:20px;line-height:1.5}
+.apparatus .v{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;color:var(--rubric);vertical-align:super;margin-right:3px;font-variant-numeric:lining-nums}
+.apparatus figcaption{margin-top:14px;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--ink);font-variant-numeric:lining-nums}
+.sab-line{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rubric);margin:12px 0 36px;display:flex;align-items:center;gap:10px}
+.sab-line::after{content:"";flex:1;border-top:1px solid var(--rule-soft)}
+
+.essay{font-size:20px;line-height:1.68;hyphens:auto}
+.essay h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(1.55rem,2.6vw,1.95rem);line-height:1.15;
+  margin:2.2em 0 .55em;scroll-margin-top:24px;display:flex;align-items:baseline;gap:12px;text-wrap:balance
+}
+.essay h2::before{content:"§";color:var(--rubric);font-weight:500;font-size:.85em}
+.essay h2:first-child{margin-top:0}
+.essay p{margin:0 0 1em}
+.essay p.lede::first-letter{
+  font-family:var(--display);font-weight:700;float:left;font-size:4.6em;line-height:.8;padding:7px 12px 0 0;color:var(--rubric)
+}
+.essay em{font-style:italic}
+.essay .examples{margin:1em 0 1.2em;padding:6px 0 6px 24px;border-left:2px solid var(--brass)}
+.essay .examples p{margin:0 0 .7em;font-size:19px}
+.essay .examples p:last-child{margin-bottom:0}
+.essay .examples .ref{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--rubric);white-space:nowrap;font-variant-numeric:lining-nums}
+
+.verdict{display:flex;align-items:center;gap:22px;margin:52px 0 0;padding:26px 28px;border:1px solid var(--olive);background:rgba(46,90,62,.06);position:relative;scroll-margin-top:24px}
+.verdict::before{content:"";position:absolute;inset:4px;border:1px solid rgba(46,90,62,.28);pointer-events:none}
+.verdict svg{flex:none;color:var(--olive)}
+.verdict .kicker{color:var(--olive)}
+.verdict p{margin:4px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.05;color:var(--olive)}
+
+.related{margin-top:64px;padding-top:26px;border-top:2px solid var(--ink)}
+.related h2{font-family:var(--display);font-weight:600;font-size:28px;margin:6px 0 16px}
+.related ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.related li{border-bottom:1px solid var(--rule-soft)}
+.related a{display:block;padding:14px 0;text-decoration:none}
+.related .t{display:block;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.2}
+.related a:hover .t{color:var(--rubric)}
+.related .meta{display:block;color:var(--umber);margin-top:4px;font-size:10.5px}
+
+/* ── Books ── */
+.canon{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.testaments{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px)}
+.testament > h3{font-family:var(--display);font-weight:600;font-size:28px;margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.testament > h3 .meta{color:var(--umber)}
+.division{margin-top:22px}
+.division h4{margin:0 0 4px;color:var(--rubric);display:flex;justify-content:space-between}
+.division h4 span{color:var(--umber)}
+.division ul{list-style:none;margin:0;padding:0}
+.book{
+  display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:5px 8px;margin:0 -8px;width:calc(100% + 16px);
+  cursor:pointer;text-align:left;font-size:17.5px;border-radius:1px;transition:background-color .12s ease,color .12s ease;
+}
+.book .name{white-space:nowrap}
+.book .leader{flex:1;border-bottom:1px dotted rgba(92,82,69,.45);transform:translateY(-4px);min-width:12px}
+.book .count{font-variant-numeric:lining-nums tabular-nums;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--umber);min-width:2ch;text-align:right}
+.book:hover{background:var(--card)}
+.book[aria-pressed="true"]{background:var(--ink);color:var(--vellum)}
+.book[aria-pressed="true"] .count{color:var(--vellum)}
+.book[aria-pressed="true"] .leader{border-color:rgba(247,243,235,.4)}
+.book:disabled{cursor:default;color:#8a8073;background:none;font-style:italic}
+.book:disabled .count{color:#8a8073}
+.drawer{position:sticky;top:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);scroll-margin-top:16px}
+.drawer-head{padding:22px 24px 16px;border-bottom:1px solid var(--rule)}
+.drawer-head h3{font-family:var(--display);font-weight:600;font-size:clamp(2rem,3.6vw,2.6rem);line-height:1;margin:8px 0 8px}
+.drawer-head p{margin:0;color:var(--umber);font-style:italic;font-size:16.5px}
+.drawer-list{list-style:none;margin:0;padding:4px 24px 12px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.drawer-list li{padding:12px 0;border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.drawer-list li:last-child{border-bottom:0}
+.drawer-list a{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;text-decoration:none}
+.drawer-list a:hover{color:var(--rubric)}
+.drawer-list .meta{grid-column:1/-1;color:var(--umber);font-size:10px}
+.drawer-list li.featured a{color:var(--rubric)}
+
+/* ── Footer ── */
+.colophon{background:var(--card);border-top:1px solid var(--rule);position:relative;margin-top:0}
+.colophon::before{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--rule-soft)}
+.colophon .grid{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:clamp(24px,4vw,56px);padding:48px 0 34px}
+.colophon h2{margin:0 0 10px;color:var(--rubric)}
+.colophon p{margin:0 0 .6em;font-size:16.5px;line-height:1.55}
+.colophon .name{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.15;margin-bottom:6px}
+.colophon blockquote{margin:0;padding:4px 0 4px 18px;border-left:2px solid var(--rubric);font-family:var(--display);font-style:italic;font-size:21px;line-height:1.3}
+.colophon .base{border-top:1px solid var(--rule-soft);padding:16px 0 22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--umber)}
+
+/* ── Responsive ── */
+@media (max-width:1100px){
+  .collections{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .collection:nth-child(4){border-left:0}
+  .collection:nth-child(n+4){border-top:1px solid var(--rule-soft)}
+  .testaments{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .nav .wrap{grid-template-columns:1fr;justify-items:center;gap:0;padding-bottom:12px}
+  .nav-edition{display:none}
+  .search{justify-self:stretch;width:100%}
+  .preface,.shelf{grid-template-columns:1fr}
+  .ledger{grid-template-columns:1fr 1fr}
+  .ledger div:nth-child(3){border-left:0}
+  .ledger div:nth-child(n+3){border-top:1px solid var(--rule-soft)}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls .field:first-child{grid-column:1/-1}
+  .study{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none;overflow:visible;order:2;padding-right:0}
+  .reading{order:1;max-width:none}
+  .canon{grid-template-columns:1fr}
+  .drawer{position:static;max-height:none}
+  .drawer-list{overflow:visible}
+  .colophon .grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .provenance .dot{display:none}
+  .provenance .wrap{gap:2px 14px;padding-top:6px;padding-bottom:6px}
+  .provenance span{font-size:9.5px;letter-spacing:.12em}
+  .nav ul{gap:18px}
+  .nav a.navlink{font-size:11px;letter-spacing:.12em;padding:16px 0 14px}
+  .collections{grid-template-columns:1fr}
+  .collection{border-left:0;border-top:1px solid var(--rule-soft)}
+  .collection:first-child{border-top:0}
+  .entry{grid-template-columns:1fr;gap:4px}
+  .entry .side{text-align:left;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px 12px}
+  .apparatus .cols{grid-template-columns:1fr}
+  .apparatus .cols::after{display:none}
+  .apparatus figure{padding:20px 0}
+  .apparatus figure + figure{padding:20px 0;border-top:1px solid var(--rule)}
+  .lead .pair{grid-template-columns:1fr}
+  .lead .pair div + div{border-left:0;border-top:1px solid var(--rule);padding:14px 0}
+  .essay{font-size:18.5px}
+  .essay .examples{padding-left:16px}
+  .verdict{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
+  .related ol{grid-template-columns:1fr}
+  .ledger .num{font-size:2.3rem}
+  .ledger div{padding:18px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  .provenance,.nav,.sidebar,.related,.skip{display:none}
+  .study{display:block}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skiplink">Skip to content</a>
+
+<div class="provenance" role="note">
+  <div class="wrap">
+    <span>Digital Reference Edition</span><span class="dot" aria-hidden="true">·</span>
+    <span>contradictingbiblecontradictions.org</span><span class="dot" aria-hidden="true">·</span>
+    <span>Archive of B.J.E. Van Noort</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <span class="kicker">A Reference Library of Biblical Harmonisation</span>
+    <h1><a href="#home">Contradicting Bible Contradictions</a></h1>
+    <p class="subtitle">The collected studies of <span>B.J.E. (Ben) Van Noort</span>, 2010–2016</p>
+    <div class="ornament" aria-hidden="true">
+      <svg width="54" height="14" viewBox="0 0 54 14" fill="none">
+        <path d="M27 1 L33 7 L27 13 L21 7 Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M27 4.5 L29.5 7 L27 9.5 L24.5 7 Z" fill="#8C2D19"/>
+        <circle cx="13" cy="7" r="1.6" fill="currentColor"/><circle cx="41" cy="7" r="1.6" fill="currentColor"/>
+        <circle cx="5" cy="7" r="1" fill="currentColor"/><circle cx="49" cy="7" r="1" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <span class="nav-edition">Vol. I · The Recovered Archive</span>
+    <ul>
+      <li><a class="navlink" href="#home" data-view="home">Index</a></li>
+      <li><a class="navlink" href="#article" data-view="article">Featured Study</a></li>
+      <li><a class="navlink" href="#books" data-view="books">Browse by Book</a></li>
+    </ul>
+    <form class="search" role="search" id="navSearch">
+      <label for="q-nav" class="visually-hidden">Search the catalog</label>
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input id="q-nav" type="search" placeholder="Search 199 studies…" autocomplete="off" spellcheck="false">
+    </form>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- ═════════════ HOME ═════════════ -->
+<div class="view" id="view-home" data-title="Index">
+  <section class="section">
+    <div class="wrap">
+      <div class="preface">
+        <div>
+          <span class="kicker">§ I · Preface</span>
+          <h2>A library of answers, built text by text</h2>
+          <div class="prose">
+            <p>My name is Ben van Noort. I am a graduate MA from Utrecht, The Netherlands.</p>
+            <p>Having observed the websites containing so-called ‘Bible Contradictions’, I am astonished at the anger of those who bring them forward. Also, not infrequently, the so-called Contradictions are supported in a way of which a schoolboy can see how trivial it is.</p>
+            <p>I am also astonished about the frequently inadequate replies of Christian writers. E.g. they often fail to see <em>mistranslations</em> in current Bibles, or they refer to <em>copying errors</em> where the textual tradition doesn’t give any support for such an assumption.</p>
+          </div>
+          <p class="source">FROM “ABOUT ME” · B.J.E. (BEN) VAN NOORT · 28 DECEMBER 2009</p>
+        </div>
+        <aside class="motto" aria-label="The author’s stated aim">
+          <span class="kicker">The Author’s Method</span>
+          <blockquote>
+            <p>Let the texts speak for themselves.</p>
+            <footer class="meta muted">— Ben van Noort, <cite>About me</cite></footer>
+          </blockquote>
+          <p class="secondary">It is not my goal to discuss all ‘Contradictions’ that have been brought forward in the course of time. It would take a lifetime. It is my goal to show that most solutions are much more natural than supposed usually.</p>
+        </aside>
+      </div>
+
+      <div class="ledger" role="list" aria-label="The archive in figures">
+        <div role="listitem"><span class="num" id="m-articles">199</span><span class="meta">Articles</span><span class="note">Studies published 2010–2016</span></div>
+        <div role="listitem"><span class="num" id="m-books">63</span><span class="meta">Bible Books</span><span class="note">Of the 66 canonical books, cited</span></div>
+        <div role="listitem"><span class="num" id="m-refs">3,717</span><span class="meta">Citations</span><span class="note">Scripture references indexed</span></div>
+        <div role="listitem"><span class="num">492</span><span class="meta">SAB Entries</span><span class="note">Skeptic’s Annotated Bible list, answered</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="shelf-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="kicker">§ II · Reading Shelf</span><h2 id="shelf-h">Featured Studies</h2></div>
+        <p>Five studies on the reign of David, where the parallel histories of Samuel and Chronicles meet.</p>
+      </div>
+      <div class="shelf">
+        <a class="lead" href="#article">
+          <span class="kicker">Lead Study · Moral ‘contradictions’</span>
+          <h3>Who tempted David to number Israel?</h3>
+          <div class="pair">
+            <div><b>God</b>And again the anger of the LORD was kindled against Israel, and he moved David against them to say, Go, number Israel and Judah.<small>2 Samuel 24:1 KJV</small></div>
+            <div><b>Satan</b>And Satan stood up against Israel, and provoked David to number Israel.<small>1 Chronicles 21:1 KJV</small></div>
+          </div>
+          <div class="foot">
+            <span class="meta muted">25 August 2011 · SAB 445 · 665 words</span>
+            <span class="cta">Read the study <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <ol class="shelf-list" id="shelfList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="coll-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="kicker">§ III · Collections</span><h2 id="coll-h">Thematic Series</h2></div>
+        <p>The author’s own groupings, preserved from the original site. Select one to filter the catalog below.</p>
+      </div>
+      <div class="collections" id="collections"></div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog-section" aria-labelledby="cat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="kicker">§ IV · Catalog</span><h2 id="cat-h">The Complete Catalog</h2></div>
+        <p>Every article recovered from the archive, with its Bible books and Skeptic’s Annotated Bible number.</p>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="q-cat">Search titles, books, excerpts, SAB numbers</label>
+          <input id="q-cat" type="search" placeholder="e.g. Pharaoh, Acts, 445" autocomplete="off" spellcheck="false">
+          <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="field">
+          <label for="f-cat">Collection</label>
+          <select id="f-cat"></select>
+        </div>
+        <div class="field">
+          <label for="f-sort">Order</label>
+          <select id="f-sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="az">Title, A–Z</option>
+            <option value="long">Longest first</option>
+          </select>
+        </div>
+      </div>
+      <div class="tally">
+        <span class="meta" id="tally" aria-live="polite"></span>
+        <button type="button" class="linkbtn" id="clearFilters" hidden>Clear filters</button>
+      </div>
+      <ol class="catalog" id="catalog"></ol>
+      <div class="more" id="moreWrap"><button type="button" class="btn ghost" id="moreBtn"></button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ ARTICLE ═════════════ -->
+<div class="view" id="view-article" data-title="Who tempted David to number Israel?" hidden>
+  <div class="wrap">
+    <nav class="crumbs meta" aria-label="Breadcrumb">
+      <a href="#home">Index</a><span class="sep" aria-hidden="true">›</span>
+      <span>Moral ‘contradictions’</span><span class="sep" aria-hidden="true">›</span>
+      <span aria-current="page" style="color:var(--ink)">SAB 445</span>
+    </nav>
+    <div class="study">
+      <aside class="sidebar" aria-label="Study apparatus">
+        <section>
+          <h2 class="kicker">Article Metadata</h2>
+          <dl>
+            <dt>Author</dt><dd>B.J.E. (Ben) Van Noort</dd>
+            <dt>Published</dt><dd>25 August 2011</dd>
+            <dt>Series</dt><dd>Moral ‘contradictions’</dd>
+            <dt>Length</dt><dd>665 words</dd>
+            <dt>Source</dt><dd><a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/who-tempted-david-to-number-israel/" target="_blank" rel="noopener">Archived original ↗</a></dd>
+          </dl>
+        </section>
+        <section>
+          <div class="sab-badge">
+            <span class="no">445</span>
+            <span class="lbl">SAB Contradiction<br><span class="muted" style="font-weight:500">Skeptic’s Annotated Bible</span></span>
+          </div>
+        </section>
+        <section>
+          <h2 class="kicker">Section Outline</h2>
+          <ol class="toc" id="toc"></ol>
+        </section>
+        <section>
+          <h2 class="kicker">Cited Scripture</h2>
+          <ul class="refs">
+            <li><span>2 Samuel 24:1</span><span class="use">Thesis</span></li>
+            <li><span>1 Chronicles 21:1</span><span class="use">Parallel</span></li>
+            <li><span>1 Kings 22:38</span><span class="use">Example</span></li>
+            <li><span>Isaiah 46:7</span><span class="use">Example</span></li>
+            <li><span>Amos 6:12</span><span class="use">Example</span></li>
+          </ul>
+        </section>
+        <section>
+          <h2 class="kicker">Bible Books</h2>
+          <div class="tags" id="articleBooks"></div>
+        </section>
+      </aside>
+
+      <article class="reading" aria-labelledby="art-title">
+        <header>
+          <span class="kicker">Moral ‘contradictions’ · Study</span>
+          <h1 id="art-title">Who tempted David to number Israel?</h1>
+          <div class="byline meta"><span class="who">B.J.E. (Ben) Van Noort</span><span>25 August 2011</span><span>SAB Contradiction 445</span></div>
+        </header>
+
+        <section class="apparatus" aria-label="Parallel Scripture apparatus">
+          <div class="cap"><span class="meta">Parallel Apparatus</span><span class="meta muted">King James Version</span></div>
+          <div class="cols">
+            <figure>
+              <p class="who">God<small>The Former Account</small></p>
+              <blockquote><span class="v">1</span>And again the anger of the LORD was kindled against Israel, and he moved David against them to say, Go, number Israel and Judah.</blockquote>
+              <figcaption>2 Samuel 24:1 KJV</figcaption>
+            </figure>
+            <figure>
+              <p class="who">Satan<small>The Chronicler’s Account</small></p>
+              <blockquote><span class="v">1</span>And Satan stood up against Israel, and provoked David to number Israel.</blockquote>
+              <figcaption>1 Chronicles 21:1 KJV</figcaption>
+            </figure>
+          </div>
+        </section>
+        <p class="sab-line">SAB Contradiction 445</p>
+
+        <div class="essay" id="essay">
+<h2 id="sec-biblical-chaos">Biblical chaos?</h2>
+<p class="lede">It is an ancient riddle: how it is possible that God brought David to sin by numbering the people of Israel? Isn’t God the Good shepherd of his people who protects his children from evil? Why than did he bring this evil on David? And to make the “Biblical chaos” complete, a parallel passage says that it was not God but the devil who caused David to sin. What now?</p>
+<h2 id="sec-2-samuel-24-1">2 Samuel 24:1</h2>
+<p>One character of the Bible is its <em>self explanatory quality</em>. When we read this verse carefully in the KJV translation we get the feeling that something is quite wrong: The anger of the Lord is the subject; this anger is against the people of Israel. Why? No answer. This anger (or God) is further touching David. Why? No answer. This anger (or God) says something as “Go, number Israel and Judah.” How did it/He say? No answer. Does it make sense? To my humble opinion, I can only say: No, I don’t understand this. Where is the self explanatory faculty of the Bible? How often theologians firmly state the four qualities of the Bible according to the Reformation? Its necessity, transparency, sufficiency and perfection.</p>
+<h2 id="sec-better-translation">Better translation</h2>
+<p>When we are in this phase of the discussion it is time to consider. Is this translation correct? According to strict grammatical rules, it is possible to say: Yes. Is there a better translation possible? Also according to grammatical rules, we may say: Yes, there is.</p>
+<p>“And again the anger of the LORD was kindled against Israel, and <em>one</em> moved David against them to say, Go, number Israel and Judah.” It is possible to translate the 3rd personal pronoun “he”, “it” with the indefinite pronoun “one”.</p>
+<h2 id="sec-fever-of-overestimation">Fever of overestimation</h2>
+<p>With this translation we see the transparency of the story in a twinkling of an eye. The temptation of David is caused by the people: one said, or many people said: “Let’s count the people … There have been so many victories for Israel … It’s time to know how strong we really are … So let’s count the soldiers to know our military power.” That’s the atmosphere in which David gave the order to number the people. He also got the fever of overestimating oneself.</p>
+<p>As the temptation was caused by the people, it was they that were so severely punished with illness. All men who had been numbered had accepted the project without argument. They seemed to have forgotten that in Israel each man who could draw the sword had to come up for defence in case of war. That was the spiritual duty. The king could not plan wars of aggression. In that case, many Israelites could remain home without being blamed. This was the divine rule concerning conduct of war.</p>
+<h2 id="sec-examples">Examples</h2>
+<p>We let some examples follow to show how common the translation is “one”, instead of “he” or “it”.</p>
+<div class="examples"><p>“And <em>one</em> washed the chariot in the pool of Samaria; and the dogs licked up his blood; …” <span class="ref">1 Kings 22:38 KJV</span></p><p>“… yea, <em>one</em> shall cry unto him, yet can he not answer, nor save him out of his trouble.” <span class="ref">Isaiah 46:7 KJV</span></p><p>“Shall horses run upon the rock? Will <em>one</em> plow there with oxen?” <span class="ref">Amos 6:12 KJV</span></p></div>
+<h2 id="sec-why">Why?</h2>
+<p>One may ask: Why don’t many Bible translations have this simple grammatically acceptable translation? Several answers may be given. Bible scholars often don’t dare deviating from accepted traditions, or too often they seem to have accepted difficult passages in the Bible, which they themselves don’t understand.</p>
+<h2 id="sec-who-tempted">Who tempted?</h2>
+<p>The better translation shows convincingly that not God, but <em>Satan is the tempter</em>, using the people of Israel.</p>
+        </div>
+
+        <aside class="verdict" id="sec-verdict" aria-label="Verdict">
+          <svg width="76" height="76" viewBox="0 0 76 76" fill="none" aria-hidden="true">
+            <circle cx="38" cy="38" r="36" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="38" cy="38" r="30" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 3"/>
+            <circle cx="38" cy="38" r="24" stroke="currentColor" stroke-width="1"/>
+            <text x="38" y="35" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="600" letter-spacing="1.4" fill="currentColor">SAB</text>
+            <text x="38" y="50" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="17" font-weight="700" fill="currentColor">445</text>
+          </svg>
+          <div>
+            <span class="kicker">The Author’s Verdict</span>
+            <p>No Bible Contradiction</p>
+          </div>
+        </aside>
+
+        <section class="related" aria-labelledby="rel-h">
+          <span class="kicker">Further Reading</span>
+          <h2 id="rel-h">Related studies in 2 Samuel &amp; 1 Chronicles</h2>
+          <ol id="related"></ol>
+        </section>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ BOOKS ═════════════ -->
+<div class="view" id="view-books" data-title="Browse by Book" hidden>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="kicker">§ V · Canonical Index</span><h2>Browse by Book</h2></div>
+        <p>All sixty-six books in canonical order. The figure beside each is the number of studies that cite it; select a book to open its reading-room list.</p>
+      </div>
+      <div class="canon">
+        <div class="testaments" id="testaments"></div>
+        <aside class="drawer" id="drawer" aria-live="polite" aria-label="Studies for the selected book">
+          <div class="drawer-head" id="drawerHead"></div>
+          <ol class="drawer-list" id="drawerList"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2 class="kicker">Author</h2>
+        <p class="name">B.J.E. (Ben) Van Noort</p>
+        <p>All articles in this library are the writings of Ben van Noort, MA (Utrecht), reproduced with their original wording unchanged.</p>
+      </div>
+      <div>
+        <h2 class="kicker">Provenance</h2>
+        <p>Originally published at <strong>contradictingbiblecontradictions.com</strong>. Recovered from the Internet Archive (last snapshot 11 October 2026) after the domain lapsed in October 2026.</p>
+        <p>Revived as <strong>contradictingbiblecontradictions.org</strong>, a digital reference edition.</p>
+      </div>
+      <div>
+        <h2 class="kicker">The Original Notice</h2>
+        <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
+      </div>
+    </div>
+    <div class="base meta">
+      <span>Source: B.J.E. (Ben) Van Noort · contradictingbiblecontradictions.com</span>
+      <span>contradictingbiblecontradictions.org · Digital Reference Edition</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="catalog-data">{"a":[["7000-or-1700-horsemen","7000 or 1700 horsemen?","2010-01-04","04 January 2010",[9,12],[],2,"223",587,"1,700 horsemen Then David defeated Hadadezer, the son of Rehob king of Zobah, as he went to restore his rule at the River. 4 David captured from him 1,700 horsemen and 20,000 foot soldiers; and David hamstrung the chariot horses, but…"],["an-old-cracking-stick-to-beat-christians","An old cracking stick to beat Christians","2010-01-04","04 January 2010",[39,40,41],[],3,"844",384,"No sandals, no staff 9 “Do not acquire gold, or silver, or copper for your money belts, 10 or a bag for your journey, or even two coats, or sandals, or a staff; for the worker is worthy of his support…” NASBu Matthew 10:9-10 3 And He said…"],["did-dan-break-the-law","Did Dan break the law?","2010-01-30","30 January 2010",[0,5,6],[],4,"113",546,"14 When Abram heard that his relative had been taken captive, he led out his trained men, born in his house, three hundred and eighteen, and went in pursuit as far as Dan. NASB Genesis 14:14 47 Then they struck it with the edge of the…"],["did-jephthah-sacrifice-his-own-daughter","Did Jephthah sacrifice his own daughter?","2010-02-19","19 February 2010",[6],[4],9,"272",544,"30 Jephthah made a vow to the LORD and said, \"If You will indeed give the sons of Ammon into my hand, 31 then it shall be that whatever comes out of the doors of my house to meet me when I return in peace from the sons of Ammon, it shall…"],["did-jesus-die-for-hats-caps-and-all-that-stuff","Did Jesus die for hats, caps and all that stuff?","2010-02-21","21 February 2010",[45],[],4,"",754,"5 But every woman who has her head uncovered while praying or prophesying disgraces her head, for she is one and the same as the woman whose head is shaved. 6 For if a woman does not cover her head, let her also have her hair cut off; but…"],["how-large-is-the-content-of-the-sea","How large is the content of the sea?","2010-02-21","21 February 2010",[10,13],[],2,"356",456,"2000 baths 26 It was a handbreadth thick, and its brim was made like the brim of a cup, as a lily blossom; it could hold two thousand baths. NASBu 1 Kings 7:26 3000 baths 5 It was a handbreadth thick, and its brim was made like the brim of…"],["what-about-the-only-begotten-son-of-abraham","What about the “only begotten son” of Abraham?","2010-02-23","23 February 2010",[0,57],[],5,"3",449,"First son: Ishmael 15 So Hagar bore Abram a son; and Abram called the name of his son, whom Hagar bore, Ishmael. NASB Genesis 16:15 2 So Sarah conceived and bore a son to Abraham in his old age, at the appointed time of which God had…"],["did-david-beat-goliath","Did David beat Goliath?","2010-02-25","25 February 2010",[8,9,12],[],6,"203",660,"David killed Goliath 4 Then a champion came out from the armies of the Philistines named Goliath, from Gath, … 50 Thus David prevailed over the Philistine with a sling and a stone, and he struck the Philistine and killed him … NASB 1…"],["is-god-good-to-all","Is God good to all?","2010-02-25","25 February 2010",[18,23],[4],3,"683",587,"Yes 9 The LORD is good to all: and his tender mercies are over all his works. KJV Psalm 145:9 No 14 And I will dash them one against another, even the fathers and the sons together, saith the LORD: I will not pity, nor spare, nor have…"],["couldnt-joab-count","Couldn’t Joab count?","2010-02-26","26 February 2010",[9,12],[],3,"341",548,"9 And Joab gave the number of the registration of the people to the king; and there were in Israel 800,000 valiant men who drew the sword, and the men of Judah were 500,000 men. NASBu 2 Samuel 24:9 5 Joab gave the number of the census of…"],["how-many-did-the-chief-of-davids-captains-kill","How many did the chief of David’s captains kill?","2010-02-28","28 February 2010",[9,12],[],3,"1",666,"800 8 The … chief among the captains … he lift up his spear against eight hundred, whom he slew at one time. KJV 2 Samuel 23:8 300 11 The chief of the captains: he lifted up his spear against three hundred slain by him at one time. KJV 1…"],["does-god-encourage-to-smash-little-children-against-rocks","Does God encourage to smash little children against rocks?","2010-03-05","05 March 2010",[18],[4],4,"",624,"8 O daughter of Babylon, who art to be destroyed; Happy shall he be, that rewardeth thee as thou hast served us. 9 Happy shall he be, that taketh and dasheth thy little ones against the stones. KJV Psalm 137:8-9 Or: 8 O daughter of…"],["was-abraham-justified-by-faith-or-works","Was Abraham justified by faith or works?","2010-03-12","12 March 2010",[44,58],[],6,"2",766,"By faith 2 For if Abraham was justified by works, he has something to boast about, but not before God. NASB Romans 4:2 By works 21 Was not Abraham our father justified by works when he offered up Isaac his son on the altar? NASB James 2:21…"],["jesus-stenographers-1","Jesus’ Stenographers 1","2010-03-19","19 March 2010",[41],[5,7,10],1,"",830,"Luke. The prologue of the gospel of Luke reveals that writers followed Jesus just as stenographers did at that time. Since old one has supposed that the ‘eyewitnesses and servants of the word’ refer to the apostles after Jesus departure.…"],["jesus-stenographers-2","Jesus’ Stenographers 2","2010-03-25","25 March 2010",[61],[5,14],4,"",865,"The apostle John about writing. In the preface of his first letter, John speaks about the responsibilities of the apostles. In the last verses of the preface he gives an overview of their work, including their writing activities while they…"],["jesus-stenographers-3","Jesus’ Stenographers 3","2010-03-29","29 March 2010",[57],[5,15],1,"",581,"Testimony. Hebrews 2:3-4 is a terribly translated passage throughout history. Reason: one didn’t understand the context of it and the sad part of it was that a wrong translation survived historically. If we translate into basic English, we…"],["the-rules-of-jesus-stenographers","The rules of Jesus’ Stenographers","2010-04-17","17 April 2010",[39,40,41],[5,7,17],7,"",832,"Three rules. What rules did Jesus' writers explore in presenting the spoken word of Jesus and his interlocutors? Without claiming to address all the aspects of this issue here, I would like to give three main rules followed by Jesus’…"],["how-many-blind-men-were-healed-near-jericho","How many blind men were healed near Jericho?","2010-04-27","27 April 2010",[39,40,41],[],3,"876",675,"Two 29 As they were leaving Jericho, a large crowd followed Him. 30 And two blind men sitting by the road, hearing that Jesus was passing by, cried out, “Lord, have mercy on us, Son of David!” NASBu Matthew 20:29-30 One 46 Then they came…"],["what-did-the-centurion-call-jesus-when-he-died","What did the centurion call Jesus when he died?","2010-04-27","27 April 2010",[39,40,41],[],3,"92",387,"Son of God 54 Now the centurion, and those who were with him keeping guard over Jesus, when they saw the earthquake and the things that were happening, became very frightened and said, \"Truly this was the Son of God!\" NASB Matthew 27:54 39…"],["to-bear-or-not-to-bear","To bear or not to bear?","2010-05-10","10 May 2010",[47],[],3,"76",350,"Yes 1. Brethren, even if anyone is caught in any trespass, you who are spiritual, restore such a one in a spirit of gentleness; each one looking to yourself, so that you too will not be tempted. 2. Bear one another's burdens, and thereby…"],["1-10-of-101-islamic-bible-contradictions","1-10 of 101 Islamic Bible Contradictions?","2010-05-13","13 May 2010",[0,9,11,12,13],[1,3],16,"",704,"Numbers of David's soldiers and some mysterious numbers of Hebrew kings are here presented by IslamicEra.com as Bible Contradictions. Too bad, counting is not so difficult as it seems … 1. Who incited David to count the fighting men of…"],["how-did-jesus-respond-when-questioned-by-the-high-priest","How did Jesus respond when questioned by the high priest?","2010-05-13","13 May 2010",[39,40,41],[],3,"893",547,"He did not answer directly. 63 “I adjure You by the living God, that You tell us whether You are the Christ, the Son of God.” 64 Jesus said to him, “You have said it yourself;…” NASBu Matthew 26:63-64 70 And they all said, “Are You the Son…"],["contradictory-lists-about-israelites-that-returned-from-babel","Contradictory lists about Israelites that returned from Babel?","2010-05-24","24 May 2010",[14,15],[],4,"",721,"1 Now these are the people of the province who came up out of the captivity of the exiles whom Nebuchadnezzar the king of Babylon had carried away to Babylon, and returned to Jerusalem and Judah, each to his city. NASB Ezra 2:1 5 Then I…"],["how-many-overseers-did-solomon-have","How many overseers did Solomon have?","2010-05-24","24 May 2010",[10,13],[],2,"352",155,"3,300 16 Besides the chief of [Literally: Apart from] Solomon's officers which were over the work, three thousand and three hundred, which ruled over the people that wrought the work. KJV 1 Kings 5:16 3,600 2 And he [Solomon] set … three…"],["11-20-of-101-islamic-bible-contradictions","11-20 of 101 Islamic Bible Contradictions?","2010-05-27","27 May 2010",[9,10,12,14,15],[1,3],20,"",716,"Interesting Bible problems with numbers, but presented as Bible Contradictions by IslamicEra.com. It is not unusual among theologians to speak of a copyist error, if they don't have an explanation for a number. Isn't it? It's our concern…"],["21-30-of-101-islamic-bible-contradictions","21-30 of 101 Islamic Bible Contradictions?","2010-06-05","05 June 2010",[5,9,12,13,14,15,39,41],[1,3],25,"",960,"More IslamicEra.com Bible contradictions. When Ruth and Boaz received a son, the neighbour women said: “A son has been born to Naomi!” And they named him Obed. Yes, he was the son of his non-biological grandmother . How is this possible?…"],["31-40-of-101-islamic-bible-contradictions","31-40 of 101 Islamic Bible Contradictions?","2010-06-13","13 June 2010",[0,12,39,40,41,42],[1,3],24,"",679,"Mixed Bible questions proposed as Bible Contradictions by IslamicEra.com. These questions are not so difficult as they seem. Let’s keep in mind the rule: ‘The son of a son is a son.’ 31. Who was the father of Jechoniah? Josiah (Matthew…"],["41-50-of-101-islamic-bible-contradictions","41-50 of 101 Islamic Bible Contradictions?","2010-06-13","13 June 2010",[39,40,41,42],[1,3],24,"",803,"Proposed Islamic Bible Contradictions (IslamicEra.com) related to the public life of Jesus Christ. But are they? 41. Did Herod think that Jesus was John the Baptist? Yes (Matthew 14:2; Mark 6:16). Yes , his first impression . No (Luke…"],["51-60-of-101-islamic-bible-contradictions","51-60 of 101 Islamic Bible Contradictions?","2010-06-13","13 June 2010",[0,3,39,40,41,42,43,45],[1,3],22,"",952,"Biblical questions presented as Bible Contradictions (by IslamicEra.com); especially concerning Jesus’ crucifixion and Paul’s calling. Pretty easy to reject. 51. Did Jesus say anything secretly? No. I have said nothing secretly (John…"],["61-70-of-101-islamic-bible-contradictions","61-70 of 101 Islamic Bible Contradictions?","2010-06-13","13 June 2010",[19,39,40,41,42,43,53,54,57],[1,3],30,"341",928,"10 Bible Questions presented by IslamicEra.com as Bible Contradictions. Issues as: How did Judas die? What was the wording on the cross? What was the day of Jesus' crucifixion? And more. Fortunately we are informed in the gospels by Jesus'…"],["71-80-of-101-islamic-bible-contradictions","71-80 of 101 Islamic Bible Contradictions?","2010-06-13","13 June 2010",[0,8,11,39,40,41,42],[1,3],24,"",988,"It was Jesus’ stenographers who made their notes on the spot. And that’s the reason that Christians are so well informed. They can proudly state to any contradiction seeker (as IslamicEra.com): “Do you really think you know better than…"],["81-90-of-101-islamic-bible-contradictions","81-90 of 101 Islamic Bible Contradictions?","2010-06-20","20 June 2010",[0,39,40,41,42,43,45],[1,3],30,"",1228,"In many instances the resurrection story makes a rather chaotic impression, resulting in many questions, but no Bible Contradictions (IslamicEra.com). 81. Was Jesus body wrapped in spices before burial in accordance with Jewish burial…"],["91-101-of-101-islamic-bible-contradictions","91-101 of 101 Islamic Bible Contradictions?","2010-06-24","24 June 2010",[0,1,8,9,10,13,19,20,39,40,41,42,43,45,47,61],[1,3],50,"",1507,"Is it true that Christians can’t sin? Can God repent? Was Goliath indeed killed by David? These and more questions considered as Contradictions within an Islamic approach of the Bible (IslamicEra.com). 91. Who brought Joseph to Egypt? KJV…"],["was-the-name-lord-obscure-to-abraham","Was the name LORD obscure to Abraham?","2010-10-10","10 October 2010",[0,1,8,17],[],7,"93",632,"2 God spoke further to Moses and said to him, ‘I am the LORD; 3 and I appeared to Abraham, Isaac, and Jacob, as God Almighty, but by My name, LORD, I did not make Myself known to them …’ NASBu Exodus 6:2-3 SAB contradiction 93 (by book) 88…"],["does-mark-give-a-temple-cleansing-a-day-later-than-matthew","Does Mark give a Temple Cleansing a day later than Matthew?","2010-10-20","20 October 2010",[39,40,41,42],[],2,"902",590,"11 And the crowds were saying, ‘This is the prophet Jesus, from Nazareth in Galilee.’ 12 And Jesus entered the temple and drove out all those who were buying and selling in the temple, and overturned the tables of the money changers and…"],["did-the-fig-tree-die-the-day-of-the-cursing-or-a-day-later","Did the Fig Tree die the day of the Cursing, or a day later?","2010-10-25","25 October 2010",[39,40,41,42],[],6,"170, 171",975,"19 … and He said to it, “No longer shall there ever be any fruit from you.” And at once the fig tree withered. 20 Seeing this, the disciples were amazed and asked, “How did the fig tree wither all at once?” 21 And Jesus answered and said…"],["did-jesus-tell-the-parable-of-the-wicked-tenants-three-times-to-the-ch","Did Jesus tell the parable of the wicked tenants three times to the Chief Priests in one day?","2010-11-09","09 November 2010",[39,40,41],[],6,"",1028,"33 … There was a landowner who planted a vineyard and put a wall around it and dug a wine press in it, and built a tower, and rented it out to vine-growers and went on a journey. NASBu Matthew 21:33 1 … A man planted a vineyard and put a…"],["how-old-was-abram-when-he-left-haran","How old was Abram when he left Haran?","2010-11-15","15 November 2010",[0,12,43],[],5,"333",409,"At Least 135 years old 4 Then he left the land of the Chaldeans and settled in Haran. From there, after his father died, God had him move to this country in which you are now living. NASB Acts 7:4 26 Terah lived seventy years, and became…"],["how-old-was-abram-when-ishmael-was-born","How old was Abram when Ishmael was born?","2010-11-22","22 November 2010",[0,43],[],4,"8",212,"86 years old 16 Abram was eighty-six years old when Hagar bore Ishmael to him. NASB Genesis 16:16 More then 135 years old 4 Then he left the land of the Chaldeans and settled in Haran. From there, after his father died, God had him move to…"],["how-long-was-the-egyptian-captivity","How long was the Egyptian Captivity?","2010-11-29","29 November 2010",[0,1,43,47],[],6,"86",962,"400 years 13 God said to Abram, \"Know for certain that your descendants will be strangers in a land that is not theirs, where they will be enslaved and oppressed four hundred years. NASBu Genesis 15:13 6 But God spoke to this effect, that…"],["when-did-the-temple-curtain-rip","When did the Temple curtain rip?","2010-12-06","06 December 2010",[39,40,41],[],3,"111",462,"Before Jesus died 45 because the sun was obscured; and the veil of the temple was torn in two. 46 And Jesus, crying out with a loud voice, said, ‘Father, INTO YOUR HANDS I COMMIT MY SPIRIT.’ Having said this, He breathed His last. NASB…"],["how-many-were-in-jacobs-family-when-they-came-into-egypt","How many were in Jacob’s family when they came into Egypt?","2010-12-13","13 December 2010",[0,1,43],[],3,"234",395,"70 27 and the sons of Joseph, who were born to him in Egypt, were two; all the persons of the house of Jacob, who came to Egypt, were seventy. NASB Genesis 46:27 5 All the persons who came from the loins of Jacob were seventy in number…"],["who-is-for-or-against-jesus","Who is for or against Jesus?","2010-12-23","23 December 2010",[39,40,41],[],4,"458",329,"Against him 13 He who is not with Me is against Me; and he who does not gather with Me scatters. NASBu Matthew 12:30, Luke 11:23 For him 40 For he who is not against us is for us. NASBu Mark 9:40 … for he who is not against you is for you.…"],["who-was-zechariahs-father","Who was Zechariah’s father?","2010-12-27","27 December 2010",[13,37,39,41],[],7,"490",952,"Jehoiada 20 Then the Spirit of God came on Zechariah the son of Jehoiada the priest; and he stood above the people and said to them, \"Thus God has said, 'Why do you transgress the commandments of the LORD and do not prosper? Because you…"],["does-god-dwell-in-temples","Does God dwell in temples?","2011-01-04","04 January 2011",[1,10,13,39,43],[],7,"1242",791,"No 48 The Most High dwelleth not in temples made with hands. KJV Acts 7:48 Yes 13 I have surely built thee an house to dwell in, a settled place for thee to abide in for ever. KJV 1 Kings 8:13 12 And the LORD appeared to Solomon by night…"],["was-moses-a-good-speaker","Was Moses a good speaker?","2011-01-10","10 January 2011",[1,43],[],5,"1240",647,"Yes 22 Moses was educated in all the learning of the Egyptians, and he was a man of power in words and deeds. NASBu Acts 7:22 No 10 Then Moses said to the LORD, ‘Please, Lord, I have never been eloquent, neither recently nor in time past…"],["who-appeared-to-moses-in-the-burning-bush","Who appeared to Moses in the burning bush?","2011-01-17","17 January 2011",[1,40,42,43,45,57],[],5,"80",694,"An angel 2 The angel of the LORD appeared to him in a blazing fire from the midst of a bush; and he looked, and behold, the bush was burning with fire, yet the bush was not consumed. NASB Exodus 3:2 35 This Moses whom they disowned…"],["where-was-jacob-buried","Where was Jacob buried?","2011-01-24","24 January 2011",[0,43],[],3,"242",352,"Machpelah 13 for his sons carried him [Jacob] to the land of Canaan and buried him in the cave of the field of Machpelah before Mamre, which Abraham had bought along with the field for a burial site from Ephron the Hittite. NASB Genesis…"],["who-bought-the-sepulchre-in-shechem-from-the-sons-of-hamor","Who bought the sepulchre in Shechem from the sons of Hamor?","2011-01-31","31 January 2011",[0,5,43],[],4,"241",665,"Abraham 13 for his sons carried him (Jacob) to the land of Canaan and buried him in the cave of the field of Machpelah before Mamre, which Abraham had bought along with the field for a burial site from Ephron the Hittite. NASB Genesis…"],["what-gods-were-worshipped-in-israel","What Gods were worshipped in Israel?","2011-02-10","10 February 2011",[29,35,43],[],2,"",952,"Moloch or Sikkuth 26 But ye have borne the tabernacle of your Moloch and Chiun your images, the star of your god, which ye made to yourselves. KJV Amos 5:26 26 You also carried along Sikkuth your king and Kiyyun, your images, the star of…"],["who-hardened-pharaohs-heart","Who hardened Pharaoh’s heart?","2011-02-15","15 February 2011",[1],[4],2,"210",362,"God 3 And I will harden Pharaoh's heart, and multiply my signs and my wonders in the land of Egypt. KJV Exodus 7:3 Pharaoh himself 34 And when Pharaoh saw that the rain and the hail and the thunders were ceased, he sinned yet more, and…"],["where-was-the-home-of-peter-and-andrew","Where was the home of Peter and Andrew?","2011-02-21","21 February 2011",[40,41,42],[],5,"1139",519,"Bethsaida 43 The next day He purposed to go into Galilee, and He found Philip And Jesus said to him, \"Follow Me.\" 44 Now Philip was from Bethsaida, of the city of Andrew and Peter. NASBu John 1:43-44 Capernaum 21 They went into Capernaum…"],["what-about-davids-darics","What about David’s Darics?","2011-02-28","28 February 2011",[12,14],[],2,"",436,"7 and for the service for the house of God they gave 5,000 talents and 10,000 darics of gold, and 10,000 talents of silver, and 18,000 talents of brass, and 100,000 talents of iron. 8 Whoever possessed precious stones gave them to the…"],["the-language-of-jesus","The language of Jesus","2011-03-07","07 March 2011",[42,43],[5,11],3,"",921,"Shift to Aramaic. In the twentieth century theologians shifted ‘en masse’ to the view that Jesus spoke Aramaic. They seemed to have forgotten that according to this opinion the New Testament doesn’t really contain the original words of…"],["documentation-formulas-and-the-hebrew-bible-1","Documentation Formulas and the Hebrew Bible 1","2011-03-14","14 March 2011",[0,1,2,3,10,14,15,18,38,47],[5],12,"",1065,"Speedy writing in Old Israel. There are a lot of Documentation Formulas scattered all over the Old Testament referring to the work of speedy writers in the prophetical culture of Old Israel. Documentation formulas are really up for grabs.…"],["documentation-formulas-and-the-hebrew-bible-2","Documentation Formulas and the Hebrew Bible 2","2011-03-21","21 March 2011",[0,18,57],[5],1,"",807,"Concept of truth. Old Testament documentation formulas present a new concept of biblical truth: the reality of documentation behind the Scriptures. They are not only spiritual and informing; we are able to understand that we are dealing…"],["documentation-forms-and-the-hebrew-bible","Documentation Forms and the Hebrew Bible","2011-03-28","28 March 2011",[19],[5,9],1,"",794,"Occasions to write. In Old Israel there were many necessary occasions to write, to preserve the spoken word for the future. Not only religious , but also secular motives brought about this need to write. Not only education and instruction…"],["writing-discussions","Writing Discussions","2011-04-04","04 April 2011",[0,7,8],[5,8,18],7,"",2617,"Words have power. In the culture of Old Israel and the entire Middle East, people were deeply convinced of the enduring power of the once-spoken word. Words became true; that was the general feeling. So it was important to preserve the…"],["when-did-absalom-rebel-against-david","When did Absalom rebel against David?","2011-04-11","11 April 2011",[9],[],4,"10",371,"After forty years 7 Now it came about at the end of forty years that Absalom said to the king, \"Please let me go and pay my vow which I have vowed to the LORD, in Hebron. NASB 2 Samuel 15:7 David only ruled for a total of forty years … 4…"],["sab-contradictions-1-25-fully-rejected","SAB Contradictions 1 – 25 fully rejected.","2011-05-06","06 May 2011",[0,1,2,5,8,9,10,11,12,13,14,15,16,19,27,39,40,41,42,43,44,47,52,53,57,58],[0,3],77,"1-25",2713,"This is the first series of 25 rejected SAB Bible Contradictions. Among them are famous problems as: Was Abraham justified by faith or by works? How should adultery be punished? Did God ordain genocide? Does God want some to go to hell?…"],["sab-contradictions-26-50-fully-rejected","SAB Contradictions 26 – 50 fully rejected.","2011-05-20","20 May 2011",[0,3,5,6,8,9,10,12,13,14,15,18,23,32,38,39,40,41,42,43,51,52,57],[0,3],84,"26-50",2493,"This is the second series of 25 rejected SAB Bible Contradictions. Among them are some famous ‘contradictions’ such as: What was in the ark of the covenant? When did Jesus ascend into heaven? How many languages were there before the Tower…"],["sab-contradictions-51-75-fully-rejected","SAB Contradictions 51 – 75 fully rejected.","2011-05-27","27 May 2011",[0,1,2,3,8,10,11,12,13,14,15,19,23,39,40,41,42,43,44,45,47,51,53,57,61],[0,3],86,"51-75",3099,"This is the third series of 25 rejected SAB Contradictions. Among them are famous problems such as: Who was to blame for original sin? Should we believe everything? Who makes people deaf and blind? Still intriguing questions and many more.…"],["sab-contradictions-76-100-fully-rejected","SAB Contradictions 76 – 100 fully rejected.","2011-06-07","07 June 2011",[0,1,2,5,6,9,11,12,13,17,18,23,25,28,32,39,40,41,42,43,44,45,47,48,50,53,57,65],[0,3],112,"76-100",3288,"A new series of 25 rejected SAB Contradictions. Can God do anything? Is childbearing sinful? Is circumcision required? Did Jesus say before the cock crows or before the crock crows twice? And More. 76. Should every man bear his own burden?…"],["sab-contradictions-101-125-fully-rejected","SAB Contradictions 101 – 125 fully rejected.","2011-06-23","23 June 2011",[0,1,2,3,5,6,8,9,10,12,14,15,17,18,20,22,23,25,26,32,38,39,40,41,42,43,44,45,47,50,53,54,57,58,59,60,61,62,64,65],[0,3],113,"101-125",3005,"The fifth series of rejected SAB Contradictions, including: Who carried Jesus’ cross? How did David kill Goliath? Did Adam die on the day he ate from the tree of the knowledge of good and evil? To whom did Peter deny knowing Jesus? 101.…"],["sab-contradictions-126-150-fully-rejected","SAB Contradictions 126 – 150 fully rejected.","2011-07-04","04 July 2011",[0,1,2,9,10,11,13,18,19,20,22,24,25,26,27,29,30,39,40,41,42,43,44,45,46,53,57,60,61,63,64,65],[0,3],134,"126-150",3286,"New so called Bible Contradictions, e.g.: Is divorce ever permissible? What kind of animals may we eat? Was John the Baptist Elijah? Is God the creator of evil? And more . 126. Is the devil free to roam? The devil is tied up. (2 Peter 2:4…"],["if-a-husband-believes-is-his-wife-saved-also","If a husband believes, is his wife saved also?","2011-07-18","18 July 2011",[43,45],[4],3,"227",618,"Yes, his whole family is saved by his belief. 14 For the unbelieving husband is sanctified through his wife, and the unbelieving wife is sanctified through her believing husband; for otherwise your children are unclean, but now they are…"],["how-long-did-jotham-reign","How long did Jotham reign?","2011-07-25","25 July 2011",[11,13],[],3,"260",346,"At least 20 years 30 And Hoshea the son of Elah made a conspiracy against Pekah the son of Remaliah, and struck him and put him to death and became king in his place, in the twentieth year of Jotham the son of Uzziah. 2 Kings 15:30 NASBu…"],["when-was-the-holy-ghost-given","When was the Holy Ghost given?","2011-08-03","03 August 2011",[40,41,42,43],[],14,"186",823,"After the resurrection of Jesus 37 Now on the last day, the great day of the feast, Jesus stood and cried out, saying, “If anyone is thirsty, let him come to Me and drink. 38 He who believes in Me, as the Scripture said, ‘From his…"],["did-god-give-gehazi-leprosy","Did God give Gehazi leprosy?","2011-08-09","09 August 2011",[11],[],5,"241",770,"Yes 27 Therefore, the leprosy of Naaman shall cling to you and to your descendants forever.” So he went out from his presence a leper as white as snow. 2 Kings 5:27 NASB No 4 Now the king was talking with Gehazi, the servant of the man of…"],["where-did-moses-get-water-from-a-rock","Where did Moses get water from a rock?","2011-08-18","18 August 2011",[1,3],[],5,"105",926,"The wilderness of Sin in Rephidim 1 Then all the congregation of the sons of Israel journeyed by stages from the wilderness of Sin, according to the command of the LORD, and camped at Rephidim, and there was no water for the people to…"],["who-tempted-david-to-number-israel","Who tempted David to number Israel?","2011-08-25","25 August 2011",[9,10,12,22,29],[4],5,"445",665,"God 1 And again the anger of the LORD was kindled against Israel, and he moved David against them to say, Go, number Israel and Judah. 2 Samuel 24:1 KJV Satan 1 And Satan stood up against Israel, and provoked David to number Israel. 1…"],["has-god-ever-tempted-anyone","Has God ever tempted anyone?","2011-09-01","01 September 2011",[0,9,39,58],[],4,"342",575,"No 13 Let no one say when he is tempted, “I am being tempted by God”; for God cannot be tempted by evil, and He Himself does not tempt anyone. James 1:13 NASBu Yes 1 Now it came about after these things, that God tested Abraham, and said…"],["did-moses-write-the-pentateuch","Did Moses write the Pentateuch?","2011-09-06","06 September 2011",[1,3,4,13,15,40,42],[],9,"165",743,"Yes 9 So Moses wrote this law and gave it to the priests, the sons of Levi who carried the ark of the covenant of the LORD, and to all the elders of Israel. Deuteronomy 31:9 NASBu 24 It came about, when Moses finished writing the words of…"],["when-did-is-saul-among-the-prophets-become-a-proverb","When did “Is Saul among the prophets?” become a proverb?","2011-09-15","15 September 2011",[8],[],2,"292",438,"Before he became king 11 It came about, when all who knew him previously saw that he prophesied now with the prophets, that the people said to one another, “What has happened to the son of Kish? Is Saul also among the prophets?” 12 A man…"],["who-killed-saul","Who killed Saul?","2011-09-26","26 September 2011",[8,9,12],[],4,"318",537,"Saul committed suicide. 4 … So Saul took his sword and fell on it. 5 When his armor bearer saw that Saul was dead, he also fell on his sword and died with him . 1 Samuel 31:4-5 NASBu An Amalakite 8 He said to me, ‘Who are you?’ And I…"],["jesus-stenographers","Jesus’ Stenographers","2011-10-01","01 October 2011",[41,57,61],[6,12],0,"",489,"This article gives a short impression concerning my book “Jesus’ Stenographers”. In it I show that a new approach to the gospels is necessary. Much has been written about the gospels, but never that writers followed Jesus systematically.…"],["did-joshua-remove-the-twelve-stones-from-the-river-jordan","Did Joshua remove the twelve stones from the River Jordan?","2011-10-10","10 October 2011",[5],[],2,"252",471,"Yes 20 Those twelve stones which they had taken from the Jordan, Joshua set up at Gilgal . Joshua 4:20 NASBu No 9 Then Joshua set up twelve stones in the middle of the Jordan at the place where the feet of the priests who carried the ark…"],["what-did-the-sign-over-jesus-head-say","What did the sign over Jesus’ head say?","2011-10-16","16 October 2011",[39,40,41,42],[],4,"922",698,"This is Jesus the King of the Jews 27 And above His head they put up the charge against Him which read, “THIS IS JESUS THE KING OF THE JEWS.” Matthew 27:37 NASBu The King of the Jews 26 The inscription of the charge against Him read, “THE…"],["the-editor-about-jesus-stenographers","The Editor about “Jesus’ Stenographers”","2011-10-20","20 October 2011",[],[6,12],0,"",1165,"During the process of writing and editing the book ﻿“﻿﻿﻿Jesus' Stenographers” the editor regularly gave expression to what he saw as a privilege on working on this project. He has given permission to share with you his experiences. Chapter…"],["sab-contradictions-151-175-fully-rejected","SAB Contradictions 151 – 175 fully rejected.","2011-11-09","09 November 2011",[0,1,2,3,4,5,8,9,10,11,12,13,17,18,19,22,23,39,40,41,42,43,44,45,46,47,48,52,54,57,60,61],[0,3],117,"151-175",3457,"Do evildoers prosper? Is it possible to fall from grace? Should we fear God? Will the righteous flourish? Important questions, aren’t they? Or is it all contradictory nonsense? Let’s have a look. 151. How should we treat our enemies? We…"],["ehrman-contradictions","Ehrman-Contradictions","2012-01-13","13 January 2012",[8,27,39,40,41,42,43,47],[],25,"",1488,"In his book ‘Misquoting Jesus’ Professor B. Ehrman uses five so-called Bible Contradictions as the starting point for his argument concerning the corruptions in the Bible. But how serious are the Ehrman-Contradictions. 1. What about…"],["are-we-all-gods-children","Are we all God’s children?","2012-01-25","25 January 2012",[4,18,27,39,40,42,43,44,47,48,61],[],20,"200",1198,"Yes, we are all God’s children. 29 Being then the children of God [As we are the offspring of God KJV], we ought not to think that the Divine Nature is like gold or silver or stone, an image formed by the art and thought of man. Acts 17:29…"],["do-humans-have-free-will","Do humans have free will?","2012-02-09","09 February 2012",[4,5,23,42,43,44,48,54],[4],20,"188",1454,"Yes “…I have set before you life and death, the blessing and the curse. So choose life in order that you may live, …” NASBu Deuteronomy 30:19 No “Nor is it in a man who walks to direct his steps.” NASBu Jeremiah 10:23 SAB Contradiction 188…"],["what-about-jesus-genealogy-according-to-matthew-compared-with-chronicl","What about Jesus’ genealogy according to Matthew compared with  Chronicles?","2012-03-07","07 March 2012",[4,11,12,39],[],5,"114",800,"So all the generations from Abraham to David are fourteen generations; from David to the deportation to Babylon, fourteen generations; and from the deportation to Babylon to the Messiah, fourteen generations. Matthew 1:17 NASB The critic…"],["stenography-in-the-roman-empire","Stenography in the Roman Empire","2012-03-23","23 March 2012",[],[5,7,16],2,"",1310,"Plutarch about Stenography There is an impressing testimony from Plutarch about the beginning of stenography in the Greco-Roman culture, on the 5th of December in the year 63 BC, before the Roman senate. The writers made use of special…"],["sab-contradictions-176-200-fully-rejected","SAB Contradictions 176 – 200 fully rejected.","2012-03-29","29 March 2012",[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,18,19,20,22,23,24,25,27,32,33,37,38,39,40,41,42,43,44,45,47,48,49,50,52,54,55,57,61],[0],147,"176-200",4626,"In this series many controversial issues, such as: Can God be found? Do humans have free will? When was the Holy Ghost given? Does God ever lie? Does God love everyone? 176. How long did the flood last? The flood lasted 40 days. (Genesis…"],["who-was-hemans-father","Who was Heman’s father?","2012-05-22","22 May 2012",[10,12,18],[],7,"215",739,"Mahol? For he was wiser than all men, than Ethan the Ezrahite, Heman, Calcol and Darda, the sons of Mahol; and his fame was known in all the surrounding nations. 1 Kings 4:31 NASB Zerah? The sons of Zerah were Zimri, Ethan, Heman, Calcol…"],["how-should-homosexuals-be-treated","How should homosexuals be treated?","2012-05-30","30 May 2012",[2,3,4,10,27],[],8,"221",814,"They should be killed If there is a man who lies with a male as those who lie with a woman, both of them have committed a detestable act; they shall surely be put to death. Their blood guiltiness is upon them. NASB Leviticus 20:13 They…"],["how-many-talents-of-gold-did-hiram-send-to-solomon","How many talents of gold did Hiram send to Solomon?","2012-06-15","15 June 2012",[10,13],[],5,"218",493,"420 27 And Hiram sent his servants with the fleet, sailors who knew the sea, along with the servants of Solomon. 28 They went to Ophir and took four hundred and twenty talents of gold from there, and brought it to King Solomon. 1 Kings…"],["did-herod-think-jesus-was-john-the-baptist","Did Herod think Jesus was John the Baptist?","2012-06-30","30 June 2012",[39,40,41],[],9,"216",849,"Yes 1 At that time Herod the tetrarch heard the news about Jesus, 2 and said to his servants, “This is John the Baptist; he has risen from the dead, and that is why miraculous powers are at work in him.” Matthew 14:1-2 NASB 14 And King…"],["variant-readings-and-inerrancy-of-the-old-and-new-testament","Variant readings and inerrancy of the Old and New Testament","2012-08-01","01 August 2012",[4,5,8,15,39,41],[5,6,12],10,"",1857,"Jesus said: 17 “Do not think that I came to abolish the Law or the Prophets; I did not come to abolish but to fulfil. 18 For truly I say to you, until heaven and earth pass away, not the smallest letter or stroke shall pass from the Law…"],["at-what-time-was-jesus-crucified","At what time was Jesus crucified?","2012-08-13","13 August 2012",[39,40,41,42,43],[],13,"224",989,"At the third hour 25 And it was the third hour, and they crucified him. Mark 15:25 KJV Sometime after the sixth hour 14 And it was the preparation of the Passover, and about the sixth hour: and he saith unto the Jews, Behold your King!…"],["did-saul-inquire-of-the-lord","Did Saul inquire of the Lord?","2012-09-07","07 September 2012",[1,2,4,8,12],[],9,"235",595,"Yes 6 When Saul inquired of the Lord , the Lord did not answer him, either by dreams or by Urim or by prophets. 1 Samuel 28:6 NASB No 13 So Saul died for his trespass which he committed against the Lord, because of the word of the Lord…"],["were-men-or-angels-inside-or-outside-the-tomb-when-the-women-arrived","Were men or angels inside or outside the tomb when the women arrived?","2012-10-02","02 October 2012",[39,40,41,42],[],7,"236",1429,"Outside 1. Now after the Sabbath, as it began to dawn toward the first day of the week, Mary Magdalene and the other Mary came to look at the grave. 2. And behold, a severe earthquake had occurred, for an angel of the Lord descended from…"],["does-god-approve-of-human-sacrifices","Does God approve of human sacrifices?","2012-10-08","08 October 2012",[0,1,2,3,6,9,10,11,13],[],16,"225",486,"Yes 2. He said, “Take now your son, your only son, whom you love, Isaac, and go to the land of Moriah, and offer him there as a burnt offering …” Genesis 22:2 NASB No 2. Any man from the sons of Israel or from the aliens sojourning in…"],["will-god-destroy-those-that-intermarry","Will God destroy those that intermarry?","2012-10-15","15 October 2012",[0,1,3,4,10,14],[],9,"237",968,"Yes 15. … otherwise you might make a covenant with the inhabitants of the land and … 16. … and you might take some of his daughters for your sons, and his daughters might play the harlot with their gods and cause your sons also to play the…"],["when-was-king-jabin-killed","When was king Jabin killed?","2012-10-30","30 October 2012",[5,6],[],3,"240",700,"He was killed by Joshua. 10. Then Joshua turned back at that time, and captured Hazor and struck its king with the sword; for Hazor formerly was the head of all these kingdoms. 11. They struck every person who was in it with the edge of…"],["are-we-punished-for-the-sins-of-others","Are we punished for the sins of others?","2012-11-25","25 November 2012",[0,1,3,4,8,9,10,11,14,18,22,23,25,26,35,37,39],[4],31,"234",2568,"Yes 17 Then to Adam He said, “Because you have listened to the voice of your wife, and have eaten from the tree about which I commanded you, saying, ‘You shall not eat from it’; Cursed is the ground because of you; …” Genesis 3:17 NASB No…"],["sab-contradictions-201-225-fully-rejected","SAB Contradictions 201 – 225 fully rejected","2012-12-10","10 December 2012",[0,1,2,3,4,6,8,9,10,11,12,13,14,18,19,20,22,23,25,27,33,34,37,39,40,41,42,43,45,65],[0,2],115,"201-225",4052,"201. Does God work on the Sabbath? No, even God has to rest sometimes. (Genesis 2:2-3) Wrong . Before the Fall of Man God didn’t work on the Sabbath, which didn't mean that God needed rest. \"God rested on the seventh day …\" refers to his…"],["how-old-was-ishmael-when-he-was-abandoned-by-abraham","How old was Ishmael when he was abandoned by Abraham?","2012-12-19","19 December 2012",[0],[],6,"239",496,"He was an infant. 14 And Abraham rose up early in the morning, and took bread, and a bottle of water, and gave it unto Hagar, putting it on her shoulder, and the child, and sent her away: and she departed, and wandered in the wilderness of…"],["did-jeconiah-have-any-sons","Did Jeconiah have any sons?","2012-12-27","27 December 2012",[12,23],[],4,"246",392,"Jeconiah had no sons 30 “Thus says the Lord, ‘Write this man down childless, A man who will not prosper in his days; For no man of his descendants will prosper Sitting on the throne of David Or ruling again in Judah.’” Jeremiah 22:30 NASB…"],["can-god-stop-iron-chariots","Can God stop iron chariots?","2013-01-28","28 January 2013",[6],[],3,"238",491,"No, He can’t 19 And the Lord was with Judah; and he drove out the inhabitants of the mountain; but could not drive out the inhabitants of the valley, because they had chariots of iron. Judges 1:19 KJV Yes, He can 13 Sisera called together…"],["how-many-sons-did-jesse-have","How many sons did Jesse have?","2013-02-04","04 February 2013",[8,12],[],3,"247",385,"Eight sons 10 Thus Jesse made seven of his sons pass before Samuel. But Samuel said to Jesse, “The Lord has not chosen these.” 11 And Samuel said to Jesse, “Are these all the children?” And he said, “There remains yet the youngest, and…"],["when-was-jesus-born","When was Jesus born?","2013-02-11","11 February 2013",[39,41],[],5,"248",962,"Before 4 BC 1 Now after Jesus was born in Bethlehem of Judea in the days of Herod the king, magi from the east arrived in Jerusalem, saying, … Matthew 2:1 NASB 5 In the days of Herod, king of Judea, there was a priest named Zacharias, of…"],["did-jesus-know-everything","Did Jesus know everything?","2013-02-19","19 February 2013",[40,42],[],11,"250",1066,"Yes, he knew everything. 30 Now we know that You know all things, and have no need for anyone to question You; by this we believe that You came from God. John 16:30 NASBu 17 He said to him the third time, “Simon, son of John, do you love…"],["was-joseph-the-father-of-jesus","Was Joseph the father of Jesus?","2013-02-25","25 February 2013",[0,39,41,43,44,54,57,65],[],10,"249",693,"Joseph was the father of Jesus. 30 Therefore being a prophet [David], and knowing that God had sworn with an oath to him, that of the fruit of his loins, according to the flesh, he would raise up Christ to sit on his throne; Acts 2:30 KJV…"],["when-did-jehoash-become-king-of-israel","When did Jehoash become king of Israel?","2013-03-06","06 March 2013",[8,11,40],[],6,"248",650,"At least forty years after Joash became king of Judah In the twenty-third year of Joash the son of Ahaziah, king of Judah, Jehoahaz the son of Jehu became king over Israel at Samaria, and he reigned seventeen years. 2 Kings 13:1 NASB In…"],["who-succeeded-jehoiakim-as-king","Who succeeded Jehoiakim as king?","2013-03-17","17 March 2013",[11,13,23],[],7,"241",460,"He was succeeded as king by his son. So Jehoiakim slept with his fathers, and Jehoiachin his son became king in his place. 2 Kings 24:6 NASBu He had no one to succeed him. Therefore thus says the Lord concerning Jehoiakim king of Judah…"],["how-long-did-jehoash-reign","How long did Jehoash reign?","2013-03-25","25 March 2013",[11],[],3,"249",386,"40 years? In the seventh year of Jehu, Jehoash became king, and he reigned forty years in Jerusalem; and his mother’s name was Zibiah of Beersheba. 2 Kings 12:1 NASB 16 years? In the thirty-seventh year of Joash king of Judah, Jehoash the…"],["did-jehoshaphat-remove-the-high-places","Did Jehoshaphat remove the high places?","2013-04-12","12 April 2013",[4,8,10,13],[],7,"244",576,"Yes He [Jehoshaphat] took great pride in the ways of the Lord and again removed the high places and the Asherim from Judah. 2 Chronicles 17:6 NASBu No He [Jehoshaphat] walked in all the way of Asa his father; he did not turn aside from it…"],["how-old-was-jehoiachin-when-he-began-to-reign","How old was Jehoiachin when he began to reign?","2013-04-22","22 April 2013",[11,12,13],[],10,"250",895,"He was 18 years old and he reigned for 3 months. 8 Jehoiachin was eighteen years old when he became king, and he reigned three months in Jerusalem; and his mother’s name was Nehushta … . 2 Kings 24:8 NASB He was 8 years old and he reigned…"],["sab-contradictions-226-250-fully-rejected","SAB Contradictions 226 – 250 fully rejected","2013-04-29","29 April 2013",[0,1,3,4,5,6,8,10,11,12,23,25,39,40,41,42,43,47],[0,2],86,"226-250",2799,"226. Were humans created before or after the other animals? At first the nonsense perception: Humans are not simply “other animals”. We don’t eat humans, do we? After the other animals (Genesis 1:25-27) Right . The animals were created…"],["did-jesus-preach-his-first-sermon-on-a-mountain-or-a-plain","Did Jesus preach his first sermon on a mountain or a plain?","2013-05-13","13 May 2013",[39,41],[],6,"309",678,"On a mountain top 1 When Jesus saw the crowds, He went up on the mountain; and after He sat down, His disciples came to Him. 2 He opened His mouth and began to teach them, saying, 3 “Blessed are the poor in spirit, for theirs is the…"],["did-jesus-bear-witness-of-himself","Did Jesus bear witness of himself?","2013-05-28","28 May 2013",[4,39,41,42,57],[],10,"253",731,"No 31 If I bear witness of myself, my witness is not true. 32 There is another that beareth witness of me; and I know that the witness which he witnesseth of me is true. 36 … the works which the Father hath given me to finish, the same…"],["what-will-happen-to-jews-when-they-die","What will happen to Jews when they die?","2013-06-06","06 June 2013",[39,40,42,44],[],9,"254",906,"They will go to hell. 12 … but the sons of the kingdom will be cast out into the outer darkness; in that place there will be weeping and gnashing of teeth. Matthew 8:12 NASBu They will be saved. 26 and so all Israel will be saved; just as…"],["what-was-jesus-christs-real-name","What was Jesus Christ’s real Name?","2013-06-12","12 June 2013",[22,39,65],[],12,"256",1240,"Some critics of the Bible have problems with the fact that Jesus had several names. Wouldn’t it be odd to call one individual by many names, like: John, William, George, Archibald, Charles, Kevin, Sean, and Larry? Yes, not only nowadays…"],["who-cast-jonah-into-the-sea","Who cast Jonah into the sea?","2013-06-19","19 June 2013",[31],[],2,"260",762,"The sailors 15 So they picked up Jonah, threw him into the sea, and the sea stopped its raging. Jonah 1:15 NASBu God 3 For You had cast me into the deep, Into the heart of the seas, And the current engulfed me. All Your breakers and…"],["who-was-the-father-of-kish","Who was the father of Kish?","2013-07-08","08 July 2013",[8,12],[],5,"274",904,"The first king of Israel was Saul, the son of Kish. Most Bible readers know that, but who was his grandfather? Abiel or Ner as the SAB critic suggests, or even Jeiel, which he seemed to have forgotten? Let’s present the four relevant texts…"],["where-did-king-josiah-die","Where did king Josiah die?","2013-07-15","15 July 2013",[11,13],[],2,"263",300,"Megiddo … and when Pharaoh Neco saw him he killed him at Megiddo. His servants drove his body in a chariot from Megiddo, and brought him to Jerusalem and buried him … (2 Kings 23:29-30 NASB) Here it is clearly stated that Josiah died at…"],["how-did-king-josiah-die","How did king Josiah die?","2013-07-25","25 July 2013",[11,13],[],3,"264",354,"Peacefully I will gather you to your fathers, and you will be gathered to your grave in peace, and your eyes will not see all the evil which I will bring on this place. (2 Kings 22:20) In battle And King Josiah went to meet him, and when…"],["has-there-ever-been-a-just-person","Has there ever been a just person?","2013-07-28","28 July 2013",[0,18,20,47,65],[],7,"270",445,"No For there is not a just man upon earth, that doeth good, and sinneth not. Ecclesiastes 7:20 KJV Yes Noah was a just man and perfect in his generations, and Noah walked with God. Genesis 6:9 KJV + 27 references of the Old Testament + 19…"],["is-it-wrong-to-lie","Is it wrong to lie?","2013-08-13","13 August 2013",[1,5,8,10,11,42],[4],12,"283",1755,"No \"The midwives said to Pharaoh, “Because the Hebrew women are not as the Egyptian women; for they are vigorous and give birth before the midwife can get to them.” Exodus 1:19 NASB (And 7 other examples; excluded is Tobit 5:17-18 as Tobit…"],["does-jesus-judge-people","Does Jesus judge people?","2013-08-29","29 August 2013",[39,42,46],[],13,"270",712,"No, Jesus judges no one. You judge according to the flesh; I am not judging anyone. John 8:15 NASB Yes, Jesus judges everyone. For not even the Father judges anyone, but He has given all judgment to the Son, … John 5:22 NASB SAB…"],["did-david-sin-except-in-the-matter-of-uriah","Did David sin (except in the matter of Uriah)?","2013-10-07","07 October 2013",[8,9,10],[4],41,"117",2473,"No … because David did what was right in the sight of the Lord, and had not turned aside from anything that He commanded him all the days of his life, except in the case of Uriah the Hittite. 1 Kings 15:5 NASB Yes Now David’s heart…"],["what-is-the-correct-recipe-for-the-new-moon-sacrifice","What is the correct recipe for the new moon sacrifice?","2013-10-28","28 October 2013",[3,15,24,25],[],6,"316",554,"2 bullocks, 1 ram and 7 lambs And in the beginnings of your months ye shall offer a burnt offering unto the Lord; two young bullocks, and one ram, seven lambs of the first year without spot; Numbers 28:11 KJV 1 bullock, 1 ram and 6 lambs…"],["sab-contradictions-251-275-fully-rejected","SAB Contradictions 251 – 275 fully rejected","2013-11-13","13 November 2013",[0,1,4,8,10,11,12,13,17,18,20,27,31,39,40,41,42,43,44,50,58,61],[0,2],81,"251-275",2987,"251. Who succeeded Jehoiakim as king? He was succeeded as king by his son. (2 Kings 24:6) Right . His son Jehoiachin succeeded him as king. He had no one to succeed him. (Jeremiah 36:30) Wrong . He had. However, Jehoiakim had no son at the…"],["what-is-gods-name","What is God’s name?","2013-11-21","21 November 2013",[1,8,17],[],12,"314",735,"JAHWÈ “and I appeared to Abraham, Isaac, and Jacob, as God Almighty, but by My name, Lord, I did not make Myself known to them.” Exodus 6:3 NASB JEALUS “—for you shall not worship any other god, for the Lord, whose name is Jealous, is a…"],["is-it-ok-to-take-oaths","Is it OK to take oaths?","2013-11-29","29 November 2013",[0,20,39,58,59],[4],11,"322",765,"Yes (18 instances) 23 now therefore, swear to me here by God that you will not deal falsely with me or with my offspring or with my posterity, but according to the kindness that I have shown to you, you shall show to me and to the land in…"],["was-moses-meek","Was Moses meek?","2013-12-09","09 December 2013",[3,4,5,10],[4],20,"309",1354,"Yes, he was the meekest man who ever lived. 3 Now the man Moses was very humble, more than any man who was on the face of the earth. Numbers 12:3 NASB No, he was vicious and cruel. 14 Moses was angry with the officers of the army, the…"],["how-should-nonbelievers-be-treated","How should nonbelievers be treated?","2013-12-16","16 December 2013",[2,4,39,46,49],[4],8,"322",661,"Kill them! 6 “If your brother, your mother’s son, or your son or daughter, or the wife you cherish, or your friend who is as your own soul, entice you secretly, saying, ‘Let us go and serve other gods’ (whom neither you nor your fathers…"],["sab-contradictions-276-300-fully-rejected","SAB Contradictions 276 – 300 fully rejected","2014-01-03","03 January 2014",[0,1,2,3,4,5,8,10,11,12,13,14,15,17,18,20,22,27,31,39,40,41,42,43,44,45,46,53,57,59,60],[0,2],94,"276-300",3945,"276. To judge or not to judge Judge not. (Matthew 7:1 and more instances) Wrong . “Judge not, that ye be not judged.” The central message of Jesus about judging in life is NOT TO NOT JUDGE AT ALL, as the critic suggests. Jesus doesn’t say…"],["is-god-merciful-or-cruel","Is God merciful or cruel?","2014-01-21","21 January 2014",[0,1,3,4,8,23,24,25,32,44],[4],18,"310",1217,"God is kind, merciful, and good. “6 Then the Lord passed by in front of him and proclaimed, “The Lord, the Lord God, compassionate and gracious, slow to anger, and abounding in lovingkindness and truth; 7 who keeps lovingkindness for…"],["capital-punishment-in-biblical-times","Capital Punishment in Biblical Times","2014-02-11","11 February 2014",[1,2,3,4,10,13],[4],11,"",457,"A single witness shall not rise up against a man on account of any iniquity or any sin which he has committed; on the evidence of two or three witnesses a matter shall be confirmed. Deuteronomy 19:15 NASB Then he [ Jehoshaphat the king of…"],["how-many-children-did-michal-have","How many children did Michal have?","2014-02-26","26 February 2014",[8,9],[],10,"306",915,"Michal had no child. 20 But when David returned to bless his household, Michal the daughter of Saul came out to meet David and said, “How the king of Israel distinguished himself today! He uncovered himself today in the eyes of his…"],["sab-contradictions-301-325-fully-rejected","SAB Contradictions 301 – 325 fully rejected","2014-03-26","26 March 2014",[0,1,3,4,5,6,7,9,10,13,15,19,20,22,23,25,39,40,41,42,43,44,45,46,47,49,53,54,58,61],[0,2],79,"301-325",3496,"301. Did God originally create humans male and female? Yes (Matthew 19:4, Genesis 1:27) Right . No, God created a man first, then animals and then a woman. (Genesis 2:7, 18-20, 21-22) Very wrong . It is unacceptable to give quotes from…"],["are-the-laws-of-the-old-testament-still-binding","Are the laws of the Old Testament still binding?","2014-05-08","08 May 2014",[0,1,2,4,12,18,20,38,39,41,43,44,47,48,50],[],27,"329",1565,"Yes, they are binding forever. (all relevant references discussed further) No, Christians are not under the Law. (all relevant references discussed later) SAB Contradiction 329 Problem or problems? There are several problems connected with…"],["sab-contradictions-326-350-fully-rejected","SAB Contradictions 326 – 350 fully rejected","2014-05-30","30 May 2014",[0,1,3,4,10,11,13,14,15,18,19,22,39,40,41,42,43,44,45,46,47,53,57],[0],101,"326-350",3584,"326. How many soldiers were in Nicanor’s army? This subject can’t be counted among Bible Contradictions. The critic should know that the books of the Machabees are not Bible Books at all. 40,000 (1 Machabees 3:38-39) Wrong . This was the…"],["did-mary-magdalene-recognize-jesus-when-he-first-appeared-to-her","Did Mary Magdalene recognize Jesus when he first appeared to her?","2014-06-29","29 June 2014",[39,41,42],[],4,"363",589,"Yes, she recognized him. And behold, Jesus met them and greeted them. And they came up and took hold of His feet and worshiped Him. Matthew 28:9 NASB No, she didn’t recognize him. When she had said this, she turned around and saw Jesus…"],["sab-contradictions-351-375-fully-rejected","SAB Contradictions 351 – 375 fully rejected","2014-10-08","08 October 2014",[0,4,8,10,11,13,14,15,17,18,19,20,23,25,28,38,39,40,41,42,43,44,45,46,47,48,53,57,58],[0,2],109,"351-375",4215,"351. Can women be church leaders? Yes, they can. (Acts 18:26, Romans 16:1, 7) Wrong . Two texts are too little to defend the opinion that woman can be Church leaders. Acts 18:26 is no reference to church leadership at all “ But when…"],["was-solomon-davids-second-or-fourth-son-by-bathsheba","Was Solomon David’s second or fourth son by Bathsheba?","2014-11-24","24 November 2014",[9,10,12],[],5,"422",474,"Second Then David comforted his wife Bathsheba, and went in to her and lay with her; and she gave birth to a son, and he named him Solomon. 2 Samuel 12:24 Fourth These were born to him in Jerusalem: Shimea, Shobab, Nathan and Solomon…"],["when-was-jesus-crucified","When was Jesus crucified?","2015-01-02","02 January 2015",[1,39,40,41,42],[],18,"341",1366,"After noon on the day before the Passover meal Then they led Jesus from Caiaphas into the Praetorium, and it was early; and they themselves did not enter into the Praetorium so that they would not be defiled, but might eat the Passover.…"],["when-was-the-last-time-that-samuel-saw-saul","When was the last time that Samuel saw Saul?","2015-02-02","02 February 2015",[4,8,20,22],[],5,"390",511,"After he hacked Agag to pieces. And Samuel came no more to see Saul until the day of his death: nevertheless Samuel mourned for Saul: and the Lord repented that he had made Saul king over Israel. 1 Samuel 15:35 KJV When Saul prophesied…"],["who-was-the-father-of-shelah","Who was the father of Shelah?","2015-02-10","10 February 2015",[0,18,41],[],9,"387",959,"Shelah ’ s father was Arpachshad Arpachshad became the father of Shelah; and Shelah became the father of Eber. Genesis 10:24 NASB 12 Arpachshad lived thirty-five years, and became the father of Shelah; 13 and Arpachshad lived four hundred…"],["sab-contradictions-376-400-fully-rejected","SAB Contradictions 376 – 400 fully rejected","2015-02-16","16 February 2015",[0,1,2,3,4,8,9,11,12,13,17,18,20,22,23,25,28,39,40,41,42,43,44,45,47,50,57,58],[0],99,"376-400",4039,"(used version: NASB, unless differently mentioned) 376. Does God respect anyone? Yes, God has respect for some people. (Genesis 4:4 and many more) Wrong. God has respect for all people, however those who disrespect God are ready to lose…"],["what-was-jesus-sixth-commandment-in-his-response-to-the-rich-young-man","What was Jesus’ sixth commandment in his response to the rich young man?","2015-02-23","23 February 2015",[39,40,41],[],3,"418",746,"You shall love your neighbor as yourself . 17 And He said to him, “Why are you asking Me about what is good? There is only One who is good; but if you wish to enter into life, keep the commandments.” 18 Then he said to Him, “Which ones?”…"],["was-sisera-murdered-in-his-sleep","Was Sisera murdered in his sleep?","2015-03-02","02 March 2015",[6,9],[],4,"402",500,"Yes, he was fast asleep. “But Jael, Heber’s wife, took a tent peg and seized a hammer in her hand, and went secretly to him and drove the peg into his temple, and it went through into the ground; for he was sound asleep and exhausted. So…"],["when-did-solomons-reign-begin","When did Solomon’s reign begin?","2015-03-10","10 March 2015",[10,12,43],[],5,"425",767,"476 years after the Israelites left Egypt. And it came to pass in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt, in the fourth year of Solomon's reign over Israel, in the month Zif…"],["were-the-men-or-angels-inside-the-tomb-sitting-or-standing","Were the men or angels inside the tomb sitting or standing?","2015-03-16","16 March 2015",[39,40,41,42],[],10,"414",926,"Sitting Entering the tomb, they saw a young man sitting at the right, wearing a white robe; and they were amazed. Mark 16:5 NASB 11 But Mary was standing outside the tomb weeping; and so, as she wept, she stooped and looked into the tomb…"],["what-was-jonathans-first-slaughter","What was Jonathan’s first slaughter?","2015-03-24","24 March 2015",[8],[],7,"420",415,"The Philistine garrison in Geba Jonathan smote the garrison of the Philistines that was in Geba, and the Philistines heard of it. Then Saul blew the trumpet throughout the land, saying, “Let the Hebrews hear.” 1 Samuel 13:3 NASB After the…"],["what-did-the-soldiers-give-jesus-to-drink","What did the soldiers give Jesus to drink?","2015-03-30","30 March 2015",[39,40,41,42],[],5,"466",582,"Vinegar and gall … they gave Him wine to drink mixed with gall; and after tasting it, He was unwilling to drink. Matthew 27:34 NASB Wine and myrrh They tried to give Him wine mixed with myrrh; but He did not take it. Mark 15:23 NASB…"],["was-jesus-the-son-of-david","Was Jesus the son of David?","2015-04-06","06 April 2015",[18,39,43,44],[],5,"427",480,"Yes. (5 references) And so, because he was a prophet and knew that God had sworn to him with an oath to seat one of his descendants on his throne, … Acts 2:30 NASB … concerning His Son, who was born of a descendant of David according to…"],["how-many-women-came-to-the-sepulcher","How many women came to the sepulcher?","2015-04-14","14 April 2015",[39,40,41,42],[],8,"483",664,"One Now on the first day of the week Mary Magdalene came [went] early to the tomb, while it was still dark, and saw the stone already taken away from the tomb. John 20:1 NASB Two Now after the Sabbath, as it began to dawn toward the first…"],["did-god-call-abraham-before-or-after-he-moved-to-haran","Did God call Abraham before or after he moved to Haran?","2015-04-21","21 April 2015",[0,43],[],11,"494",603,"God called Abraham before he moved to Haran. 2 And he (Stephen) said, “Hear me, brethren and fathers! The God of glory appeared to our father Abraham when he was in Mesopotamia, before he lived in Haran, 3 and said to him, ‘Leave your…"],["who-was-zerubbabels-father","Who was Zerubbabel’s father?","2015-04-28","28 April 2015",[1,11,12,14],[],4,"492",371,"His father was Pedaiah. 17 The sons of Jeconiah, the prisoner, were Shealtiel his son, 18 and Malchiram, Pedaiah, Shenazzar, Jekamiah, Hoshama and Nedabiah. 19 The sons of Pedaiah were Zerubbabel and Shimei. 1 Chronicles 3:17-19 NASB His…"],["who-wrote-the-second-law-ten-commandments","Who wrote the second Law (Ten Commandments)?","2015-05-06","06 May 2015",[1],[],4,"477",522,"God Now the Lord said to Moses, “Cut out for yourself two stone tablets like the former ones, and I will write on the tablets the words that were on the former tablets which you shattered. …” Exodus 34:1 NASB Moses Then the Lord said to…"],["whom-did-the-women-see-at-the-tomb","Whom did the women see at the tomb?","2015-05-10","10 May 2015",[1,39,40,41,42,61],[6,12],16,"485",1480,"An angel And behold, a severe earthquake had occurred, for an angel of the Lord descended from heaven and came and rolled away the stone and sat upon it. Matthew 28:2 NASB A young man Entering the tomb, they saw a young man sitting at the…"],["where-does-god-dwell","Where does God dwell?","2015-05-18","18 May 2015",[0,10,18,20,28,45],[],9,"",473,"God dwells in Zion. Sing praises to the Lord, who dwells in Zion; Declare among the peoples His deeds. Psalm 9:11 NASB His tabernacle is in Salem; His dwelling place also is in Zion. Psalm 76:2 NASB Then you will know that I am the Lord…"],["did-the-men-with-paul-hear-the-voice-update","Did the men with Paul hear the voice? (update)","2015-05-26","26 May 2015",[42,43,57],[6,12],12,"469",1511,"Yes, they heard the voice . 3 As he was traveling, it happened that he was approaching Damascus, and suddenly a light from heaven flashed around him; 4 and he fell to the ground and heard a voice saying to him, “Saul, Saul, why are you…"],["did-zedekiah-see-the-king-of-babylon","Did Zedekiah see the King of Babylon?","2015-06-01","01 June 2015",[11,23],[],4,"492",432,"Yes, his eyes beheld the king of Babylon. You will not escape from his hand, for you will surely be captured and delivered into his hand; and you will see the king of Babylon eye to eye, and he will speak with you face to face, and you…"],["where-did-god-kill-uzzah","Where did God kill Uzzah?","2015-06-08","08 June 2015",[9,12],[],5,"466",386,"At the threshing floor of Nacon But when they came to the threshing floor of Nacon, Uzzah reached out toward the ark of God and took hold of it, for the oxen nearly upset it. 2 Samuel 6:6 NASB At the threshing floor of Childon [Chidon!]…"],["who-created-heaven-and-earth","Who created heaven and earth?","2015-06-15","15 June 2015",[0,22,42,45,50],[],8,"475",583,"God the Father did it all by himself. In the beginning God created the heavens and the earth. Genesis 1:1 NASB Thus says the Lord, your Redeemer, and the one who formed you from the womb, “I, the Lord, am the maker of all things…"],["when-did-the-transfiguration-occur","When did the transfiguration occur?","2015-06-22","22 June 2015",[39,40,41],[],8,"459",741,"Six days after Jesus foretold his death Six days later Jesus took with Him Peter and James and John his brother, and led them up on a high mountain by themselves. 2 And He was transfigured before them; and His face shone like the sun, and…"],["may-adam-eat-from-any-tree","May Adam eat from any tree?","2015-06-29","29 June 2015",[0,42],[],3,"460",533,"Adam may eat from every tree. “Then God said, ‘Behold, I have given you every plant yielding seed that is on the surface of all the earth, and every tree which has fruit yielding seed; it shall be food for you;…’” Genesis 1:29 NASB There…"],["did-jesus-perform-many-signs-and-wonders","Did Jesus perform many signs and wonders?","2015-07-07","07 July 2015",[22,39,42],[],9,"413",531,"Yes. (Mark 16:20, John 3:2, Acts 2:22) Therefore many other signs Jesus also performed in the presence of the disciples, which are not written in this book; John 20:30 NASB No. (Matthew 16:4, Mark 8:12, Luke 11:29) 39 But He answered and…"],["should-you-speak-in-tongues","Should you speak in tongues?","2015-07-12","12 July 2015",[43,45],[],14,"457",984,"Yes 2 For one who speaks in a tongue does not speak to men but to God; for no one understands, but in his spirit he speaks mysteries. 3 But one who prophesies speaks to men for edification and exhortation and consolation. 4 One who speaks…"],["can-only-god-work-wonders","Can only God work wonders?","2015-08-03","03 August 2015",[18,52],[],2,"488",266,"Only God can do great wonders. To Him who alone does great wonders, For His lovingkindness is everlasting; Psalm 136:4 NASB Satan can also do great wonders. 9 that is , the one whose coming is in accord with the activity of Satan, with all…"],["how-are-people-judged-by-god","How are people judged by God?","2015-08-10","10 August 2015",[39,40,41,42],[],8,"489",512,"By their words and deeds For by your words you will be justified, and by your words you will be condemned. Matthew 12:37 NASB 26 And He said to him, “What is written in the Law? How does it read to you?” 27 And he answered, “You shall love…"],["where-did-the-women-watching-the-crucifixion-stand","Where did the women watching the crucifixion stand?","2015-08-17","17 August 2015",[39,40,41,42],[],5,"487",488,"Far away Many women were there looking on from a distance, who had followed Jesus from Galilee while ministering to Him. Matthew 27:55 NASB There were also some women looking on from a distance, among whom were Mary Magdalene, and Mary the…"],["how-many-were-in-the-kings-presence","How many were in the King’s presence?","2015-08-24","24 August 2015",[11,23],[],2,"483",999,"Five men 18 And the captain of the guard took Seraiah the chief priest, and Zephaniah the second priest, and the three keepers of the door: 19 And out of the city he took an officer that was set over the men of war, and five men of them…"],["does-wisdom-make-people-happy","Does wisdom make people happy?","2015-09-02","02 September 2015",[19,20],[],4,"482",428,"Yes, it makes happy. 13 How blessed is the man who finds wisdom And the man who gains understanding. 14 For her profit is better than the profit of silver And her gain better than fine gold. Proverbs 3:13-14 NASB No, it makes miserable. 13…"],["did-jesus-say-destroy-this-temple-and-in-three-days-i-will-raise-it-up","Did Jesus say, “Destroy this temple, and in three days I will raise it up”?","2015-09-09","09 September 2015",[39,40,41,42],[],9,"446",669,"Yes He did. 19 Jesus answered them, “ Destroy this temple, and in three days I will raise it up. ” 20 The Jews then said, “ It took forty-six years to build this temple, and will You raise it up in three days? ” 21 But He was speaking of…"],["how-should-a-man-who-has-sex-with-a-menstruating-woman-be-punished","How should a man who has sex with a menstruating woman be punished?","2015-09-14","14 September 2015",[0,1,2],[],5,"410",695,"He shall be unclean for seven days. If a man actually lies with her so that her menstrual impurity is on him, he shall be unclean seven days, and every bed on which he lies shall be unclean. Leviticus 15:24 NASB He and the woman shall be…"],["is-it-possible-to-fall-from-grace","Is it possible to fall from grace?","2015-09-29","29 September 2015",[42,47,57,60],[],7,"165",872,"Yes 4 You have been severed from Christ, you who are seeking to be justified by law; you have fallen from grace. Galatians 5:4 NASB 4 For in the case of those who have once been enlightened and have tasted of the heavenly gift and have…"],["should-we-let-others-see-our-good-works","Should we let others see our good works?","2015-10-06","06 October 2015",[38,40,59],[],7,"401",519,"Yes, we should. Let your light shine before men in such a way that they may see your good works, and glorify your Father who is in heaven. Matthew 5:16 NASB Keep your behavior excellent among the Gentiles, so that in the thing in which…"],["is-it-ok-to-call-someone-a-fool","Is it OK to call someone a fool?","2015-10-14","14 October 2015",[18,19,39],[],11,"180",438,"It is OK. The fool has said in his heart, “There is no God.” Psalm 14:1, 53:1 NASB He who trusts in his own heart is a fool, Proverbs 28:26 NASB 17 You fools and blind men! Which is more important, the gold or the temple that sanctified…"],["how-should-strangers-be-treated","How should strangers be treated?","2015-10-20","20 October 2015",[2,3,4,5,8,9],[4],8,"435",667,"Love and be kind to them. 34 The stranger who resides with you shall be to you as the native among you, and you shall love him as yourself, for you were aliens in the land of Egypt; I am the Lord your God . Leviticus 19:34 NASB (many more…"],["does-god-destroy-both-the-righteous-and-the-wicked","Does God destroy both the righteous and the wicked?","2015-10-27","27 October 2015",[11,17,20,23,25,41],[],12,"475",1050,"God destroys both the righteous and the wicked. It is all one; therefore I say, ‘He destroys the guiltless and the wicked.’ Job 9:22 NASB I have seen everything during my lifetime of futility; there is a righteous man who perishes in his…"],["did-jesus-go-to-heaven-after-his-death-and-before-his-ascension","Did Jesus go to heaven after his death and before his Ascension?","2015-11-03","03 November 2015",[41,42,43,57],[],6,"465",660,"Yes, on the day of his death. 41 And we indeed are suffering justly, for we are receiving what we deserve for our deeds; but this man has done nothing wrong.” 42 And he was saying, “Jesus, remember me when You come in Your kingdom!” 43 And…"],["in-whose-name-is-baptism-to-be-performed","In whose name is baptism to be performed?","2015-11-10","10 November 2015",[39,43],[],5,"49",446,"The Father and the Son and the Holy Spirit Go therefore and make disciples of all the nations, baptizing them in [into] the name of the Father and the Son and the Holy Spirit, Matthew 28:19 NASB Jesus Peter said to them, “ Repent, and each…"],["is-jesus-peaceful","Is Jesus peaceful?","2015-11-17","17 November 2015",[39,41,42,43,65],[],10,"438",583,"Yes. Blessed are the peacemakers, for they shall be called sons of God. Matthew 5:9 NASB And behold, one of those who were with Jesus reached and drew out his sword, and struck the slave of the high priest and cut off his ear. 52 Then…"],["does-god-have-a-body","Does God have a Body?","2015-11-24","24 November 2015",[0,1,4,18,19,25,34,41,42,57],[],19,"429",1274,"SAB Contradiction 429 Let ’ s start with the list “ No, God is a bodiless Spirit. ” Yes, indeed God is a Spirit and a Spirit doesn’t have flesh and bones (Luke 24:39). God is incorporeal, but that is no loss for Him as we will see. God is…"],["should-we-believe-in-unseen-things","Should we believe in unseen things?","2015-11-30","30 November 2015",[42,44,45,46,50,57],[],9,"462",985,"SAB Contradiction 462 Public intrigue The critic seems to have found a new accusation to Christianity. It is not only about a simple Bible Contradiction here. No, he gives the impression of trying to paint a bad picture of the entire…"],["is-it-ok-to-marry-an-unbeliever","Is it OK to marry an unbeliever?","2015-12-08","08 December 2015",[12,46,59],[],4,"461",448,"Yes. 12 … if any brother has a wife who is an unbeliever, and she consents to live with him, he must not divorce her. 13 And a woman who has an unbelieving husband, and he consents to live with her, she must not send her husband away. 14…"],["is-there-an-unforgivable-sin","Is there an unforgivable sin?","2015-12-13","13 December 2015",[39,40,41,42,43,50,55,61],[],8,"460",631,"Yes. “Therefore I say to you, any sin and blasphemy shall be forgiven people, but blasphemy against the Spirit shall not be forgiven. 32 Whoever speaks a word against the Son of Man, it shall be forgiven him; but whoever speaks against the…"],["is-it-ok-to-test-or-tempt-god","Is it OK to test (or tempt) God?","2015-12-27","27 December 2015",[1,4,6,10,11,18,23,39,41],[],10,"448",1225,"Yes, certain kinds of tests are OK. (wet/dry wool test) 36 Then Gideon said to God, “ If You will deliver Israel through me, as You have spoken, 37 behold, I will put a fleece of wool on the threshing floor. If there is dew on the fleece…"],["what-were-the-twelve-tribes-of-israel","What were the twelve tribes of Israel?","2016-01-04","04 January 2016",[0,3,4,5,14,15,25,39,65],[],18,"457",1049,"SAB Contradiction 457 Bible Contradictions? There are six lists of the tribes of Israel (see below) of which no one is the same. What now? Genesis 49 Numbers 1 Numbers 13 Deuteron 33 Ezekiel 48 Revelation 7 Reuben 1 Reuben 1 Reuben 1…"],["how-anti-semitic-is-the-gospel-of-john","How anti-Semitic is the Gospel of John?","2016-01-11","11 January 2016",[41,42,61],[4],9,"",878,"“ I know that you are Abraham ’ s descendants; yet you seek to kill Me, because My word has no place in you. ” John 8:37 NASB “ You are of your father the devil , and you want to do the desires of your father. He was a murderer from the…"],["do-christians-sin","Do Christians sin?","2016-02-02","02 February 2016",[10,44,61,63],[],7,"411",943,"Yes, everyone is a sinner. for there is no man who does not sin. 1 Kings 8:46 NASB (6 more references) No, Christians are sinless. (And so are some non-Christians.) Nevertheless death reigned from Adam until Moses, even over those who had…"],["should-you-serve-god-alone","Should you serve God alone?","2016-02-16","16 February 2016",[39,44,48,50,53,55,59],[],11,"404",514,"Yes Then Jesus said to him, “Go, Satan! For it is written, ‘You shall worship the Lord your God, and serve Him only.’” Matthew 4:10 Do not be called leaders; for One is your Leader, that is , Christ. Matthew 23:10 No Slaves, be obedient to…"],["can-god-be-seen","Can God be seen?","2016-02-29","29 February 2016",[0,1,3,4,5,6,10,17,18,22,25,29,34,39,42,43,50,53,57],[],45,"402",2639,"Introduction Before answering all the instances the critic has brought forward it has to be stated that No one has ever seen God physically. Why? Because He is not physical, He can’t be seen physically. Nevertheless in many instances we…"],["is-all-scripture-inspired-by-god","Is all Scripture inspired by God?","2016-03-08","08 March 2016",[45,54],[],4,"400",322,"Yes All Scripture is inspired by God and profitable for teaching, for reproof, for correction, for training in righteousness; 2 Timothy 3:16 NASB No Sometimes the biblical authors were wrong or just expressing their own opinions. But to…"],["what-is-the-earth-set-upon","What is the earth set upon?","2016-03-14","14 March 2016",[8,17],[],6,"405",952,"Nothing He stretches out the north over empty space And hangs the earth on nothing. Job 26:7 NASB Pillars For the pillars of the earth are the Lord’s, And He set the world on them. 1 Samuel 2:8 NASB Who shakes the earth out of its place…"],["sab-contradictions-401-425-fully-rejected","SAB Contradictions 401 – 425 fully rejected","2016-03-21","21 March 2016",[0,1,2,4,6,8,9,10,12,13,14,15,17,18,19,34,38,39,40,41,42,43,44,57,59,61,63],[0],92,"401-425",3348,"25 so called Bible Contradictions of the SAB Collection. Some are real questions; however, positive and biblical answers are possible for all. There are always simple and natural answers on alleged Bible Contradictions. Here are mine.…"],["sab-contradictions-426-450-fully-rejected","SAB Contradictions 426 – 450 fully rejected","2016-04-04","04 April 2016",[0,1,3,4,5,6,8,9,10,11,12,13,17,18,19,20,22,25,33,39,40,41,42,43,45,51,57,58,65],[0],88,"426-450",3516,"Unmasking of 25 alleged Bible Contradictions of different nature. (Used version: NASB, unless differently mentioned) 426. Who were the sons of Heman? Bukkiah, Mattaniah, Uzziel, Shebuel and Jerimoth, Hananiah, Hanani, Eliathah, Giddalti…"],["sab-contradictions-451-475-fully-rejected","SAB Contradictions 451 – 475 fully rejected.","2016-04-11","11 April 2016",[0,1,3,4,9,12,17,19,20,22,23,25,31,39,40,41,42,43,44,45,50,54,55,57,61],[0],101,"451-475",3355,"Last series of 25 SAB Contradictions; interesting questions, interesting answers. (Used Bible translation NASB, unless differently mentioned) 451. How did God address Jesus at his baptism? Directly (Mark 1:11, Luke 3:22) Right . “You are…"],["sab-contradictions-476-492-fully-rejected","SAB Contradictions 476 – 492 fully rejected","2016-05-19","19 May 2016",[0,11,12,13,14,15,17,18,19,20,23,33,37,39,40,41,42,43,45,48,52,58,65],[0],73,"476-492",2248,"Last series of Bible Contradictions of the SAB Collection tested … (Used version: NASB, unless differently mentioned) 476. Do the wicked live long? The wicked live long and prosper. (Job 21:7) “Why do the wicked still live, Continue on…"],["101-shabir-bible-contradictions-tested-and-falsified","101 Shabir Bible Contradictions tested and falsified","2016-06-30","30 June 2016",[],[13],231,"",3896,"For responses 1-10 click here 1. Who incited David to count the fighting men of Israel? God did (2 Samuel 24: 1) Satan did (I Chronicles 2 1:1) 2. In that count how many fighting men were found in Israel? Eight hundred thousand (2 Samuel…"],["sab-contradictions-1-492-tested-and-falsified","SAB Contradictions 1 – 492 tested and falsified","2016-06-30","30 June 2016",[],[13],0,"1-492",3998,"1 – 25 Click here . 1. How many men did the chief of David's captains kill? 2. Was Abraham justified by faith or by works? 3. How many sons did Abraham have? 4. Was Abiathar the father or the son of Ahimelech? 5. Who was Abijam's mother?…"],["christ-uninterrupted","Christ, Uninterrupted","2016-07-14","14 July 2016",[22,41,43],[6,12],7,"",1716,"Belief in Bible Contradictions Thus far, about 600 alleged Bible contradictions have been discussed on this site (click here and here ). This is a respectable number and each visitor can draw their own conclusions regarding the reliability…"]],"b":[["Genesis","Old Testament","Pentateuch",[2,6,20,26,28,30,31,32,33,37,38,39,41,47,48,54,55,57,59,60,61,62,63,64,71,79,85,94,95,97,98,99,105,111,120,125,127,130,131,134,135,136,138,142,143,152,156,160,162,171,180,185,189,192,193,194,195]],["Exodus","Old Testament","Pentateuch",[32,33,39,41,44,45,46,50,54,59,61,62,63,64,69,72,79,85,92,94,95,97,98,111,121,125,126,130,131,132,134,135,136,140,143,153,154,155,171,180,184,189,192,193,194]],["Leviticus","Old Testament","Pentateuch",[54,59,61,62,63,64,79,85,87,92,94,98,129,130,132,135,143,171,175,192]],["Numbers","Old Testament","Pentateuch",[28,54,60,61,63,69,72,79,85,87,94,95,97,98,111,124,128,130,131,132,134,136,143,175,185,189,193,194]],["Deuteronomy","Old Testament","Pentateuch",[72,79,81,82,83,85,87,90,92,95,97,98,109,111,113,125,128,129,130,131,132,134,135,136,138,141,143,175,180,184,185,189,192,193,194]],["Joshua","Old Testament","History",[2,25,48,59,60,62,63,76,79,82,85,90,96,111,121,128,130,134,175,185,189,193]],["Judges","Old Testament","History",[2,3,60,62,63,85,94,96,98,101,111,134,145,184,189,192,193]],["Ruth","Old Testament","History",[57,134]],["1 Samuel","Old Testament","History",[7,30,32,33,57,59,60,61,63,73,74,79,80,85,90,92,97,98,102,106,109,111,117,121,123,125,126,130,131,133,138,141,143,148,175,191,192,193]],["2 Samuel","Old Testament","History",[0,7,9,10,20,24,25,32,58,59,60,62,63,64,70,71,74,79,85,94,97,98,123,133,134,139,143,145,159,175,192,193,194]],["1 Kings","Old Testament","History",[5,23,24,32,44,54,59,60,61,63,64,70,79,85,86,87,88,94,95,97,98,109,111,121,123,125,128,130,132,134,136,138,139,146,156,184,187,189,192,193]],["2 Kings","Old Testament","History",[20,30,59,61,62,64,66,68,79,83,85,94,97,98,106,107,108,110,111,118,119,121,125,130,136,138,143,153,158,168,176,184,193,195]],["1 Chronicles","Old Testament","History",[0,7,9,10,20,24,25,26,37,52,59,60,61,62,63,70,74,79,83,85,86,92,98,100,102,110,111,117,125,130,135,139,143,146,153,159,182,192,193,194,195]],["2 Chronicles","Old Testament","History",[5,20,23,25,32,43,44,59,60,61,62,64,66,72,79,85,88,94,98,107,109,110,118,119,125,130,132,134,136,138,143,192,193,195]],["Ezra","Old Testament","History",[22,24,25,52,54,59,60,61,63,85,95,97,98,130,136,138,153,185,192,195]],["Nehemiah","Old Testament","History",[22,24,25,54,59,60,61,63,72,85,90,124,130,134,136,138,185,192,195]],["Esther","Old Testament","History",[59]],["Job","Old Testament","Wisdom",[33,62,63,79,125,126,130,138,143,176,189,191,192,193,194,195]],["Psalms","Old Testament","Wisdom",[8,11,54,55,60,62,63,64,79,81,85,86,97,98,120,125,130,135,136,138,142,143,150,156,165,174,180,184,189,192,193,195]],["Proverbs","Old Testament","Wisdom",[29,32,56,59,61,64,79,85,98,134,136,138,169,174,180,192,193,194,195]],["Ecclesiastes","Old Testament","Wisdom",[32,63,64,85,98,120,125,127,130,134,135,138,141,143,156,169,176,193,194,195]],["Song of Solomon","Old Testament","Wisdom",[]],["Isaiah","Old Testament","Major Prophets",[63,64,70,79,85,97,98,115,130,134,136,141,143,160,163,189,193,194,198]],["Jeremiah","Old Testament","Major Prophets",[8,60,61,62,63,79,82,85,97,98,100,107,111,131,134,138,143,158,168,176,184,194,195]],["Lamentations","Old Testament","Major Prophets",[64,85,124,131]],["Ezekiel","Old Testament","Major Prophets",[62,63,64,85,97,98,111,124,131,134,138,143,176,180,185,189,193,194]],["Daniel","Old Testament","Major Prophets",[63,64,97]],["Hosea","Old Testament","Minor Prophets",[59,64,80,81,85,87,98,125,130]],["Joel","Old Testament","Minor Prophets",[62,138,143,156]],["Amos","Old Testament","Minor Prophets",[49,64,70,189]],["Obadiah","Old Testament","Minor Prophets",[64]],["Jonah","Old Testament","Minor Prophets",[116,125,130,194]],["Micah","Old Testament","Minor Prophets",[60,62,63,85,131]],["Nahum","Old Testament","Minor Prophets",[85,98,193,195]],["Habakkuk","Old Testament","Minor Prophets",[98,180,189,192]],["Zephaniah","Old Testament","Minor Prophets",[49,97]],["Haggai","Old Testament","Minor Prophets",[]],["Zechariah","Old Testament","Minor Prophets",[43,85,97,98,195]],["Malachi","Old Testament","Minor Prophets",[54,60,63,85,135,138,173,192]],["Matthew","New Testament","Gospels",[1,16,17,18,21,25,26,27,28,29,30,31,32,34,35,36,40,42,43,44,59,60,61,62,63,64,71,77,79,80,81,83,85,89,90,91,93,97,98,103,105,111,112,113,114,115,122,125,127,129,130,134,135,136,137,138,140,143,144,147,149,150,151,155,161,163,166,167,170,174,178,179,183,184,185,188,189,192,193,194,195]],["Mark","New Testament","Gospels",[1,16,17,18,21,26,27,28,29,30,31,32,34,35,36,40,42,46,51,59,60,61,62,63,64,67,72,77,79,80,81,85,89,91,93,98,104,106,111,114,125,130,134,136,138,140,143,144,147,149,151,155,161,166,167,170,173,183,192,193,194,195]],["Luke","New Testament","Gospels",[1,13,16,17,18,21,25,26,27,28,29,30,31,32,34,35,36,40,42,43,51,59,60,61,62,63,64,67,75,77,79,80,85,89,90,91,93,98,103,105,111,112,113,125,130,134,135,136,137,138,140,142,143,144,147,149,151,155,161,166,167,170,176,177,179,180,183,184,186,192,193,194,195,198]],["John","New Testament","Gospels",[26,27,28,29,30,31,32,34,35,46,51,53,59,60,61,62,63,64,67,72,77,79,80,81,82,85,91,93,98,104,111,113,114,121,122,125,130,134,136,137,138,140,143,147,149,151,155,157,160,162,163,166,167,170,172,177,179,180,181,183,186,189,192,193,194,195]],["Acts","New Testament","Acts",[28,29,31,32,37,38,39,41,44,45,46,47,48,49,53,59,60,61,62,63,64,65,67,79,80,81,82,85,91,98,105,111,125,130,134,135,136,138,143,146,150,152,157,164,177,178,179,183,189,192,193,194,195,198]],["Romans","New Testament","Pauline Epistles",[12,59,61,62,63,64,79,81,82,85,105,114,125,130,131,134,135,136,138,143,150,181,187,188,192,194]],["1 Corinthians","New Testament","Pauline Epistles",[4,28,31,32,46,61,62,63,64,65,79,85,98,130,134,136,138,143,156,160,164,181,190,193,194,195]],["2 Corinthians","New Testament","Pauline Epistles",[64,79,122,129,130,134,136,138,181,182]],["Galatians","New Testament","Pauline Epistles",[19,32,39,54,59,61,62,63,79,80,81,85,111,120,134,135,136,138,143,172]],["Ephesians","New Testament","Pauline Epistles",[62,79,81,82,85,135,138,188,195]],["Philippians","New Testament","Pauline Epistles",[85,129,134]],["Colossians","New Testament","Pauline Epistles",[62,63,85,125,135,143,160,181,183,188,189,194]],["1 Thessalonians","New Testament","Pauline Epistles",[60,61,193]],["2 Thessalonians","New Testament","Pauline Epistles",[59,60,79,85,165,195]],["1 Timothy","New Testament","Pauline Epistles",[29,59,61,62,63,64,130,134,136,138,188,189]],["2 Timothy","New Testament","Pauline Epistles",[29,63,79,82,85,105,134,190,194]],["Titus","New Testament","Pauline Epistles",[85,183,188,194]],["Philemon","New Testament","Pauline Epistles",[]],["Hebrews","New Testament","General Epistles",[6,15,29,46,55,59,60,61,62,63,64,75,79,85,105,113,130,136,138,143,157,172,177,180,181,189,192,193,194]],["James","New Testament","General Epistles",[12,59,63,71,125,127,134,138,143,193,195]],["1 Peter","New Testament","General Epistles",[63,127,130,173,182,188,192]],["2 Peter","New Testament","General Epistles",[63,64,79,130,172]],["1 John","New Testament","General Epistles",[14,32,61,63,64,75,79,81,85,125,134,155,183,186,187,192,194]],["2 John","New Testament","General Epistles",[63]],["3 John","New Testament","General Epistles",[64,187,192]],["Jude","New Testament","General Epistles",[63,64]],["Revelation","New Testament","Prophecy",[62,63,64,98,105,115,120,179,185,193,195]]],"c":[["SAB Contradictions","Themes and series",[59,60,61,62,63,64,79,85,98,111,125,130,134,136,138,143,192,193,194,195]],["Islamic Contradictions","Themes and series",[20,24,25,26,27,28,29,30,31,32]],["Small bites","Themes and series",[98,111,125,130,134,138]],["Short Answers","Themes and series",[20,24,25,26,27,28,29,30,31,32,59,60,61,62,63,64,79]],["Moral ‘contradictions’","Themes and series",[3,8,11,50,65,70,82,97,121,123,127,128,129,131,132,175,186]],["Background articles","Themes and series",[13,14,15,16,53,54,55,56,57,84,90]],["Background articles More","Themes and series",[75,78,90,155,157,198]],["Documentation NT","Themes and series",[13,16,84]],["Documentation OT","Themes and series",[57]],["Documentation forms","Themes and series",[56]],["Jesus’ Stenographers 1","Themes and series",[13]],["The langugage of Jesus","Themes and series",[53]],["More","Themes and series",[75,78,90,155,157,198]],["Uncategorized","Themes and series",[196,197]],["Jesus Stenographers 2","Other",[14]],["Jesus Stenographers 3","Other",[15]],["Stenography In the Roman Empire","Other",[84]],["The Rules of Jesus Stenographers","Other",[16]],["Writing Discussions","Other",[57]]],"refs":3717}</script>
+<script>
+(() => {
+  'use strict';
+  const D = JSON.parse(document.getElementById('catalog-data').textContent);
+  const FEATURED = 'who-tempted-david-to-number-israel';
+  const ARCHIVE = 'https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/';
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const shortDate = iso => { const [y, m, d] = iso.split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
+  const fmt = n => n.toLocaleString('en-GB');
+
+  const books = D.b.map(([name, t, group, idx]) => ({ name, testament: t, group, idx }));
+  const cats = D.c.map(([name, group, idx]) => ({ name, group, idx }));
+  const articles = D.a.map(([slug, title, date, dateDisplay, b, c, refs, sab, words, excerpt], i) => {
+    const a = { i, slug, title, date, dateDisplay, books: b.map(j => books[j].name), cats: c.map(j => cats[j].name), refs, sab, words, excerpt };
+    a.hay = norm([title, excerpt, a.books.join(' '), a.cats.join(' '), sab ? 'sab ' + sab : ''].join(' '));
+    return a;
+  });
+  const bySlug = Object.fromEntries(articles.map(a => [a.slug, a]));
+  const href = a => a.slug === FEATURED ? '#article' : ARCHIVE + a.slug + '/';
+  const linkAttrs = a => a.slug === FEATURED ? '' : ' target="_blank" rel="noopener"';
+  const ext = a => a.slug === FEATURED ? '' : '<span class="ext" aria-label="(archived original, opens in new tab)">↗</span>';
+
+  /* Ledger, from the data */
+  $('#m-articles').textContent = fmt(articles.length);
+  $('#m-books').textContent = fmt(books.filter(b => b.idx.length).length);
+  $('#m-refs').textContent = fmt(D.refs);
+
+  /* Featured shelf */
+  const SHELF = ['has-god-ever-tempted-anyone', 'couldnt-joab-count', 'did-david-sin-except-in-the-matter-of-uriah', 'who-killed-saul'];
+  $('#shelfList').innerHTML = SHELF.map((s, k) => {
+    const a = bySlug[s];
+    return `<li><a href="${href(a)}"${linkAttrs(a)}><span class="n">${['ii','iii','iv','v'][k]}</span><span class="t">${esc(a.title)}</span><span class="meta">${esc(a.dateDisplay)}${a.sab ? ' · SAB ' + esc(a.sab) : ''} · ${esc(a.books.join(', '))}</span></a></li>`;
+  }).join('');
+
+  /* Collections */
+  const COLLECTIONS = [
+    ['SAB Contradictions', 'Entries 1 to 492 of the Skeptic’s Annotated Bible list, answered in batches of twenty-five.'],
+    ['Moral ‘contradictions’', 'Divine justice, temptation, oaths, free will and the treatment of strangers.'],
+    ['Islamic Contradictions', 'The list of 101 Islamic Bible contradictions, answered in ten parts.'],
+    ['Background articles', 'Jesus’ stenographers, documentation formulas, and the language of Jesus.'],
+    ['Short Answers', 'Condensed replies to the SAB and Islamic lists, one batch per page.'],
+  ];
+  const ROMAN = ['I','II','III','IV','V'];
+  const collEl = $('#collections');
+  collEl.innerHTML = COLLECTIONS.map(([name, desc], k) => {
+    const c = cats.find(x => x.name === name);
+    const sample = c.idx.slice(0, 1).map(j => articles[j].title)[0];
+    return `<button type="button" class="collection" data-cat="${esc(name)}" aria-pressed="false">
+      <span class="roman">${ROMAN[k]}</span><h3>${esc(name)}</h3><p>${esc(desc)}</p>
+      <span class="meta">${c.idx.length} entries</span></button>`;
+  }).join('');
+
+  /* Catalog */
+  const state = { q: '', cat: '', sort: 'new', limit: 24 };
+  const qNav = $('#q-nav'), qCat = $('#q-cat'), fCat = $('#f-cat'), fSort = $('#f-sort');
+  fCat.innerHTML = '<option value="">All collections (199)</option>' +
+    cats.filter(c => c.idx.length).sort((a, b) => b.idx.length - a.idx.length || a.name.localeCompare(b.name))
+      .map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${c.idx.length})</option>`).join('');
+
+  function filtered() {
+    const terms = norm(state.q).split(/\s+/).filter(Boolean);
+    let list = articles.filter(a => (!state.cat || a.cats.includes(state.cat)) && terms.every(t => a.hay.includes(t)));
+    const cmp = {
+      new: (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+      old: (a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title),
+      az: (a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }),
+      long: (a, b) => b.words - a.words,
+    }[state.sort];
+    return list.slice().sort(cmp);
+  }
+
+  function renderCatalog() {
+    const list = filtered();
+    const shown = list.slice(0, state.limit);
+    $('#catalog').innerHTML = shown.length ? shown.map(a => `
+      <li class="entry${a.slug === FEATURED ? ' featured' : ''}">
+        <span class="date meta">${shortDate(a.date)}</span>
+        <div>
+          <h3><a href="${href(a)}"${linkAttrs(a)}>${esc(a.title)}</a>${ext(a)}</h3>
+          <p class="excerpt">${esc(a.excerpt)}</p>
+        </div>
+        <div class="side">
+          ${a.sab ? `<span class="sab">SAB ${esc(a.sab)}</span>` : ''}
+          ${a.cats.length ? `<span class="cat-tag">${esc(a.cats[0])}</span>` : ''}
+          <span class="books">${esc(a.books.slice(0, 4).join(', '))}${a.books.length > 4 ? ` +${a.books.length - 4}` : ''}</span>
+        </div>
+      </li>`).join('')
+      : `<li class="empty">No entries match ${state.q ? '“' + esc(state.q) + '”' : 'these filters'}${state.cat ? ' in ' + esc(state.cat) : ''}.</li>`;
+    $('#tally').textContent = `Showing ${fmt(shown.length)} of ${fmt(list.length)}${list.length !== articles.length ? ` (filtered from ${articles.length})` : ' articles'}`;
+    const more = $('#moreWrap');
+    more.hidden = list.length <= state.limit;
+    $('#moreBtn').textContent = `Show all ${fmt(list.length)} entries`;
+    $('#clearFilters').hidden = !state.q && !state.cat;
+    collEl.querySelectorAll('.collection').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
+  }
+
+  function setQuery(q, from) {
+    state.q = q; state.limit = 24;
+    if (from !== qNav) qNav.value = q;
+    if (from !== qCat) qCat.value = q;
+    renderCatalog();
+  }
+  qCat.addEventListener('input', () => setQuery(qCat.value, qCat));
+  qNav.addEventListener('input', () => {
+    setQuery(qNav.value, qNav);
+    if (currentView !== 'home') { pendingScroll = 'catalog-section'; location.hash = '#home'; }
+  });
+  $('#navSearch').addEventListener('submit', e => {
+    e.preventDefault();
+    setQuery(qNav.value, qNav);
+    if (currentView !== 'home') { pendingScroll = 'catalog-section'; location.hash = '#home'; }
+    else scrollToId('catalog-section');
+  });
+  fCat.addEventListener('change', () => { state.cat = fCat.value; state.limit = 24; renderCatalog(); });
+  fSort.addEventListener('change', () => { state.sort = fSort.value; renderCatalog(); });
+  $('#moreBtn').addEventListener('click', () => { state.limit = Infinity; renderCatalog(); });
+  $('#clearFilters').addEventListener('click', () => { state.cat = ''; fCat.value = ''; setQuery(''); qCat.focus(); });
+  collEl.addEventListener('click', e => {
+    const b = e.target.closest('.collection'); if (!b) return;
+    state.cat = state.cat === b.dataset.cat ? '' : b.dataset.cat;
+    fCat.value = state.cat; state.limit = 24; renderCatalog();
+    if (state.cat) scrollToId('catalog-section');
+  });
+
+  /* Article: outline, books, related */
+  const essay = $('#essay');
+  const sections = [...essay.querySelectorAll('h2[id]')].map(h => ({ id: h.id, label: h.textContent }));
+  sections.push({ id: 'sec-verdict', label: 'Verdict' });
+  $('#toc').innerHTML = sections.map(s => `<li><button type="button" data-target="${s.id}">${esc(s.label)}</button></li>`).join('');
+  $('#toc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) scrollToId(b.dataset.target); });
+
+  const featured = bySlug[FEATURED];
+  $('#articleBooks').innerHTML = featured.books.map(n => `<button type="button" class="tag" data-book="${esc(n)}">${esc(n)}</button>`).join('');
+  $('#articleBooks').addEventListener('click', e => {
+    const b = e.target.closest('.tag'); if (!b) return;
+    selectBook(b.dataset.book); location.hash = '#books';
+  });
+
+  const SERIES = new Set(['SAB Contradictions', 'Islamic Contradictions', 'Short Answers', 'Small bites']);
+  const related = articles
+    .filter(a => a.slug !== FEATURED && !a.cats.some(c => SERIES.has(c)) && (a.books.includes('2 Samuel') || a.books.includes('1 Chronicles')))
+    .map(a => ({ a, score: (a.books.includes('2 Samuel') ? 1 : 0) + (a.books.includes('1 Chronicles') ? 1 : 0) + (a.cats.includes('Moral ‘contradictions’') ? 0.5 : 0) }))
+    .sort((x, y) => y.score - x.score || x.a.date.localeCompare(y.a.date))
+    .slice(0, 8).map(x => x.a);
+  $('#related').innerHTML = related.map(a => `<li><a href="${href(a)}"${linkAttrs(a)}><span class="t">${esc(a.title)}</span><span class="meta">${shortDate(a.date)}${a.sab ? ' · SAB ' + esc(a.sab) : ''} · ${esc(a.books.slice(0, 3).join(', '))}${a.books.length > 3 ? ` +${a.books.length - 3}` : ''}</span></a></li>`).join('');
+
+  let tocObserver = null;
+  function watchToc() {
+    if (tocObserver || !('IntersectionObserver' in window)) return;
+    const btns = Object.fromEntries([...document.querySelectorAll('#toc button')].map(b => [b.dataset.target, b]));
+    tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        Object.values(btns).forEach(b => b.classList.toggle('active', b === btns[en.target.id]));
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    sections.forEach(s => { const el = document.getElementById(s.id); if (el) tocObserver.observe(el); });
+  }
+
+  /* Books */
+  const GROUP_LABEL = { 'Wisdom': 'Wisdom & Poetry' };
+  let selected = '2 Samuel';
+  function renderCanon() {
+    $('#testaments').innerHTML = ['Old Testament', 'New Testament'].map(t => {
+      const list = books.filter(b => b.testament === t);
+      const groups = [...new Set(list.map(b => b.group))];
+      return `<div class="testament"><h3>${t}<span class="meta">${list.length} books</span></h3>${groups.map(g => {
+        const gb = list.filter(b => b.group === g);
+        return `<div class="division"><h4 class="kicker">${esc(GROUP_LABEL[g] || g)}<span>${gb.length}</span></h4><ul>${gb.map(b =>
+          `<li><button type="button" class="book" data-book="${esc(b.name)}" aria-pressed="${b.name === selected}"${b.idx.length ? '' : ' disabled'}>
+            <span class="name">${esc(b.name)}</span><span class="leader" aria-hidden="true"></span><span class="count">${b.idx.length || '—'}</span></button></li>`).join('')}</ul></div>`;
+      }).join('')}</div>`;
+    }).join('');
+  }
+  function renderDrawer() {
+    const b = books.find(x => x.name === selected);
+    const list = b.idx.map(j => articles[j]).sort((x, y) => x.date.localeCompare(y.date));
+    $('#drawerHead').innerHTML = `<span class="kicker">${esc(b.testament)} · ${esc(GROUP_LABEL[b.group] || b.group)}</span>
+      <h3>${esc(b.name)}</h3><p>${list.length} ${list.length === 1 ? 'study cites' : 'studies cite'} this book, in order of publication.</p>`;
+    $('#drawerList').innerHTML = list.map(a => `<li class="${a.slug === FEATURED ? 'featured' : ''}"><a href="${href(a)}"${linkAttrs(a)}>${esc(a.title)}</a>${a.sab ? `<span class="sab">SAB ${esc(a.sab)}</span>` : '<span></span>'}<span class="meta">${shortDate(a.date)} · ${fmt(a.words)} words${a.books.length > 1 ? ' · with ' + esc(a.books.filter(n => n !== b.name).slice(0, 3).join(', ')) + (a.books.length > 4 ? '…' : '') : ''}</span></li>`).join('');
+    $('#drawerList').scrollTop = 0;
+  }
+  function selectBook(name) {
+    selected = name;
+    document.querySelectorAll('.book').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.book === name)));
+    renderDrawer();
+  }
+  $('#testaments').addEventListener('click', e => {
+    const b = e.target.closest('.book'); if (!b || b.disabled) return;
+    selectBook(b.dataset.book);
+    if (window.matchMedia('(max-width: 900px)').matches) scrollToId('drawer');
+  });
+
+  /* Routing */
+  const VIEWS = ['home', 'article', 'books'];
+  let currentView = null, pendingScroll = null;
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+  function route() {
+    const h = location.hash.replace(/^#/, '');
+    const view = VIEWS.includes(h) ? h : 'home';
+    const changed = view !== currentView;
+    currentView = view;
+    document.body.dataset.view = view;
+    VIEWS.forEach(v => { document.getElementById('view-' + v).hidden = v !== view; });
+    document.querySelectorAll('.navlink').forEach(a => {
+      if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = `${document.getElementById('view-' + view).dataset.title} · Contradicting Bible Contradictions`;
+    if (view === 'article') watchToc();
+    if (pendingScroll) { const id = pendingScroll; pendingScroll = null; requestAnimationFrame(() => scrollToId(id)); }
+    else if (changed && h) window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.navlink').forEach(a => a.addEventListener('click', () => {
+    if (a.getAttribute('href') === location.hash) window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }));
+  $('#skiplink').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
+  window.addEventListener('hashchange', route);
+
+  renderCatalog();
+  renderCanon();
+  renderDrawer();
+  route();
+})();
+</script>
+</body>
+</html>
