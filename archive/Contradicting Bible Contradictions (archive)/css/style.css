@@ -1,0 +1,189 @@
+/* Offline reading stylesheet for the recovered archive of
+   Contradicting Bible Contradictions (B.J.E. Van Noort). */
+:root {
+  --ink: #1c1712;
+  --muted: #5c5348;
+  --paper: #f6f0e4;
+  --panel: #fffaf0;
+  --line: #d9cbb6;
+  --accent: #6b2c1e;
+  --link: #2c4a6e;
+  --link-hover: #8a341f;
+  --chip: #efe4d2;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:hover { color: var(--link-hover); }
+.site-header, .site-footer {
+  background: #2a2118;
+  color: #f3ead8;
+}
+.site-header a, .site-footer a { color: #f3ead8; }
+.site-header {
+  border-bottom: 4px solid var(--accent);
+  padding: 1.1rem 1.25rem 1rem;
+}
+.header-inner, .footer-inner, .wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.site-header h1, .brand {
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin: 0 0 0.15rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+.brand a { text-decoration: none; }
+.tagline { margin: 0; color: #d9cbb6; font-size: 0.85rem; font-style: italic; }
+nav.crumbs {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.85rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.wrap { padding: 1.5rem 1.25rem 3rem; }
+.article-head h1, .page-title {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.4rem;
+  color: #221811;
+}
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.4rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.cats { margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.cats a, .chip {
+  display: inline-block;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.cats a:hover { border-color: var(--accent); color: var(--accent); }
+.content p { margin: 0.85rem 0; }
+.content h2, .content h3, .content h4 {
+  line-height: 1.25;
+  margin: 1.6rem 0 0.5rem;
+}
+.content h2 { font-size: 1.35rem; }
+.content h3 { font-size: 1.18rem; color: #3a2a20; }
+.content blockquote {
+  margin: 1rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: #3a2f27;
+}
+.content em { color: #2a241d; }
+.content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+.content th, .content td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.5rem;
+  vertical-align: top;
+}
+.content li { margin: 0.25rem 0; }
+.content hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.site-footer {
+  padding: 1.1rem 1.25rem 1.4rem;
+  font-size: 0.78rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.45;
+  color: #d9cbb6;
+}
+.site-footer strong { color: #f3ead8; }
+
+/* Index */
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 1.2rem 0 1.6rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.search-box label { font-size: 0.85rem; color: var(--muted); }
+#q {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  width: 100%;
+}
+#q:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.lede {
+  font-size: 1.02rem;
+  margin: 0 0 1rem;
+}
+.stats { color: var(--muted); font-size: 0.9rem; font-family: "Segoe UI", system-ui, sans-serif; }
+.group { margin: 1.8rem 0; }
+.group h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+.group h2 .count {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-left: 0.4rem;
+}
+.entry-list { list-style: none; padding: 0; margin: 0; }
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.entry .when {
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-width: 8.5rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.entry a.title { flex: 1 1 16rem; }
+#empty-msg { display: none; color: var(--muted); font-style: italic; }
+body.no-hits #empty-msg { display: block; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; font-family: "Segoe UI", system-ui, sans-serif; }
+.intro-links a {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.intro-links a:hover { border-color: var(--accent); }
