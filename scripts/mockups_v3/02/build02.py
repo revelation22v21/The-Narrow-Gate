@@ -8,7 +8,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path("/home/chris/projects/BIBLE")
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site as B  # noqa: E402
 from bs4 import BeautifulSoup  # noqa: E402

@@ -44,9 +44,18 @@ Don't copy Pivot's look.
   default, persisted in localStorage inside try/catch, set by an inline head script so nothing flashes. The current site's
   tokens are a starting point, not a requirement; derive your own palette from your direction's concept:
   - Paper: `--bg #EFE3C8; --leaf #F4EAD3; --ink #2B2117; --muted #6A5843; --accent #8C2F1E; --second #35594C; --rule #D6C49E`
-  - Dark: `--bg #141210; --leaf #201D19; --ink #E4DDD0; --muted #A39B8E; --accent #E2876B; --second #8DBFA6; --rule #2E2A25`
-  - Dark is warm charcoal, no pure black or white; body text 12:1 to 14:1; muted and accents at least 4.5:1 (check them);
-    thin serifs get a slightly heavier weight in dark.
+  - **Dark follows Vercel's Geist dark theme exactly (owner direction, supersedes the earlier warm charcoal).** Neutral true
+    grays and black, no warm tint, no paper grain. Values read from vercel.com's live Geist CSS (`.dark-theme`), 2026-11-23:
+    - Backgrounds: page `background-100 #0A0A0A`; `background-200 #000000` sparingly (insets, the deepest layer).
+    - Component fills: `gray-100 #1A1A1A` default, `gray-200 #1F1F1F` hover, `gray-300 #292929` active.
+    - Borders: `gray-400 #2E2E2E` default, `gray-500 #454545` hover, `gray-600 #878787` active. Draw each border once.
+    - Text: `gray-1000 #EDEDED` primary, `gray-900 #A1A1A1` secondary and icons. Translucent overlays use
+      `gray-alpha-*` (`#FFFFFF0F` 100, `#FFFFFF17` 200, `#FFFFFF24` 400, `#FFFFFF3D` 500).
+    - Accents from the Geist dark scales only: text and icons use the 900 step (red `#FF6166`, amber `#F2A20D`,
+      green `#62C073`, teal `#0AC7B4`, blue `#52A8FF`); solid fills use 700 (red `#E5484D`, amber `#FFB224`,
+      green `#45A557`, teal `#12A594`, blue `#0072F5`). Keep your direction's accent role (rubric red stays red, a green
+      ribbon stays green) but take the value from these scales.
+    - Shadows translucent, never opaque. Thin serifs still get one weight step heavier in dark.
 - **Type:** Google Fonts only; one distinctive type decision per direction, no two directions sharing a primary reading face.
 - Standalone `.html` in `mockups-v3/`, inline CSS and JS, works from `file://`, no build step. 1440px and 390px with no horizontal
   scroll and a 16px gutter on phones. `prefers-reduced-motion` respected. Focus states and keyboard work.

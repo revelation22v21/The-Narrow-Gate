@@ -1,7 +1,7 @@
 import json, re, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
-ROOT = Path('/home/chris/projects/BIBLE')
+ROOT = Path(__file__).resolve().parents[3]
 cat = json.load(open(ROOT/'content/index.json'))
 out = []
 for a in cat['articles']:
