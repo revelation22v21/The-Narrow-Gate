@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E8D6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1A1815">
+<title>Pair Diff · Contradicting Bible Contradictions</title>
+<meta name="description" content="Direction 04: every article as a pair of passages, set side by side like a careful diff, with Ben Van Noort’s answer spanning both.">
+<script>
+(function () {
+  var t = 'system';
+  try { t = localStorage.getItem('cbc04-theme') || 'system'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+:root {
+  --bg: #F1E8D6;
+  --leaf: #F8F2E6;
+  --ink: #261E16;
+  --muted: #62554A;
+  --accent: #8E2F1E;
+  --second: #2E5848;
+  --mark: #EDD08A;
+  --mark-edge: #B98A1F;
+  --rule: rgb(70 48 24 / 0.16);
+  --rule-strong: rgb(70 48 24 / 0.32);
+  --on-accent: #F8F2E6;
+  --focus: #261E16;
+  --serif-w: 400;
+  --serif-w-strong: 600;
+
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: "Spectral", "Iowan Old Style", Georgia, serif;
+
+  --hair: 1px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s20: 80px;
+  --r1: 4px; --r2: 6px; --r3: 10px;
+  --head-h: 56px;
+  --gutter: 32px;
+  --max: 1200px;
+  --z-head: 10; --z-sticky: 5; --z-dialog: 20;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (min-resolution: 2dppx) { :root { --hair: 0.5px; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1815; --leaf: #23201C; --ink: #E5DDCF; --muted: #A9A092; --accent: #E69072; --second: #8FC3A9;
+    --mark: #584623; --mark-edge: #C9A04A; --rule: #34302A; --rule-strong: #4A443B; --on-accent: #1A1815; --focus: #E5DDCF;
+    --serif-w: 500; --serif-w-strong: 700;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1815; --leaf: #23201C; --ink: #E5DDCF; --muted: #A9A092; --accent: #E69072; --second: #8FC3A9;
+  --mark: #584623; --mark-edge: #C9A04A; --rule: #34302A; --rule-strong: #4A443B; --on-accent: #1A1815; --focus: #E5DDCF;
+  --serif-w: 500; --serif-w-strong: 700;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(var(--head-h) + var(--s4));
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.no-transitions, .no-transitions * { transition: none !important; }
+a { color: inherit; }
+button, a, input, [role="tab"] { touch-action: manipulation; }
+button { font: inherit; color: inherit; }
+button, [role="tab"] { -webkit-user-select: none; user-select: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+::selection { background: color-mix(in oklch, var(--mark) 80%, transparent); color: var(--ink); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--s4); top: -100px; z-index: 30; background: var(--ink); color: var(--bg); padding: var(--s2) var(--s3); border-radius: var(--r1); text-decoration: none; }
+.skip:focus { top: var(--s2); }
+kbd {
+  font: 500 11px/1 var(--mono);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 5px;
+  border: var(--hair) solid var(--rule-strong); border-bottom-width: 1px;
+  border-radius: var(--r1); color: var(--muted); background: var(--leaf);
+}
+.eyebrow { font: 500 11px/16px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Header */
+.head {
+  position: sticky; top: 0; z-index: var(--z-head);
+  background: var(--bg);
+  border-bottom: var(--hair) solid var(--rule);
+}
+.head-in { height: var(--head-h); display: flex; align-items: center; gap: var(--s6); }
+.mark-word { display: flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
+.mark-word svg { flex-shrink: 0; }
+.nav { display: flex; gap: var(--s1); }
+.nav a {
+  font-size: 14px; font-weight: 500; text-decoration: none; color: var(--muted);
+  padding: 0 var(--s3); height: 32px; display: inline-flex; align-items: center; border-radius: var(--r1);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.nav a[aria-current="page"] { color: var(--ink); background: color-mix(in oklch, var(--ink) 7%, transparent); }
+.head-tools { margin-left: auto; display: flex; align-items: center; gap: var(--s3); }
+.search-btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  height: 32px; padding: 0 var(--s2) 0 var(--s3); min-width: 240px;
+  border: var(--hair) solid var(--rule-strong); border-radius: var(--r2);
+  background: var(--leaf); color: var(--muted); cursor: pointer; font-size: 14px;
+  transition: border-color 150ms ease;
+}
+.search-btn .lbl { margin-right: auto; }
+.search-btn kbd { background: var(--bg); }
+.seg { display: inline-flex; border: var(--hair) solid var(--rule-strong); border-radius: var(--r2); padding: 2px; gap: 2px; background: var(--leaf); }
+.seg button {
+  border: 0; background: transparent; cursor: pointer;
+  height: 26px; padding: 0 var(--s2); border-radius: var(--r1);
+  font: 500 12px/1 var(--mono); color: var(--muted);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 var(--hair) var(--rule-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover { color: var(--ink); }
+  .search-btn:hover { border-color: var(--muted); }
+  .seg button:hover { color: var(--ink); }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  height: 36px; padding: 0 var(--s3) 0 var(--s4); border-radius: var(--r2);
+  font: 500 14px/1 var(--sans); text-decoration: none; cursor: pointer;
+  border: var(--hair) solid var(--rule-strong); background: var(--leaf); color: var(--ink);
+  transition: background-color 150ms ease, border-color 150ms ease, scale 150ms ease-out;
+}
+.btn:active { scale: 0.97; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary kbd { background: transparent; color: color-mix(in oklch, var(--bg) 75%, transparent); border-color: color-mix(in oklch, var(--bg) 35%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary:hover { background: color-mix(in oklch, var(--ink) 88%, var(--bg)); }
+}
+
+main { display: block; min-height: 60vh; }
+main:focus { outline: none; }
+
+/* Home: random pair */
+.hero { padding: var(--s12) 0 var(--s10); border-bottom: var(--hair) solid var(--rule); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: baseline; margin-bottom: var(--s6); }
+.hero-meta .mono { font-size: 12px; color: var(--muted); }
+.hero-split { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border-top: var(--hair) solid var(--rule-strong); }
+.hero-side { padding: var(--s5) var(--s8) 0 0; }
+.hero-side + .hero-side { padding-left: var(--s8); border-left: var(--hair) solid var(--rule-strong); }
+.hero-side .letter { font: 500 12px/1 var(--mono); color: var(--muted); }
+.hero-label {
+  font: 600 clamp(36px, 5.2vw, 64px)/1.02 var(--sans); letter-spacing: -0.035em;
+  margin: var(--s3) 0 var(--s4); text-wrap: balance;
+}
+.hero-label.long { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -0.025em; }
+.hero-passage {
+  font: var(--serif-w) 17px/1.55 var(--serif); font-optical-sizing: auto; margin: 0; max-width: 46ch;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hero-passage em { font-style: normal; }
+.hero-ref { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: var(--s2) 0 0; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); margin-top: var(--s8); }
+.hero-q { font: 500 20px/1.3 var(--sans); letter-spacing: -0.01em; margin: 0 auto 0 0; text-wrap: balance; }
+.hero-q a { text-decoration: none; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); align-items: end; padding: var(--s10) 0 var(--s4); }
+.intro h1 { font: 600 28px/1.15 var(--sans); letter-spacing: -0.025em; margin: 0 0 var(--s2); }
+.intro p { margin: 0; color: var(--muted); max-width: 64ch; text-wrap: pretty; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s3) 0 var(--s4); align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  height: 32px; padding: 0 var(--s3); border-radius: 999px; cursor: pointer;
+  border: var(--hair) solid var(--rule-strong); background: transparent; color: var(--ink);
+  font: 500 13px/1 var(--sans); white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.chip .n { font: 400 12px/1 var(--mono); color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] .n { color: color-mix(in oklch, var(--bg) 70%, transparent); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { border-color: var(--muted); } }
+.filters .sort { margin-left: auto; }
+details.how { border-top: var(--hair) solid var(--rule); padding: var(--s3) 0; margin-bottom: var(--s4); font-size: 14px; color: var(--muted); }
+details.how summary { cursor: pointer; font: 500 12px/20px var(--mono); color: var(--muted); list-style: none; display: inline-flex; gap: var(--s2); align-items: center; }
+details.how summary::-webkit-details-marker { display: none; }
+details.how summary::before { content: "+"; display: inline-block; width: 12px; }
+details.how[open] summary::before { content: "−"; }
+details.how dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s1) var(--s4); margin: var(--s3) 0 0; max-width: 880px; }
+details.how dt { font-weight: 500; color: var(--ink); }
+details.how dd { margin: 0; }
+
+/* Pair tiles */
+.field { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); grid-auto-flow: dense; gap: var(--s3); padding-bottom: var(--s12); }
+.tile {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--leaf); border: var(--hair) solid var(--rule-strong); border-radius: var(--r2);
+  transition: border-color 150ms ease;
+  min-width: 0;
+}
+.tile.wide { grid-column: span 2; }
+.tile-split { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-bottom: var(--hair) solid var(--rule); }
+.tile.wide.n4 .tile-split { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ts { padding: var(--s3) var(--s4) var(--s4); min-width: 0; }
+.ts + .ts { border-left: var(--hair) solid var(--rule); }
+.ts-l { display: block; font: 500 11px/16px var(--mono); color: var(--muted); margin-bottom: var(--s1); }
+.ts-t {
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  font: 600 17px/1.25 var(--sans); letter-spacing: -0.015em; overflow-wrap: break-word;
+}
+.ts-t.ref-only { font: 500 13px/1.35 var(--mono); color: var(--muted); letter-spacing: 0; }
+.tile-q { font: 500 15px/1.4 var(--sans); margin: 0; padding: var(--s3) var(--s4) var(--s1); color: var(--ink); text-wrap: pretty; }
+.tile-q a { text-decoration: none; }
+.tile-q a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tile-m {
+  font: 400 11px/16px var(--mono); color: var(--muted); margin: auto 0 0; padding: var(--s1) var(--s4) var(--s3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile:focus-within { border-color: var(--ink); }
+.tile-q a:focus-visible { outline: none; }
+.tile:has(.tile-q a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover { border-color: var(--muted); }
+  .tile:hover .tile-q a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; }
+}
+
+.list-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); border-bottom: var(--hair) solid var(--rule-strong); padding: var(--s8) 0 var(--s3); }
+.list-head h2 { font: 600 18px/1.3 var(--sans); letter-spacing: -0.01em; margin: 0; }
+.list-head p { margin: 0; font-size: 13px; color: var(--muted); }
+.rows { list-style: none; margin: 0 0 var(--s12); padding: 0; }
+.row { border-bottom: var(--hair) solid var(--rule); }
+.row a { display: grid; grid-template-columns: minmax(0, 1fr) 160px 150px; gap: var(--s4); align-items: baseline; padding: var(--s3) 0; text-decoration: none; }
+.row .t { font-weight: 500; overflow-wrap: anywhere; }
+.row .k, .row .d { font: 400 12px/1.4 var(--mono); color: var(--muted); }
+.row .d { text-align: right; }
+@media (hover: hover) and (pointer: fine) { .row a:hover .t { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; } }
+.empty { padding: var(--s10) 0; color: var(--muted); }
+.empty strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: var(--s1); }
+
+/* Article */
+.crumbs { padding-left: 0; display: flex; flex-wrap: wrap; gap: var(--s2); font: 400 12px/1.4 var(--mono); color: var(--muted); padding-top: var(--s8); margin: 0; list-style: none; }
+.crumbs li + li::before { content: "/"; margin-right: var(--s2); color: var(--rule-strong); }
+.crumbs a { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .crumbs a:hover { color: var(--ink); } }
+.art-title { font: 600 clamp(30px, 3.4vw, 44px)/1.08 var(--sans); letter-spacing: -0.03em; margin: var(--s4) 0 var(--s4); max-width: 30ch; text-wrap: balance; overflow-wrap: break-word; }
+.art-title:focus { outline: none; }
+.art-meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font: 400 12px/1.5 var(--mono); color: var(--muted); margin: 0 0 var(--s8); }
+.art-meta a { text-decoration: none; border-bottom: var(--hair) solid var(--rule-strong); }
+
+.diff { --n: 2; border: var(--hair) solid var(--rule-strong); border-radius: var(--r2); background: var(--leaf); }
+.diff-cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+.col { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0; }
+.col + .col { border-left: var(--hair) solid var(--rule-strong); }
+.col-head {
+  position: sticky; top: var(--head-h); z-index: var(--z-sticky);
+  display: flex; gap: var(--s3); align-items: baseline;
+  padding: var(--s2) var(--s5); background: var(--leaf);
+  border-bottom: var(--hair) solid var(--rule); font: 400 12px/20px var(--mono); color: var(--muted);
+}
+.col:first-child .col-head { border-top-left-radius: var(--r2); }
+.col:last-child .col-head { border-top-right-radius: var(--r2); }
+.col-head .letter { color: var(--ink); font-weight: 500; }
+.col-head .ref { overflow-wrap: anywhere; }
+.col-label { font: 600 22px/1.2 var(--sans); letter-spacing: -0.02em; margin: 0; padding: var(--s5) var(--s5) var(--s3); text-wrap: balance; overflow-wrap: break-word; }
+.col-label.ref-only { font: 500 15px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; }
+.passage { margin: 0; padding: 0 var(--s5) var(--s6); font: var(--serif-w) 19px/1.6 var(--serif); font-optical-sizing: auto; overflow-wrap: break-word; }
+.passage p { margin: 0; }
+.passage em { font-style: normal; }
+.passage strong { font-weight: var(--serif-w-strong); }
+.sidechip {
+  cursor: pointer; padding: 0; position: relative;
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: var(--s2); vertical-align: 2px;
+  font: 500 11px/1 var(--mono); color: var(--ink); text-decoration: none;
+  border: var(--hair) solid var(--rule-strong); border-radius: var(--r1); background: var(--bg);
+}
+.sidechip::before { content: ""; position: absolute; inset: -12px; }
+@media (hover: hover) and (pointer: fine) { .sidechip:hover { border-color: var(--muted); } }
+mark.tm {
+  background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px;
+  box-shadow: inset 0 -1.5px 0 var(--mark-edge);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.marks-off mark.tm { background: transparent; box-shadow: none; }
+.diff-foot { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; padding: var(--s3) var(--s5); border-top: var(--hair) solid var(--rule); font: 400 12px/1.5 var(--mono); color: var(--muted); }
+.diff-foot .swatch { display: inline-block; width: 22px; height: 12px; vertical-align: -1px; margin-right: var(--s2); background: var(--mark); box-shadow: inset 0 -1.5px 0 var(--mark-edge); border-radius: 2px; }
+.diff-foot .tog { margin-left: auto; display: inline-flex; align-items: center; gap: var(--s2); height: 28px; padding: 0 var(--s2); border-radius: var(--r1); border: var(--hair) solid var(--rule-strong); background: var(--bg); cursor: pointer; font: 500 12px/1 var(--mono); color: var(--ink); }
+
+.side-tabs { display: none; }
+
+/* merge bracket: N columns converge into the answer */
+.merge { position: relative; height: 40px; margin: 0 var(--s1); pointer-events: none; }
+.merge i { position: absolute; top: 0; height: 16px; border-left: 1px solid var(--rule-strong); }
+.merge::before { content: ""; position: absolute; top: 16px; left: calc(50% / var(--n)); right: calc(50% / var(--n)); border-top: 1px solid var(--rule-strong); }
+.merge::after { content: ""; position: absolute; top: 16px; bottom: 0; left: 50%; border-left: 1px solid var(--rule-strong); }
+
+.band { background: var(--leaf); border: var(--hair) solid var(--rule-strong); border-radius: var(--r2); }
+.band-head { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); align-items: baseline; padding: var(--s3) var(--s6); border-bottom: var(--hair) solid var(--rule); font: 400 12px/20px var(--mono); color: var(--muted); }
+.band-head b { font-weight: 500; color: var(--ink); }
+.band-body { display: grid; grid-template-columns: minmax(0, 68ch) minmax(0, 1fr); gap: var(--s12); padding: var(--s8) var(--s6) var(--s10); }
+.band-aside { font: 400 12px/1.6 var(--mono); color: var(--muted); align-self: start; position: sticky; top: calc(var(--head-h) + var(--s6)); }
+.band-aside h3 { font: 500 11px/16px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 var(--s2); color: var(--muted); }
+.band-aside ul { list-style: none; margin: 0 0 var(--s6); padding: 0; }
+.band-aside li { padding: 2px 0; color: var(--ink); }
+.band-aside a { text-decoration: none; border-bottom: var(--hair) solid var(--rule-strong); }
+
+.prose { font: var(--serif-w) 18px/1.65 var(--serif); font-optical-sizing: auto; overflow-wrap: break-word; }
+.prose > * { margin: 0 0 1.1em; }
+.prose > *:last-child { margin-bottom: 0; }
+.prose h2, .prose h3 { font: 600 17px/1.35 var(--sans); letter-spacing: -0.01em; margin: 1.8em 0 0.5em; }
+.prose h2:first-child, .prose h3:first-child { margin-top: 0; }
+.prose strong { font-weight: var(--serif-w-strong); }
+.prose .has-lead .lead { display: inline; font: 600 16px/1.4 var(--sans); letter-spacing: -0.01em; }
+.prose .sab-line { font: 400 12px/1.5 var(--mono); color: var(--muted); }
+.prose .sab-line strong { font-weight: 500; }
+.prose a { color: var(--accent); text-decoration-thickness: from-font; text-underline-offset: 3px; }
+.prose blockquote { margin-left: 0; padding-left: var(--s5); border-left: 2px solid var(--rule-strong); }
+.prose img { max-width: 100%; height: auto; outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.table-wrap { overflow-x: auto; border: var(--hair) solid var(--rule-strong); border-radius: var(--r1); margin: 0 0 1.1em; }
+.table-wrap::-webkit-scrollbar { height: 8px; }
+.table-wrap::-webkit-scrollbar-thumb { background: rgb(0 0 0 / 0.2); border-radius: 4px; }
+.prose table { border-collapse: collapse; width: 100%; font: 400 14px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: var(--s2) var(--s3); border-bottom: var(--hair) solid var(--rule); }
+.prose th + th, .prose td + td { border-left: var(--hair) solid var(--rule); }
+.prose th { font-weight: 500; background: color-mix(in oklch, var(--ink) 4%, transparent); }
+
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); padding: var(--s4) var(--s6); border-top: var(--hair) solid var(--rule-strong); }
+.verdict .eyebrow { min-width: 68px; }
+.verdict-t { display: inline-flex; align-items: center; gap: var(--s2); font: 600 20px/1.3 var(--sans); letter-spacing: -0.015em; color: var(--second); }
+.verdict-t svg { flex-shrink: 0; }
+.verdict .by { margin-left: auto; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+
+.lone { border: var(--hair) dashed var(--rule-strong); border-radius: var(--r2); padding: var(--s4) var(--s5); font: 400 13px/1.5 var(--mono); color: var(--muted); margin-bottom: var(--s6); }
+.lone b { color: var(--ink); font-weight: 500; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin: var(--s8) 0 var(--s4); }
+.pager a { display: block; padding: var(--s3) var(--s4); border: var(--hair) solid var(--rule-strong); border-radius: var(--r2); text-decoration: none; min-width: 0; transition: border-color 150ms ease; }
+.pager a.next { text-align: right; }
+.pager .eyebrow { display: flex; gap: var(--s2); align-items: center; }
+.pager a.next .eyebrow { justify-content: flex-end; }
+.pager .pt { display: block; margin-top: var(--s1); font-weight: 500; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) { .pager a:hover { border-color: var(--muted); } }
+.src { font: 400 12px/1.6 var(--mono); color: var(--muted); margin: var(--s4) 0 var(--s12); max-width: 90ch; }
+.src a { color: var(--ink); text-decoration-thickness: from-font; text-underline-offset: 3px; }
+
+/* Books */
+.page-head { padding: var(--s10) 0 var(--s6); }
+.page-head h1 { font: 600 clamp(28px, 3.2vw, 40px)/1.1 var(--sans); letter-spacing: -0.03em; margin: 0 0 var(--s3); }
+.page-head h1:focus { outline: none; }
+.page-head p { margin: 0; color: var(--muted); max-width: 72ch; text-wrap: pretty; }
+.mx-grid { display: grid; grid-template-columns: minmax(0, auto) minmax(260px, 1fr); gap: var(--s10); align-items: start; padding-bottom: var(--s10); border-bottom: var(--hair) solid var(--rule); }
+.mx-scroll { overflow-x: auto; border: var(--hair) solid var(--rule-strong); border-radius: var(--r2); background: var(--leaf); max-width: 100%; }
+.mx { width: max-content; border-collapse: separate; border-spacing: 0; font: 400 12px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.mx th { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.mx thead th { height: 72px; vertical-align: bottom; padding: 0 0 var(--s2); width: 36px; }
+.mx thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; }
+.mx tbody th { text-align: right; padding: 0 var(--s3) 0 var(--s4); position: sticky; left: 0; background: var(--leaf); z-index: 1; }
+.mx tbody th a { text-decoration: none; color: var(--ink); }
+.mx td { width: 36px; min-width: 36px; height: 34px; padding: 1px; }
+.mx td button {
+  width: 100%; height: 100%; border: 0; border-radius: 3px; cursor: pointer; padding: 0;
+  font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums;
+  background: var(--cell, transparent); color: var(--cell-ink, var(--ink));
+}
+.mx td.z { color: var(--rule-strong); text-align: center; }
+.mx td.self { background-image: linear-gradient(135deg, transparent 48%, var(--rule) 48% 52%, transparent 52%); }
+.mx td button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: -2px; }
+.mx-note { font: 400 12px/1.6 var(--mono); color: var(--muted); margin: var(--s3) 0 0; max-width: 64ch; }
+.top-pairs h2, .canon h2 { font: 600 18px/1.3 var(--sans); letter-spacing: -0.01em; margin: 0 0 var(--s3); }
+.tp { list-style: none; margin: 0; padding: 0; }
+.tp li a { display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-bottom: var(--hair) solid var(--rule); text-decoration: none; font-size: 14px; }
+.tp .bar { grid-column: 1 / -1; height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; margin-top: -2px; }
+.tp .bar i { display: block; height: 100%; background: var(--accent); }
+.tp .c { text-align: right; font: 500 13px/1 var(--mono); }
+@media (hover: hover) and (pointer: fine) { .tp li a:hover span:first-child { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; } }
+.canon { padding: var(--s10) 0 var(--s12); }
+.canon-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s10); }
+.canon h3 { font: 500 11px/16px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: var(--s6) 0 var(--s1); }
+.canon h3:first-child { margin-top: 0; }
+.bk { list-style: none; margin: 0; padding: 0; }
+.bk a { display: grid; grid-template-columns: minmax(0, 1fr) 96px 28px; gap: var(--s3); align-items: center; height: 32px; border-bottom: var(--hair) solid var(--rule); text-decoration: none; font-size: 14px; }
+.bk .c { text-align: right; font: 500 12px/1 var(--mono); }
+.bk .bar { height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.bk .bar i { display: block; height: 100%; background: var(--ink); opacity: 0.55; }
+.bk a.zero { color: var(--muted); }
+.bk a.zero .c { font-weight: 400; }
+@media (hover: hover) and (pointer: fine) { .bk a:hover span:first-child { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; } }
+
+.partners { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0 0 var(--s6); }
+.partners .eyebrow { width: 100%; margin-bottom: var(--s1); }
+
+/* Footer */
+.foot { border-top: var(--hair) solid var(--rule-strong); margin-top: var(--s8); }
+.foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6) var(--s10); padding: var(--s8) 0 calc(var(--s10) + env(safe-area-inset-bottom)); font-size: 13px; color: var(--muted); }
+.foot-in p { margin: 0 0 var(--s2); max-width: 78ch; text-wrap: pretty; }
+.foot-in strong { color: var(--ink); font-weight: 500; }
+.foot-in .notice { font: 500 12px/1.5 var(--mono); color: var(--ink); }
+.foot-tools { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s3); }
+.foot-tools .keys { font: 400 12px/1.6 var(--mono); display: flex; gap: var(--s3); flex-wrap: wrap; justify-content: flex-end; }
+
+/* Command menu */
+dialog.cmd {
+  width: min(640px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 96px));
+  margin: 12vh auto auto; padding: 0; border: var(--hair) solid var(--rule-strong); border-radius: var(--r3);
+  background: var(--leaf); color: var(--ink); overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.03), 0 8px 24px -6px rgb(40 24 8 / 0.22), 0 24px 64px -12px rgb(40 24 8 / 0.25);
+}
+:root[data-theme="dark"] dialog.cmd { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog.cmd { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); } }
+dialog.cmd[open] { display: flex; flex-direction: column; }
+dialog.cmd::backdrop { background: rgb(26 18 10 / 0.35); }
+.cmd form { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s4); border-bottom: var(--hair) solid var(--rule-strong); }
+.cmd label svg { display: block; color: var(--muted); }
+.cmd input {
+  flex: 1; min-width: 0; height: 52px; border: 0; background: transparent; color: var(--ink);
+  font: 400 16px/1 var(--sans); outline: none;
+}
+.cmd input::placeholder { color: var(--muted); }
+.cmd input::-webkit-search-cancel-button { display: none; }
+.cmd-list { list-style: none; margin: 0; padding: var(--s2); overflow-y: auto; overscroll-behavior: contain; }
+.cmd-group { font: 500 11px/16px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding: var(--s3) var(--s3) var(--s1); }
+.cmd-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s4); align-items: baseline; padding: var(--s2) var(--s3); border-radius: var(--r1); cursor: pointer; }
+.cmd-opt[aria-selected="true"] { background: color-mix(in oklch, var(--ink) 8%, transparent); }
+.cmd-opt .t { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.cmd-opt .sub { grid-column: 1; font: 400 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmd-opt .k { grid-column: 2; grid-row: 1; font: 400 11px/1 var(--mono); color: var(--muted); }
+.cmd-empty { padding: var(--s6) var(--s4); color: var(--muted); font-size: 14px; }
+.cmd-foot { display: flex; gap: var(--s4); padding: var(--s2) var(--s4); border-top: var(--hair) solid var(--rule); font: 400 11px/20px var(--mono); color: var(--muted); }
+.cmd-foot span { display: inline-flex; gap: var(--s1); align-items: center; }
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .mx-grid { grid-template-columns: minmax(0, 1fr); }
+  .band-body { grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
+  .band-aside { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 var(--s6); }
+  .diff.n4 .diff-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diff.n4 .col:nth-child(3) { border-left: 0; }
+  .diff.n4 .col:nth-child(n+3) { border-top: var(--hair) solid var(--rule-strong); }
+  .diff.n4 .col:nth-child(n+3) .col-head { border-radius: 0; }
+  .diff.n4 + .merge { --n: 2; }
+}
+@media (max-width: 860px) {
+  .search-btn { min-width: 0; }
+  .search-btn .lbl, .search-btn kbd { display: none; }
+  .head-tools .seg { display: none; }
+  .row a { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .k { display: none; }
+  .canon-cols { grid-template-columns: 1fr; gap: 0; }
+  .canon-cols > div + div { margin-top: var(--s8); }
+  .intro { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phone */
+@media (max-width: 640px) {
+  :root { --gutter: 16px; --head-h: 52px; }
+  .mark-word .full { display: none; }
+  .head-in { gap: var(--s3); }
+  .nav a { padding: 0 var(--s2); }
+  .search-btn { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .hero { padding: var(--s8) 0 var(--s8); }
+  .hero-side { padding: var(--s4) var(--s3) 0 0; }
+  .hero-side + .hero-side { padding-left: var(--s3); }
+  .hero-label { font-size: 30px; letter-spacing: -0.03em; }
+  .hero-label.long { font-size: 22px; }
+  .hero-passage { font-size: 15px; -webkit-line-clamp: 4; }
+  .hero-q { font-size: 17px; width: 100%; }
+  .field { grid-template-columns: minmax(0, 1fr); }
+  .tile.wide { grid-column: auto; }
+  .tile.wide.n4 .tile-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile.n4 .ts:nth-child(3) { border-left: 0; }
+  .tile.n4 .ts:nth-child(n+3) { border-top: var(--hair) solid var(--rule); }
+  .tile.n3 .tile-split { grid-template-columns: minmax(0, 1fr); }
+  .tile.n3 .ts + .ts { border-left: 0; border-top: var(--hair) solid var(--rule); }
+  .tile.n3 .ts { padding-bottom: var(--s3); }
+  .chip { height: 36px; }
+  .filters .sort { margin-left: 0; }
+  .row a { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .row .d { text-align: left; }
+
+  .side-tabs {
+    display: flex; gap: 2px; padding: 3px; margin: 0 0 var(--s3);
+    border: var(--hair) solid var(--rule-strong); border-radius: var(--r2); background: var(--leaf);
+    position: sticky; top: calc(var(--head-h) + 4px); z-index: var(--z-sticky);
+  }
+  .side-tabs [role="tab"] {
+    flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; border-radius: var(--r1); background: transparent; cursor: pointer;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: var(--s1) var(--s2);
+    text-align: left; color: var(--muted);
+  }
+  .side-tabs [role="tab"] .l { font: 500 11px/1 var(--mono); }
+  .side-tabs [role="tab"] .x { font: 600 13px/1.2 var(--sans); color: inherit; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .side-tabs [role="tab"][aria-selected="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 var(--hair) var(--rule-strong); }
+  .side-tabs [role="tab"].all { flex: 0 0 52px; align-items: center; }
+  .diff .diff-cols, .diff.n4 .diff-cols { grid-template-columns: minmax(0, 1fr); }
+  .diff .col { grid-row: auto; display: block; }
+  .diff .col + .col { border-left: 0; border-top: var(--hair) solid var(--rule-strong); }
+  .diff:not(.show-all) .col:not(.on) { display: none; }
+  .diff:not(.show-all) .col.on { border-top: 0; }
+  .col-head { position: static; padding: var(--s2) var(--s4); border-radius: var(--r2) var(--r2) 0 0; }
+  .col-label { padding: var(--s4) var(--s4) var(--s2); font-size: 20px; }
+  .passage { padding: 0 var(--s4) var(--s5); font-size: 18px; }
+  .diff-foot { padding: var(--s3) var(--s4); }
+  .diff-foot .tog { margin-left: 0; height: 36px; }
+  .merge { height: 24px; }
+  .merge::before, .merge i { display: none; }
+  .merge::after { top: 0; }
+  .band-head { padding: var(--s3) var(--s4); }
+  .band-body { padding: var(--s5) var(--s4) var(--s8); }
+  .band-aside { grid-template-columns: minmax(0, 1fr); }
+  .prose { font-size: 17px; }
+  .verdict { padding: var(--s4); }
+  .verdict .by { margin-left: 0; width: 100%; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .pager a.next { text-align: left; }
+  .pager a.next .eyebrow { justify-content: flex-start; }
+  .foot-in { grid-template-columns: minmax(0, 1fr); }
+  .foot-tools { align-items: flex-start; }
+  .foot-tools .keys { display: none; }
+  .mx td { width: 32px; min-width: 32px; height: 32px; }
+  .mx thead th { width: 32px; }
+  .bk a { grid-template-columns: minmax(0, 1fr) 64px 28px; height: 40px; }
+  dialog.cmd { margin-top: var(--s4); max-height: calc(100dvh - 32px); }
+  .cmd-foot { display: none; }
+}
+@media (pointer: coarse) {
+  .seg button { height: 40px; padding: 0 var(--s3); }
+  .chip { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="mark-word" href="#/" aria-label="Contradicting Bible Contradictions, home">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="0.75" y="0.75" width="8.5" height="14.5" rx="1.5"/><rect x="12.75" y="0.75" width="8.5" height="14.5" rx="1.5"/><path d="M3.5 5h3M3.5 8h3M15.5 5h3M15.5 8h3M15.5 11h2"/></svg>
+      <span class="full">Contradicting Bible Contradictions</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Pairs</a>
+      <a href="#/books" data-nav="books">Books</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <div class="head-tools">
+      <button class="search-btn" type="button" id="openCmd" aria-label="Search pairs and books" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.75 3.75"/></svg>
+        <span class="lbl">Search 199 articles</span><kbd class="modk">Ctrl K</kbd>
+      </button>
+      <div class="seg" role="group" aria-label="Theme" data-theme-seg></div>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p>Every article is by <strong>B.J.E. (Ben) Van Noort</strong> and first appeared at <strong>contradictingbiblecontradictions.com</strong> (2010 to 2016). Recovered from the Internet Archive after the domain lapsed; his wording is unchanged.</p>
+      <p class="notice">Free copying permitted, announcing source prescribed.</p>
+      <p>The tension groups, the book matrix and the highlighted phrases belong to this edition, not to Ben.</p>
+    </div>
+    <div class="foot-tools">
+      <div class="seg" role="group" aria-label="Theme" data-theme-seg></div>
+      <div class="keys"><span><kbd class="modk">Ctrl K</kbd> search</span><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>M</kbd> marks</span></div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="cmd" id="cmd" aria-label="Search" tabindex="-1">
+  <form method="dialog" role="search" id="cmdForm">
+    <label for="cmdInput"><span class="sr-only">Search pairs, books and commands</span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.75 3.75"/></svg></label>
+    <input id="cmdInput" type="search" placeholder="A question, a label, a reference, a book" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true"
+      role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list">
+    <kbd>esc</kbd>
+  </form>
+  <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Results"></ul>
+  <div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+</dialog>
+
+<script>
+const DATA = /*__DATA__*/null;
+(function () {
+  'use strict';
+  const A = DATA.articles, BOOKS = DATA.books, KINDS = DATA.kinds;
+  const bySlug = new Map(A.map(a => [a.s, a]));
+  const bookBySlug = new Map(BOOKS.map(b => [b.s, b]));
+  const bookByName = new Map(BOOKS.map(b => [b.n, b]));
+  const canon = new Map(BOOKS.map((b, i) => [b.n, i]));
+  const PAIRS = A.filter(a => a.sides);
+  const SPLITLESS = A.filter(a => !a.sides);
+  const PAIR_KINDS = ['numbers', 'time', 'people', 'places', 'wording', 'morality', 'events'];
+  const ABBR = { 'Genesis': 'Gen', 'Exodus': 'Exod', 'Leviticus': 'Lev', 'Numbers': 'Num', 'Deuteronomy': 'Deut', 'Joshua': 'Josh', 'Judges': 'Judg',
+    '1 Samuel': '1 Sam', '2 Samuel': '2 Sam', '1 Kings': '1 Kgs', '2 Kings': '2 Kgs', '1 Chronicles': '1 Chr', '2 Chronicles': '2 Chr',
+    'Psalms': 'Ps', 'Isaiah': 'Isa', 'Jeremiah': 'Jer', 'Matthew': 'Matt', 'Mark': 'Mark', 'Luke': 'Luke', 'John': 'John', 'Acts': 'Acts',
+    'Romans': 'Rom', '1 Corinthians': '1 Cor', 'Hebrews': 'Heb', '1 John': '1 John' };
+  const KIND_RULE = {
+    numbers: 'Titles asking how many, how old, how long or how large, and pairs whose labels are figures.',
+    time: 'Titles asking when, or turning on an hour, a day, before or after.',
+    people: 'Titles asking who or whom, or about a father, a son, children or a name.',
+    places: 'Titles asking where, or about a place someone stood or lived.',
+    wording: 'Titles about what was said, written, called or given.',
+    morality: 'Yes-or-no questions about God, sin, judgment and right conduct.',
+    events: 'Everything else: did it happen, and how.',
+    roundup: 'Series that answer 10 to 25 claims at once (SAB, Islamic, Ehrman, Shabir).',
+    background: 'Essays on stenography, documentation formulas, language and text.'
+  };
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  document.querySelectorAll('.modk').forEach(k => { k.textContent = isMac ? '⌘K' : 'Ctrl K'; });
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const plain = html => { const d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/g, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const nf = new Intl.NumberFormat('en');
+  const plural = (n, one, many) => `${nf.format(n)} ${n === 1 ? one : many}`;
+  const LETTERS = 'ABCD';
+  const firstCanon = a => Math.min(...a.b.map(b => canon.get(b) ?? 99), 99);
+  const byCanon = (x, y) => firstCanon(x) - firstCanon(y) || x.t.localeCompare(y.t);
+  const byNewest = (x, y) => y.d.localeCompare(x.d);
+  const sideLabel = s => s.l || s.ref.replace(/^\(|\)$/g, '');
+  const kindCount = k => A.filter(a => a.k === k).length;
+
+  /* ---------- theme ---------- */
+  const THEMES = [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'system'; }
+  function renderThemeSegs() {
+    const t = currentTheme();
+    document.querySelectorAll('[data-theme-seg]').forEach(seg => {
+      seg.innerHTML = THEMES.map(([v, l]) => `<button type="button" data-set-theme="${v}" aria-pressed="${v === t}">${l}</button>`).join('');
+    });
+  }
+  function setTheme(t) {
+    const root = document.documentElement;
+    root.classList.add('no-transitions');
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('cbc04-theme', t); } catch (e) {}
+    renderThemeSegs();
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-transitions')));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-set-theme]');
+    if (b) setTheme(b.dataset.setTheme);
+  });
+  renderThemeSegs();
+
+  /* ---------- prefs (per viewer) ---------- */
+  const prefs = { marks: true, sort: 'canon' };
+  try { const p = JSON.parse(localStorage.getItem('cbc04-prefs') || '{}'); Object.assign(prefs, p); } catch (e) {}
+  const savePrefs = () => { try { localStorage.setItem('cbc04-prefs', JSON.stringify(prefs)); } catch (e) {} };
+
+  /* ---------- tiles ---------- */
+  function tile(a) {
+    const n = a.sides.length;
+    const wide = n >= 3 ? ' wide' : '';
+    const split = a.sides.map((s, i) => `<div class="ts"><span class="ts-l">${LETTERS[i]}</span><span class="ts-t${s.l ? '' : ' ref-only'}">${esc(sideLabel(s))}</span></div>`).join('');
+    const refs = a.r.join(' · ');
+    return `<article class="tile n${n}${wide}" style="--n:${Math.min(n, 4)}">
+      <div class="tile-split" aria-hidden="true">${split}</div>
+      <h3 class="tile-q"><a href="#/a/${a.s}">${esc(a.t)}<span class="sr-only">. Sides: ${a.sides.map((s, i) => LETTERS[i] + ', ' + esc(sideLabel(s))).join('; ')}</span></a></h3>
+      <p class="tile-m" title="${esc(refs)}">${esc(KINDS[a.k])} · ${esc(refs)}</p>
+    </article>`;
+  }
+  function row(a) {
+    const what = a.k === 'roundup' ? 'Series roundup' : a.k === 'background' ? 'Background essay' : KINDS[a.k];
+    return `<li class="row"><a href="#/a/${a.s}"><span class="t">${esc(a.t)}</span><span class="k">${esc(what)}</span><span class="d">${esc(a.dd)}</span></a></li>`;
+  }
+
+  /* ---------- views ---------- */
+  const main = document.getElementById('main');
+  let heroPick = null;
+  function pickHero() {
+    const pool = PAIRS.filter(a => a.sides.length === 2 && a.sides.every(s => s.l && s.l.length <= 30));
+    let next;
+    do { next = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && next === heroPick);
+    heroPick = next;
+  }
+  function heroHtml() {
+    const a = heroPick;
+    const sides = a.sides.map((s, i) => `<div class="hero-side">
+        <span class="letter">${LETTERS[i]}</span>
+        <p class="hero-label${sideLabel(s).length > 16 ? ' long' : ''}">${esc(sideLabel(s))}</p>
+        <p class="hero-passage">${esc(plain(s.p))}</p>
+        <p class="hero-ref">${esc(s.ref.replace(/^\(|\)$/g, ''))}</p>
+      </div>`).join('');
+    return `<section class="hero" aria-labelledby="heroQ">
+      <div class="hero-meta"><p class="eyebrow">A pair at random</p><span class="mono">${esc(KINDS[a.k])}${a.sab ? ' · SAB ' + esc(a.sab) : ''} · ${esc(a.dd)}</span></div>
+      <div class="hero-split" style="--n:${a.sides.length}">${sides}</div>
+      <div class="hero-foot">
+        <h2 class="hero-q" id="heroQ"><a href="#/a/${a.s}">${esc(a.t)}</a></h2>
+        <button type="button" class="btn" id="shuffle">Another pair <kbd>R</kbd></button>
+        <a class="btn primary" href="#/a/${a.s}">Read Ben’s answer <kbd>↵</kbd></a>
+      </div>
+    </section>`;
+  }
+
+  function viewHome(params) {
+    const k = params.get('k') || 'all';
+    if (!heroPick) pickHero();
+    const sort = prefs.sort === 'newest' ? byNewest : byCanon;
+    const pairs = PAIRS.filter(a => k === 'all' || a.k === k).sort(sort);
+    const rest = SPLITLESS.filter(a => k === 'all' || a.k === k).sort(sort);
+    const chips = [['all', 'All', A.length], ...PAIR_KINDS.map(x => [x, KINDS[x], kindCount(x)]), ['roundup', KINDS.roundup, kindCount('roundup')], ['background', KINDS.background, kindCount('background')]]
+      .map(([v, l, n]) => `<button type="button" class="chip" data-kind="${v}" aria-pressed="${v === k}">${esc(l)} <span class="n">${n}</span></button>`).join('');
+    const howRows = [...PAIR_KINDS, 'roundup', 'background'].map(x => `<dt>${esc(KINDS[x])}</dt><dd>${esc(KIND_RULE[x])}</dd>`).join('');
+    const emptyPairs = pairs.length ? '' : `<p class="empty"><strong>No opening pairs in ${esc(KINDS[k])}.</strong>These articles argue from many passages at once, so they are listed below instead.</p>`;
+    main.innerHTML = `
+      <div class="wrap">
+        ${heroHtml()}
+        <div class="intro">
+          <div>
+            <h1 id="viewTitle" tabindex="-1">${plural(PAIRS.length, 'pair', 'pairs')} of passages that seem to disagree</h1>
+            <p>Ben Van Noort answered ${A.length} claimed Bible contradictions between 2010 and 2016. ${PAIRS.length} of his articles open by setting the passages against each other, so each one is shown here as a pair. Pick one to read the passages side by side, then his answer.</p>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter by kind of tension">${chips}
+          <div class="seg sort" role="group" aria-label="Sort">
+            <button type="button" data-sort="canon" aria-pressed="${prefs.sort !== 'newest'}">Bible order</button>
+            <button type="button" data-sort="newest" aria-pressed="${prefs.sort === 'newest'}">Newest</button>
+          </div>
+        </div>
+        <details class="how"><summary>How these groups were made</summary>
+          <p>Ben filed most articles under no category, so this edition sorts them by reading each title and its side labels, first matching rule wins. It is an editorial grouping and can be wrong for an individual article.</p>
+          <dl>${howRows}</dl>
+        </details>
+        <section aria-label="Pairs"><div class="field">${pairs.map(tile).join('')}</div>${emptyPairs}</section>
+        ${rest.length ? `<section aria-labelledby="restH">
+          <div class="list-head"><h2 id="restH">Without an opening pair</h2><p class="mono">${plural(rest.length, 'article', 'articles')}</p></div>
+          <ul class="rows">${rest.map(row).join('')}</ul></section>` : ''}
+      </div>`;
+    document.title = 'Pairs · Contradicting Bible Contradictions';
+  }
+
+  function verdictIcon() {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8.2 12.3 2.6 2.6 5-5.6"/></svg>';
+  }
+
+  let activeSide = 0, showAll = false;
+  function viewArticle(slug) {
+    const a = bySlug.get(slug);
+    if (!a) return viewMissing();
+    activeSide = 0; showAll = false;
+    const n = a.sides ? a.sides.length : 0;
+    const marked = a.sides && a.sides.some(s => s.m);
+    const kindHref = `#/?k=${a.k}`;
+    const order = (a.sides ? PAIRS : A).slice().sort(byCanon);
+    const idx = order.indexOf(a);
+    const prev = order[idx - 1], next = order[idx + 1];
+    const bookLinks = a.b.map(b => { const bk = bookByName.get(b); return bk ? `<a href="#/b/${bk.s}">${esc(b)}</a>` : esc(b); }).join(', ');
+    let diff = '';
+    if (a.sides) {
+      const tabs = a.sides.map((s, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="side-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-side="${i}"><span class="l">${LETTERS[i]}</span><span class="x">${esc(sideLabel(s))}</span></button>`).join('')
+        + `<button type="button" role="tab" class="all" id="tab-all" aria-selected="false" tabindex="-1" data-side="all"><span class="l">All</span></button>`;
+      const cols = a.sides.map((s, i) => `<div class="col${i === 0 ? ' on' : ''}" id="side-${i}" role="region" aria-labelledby="lbl-${i}">
+          <div class="col-head"><span class="letter">${LETTERS[i]}</span><span class="ref">${esc(s.ref.replace(/^\(|\)$/g, ''))}</span></div>
+          <h2 class="col-label${s.l ? '' : ' ref-only'}" id="lbl-${i}">${esc(sideLabel(s))}</h2>
+          <blockquote class="passage">${s.p}</blockquote>
+        </div>`).join('');
+      const ticks = a.sides.map((_, i) => `<i style="left:calc(${(i + 0.5) / n * 100}% )"></i>`).join('');
+      diff = `
+        <div class="side-tabs" role="tablist" aria-label="Sides">${tabs}</div>
+        <section class="diff n${n}${prefs.marks ? '' : ' marks-off'}" style="--n:${n}" aria-label="The passages side by side" id="diff">
+          <div class="diff-cols">${cols}</div>
+          <div class="diff-foot">${marked ? `<span><span class="swatch" aria-hidden="true"></span>Highlighted: the words in tension. Marked by this edition, not by Ben.</span>
+            <button type="button" class="tog" id="togMarks" aria-pressed="${prefs.marks}">${prefs.marks ? 'Hide' : 'Show'} marks <kbd>M</kbd></button>`
+            : `<span>No phrases marked for this pair. The labels carry the tension.</span>`}</div>
+        </section>
+        <div class="merge${n === 4 ? ' n4' : ''}" style="--n:${n}" aria-hidden="true">${ticks}</div>`;
+    } else {
+      const what = a.k === 'roundup' ? 'a series roundup that answers many claims in turn' : a.k === 'background' ? 'a background essay' : 'an answer that weighs several passages in its own text';
+      diff = `<p class="lone"><b>No opening pair.</b> This article is ${what}, so it starts straight with Ben’s text.</p>`;
+    }
+    const verdict = a.v ? `<div class="verdict"><p class="eyebrow">Verdict</p><p class="verdict-t" style="margin:0">${verdictIcon()}${esc(a.v)}</p><span class="by">B.J.E. (Ben) Van Noort</span></div>` : '';
+    const cited = a.r.length ? `<h3>Passages cited</h3><ul>${a.r.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '';
+    main.innerHTML = `
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Pairs</a></li><li><a href="${kindHref}">${esc(KINDS[a.k])}</a></li></ol>
+        <h1 class="art-title" id="viewTitle" tabindex="-1">${esc(a.t)}</h1>
+        <p class="art-meta"><time datetime="${a.d}">${esc(a.dd)}</time>${a.sab ? `<span>SAB ${esc(a.sab)}</span>` : ''}<span>${bookLinks || 'No book'}</span><span>${plural(a.w, 'word', 'words')}</span>${n ? `<span>${n} sides</span>` : ''}</p>
+        ${diff}
+        <section class="band" aria-labelledby="ansH">
+          <div class="band-head"><b id="ansH">${!a.sides ? 'The article' : n === 2 ? 'The answer, across both sides' : `The answer, across all ${n} sides`}</b><span>B.J.E. (Ben) Van Noort</span><span>${esc(a.dd)}</span></div>
+          <div class="band-body">
+            <div class="prose">${a.body}</div>
+            <aside class="band-aside" aria-label="About this article">
+              <div>${cited}</div>
+              <div><h3>Filed here under</h3><ul><li><a href="${kindHref}">${esc(KINDS[a.k])}</a></li></ul></div>
+              <div><h3>Original</h3><ul><li><a href="https://web.archive.org/web/2026/${esc(a.src)}" rel="noopener">Archived copy</a></li></ul></div>
+            </aside>
+          </div>
+          ${verdict}
+        </section>
+        <nav class="pager" aria-label="Previous and next ${a.sides ? 'pair' : 'article'}">
+          ${prev ? `<a class="prev" href="#/a/${prev.s}" rel="prev"><span class="eyebrow"><kbd>K</kbd> Previous in Bible order</span><span class="pt">${esc(prev.t)}</span></a>` : '<span></span>'}
+          ${next ? `<a class="next" href="#/a/${next.s}" rel="next"><span class="eyebrow">Next in Bible order <kbd>J</kbd></span><span class="pt">${esc(next.t)}</span></a>` : ''}
+        </nav>
+        <p class="src">First published ${esc(a.dd)} at <a href="https://web.archive.org/web/2026/${esc(a.src)}" rel="noopener">${esc(a.src.replace(/^https?:\/\/(www\.)?/, ''))}</a>. Free copying permitted, announcing source prescribed.</p>
+      </div>`;
+    document.title = `${a.t} · Contradicting Bible Contradictions`;
+    wireTabs();
+    if (a.sides) chipHeadings(a);
+  }
+
+  /* Where Ben heads a section with a side's reference, tag it with that side's letter. */
+  const normRef = r => r.replace(/[()]/g, '').replace(/\b(NASBu|NASB|KJV|NIV|ESV)\b/g, '').replace(/\s[–-]\s?text.*$/, '').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+  function chipHeadings(a) {
+    const refs = a.sides.map(sd => normRef(sd.ref));
+    main.querySelectorAll('.prose h2, .prose h3, .prose .lead, .prose p > strong:first-child').forEach(h => {
+      const t = h.textContent.replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (t.length > 60) return;
+      const i = refs.findIndex(r => r && (t === r || t.startsWith(r)));
+      if (i >= 0) h.insertAdjacentHTML('afterbegin', `<button type="button" class="sidechip" data-goto-side="${i}" aria-label="Show side ${LETTERS[i]}" title="Show side ${LETTERS[i]}">${LETTERS[i]}</button>`);
+    });
+  }
+
+  function wireTabs() {
+    const list = main.querySelector('.side-tabs');
+    if (!list) return;
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (i, focus) => {
+      const all = tabs[i].dataset.side === 'all';
+      showAll = all; if (!all) activeSide = i;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+      const diff = document.getElementById('diff');
+      diff.classList.toggle('show-all', all);
+      diff.querySelectorAll('.col').forEach((c, j) => c.classList.toggle('on', all || j === activeSide));
+      if (focus) tabs[i].focus();
+    };
+    list.addEventListener('click', e => { const t = e.target.closest('[role="tab"]'); if (t) select(tabs.indexOf(t), false); });
+    list.addEventListener('keydown', e => {
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+      if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+    });
+  }
+
+  /* pair counts between books, roundups excluded */
+  const MX_ARTS = A.filter(a => a.k !== 'roundup');
+  function pairCounts() {
+    const m = new Map();
+    for (const a of MX_ARTS) {
+      const bs = [...new Set(a.b)];
+      for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+        const key = [bs[i], bs[j]].sort((x, y) => canon.get(x) - canon.get(y)).join('|');
+        m.set(key, (m.get(key) || 0) + 1);
+      }
+    }
+    return m;
+  }
+  const PC = pairCounts();
+  const pc = (x, y) => PC.get([x, y].sort((p, q) => canon.get(p) - canon.get(q)).join('|')) || 0;
+
+  function cellStyle(c, max) {
+    if (!c) return '';
+    const p = Math.round(10 + 70 * Math.pow(c / max, 0.6));
+    const ink = p >= 46 ? 'var(--on-accent)' : 'var(--ink)';
+    return `--cell: color-mix(in oklch, var(--accent) ${p}%, var(--leaf)); --cell-ink: ${ink}`;
+  }
+
+  function viewBooks() {
+    const freq = new Map();
+    for (const a of MX_ARTS) for (const b of new Set(a.b)) freq.set(b, (freq.get(b) || 0) + 1);
+    const top = [...freq.entries()].sort((x, y) => y[1] - x[1]).slice(0, 18).map(x => x[0]).sort((x, y) => canon.get(x) - canon.get(y));
+    let max = 0;
+    for (let i = 0; i < top.length; i++) for (let j = 0; j < i; j++) max = Math.max(max, pc(top[i], top[j]));
+    const head = `<tr><th scope="col"><span class="sr-only">Book</span></th>${top.map(b => `<th scope="col" title="${esc(b)}"><span>${esc(ABBR[b] || b)}</span></th>`).join('')}</tr>`;
+    const body = top.map((r, i) => `<tr><th scope="row"><a href="#/b/${bookByName.get(r).s}">${esc(r)}</a></th>${top.map((c, j) => {
+      if (j > i) return '<td></td>';
+      if (j === i) return '<td class="self" aria-hidden="true"></td>';
+      const v = pc(r, c);
+      if (!v) return `<td class="z" title="${esc(r)} and ${esc(c)}: none">·</td>`;
+      return `<td><button type="button" style="${cellStyle(v, max)}" data-pair="${bookByName.get(r).s}|${bookByName.get(c).s}" aria-label="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}" title="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}">${v}</button></td>`;
+    }).join('')}</tr>`).join('');
+    const ranked = [...PC.entries()].sort((x, y) => y[1] - x[1] || canon.get(x[0].split('|')[0]) - canon.get(y[0].split('|')[0])).slice(0, 12);
+    const tmax = ranked[0][1];
+    const tp = ranked.map(([k, v]) => { const [x, y] = k.split('|'); return `<li><a href="#/b/${bookByName.get(x).s}?with=${bookByName.get(y).s}"><span>${esc(x)} with ${esc(y)}</span><span class="c">${v}</span><span class="bar"><i style="width:${(v / tmax * 100).toFixed(1)}%"></i></span></a></li>`; }).join('');
+    const cmax = Math.max(...BOOKS.map(b => b.c));
+    const groups = (t) => {
+      const out = []; let g = null;
+      for (const b of BOOKS.filter(b => b.t === t)) {
+        if (b.g !== g) { if (g !== null) out.push('</ul>'); g = b.g; out.push(`<h3>${esc(g)}</h3><ul class="bk">`); }
+        out.push(`<li><a href="#/b/${b.s}"${b.c ? '' : ' class="zero"'}><span>${esc(b.n)}</span><span class="bar" aria-hidden="true"><i style="width:${(b.c / cmax * 100).toFixed(1)}%"></i></span><span class="c">${b.c}</span></a></li>`);
+      }
+      out.push('</ul>');
+      return out.join('');
+    };
+    const zero = BOOKS.filter(b => !b.c).map(b => b.n);
+    main.innerHTML = `
+      <div class="wrap">
+        <div class="page-head">
+          <h1 id="viewTitle" tabindex="-1">Which books Ben sets against each other</h1>
+          <p>Each cell counts the articles that cite both books. Kings meets Chronicles where the histories retell the same reign, and the four Gospels meet each other more than any other books.</p>
+        </div>
+        <div class="mx-grid">
+          <div>
+            <div class="mx-scroll" role="region" aria-label="Book pairing matrix, scrolls sideways" tabindex="0">
+              <table class="mx"><caption class="sr-only">Articles citing both books, for the ${top.length} most-cited books</caption><thead>${head}</thead><tbody>${body}</tbody></table>
+            </div>
+            <p class="mx-note">The ${top.length} most-cited books, in Bible order. ${kindCount('roundup')} series roundups are left out, because each cites up to 43 books and would fill every cell.</p>
+          </div>
+          <section class="top-pairs" aria-labelledby="tpH"><h2 id="tpH">Most often paired</h2><ol class="tp">${tp}</ol></section>
+        </div>
+        <section class="canon" aria-labelledby="canonH">
+          <div class="list-head" style="padding-top:0;margin-bottom:var(--s6)"><h2 id="canonH">All 66 books</h2><p class="mono">articles citing each book, roundups included · ${zero.length} with none</p></div>
+          <div class="canon-cols"><div>${groups('OT')}</div><div>${groups('NT')}</div></div>
+        </section>
+      </div>`;
+    document.title = 'Books · Contradicting Bible Contradictions';
+  }
+
+  function viewBook(slug, params) {
+    const b = bookBySlug.get(slug);
+    if (!b) return viewMissing();
+    const withS = params.get('with');
+    const w = withS ? bookBySlug.get(withS) : null;
+    const all = A.filter(a => a.b.includes(b.n));
+    const partners = new Map();
+    for (const a of all) if (a.k !== 'roundup') for (const x of new Set(a.b)) if (x !== b.n) partners.set(x, (partners.get(x) || 0) + 1);
+    const pl = [...partners.entries()].sort((x, y) => y[1] - x[1] || canon.get(x[0]) - canon.get(y[0]));
+    const shown = all.filter(a => !w || a.b.includes(w.n)).sort(byCanon);
+    const pairs = shown.filter(a => a.sides), rest = shown.filter(a => !a.sides);
+    const chips = pl.length ? `<div class="partners" role="group" aria-label="Set against"><p class="eyebrow">Set against</p>
+      <a class="chip" href="#/b/${b.s}" aria-pressed="${!w}" role="button">Any book <span class="n">${all.length}</span></a>
+      ${pl.slice(0, 16).map(([x, v]) => `<a class="chip" role="button" href="#/b/${b.s}?with=${bookByName.get(x).s}" aria-pressed="${w && w.n === x}">${esc(x)} <span class="n">${v}</span></a>`).join('')}</div>` : '';
+    const bi = BOOKS.indexOf(b);
+    const near = BOOKS.filter(x => x.g === b.g && x.c).map(x => `<a href="#/b/${x.s}">${esc(x.n)}</a> ${x.c}`).join(', ');
+    const empty = !all.length ? `<div class="empty"><strong>No article in the archive cites ${esc(b.n)}.</strong>${near ? `Elsewhere in ${esc(b.g)}: ${near}.` : ''} <a href="#/books">All books</a></div>` : '';
+    main.innerHTML = `
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/books">Books</a></li><li>${esc(b.t === 'OT' ? 'Old Testament' : 'New Testament')}</li><li>${esc(b.g)}</li></ol>
+        <div class="page-head" style="padding-top:var(--s4)">
+          <h1 id="viewTitle" tabindex="-1">${esc(b.n)}${w ? ` <span style="color:var(--muted);font-weight:500">with ${esc(w.n)}</span>` : ''}</h1>
+          <p class="mono" style="font-size:12px">${plural(all.length, 'article cites', 'articles cite')} ${esc(b.n)} · ${plural(all.filter(a => a.sides).length, 'opens', 'open')} with a pair${w ? ` · ${plural(shown.length, 'shared with', 'shared with')} ${esc(w.n)}` : ''}</p>
+        </div>
+        ${chips}${empty}
+        ${pairs.length ? `<div class="field">${pairs.map(tile).join('')}</div>` : ''}
+        ${rest.length ? `<div class="list-head"><h2>Without an opening pair</h2><p class="mono">${plural(rest.length, 'article', 'articles')}</p></div><ul class="rows">${rest.map(row).join('')}</ul>` : ''}
+        <nav class="pager" aria-label="Neighbouring books">
+          ${BOOKS[bi - 1] ? `<a class="prev" href="#/b/${BOOKS[bi - 1].s}"><span class="eyebrow">Previous book</span><span class="pt">${esc(BOOKS[bi - 1].n)}</span></a>` : '<span></span>'}
+          ${BOOKS[bi + 1] ? `<a class="next" href="#/b/${BOOKS[bi + 1].s}"><span class="eyebrow">Next book</span><span class="pt">${esc(BOOKS[bi + 1].n)}</span></a>` : ''}
+        </nav>
+      </div>`;
+    document.title = `${b.n} · Contradicting Bible Contradictions`;
+  }
+
+  function viewAbout() {
+    main.innerHTML = `
+      <div class="wrap">
+        <div class="page-head"><h1 id="viewTitle" tabindex="-1">About the author</h1><p class="mono" style="font-size:12px">B.J.E. (Ben) Van Noort · from contradictingbiblecontradictions.com/about-me</p></div>
+        <section class="band" aria-label="About me, by Ben Van Noort">
+          <div class="band-head"><b>About me</b><span>B.J.E. (Ben) Van Noort</span></div>
+          <div class="band-body"><div class="prose">${DATA.about}</div>
+            <aside class="band-aside" aria-label="This edition"><div><h3>This edition</h3><ul><li>${A.length} articles</li><li>${PAIRS.length} opening pairs</li><li>${BOOKS.filter(b => b.c).length} books cited</li></ul></div>
+            <div><h3>Original</h3><ul><li><a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/about-me/" rel="noopener">Archived copy</a></li></ul></div></aside>
+          </div>
+        </section>
+        <p class="src">${esc(DATA.site.recovery_note)} Free copying permitted, announcing source prescribed.</p>
+      </div>`;
+    document.title = 'About · Contradicting Bible Contradictions';
+  }
+
+  function viewMissing() {
+    main.innerHTML = `<div class="wrap"><div class="page-head"><h1 id="viewTitle" tabindex="-1">No page at this address</h1><p>The link may point to an article that was not recovered. <a href="#/">Back to the pairs</a> or press <kbd class="modk">${isMac ? '⌘K' : 'Ctrl K'}</kbd> to search.</p></div></div>`;
+  }
+
+  /* ---------- router ---------- */
+  let lastRoute = null;
+  function route(initial) {
+    const h = location.hash.replace(/^#/, '') || '/';
+    const [path, q] = h.split('?');
+    const params = new URLSearchParams(q || '');
+    const parts = path.split('/').filter(Boolean);
+    let nav = 'home';
+    if (!parts.length) viewHome(params);
+    else if (parts[0] === 'a') { viewArticle(parts[1]); nav = ''; }
+    else if (parts[0] === 'books') { viewBooks(); nav = 'books'; }
+    else if (parts[0] === 'b') { viewBook(parts[1], params); nav = 'books'; }
+    else if (parts[0] === 'about') { viewAbout(); nav = 'about'; }
+    else viewMissing();
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    const samePage = lastRoute && lastRoute.split('?')[0] === path && parts[0] !== 'a';
+    if (!initial && !samePage) {
+      window.scrollTo(0, 0);
+      const t = document.getElementById('viewTitle'); if (t) t.focus({ preventScroll: true });
+    }
+    lastRoute = h;
+  }
+  window.addEventListener('hashchange', () => route(false));
+
+  main.addEventListener('click', e => {
+    const chip = e.target.closest('[data-kind]');
+    if (chip) { const k = chip.dataset.kind; location.hash = k === 'all' ? '#/' : `#/?k=${k}`; return; }
+    const s = e.target.closest('[data-sort]');
+    if (s) { prefs.sort = s.dataset.sort; savePrefs(); route(false); return; }
+    if (e.target.closest('#shuffle')) { pickHero(); const hero = main.querySelector('.hero'); hero.outerHTML = heroHtml(); main.querySelector('#shuffle').focus(); return; }
+    if (e.target.closest('#togMarks')) { toggleMarks(); return; }
+    const go = e.target.closest('[data-goto-side]');
+    if (go) {
+      const i = +go.dataset.gotoSide, tabs = main.querySelector('.side-tabs');
+      if (tabs && getComputedStyle(tabs).display !== 'none' && !showAll) document.getElementById('tab-' + i).click();
+      const col = document.getElementById('side-' + i);
+      col.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return;
+    }
+    const cell = e.target.closest('[data-pair]');
+    if (cell) { const [x, y] = cell.dataset.pair.split('|'); location.hash = `#/b/${x}?with=${y}`; }
+  });
+  function toggleMarks() {
+    const d = document.getElementById('diff'); if (!d || !document.getElementById('togMarks')) return;
+    prefs.marks = !prefs.marks; savePrefs();
+    d.classList.toggle('marks-off', !prefs.marks);
+    const b = document.getElementById('togMarks');
+    b.setAttribute('aria-pressed', prefs.marks); b.innerHTML = `${prefs.marks ? 'Hide' : 'Show'} marks <kbd>M</kbd>`;
+  }
+
+  /* ---------- command menu ---------- */
+  const dlg = document.getElementById('cmd'), input = document.getElementById('cmdInput'), list = document.getElementById('cmdList');
+  let opener = null, results = [], sel = 0;
+  const INDEX = A.map(a => ({ type: 'a', a, hay: (a.t + ' ' + (a.sides ? a.sides.map(s => s.l + ' ' + s.ref).join(' ') : '') + ' ' + a.r.join(' ') + ' ' + a.b.join(' ') + ' ' + KINDS[a.k] + ' sab ' + (a.sab || '')).toLowerCase() }));
+  const COMMANDS = [
+    { t: 'Go to pairs', sub: 'Home', go: () => { location.hash = '#/'; } },
+    { t: 'Browse by book', sub: 'Matrix and all 66 books', go: () => { location.hash = '#/books'; } },
+    { t: 'About the author', sub: 'B.J.E. (Ben) Van Noort', go: () => { location.hash = '#/about'; } },
+    { t: 'A pair at random', sub: 'Open any pair', go: () => { location.hash = '#/a/' + PAIRS[Math.floor(Math.random() * PAIRS.length)].s; } },
+    { t: 'Theme: Auto', sub: 'Follow the system', go: () => setTheme('system') },
+    { t: 'Theme: Light', sub: 'Warm paper', go: () => setTheme('light') },
+    { t: 'Theme: Dark', sub: 'Warm charcoal', go: () => setTheme('dark') },
+  ];
+  function search(q) {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const out = [];
+    if (!terms.length) {
+      out.push({ group: 'Go to' }, ...COMMANDS.slice(0, 4).map(c => ({ ...c, kind: 'cmd' })));
+      out.push({ group: 'Theme' }, ...COMMANDS.slice(4).map(c => ({ ...c, kind: 'cmd' })));
+      out.push({ group: 'Kinds of tension' }, ...PAIR_KINDS.map(k => ({ kind: 'cmd', t: KINDS[k], sub: plural(kindCount(k), 'article', 'articles'), go: () => { location.hash = `#/?k=${k}`; } })));
+      return out;
+    }
+    const hit = h => terms.every(t => h.includes(t));
+    const arts = INDEX.filter(x => hit(x.hay)).map(x => x.a)
+      .sort((x, y) => (y.t.toLowerCase().includes(terms[0]) - x.t.toLowerCase().includes(terms[0])) || byCanon(x, y)).slice(0, 40);
+    const bks = BOOKS.filter(b => hit(b.n.toLowerCase())).slice(0, 6);
+    const cmds = COMMANDS.filter(c => hit((c.t + ' ' + c.sub).toLowerCase()));
+    if (arts.length) out.push({ group: `Articles · ${arts.length === 40 ? '40+' : arts.length}` }, ...arts.map(a => ({ kind: 'a', t: a.t, sub: a.sides ? a.sides.map((s, i) => LETTERS[i] + ' ' + sideLabel(s)).join('  ·  ') : (a.k === 'roundup' ? 'Series roundup' : KINDS[a.k]), k: a.r[0] || '', go: () => { location.hash = '#/a/' + a.s; } })));
+    if (bks.length) out.push({ group: 'Books' }, ...bks.map(b => ({ kind: 'b', t: b.n, sub: `${plural(b.c, 'article', 'articles')} · ${b.g}`, go: () => { location.hash = '#/b/' + b.s; } })));
+    if (cmds.length) out.push({ group: 'Commands' }, ...cmds.map(c => ({ ...c, kind: 'cmd' })));
+    return out;
+  }
+  function renderResults() {
+    results = search(input.value);
+    const opts = results.filter(r => !r.group);
+    sel = Math.min(sel, Math.max(opts.length - 1, 0));
+    let i = -1;
+    list.innerHTML = opts.length ? results.map(r => {
+      if (r.group) return `<li class="cmd-group" role="presentation">${esc(r.group)}</li>`;
+      i++;
+      return `<li class="cmd-opt" role="option" id="opt-${i}" data-i="${i}" aria-selected="${i === sel}"><span class="t">${esc(r.t)}</span>${r.k ? `<span class="k">${esc(r.k)}</span>` : ''}<span class="sub">${esc(r.sub || '')}</span></li>`;
+    }).join('') : `<li class="cmd-empty" role="presentation">Nothing matches “${esc(input.value)}”. Try a book name, a reference like 2 Kings 23, or a side label like seven.</li>`;
+    input.setAttribute('aria-activedescendant', opts.length ? `opt-${sel}` : '');
+  }
+  function moveSel(d) {
+    const opts = list.querySelectorAll('.cmd-opt'); if (!opts.length) return;
+    sel = (sel + d + opts.length) % opts.length;
+    opts.forEach((o, j) => o.setAttribute('aria-selected', j === sel));
+    opts[sel].scrollIntoView({ block: 'nearest' });
+    input.setAttribute('aria-activedescendant', `opt-${sel}`);
+  }
+  function choose(i) {
+    const opts = results.filter(r => !r.group); const r = opts[i]; if (!r) return;
+    dlg.close(); r.go();
+  }
+  function openCmd() {
+    if (dlg.open) return;
+    opener = document.activeElement;
+    input.value = ''; sel = 0; renderResults();
+    dlg.showModal();
+    if (window.matchMedia('(pointer: coarse)').matches) dlg.focus(); else input.focus();
+  }
+  dlg.addEventListener('close', () => { if (opener && document.contains(opener) && !location.hash.startsWith('#/a/')) opener.focus(); });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) { dlg.close(); return; }
+    const o = e.target.closest('.cmd-opt'); if (o) choose(+o.dataset.i);
+  });
+  input.addEventListener('input', () => { sel = 0; renderResults(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
+    else if (e.key === 'Escape') { e.preventDefault(); dlg.close(); }
+  });
+  document.getElementById('cmdForm').addEventListener('submit', e => { e.preventDefault(); choose(sel); });
+  document.getElementById('openCmd').addEventListener('click', openCmd);
+
+  /* ---------- keys ---------- */
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : openCmd(); return; }
+    if (dlg.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    if (e.key === '/') { e.preventDefault(); openCmd(); return; }
+    const k = e.key.toLowerCase();
+    if (location.hash.startsWith('#/a/')) {
+      if (k === 'j') { const n = main.querySelector('.pager .next'); if (n) location.hash = n.getAttribute('href'); }
+      else if (k === 'k') { const p = main.querySelector('.pager .prev'); if (p) location.hash = p.getAttribute('href'); }
+      else if (k === 'm') toggleMarks();
+    } else if (!main.querySelector('.art-title') && main.querySelector('.hero')) {
+      if (k === 'r') { const b = main.querySelector('#shuffle'); if (b) b.click(); }
+      else if (e.key === 'Enter' && e.target === document.body) { location.hash = '#/a/' + heroPick.s; }
+    }
+  });
+
+  route(true);
+})();
+</script>
+</body>
+</html>
