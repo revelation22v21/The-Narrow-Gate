@@ -232,7 +232,7 @@ var canonEl=$('canon');
 (function buildStrip(){
   var h='<span class="tlabel" aria-hidden="true">OT</span>';
   BOOKS.forEach(function(b,i){
-    if(i===39)h+='<span class="tlabel tl-nt" aria-hidden="true">NT</span>';
+    if(i===39)h+='<span class="tdiv" aria-hidden="true"></span><span class="tlabel" aria-hidden="true">NT</span>';
     h+='<button type="button" class="bk" data-b="'+i+'" aria-pressed="false"><span class="bars"><span class="g"></span><span class="v"></span><span class="z"></span></span><span class="ab" aria-hidden="true">'+ABBR[i]+'</span><span class="tip" aria-hidden="true"></span></button>';
   });
   canonEl.innerHTML=h;
@@ -384,7 +384,7 @@ function bookHTML(bi,wide){
   if(!arts.length){
     var near=[bi-1,bi+1].filter(function(i){return i>=0&&i<66&&TOTAL[i]}).map(function(i){return '<button type="button" class="linkish" data-book="'+i+'">'+esc(BOOKS[i].n)+' ('+TOTAL[i]+')</button>'}).join(' or ');
     body='<p>No article in the archive cites '+esc(b.n)+'.'+(near?' Its neighbours do: '+near+'.':'')+'</p>';
-  }else body='<h2>Chapters cited</h2><p class="legend">Darker cells have more articles. Pick a chapter to search it.</p><div class="chmap">'+cells+'</div>';
+  }else body='<h2>Chapters cited</h2><p class="legend">Stronger shading marks chapters with more articles. Pick a chapter to search it.</p><div class="chmap">'+cells+'</div>';
   return '<span class="tm">'+(b.t==='OT'?'Old Testament':'New Testament')+' · '+esc(b.g)+' · book '+(bi+1)+' of 66</span><h1>'+esc(b.n)+'</h1>'+(arts.length?'<p>'+arts.length+' '+plural(arts.length,'article cites','articles cite')+' '+esc(b.n)+'.'+(wide?' The list sorts them by chapter.':'')+'</p>':'')+body;
 }
 function renderPage(slug){

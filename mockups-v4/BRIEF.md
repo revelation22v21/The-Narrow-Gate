@@ -1,87 +1,56 @@
-# Mockups v4: one direction, seven variations
+# Contradicting Bible Contradictions: the v4 site
 
-Owner's pick (2026-11-23): direction **03 Verse-first reader** is the site. Direction **07 Arc map** becomes a separate page
-of it, and direction **05 Index tool** becomes the "Index" page for power readers ("for the nerds"). Then seven variations of
-that one site, each showing a different **font set** and a reading-tuned **dark mode**, all sharing the paper light theme.
+`mockups-v4/` is one built site. Serve the folder and open `/`:
 
-## Sources to build from (read, never edit)
+```sh
+python3 scripts/mockups_v4/build.py          # writes index.html and copies book.html, the Space scripts and images/
+python3 -m http.server -d mockups-v4         # http://localhost:8000/
+```
 
-- 03: `scripts/mockups_v3/03/` (gen.py, template.html, book_emblems.json) → `mockups-v3/03-verse-first.html`. This is the base:
-  verse-first home with the random KJV verse alone at the top, the canon shelf, book pages with emblems, chapter pages,
-  pinned-passage article view, About page ("From Ben" + "Why this site exists", owner's wording, never change it), footer
-  "About this archive".
-- 07: `scripts/mockups_v3/07/` → `mockups-v3/07-arc-map.html`. Bring its band-of-1,189-chapters map in as the **Map** page
-  (with its list equivalent and book zoom). Arcs grey at rest, colour on focus.
-- 05: `scripts/mockups_v3/05/` → `mockups-v3/05-index-tool.html`. Bring its three-pane faceted search tool in as the
-  **Index** page (facets, dense list with call numbers, reader pane, keyboard, URL state).
-- Navigation of the combined site: Home (shelf) · Map · Index · About, plus the Go-to reference bar. All pages share one data
-  set, one theme switch (System / Light / Dark) and one type system per variation.
-- Ben's text, the KJV verses, the notice "Free copying permitted, announcing source prescribed." and the owner's About copy
-  stay byte-identical. Credit to B.J.E. (Ben) Van Noort and contradictingbiblecontradictions.com on every page.
+Pages: Home (random KJV verse, the canon shelf), book and chapter pages, the pinned-passage article view, Map (the band of
+1,189 chapters, with Space), Index (facets, call-number list, reader pane), Book (the bound-book reader, `book.html`),
+Cool stuff (`cool/`, see `cool/README.md`) and About. Owner's picks, 2026-11-23: direction 03 Verse-first is the site, 07 Arc
+map is its Map page, 05 Index tool its Index page, set in EB Garamond with Geist and Geist Mono.
 
-## Light theme (shared by all seven)
+## Sources
 
-The current paper theme from 03: `--bg #EFE3C8` family, iron-gall ink, rubric red accent. Body ink 12:1 to 14:1. Light may
-keep red: the owner likes the paper theme as is.
+| Output | Source |
+|---|---|
+| `index.html` | `scripts/mockups_v4/template.html`, `theme.json` (fonts, light and dark tokens), `src/*.css`, `src/*.js`, `cool/shell.css`, data from `data.py` (the v3 03 and 07 extractors over `content/`) |
+| `book.html` | `scripts/mockups_v4/src/book.html` (taken from v3 06, then owned here) |
+| `map-space.js`, `map-harrison-3d.js` | `scripts/mockups_v4/space/` (Map → Space, Chord in space) |
+| `images/` | `content/images/` |
+| `cool/*.js`, `cool/shell.css`, `data/*.json`, `map-harrison.html`, `map-alternatives.html`, `map-harrison-3d.html`, `map-space.html` | edited in place; the map pages are framed by Cool stuff tabs |
 
-## Dark mode research (2026-11-23)
+## Text
 
-- Pure white on pure black causes halation (glow and blur, worse with astigmatism); reading comfort drops above roughly 15:1.
-  Use a near-black or dark grey background (#121212 to #1E1E1E) with off-white text, aim 7:1 (AAA) to about 13:1 for body,
-  set body text one weight heavier in dark, and desaturate accents 10 to 20 percent.
-  ([colorcontrast.org](https://www.colorcontrast.org/blog/why-dark-mode-text-hard-to-read/),
-  [colorcontrast.org guide](https://www.colorcontrast.org/blog/dark-mode-contrast-accessibility-guide/),
-  [uxdictionary](https://uxdictionary.io/article/mitigating-text-halation-in-dark-mode-typography))
-- Apple Books themes: Night `#121212` bg with `#B0B0B0` text; Gray `#5A5A5C` with `#C9CACA`; Sepia `#F8F1E3` with black.
-  ([gist](https://gist.github.com/adaptivegarage/aef95223fab9a39db45f))
-- Owner: dark must be grey/black, calm and quiet: **no reds in dark** (they read creepy), no brown, low-chroma accents only.
+Ben's articles, pages, the KJV verses, the notice "Free copying permitted, announcing source prescribed." and the owner's
+About copy stay byte-identical. Credit to B.J.E. (Ben) Van Noort and contradictingbiblecontradictions.com on every page.
+`check_text.py` compares every article and page in `index.html` and `book.html` with `content/` character for character;
+`verify.py` compares them with v3 03 and checks our own copy for dev notes and lowercase proper names.
 
-## Font research (2026-11-23)
+## Theme
 
-Most-recommended screen reading serifs: Merriweather, Source Serif 4, Literata (Google Play Books' default), Newsreader
-(optical sizes), Lora, PT Serif, EB Garamond (test at small sizes). Sans for reading or accessibility: Atkinson Hyperlegible,
-Source Sans 3, Inter. No cited study settles serif vs sans on screens.
-([fontfyi](https://fontfyi.com/blog/best-google-fonts-body-text/),
-[fontadvice](https://fontadvice.com/font-collections/reading-fonts-for-long-documents-and-stories-on-screen/))
-The type specimen lab is `mockups-v3/fonts.html`.
+Light: paper, `--bg #F2EADA`, leaf `#FAF5EA`, iron-gall ink `#2C251C` (12:1 to 14:1), rubric red `#9E2B1B`.
+Dark: warm "midnight parchment", `--bg #1C1A17`, leaf `#24211D`, cream ink `#D4CCC0` (about 9.6:1, not glaring), headings
+`#E0D9CE`, amber-gold rubric `#CFA170` in place of red, sage second `#8EB29A`, lilac `#B89BC9`; body one 50-weight step
+heavier. No reds and no cold greys in dark. The framed pages (`book.html`, the map pages) take the site's theme from
+`?theme=` and show no theme switch of their own.
 
-## The seven variations
+## Rules
 
-Each variation = one font set + one dark recipe + one layout emphasis. Light theme identical across all.
-Dark accents for every variation come from the quiet set: steel `#8FA2B5`, sage `#A3B59E`, lavender `#ADA3C4`, slate fill
-`#3B4754` (text `#EDEDED`) or `#4B5D6E`. Check every pair at least 4.5:1 and body text 7:1 to 13.5:1.
+- Eye strain: measure 60 to 70ch, body line-height 1.6 or more, body at least 17px, no text under 12px, every text-on-fill
+  pair at least 4.5:1, no `#000` behind text, no animation loops, `prefers-reduced-motion` respected.
+- 1440 to 390 with no horizontal scroll and a 16px phone gutter; keyboard and screen-reader equivalents (the Map keeps its
+  list view, every Cool stuff tab its list).
 
-| # | Name | Reading face (body + titles) | UI | Mono (refs, counts) | Dark: bg / body text | Layout emphasis |
-|---|---|---|---|---|---|---|
-| 1 | Screen book | Literata | Geist | Geist Mono | Geist `#0A0A0A` / `#D4D4D4` | Current 03 layout, the control |
-| 2 | Garamond | EB Garamond (500 in dark) | Geist | Geist Mono | Apple Books Night `#121212` / `#B8B8B8` | Wider margins, larger verse hero |
-| 3 | Newsreader | Newsreader (optical sizes) | Inter | IBM Plex Mono | Material `#121212` / `#DEDEDE` | Left sidebar of books on desktop |
-| 4 | Source | Source Serif 4 (optical sizes) | Source Sans 3 | Source Code Pro | Graphite `#1A1A1A` / `#D4D4D4` | Compact shelf as book tiles with emblems |
-| 5 | Merriweather | Merriweather | Merriweather Sans | DM Mono | `#181818` / `#CFCFCF` | Single-column reader, nav in a drawer |
-| 6 | Crimson | Crimson Pro | Instrument Sans | Spline Sans Mono | Slate night `#15181C` / `#C9CED4` | Scholarly: margin notes for refs in articles |
-| 7 | Hyperlegible | Atkinson Hyperlegible Next | Atkinson Hyperlegible Next | Atkinson Hyperlegible Mono | Soft grey `#202022` / `#D0D0D2` | Large type default, generous spacing |
+## Verify
 
-Each variation shows its font set: a quiet "Set in … · … · …" line in the footer, and a small type card on the About page
-(face names with a one-line sample in each). The gallery lists them too.
+```sh
+python3 scripts/mockups_v4/check_contrast.py
+python3 scripts/mockups_v4/check_text.py
+TMPDIR=/tmp flock /tmp/cbc-playwright.lock python3 scripts/mockups_v4/verify.py
+TMPDIR=/tmp flock /tmp/cbc-playwright.lock python3 scripts/mockups_v4/cool/verify_site_cool.py
+```
 
-## Dark legibility (owner, after v4 map review: "dark is hard to read")
-
-The quiet dark went too dim. In every variation's dark mode:
-- Body text `#DADADA` to `#E0E0E0` (about 12.5:1 to 14:1 on a `#121212` to `#161616` page); headings `#E8E8E8`.
-- Secondary text and labels at least `#B5B5B5` (8:1 or more); no grey text below 7:1 anywhere.
-- No text under 12px; map and chart labels at least 12px and at least `#B5B5B5`.
-- Lines, rules and chart strokes visible: rules `#333`, strong rules `#555`, resting arcs about `rgb(190 190 190 / 0.6)`.
-- Quiet accents brightened one step for text: steel `#A7B9CB`, sage `#B4C6AE`, lavender `#BFB5D6`.
-- Body weight one step heavier than light (e.g. 450 to 500). Recipes' dark body colours in the table above are floors to raise.
-
-## Rules (carry over from v3)
-
-- Eye-strain protocol in both themes: reading measure 60 to 70ch, body line-height 1.6 or more, body at least 17px, no long
-  italic passages under 18px, no large saturated fills (heat scales mostly neutral, colour on top steps only), every
-  text-on-fill pair at least 4.5:1, no `#000` behind text, no animation loops, `prefers-reduced-motion` respected.
-- Standalone HTML, inline CSS and JS, Google Fonts only, works from `file://`, 1440 and 390 with no horizontal scroll and a
-  16px phone gutter, keyboard and screen reader equivalents (the Map keeps its list view).
-- Skills: unslop-design, design-foundations, typography, color, surfaces, ui-polish, touch-and-accessibility,
-  mobile-native, forms-and-inputs, performance, break-ui, unslop-writing, ui-review (in `.claude/skills/`).
-- Verify with Playwright under `flock /tmp/cbc-playwright.lock`, Chromium at
-  `~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome`, `TMPDIR=/tmp`.
+Chromium is `~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome`. Screenshots land in `mockups-v4/screenshots/`.

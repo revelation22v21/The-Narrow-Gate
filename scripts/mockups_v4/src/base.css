@@ -1,14 +1,14 @@
 /* Shell shared by every page: tokens, base elements, header, nav, drawer, footer.
-   Theme tokens come from recipes.json (build.py writes them where TOKENS sits). Variant CSS loads after this file. */
+   Theme tokens come from theme.json (build.py writes them where TOKENS sits). */
 /*TOKENS*/
 :root{
-  --page-max:1240px; --gutter:32px; --bar:64px; --tabs:0px;
-  --body-size:1.125rem; --verse-size:2.5rem; --measure:68ch;
+  --page-max:1180px; --gutter:32px; --bar:64px; --tabs:0px;
+  --body-size:1.25rem; --verse-size:clamp(2.5rem,3.4vw,3.125rem); --measure:64ch;
   --z-pin:5; --z-bar:20; --z-drawer:40; --z-skip:50;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(var(--bar) + 24px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--body-w) var(--body-size)/1.6 var(--read);
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body-w) var(--body-size)/1.66 var(--read);
   font-optical-sizing:auto;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;overflow-x:hidden}
 ::selection{background:var(--sel)}
@@ -24,9 +24,9 @@ button{font:inherit;color:inherit}
 .skip{position:absolute;left:16px;top:-120px;z-index:var(--z-skip);background:var(--leaf);padding:10px 14px;border-radius:6px;box-shadow:var(--shadow-float);font-family:var(--ui)}
 .skip:focus{top:10px}
 
-/* ——— header: brand · Go to bar · nav · theme · menu ——— */
+/* ——— header: Books button on the left edge, then brand, Go to bar, nav, theme ——— */
 .site-head{position:sticky;top:0;z-index:var(--z-bar);height:var(--bar);background:var(--bg);border-bottom:1px solid var(--rule)}
-.site-bar{max-width:var(--page-max);height:100%;margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));
+.site-bar{height:100%;margin:0 auto;padding:0 max(28px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));
   display:flex;align-items:center;gap:20px}
 .site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;min-height:44px;font-family:var(--ui)}
 .site-brand svg{width:30px;height:30px;color:var(--rubric)}
@@ -55,35 +55,36 @@ button{font:inherit;color:inherit}
 .icon-btn svg,.site-menu svg{width:20px;height:20px}
 .icon-btn,.site-menu{transition:transform .15s ease-out,background-color .15s ease-out}
 .icon-btn:active,.site-menu:active{transform:scale(.96)}
-.site-menu{display:none;gap:8px}
+.site-menu{gap:8px}
 .site-menu-label{display:none}
 /* phone: the nav moves to a tab row under the sticky bar */
 .site-tabs{display:none;font-family:var(--ui);border-bottom:1px solid var(--rule)}
 .site-tabs a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;text-decoration:none;white-space:nowrap;font:500 .9375rem var(--ui);color:var(--ink-strong)}
 
-/* ——— drawer: all 66 books (plus the site nav on narrow screens). Off-canvas until .site-menu opens it; 03 pins it as a rail ——— */
-.site-drawer{position:fixed;inset:0 auto 0 0;z-index:var(--z-drawer);width:min(340px,88vw);background:var(--leaf);box-shadow:var(--shadow-float);
-  overflow:auto;overscroll-behavior:contain;padding:16px 20px 32px;font-family:var(--ui);
+/* ——— drawer: all 66 books, off-canvas until the Books button opens it, at every width ——— */
+.site-drawer{position:fixed;inset:0 auto 0 0;z-index:var(--z-drawer);width:min(296px,88vw);background:var(--leaf);border-right:1px solid var(--rule);
+  box-shadow:var(--shadow-float);overflow:auto;overscroll-behavior:contain;padding:0 12px 32px;font-family:var(--ui);
   transform:translateX(-100%);visibility:hidden;transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s linear .24s}
 .site-drawer[data-open]{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.32,.72,0,1),visibility 0s}
 .drawer-scrim{position:fixed;inset:0;z-index:calc(var(--z-drawer) - 1);background:rgb(0 0 0 / .32);opacity:0;visibility:hidden;
   transition:opacity .24s ease-out,visibility 0s linear .24s}
 .site-drawer[data-open]+.drawer-scrim{opacity:1;visibility:visible;transition:opacity .24s ease-out,visibility 0s}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.drawer-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:0 -12px 4px;padding:10px 8px 10px 20px;
+  background:var(--leaf);border-bottom:1px solid var(--rule-soft)}
 .drawer-head h2{font:600 1rem var(--ui);margin:0;color:var(--ink-strong)}
-.drawer-nav{display:flex;flex-direction:column;margin:0 0 16px}
-.drawer-nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font:500 1rem var(--ui);color:var(--ink-strong);border-bottom:1px solid var(--rule-soft)}
-.drawer-nav a[aria-current="page"]{color:var(--rubric)}
-.drawer-books h3{font:400 .75rem var(--mono);color:var(--muted);margin:16px 0 4px;letter-spacing:.02em}
-.drawer-books ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.drawer-books a{display:flex;justify-content:space-between;gap:8px;min-height:36px;align-items:center;text-decoration:none;font-size:.875rem;color:var(--ink-strong)}
-.drawer-books a span{font:400 .75rem var(--mono);color:var(--muted)}
+.drawer-books h3{margin:16px 0 4px;padding:0 8px;font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.drawer-books ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:1px}
+.drawer-books a{display:flex;justify-content:space-between;gap:8px;min-height:36px;align-items:center;padding:4px 8px;border-radius:6px;border-left:2px solid transparent;
+  text-decoration:none;font-size:.9375rem;line-height:1.3;color:var(--ink-strong);transition:background-color .12s ease-out,color .12s ease-out}
+.drawer-books a span{font:400 .75rem var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
 .drawer-books a[data-count="0"]{color:var(--muted)}
-.drawer-books a[aria-current="page"]{color:var(--rubric)}
+.drawer-books a[aria-current="page"]{background:var(--bg);color:var(--rubric);border-left-color:var(--rubric)}
+.drawer-books a[aria-current="page"] span{color:var(--rubric)}
 
 /* ——— page frame ——— */
 main{display:block;max-width:var(--page-max);margin:0 auto;padding:40px var(--gutter) 72px;min-height:calc(100vh - var(--bar) - 200px)}
 main:focus,main [tabindex="-1"]:focus{outline:0!important}
+main.v-read{max-width:1100px;padding:40px 40px 72px}
 main.v-map{max-width:none;padding:0 0 40px}
 main.v-index{max-width:none;padding:0;min-height:0}
 main.v-bound{max-width:none;padding:0;min-height:0}
@@ -97,7 +98,7 @@ main.v-bound{max-width:none;padding:0;min-height:0}
 
 /* ——— footer ——— */
 .site-foot{border-top:1px solid var(--rule);margin-top:24px;font-family:var(--ui)}
-.foot{max-width:var(--page-max);margin:0 auto;padding:32px var(--gutter) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;
+.foot{max-width:1100px;margin:0 auto;padding:36px 40px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;
   align-items:start;font-size:.9375rem;line-height:1.6;color:var(--muted)}
 .foot p{margin:0;max-width:52ch;text-wrap:pretty}
 .foot h2{font:600 1rem var(--ui);margin:0 0 8px;color:var(--ink-strong)}
@@ -112,15 +113,19 @@ main.v-bound{max-width:none;padding:0;min-height:0}
 .v-map{--m-bg:var(--bg);--m-leaf:var(--leaf);--m-ink:var(--ink-strong);--m-read-ink:var(--ink);--m-arc-rest:var(--arc-rest);--m-muted:var(--muted);
   --m-link:var(--rubric);--m-rule:var(--rule);--m-rule-strong:var(--rule-strong);--m-band-1:var(--band-1);--m-band-2:var(--band-2);--m-band-on:var(--ink-strong);
   --m-near:var(--arc-near);--m-across:var(--arc-across);--m-span:var(--arc-span);--m-focus:var(--focus);--m-sel:var(--sel);
-  --m-shadow-float:var(--shadow-float);--m-gutter:var(--gutter);--m-max:var(--page-max);--m-measure:33em}
+  --m-shadow-float:var(--shadow-float);--m-gutter:var(--gutter);--m-max:var(--page-max)}
 .v-index{--i-desk:var(--bg);--i-card:var(--leaf);--i-leaf:var(--paper-hi);--i-ink:var(--ink-strong);--i-muted:var(--muted);--i-red:var(--rubric);
   --i-blue:var(--second);--i-rule:var(--rule);--i-line:var(--rule);--i-edge:var(--rule-strong);--i-mark:var(--hl);--i-sel:var(--sel-row);
   --i-hover:var(--hover-row);--i-ghost:var(--rule);--i-bar:var(--second);--i-focus:var(--focus);--i-read-ink:var(--ink);
-  --i-heat1:var(--h1);--i-heat2:var(--h2);--i-heat3:var(--h4);--i-lift:var(--lift);--i-shadow-float:var(--shadow-float);
-  --i-hair:1px;--i-top:56px;--i-strip:84px;--i-ease-out:cubic-bezier(0.32,0.72,0,1)}
+  --i-heat1:var(--h1);--i-heat2:var(--h2);--i-heat3:var(--h4);--i-shadow-float:var(--shadow-float);
+  --i-hair:1px;--i-top:56px;--i-strip:100px;--i-ab:36px;--i-ease-out:cubic-bezier(0.32,0.72,0,1)}
 @media (min-resolution:2dppx){.v-index{--i-hair:.5px}}
 .v-index .app{height:calc(100dvh - var(--bar) - var(--tabs))}
 
+@media (min-width:821px){
+  .site-menu{padding:0 14px 0 10px;border:1px solid var(--rule)}
+  .site-menu-label{display:inline}
+}
 /* six nav items and Go to share one bar: drop the brand words first, then move the nav to the tab row */
 @media (max-width:1280px){
   .site-brand span{display:none}
@@ -130,10 +135,12 @@ main.v-bound{max-width:none;padding:0;min-height:0}
   :root{--tabs:45px}
   .site-nav{display:none}
   .site-tabs{display:flex;padding:0 max(8px,env(safe-area-inset-left))}
+  main.v-read{padding:36px 32px 64px}
+  .foot{padding:32px 32px 40px}
 }
 @media (max-width:820px){
-  :root{--bar:60px;--gutter:16px;--tabs:45px;--verse-size:1.5rem}
-  .site-bar{gap:8px}
+  :root{--bar:60px;--gutter:16px;--tabs:45px;--body-size:1.125rem;--verse-size:1.75rem}
+  .site-bar{gap:8px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
   .site-brand span{display:none}
   .site-brand{min-width:44px;justify-content:center}
   .refbar{min-width:0}
@@ -147,11 +154,11 @@ main.v-bound{max-width:none;padding:0;min-height:0}
   .site-nav{display:none}
   .site-tabs{display:flex;padding:0 max(8px,env(safe-area-inset-left))}
   .site-tabs a{font-size:.875rem}
-  main{padding:24px var(--gutter) 56px}
+  main,main.v-read{padding:24px var(--gutter) 56px}
   .foot{padding:24px var(--gutter) 32px;grid-template-columns:1fr;gap:24px}
 }
 @media (hover:hover) and (pointer:fine){
-  .site-nav a:hover,.icon-btn:hover,.site-menu:hover{background:var(--wash)}
+  .site-nav a:hover,.icon-btn:hover,.site-menu:hover,.drawer-books a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}

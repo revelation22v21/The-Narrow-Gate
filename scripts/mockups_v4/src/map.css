@@ -69,14 +69,10 @@ svg.map .art:focus-visible .halo { stroke: var(--m-focus); stroke-width: 5; opac
 svg.map .bk:focus-visible .bk-hit { stroke: var(--m-focus); stroke-width: 2; }
 svg.map .bk-hit { fill: transparent; }
 svg.map .end { fill: var(--m-ink); stroke: var(--m-bg); stroke-width: 1.5; }
-svg.map .end-l { font-size: 12px; font-weight: 650; fill: var(--m-ink); }
-svg.map .end-r { font-size: 12px; fill: var(--m-muted); font-variant-numeric: tabular-nums; }
 svg.map .vmark { fill: var(--m-ink); }
 svg.map .lens-edge { stroke: var(--m-rule-strong); fill: none; stroke-dasharray: 2 3; }
-svg.map .lens-win { fill: var(--m-sel); }
 svg.map .ch-l { font-size: 12px; font-variant-numeric: tabular-nums; }
 svg.map .cite { stroke: var(--m-ink); stroke-width: 1; opacity: 0.7; }
-svg.map .edge-fade { pointer-events: none; }
 
 /* caption: the reading line under the map */
 .cap {

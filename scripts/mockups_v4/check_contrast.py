@@ -1,6 +1,6 @@
-"""Contrast rules from mockups-v4/BRIEF.md, checked on every recipe in recipes.json.
+"""Contrast rules from mockups-v4/BRIEF.md, checked on the site theme in theme.json.
 
-Dark (warm "midnight parchment", 2026-11-23, shared by every recipe): body 8.5:1 to 11:1 on page and leaf (cream, not glaring),
+Dark (warm "midnight parchment", 2026-11-23): body 8.5:1 to 11:1 on page and leaf (cream, not glaring),
 headings at least 10:1, secondary at least 5:1, accents at least 6:1, text on fills and heat steps at least 4.5:1, no red hue in
 any accent (amber-gold rubric, not crimson), and the body a weight step heavier.
 Light (shared paper): body ink 12:1 to 14:1; secondary, accents and text-on-fill at least 4.5:1.
@@ -85,7 +85,7 @@ def check(name, pairs, rows, fails):
 
 
 def main():
-    rec = json.loads((HERE / "recipes.json").read_text())
+    rec = json.loads((HERE / "theme.json").read_text())
     fails, rows = [], []
     c = resolve(rec["light"])
     A = 99999
@@ -93,23 +93,22 @@ def main():
              ("rubric", "bg", 4.5, A, c), ("rubric", "leaf", 4.5, A, c), ("second", "bg", 4.5, A, c), ("second", "leaf", 4.5, A, c),
              ("on-hot", "rubric-fill", 4.5, A, c), ("on-hot", "second-fill", 4.5, A, c), ("ink", "h1", 4.5, A, c), ("ink", "h2", 4.5, A, c),
              ("ink", "h3", 4.5, A, c), ("muted", "sel-row", 4.5, A, c), ("ink-strong", "sel-row", 4.5, A, c)]
-    rows.append("light (shared paper)")
+    rows.append("light (paper)")
     check("light", light, rows, fails)
     d = resolve(rec["dark"])
     dark = [("ink", "bg", 8.5, 11), ("ink", "leaf", 8, 11), ("ink-strong", "bg", 10, A), ("ink-strong", "leaf", 9.5, A),
-            ("muted", "bg", 5.5, A), ("muted", "leaf", 5, A), ("muted", "fill2", 4.5, A), ("muted", "sel-row", 4.5, A),
+            ("muted", "bg", 5.5, A), ("muted", "leaf", 5, A), ("muted", "sel-row", 4.5, A),
             ("rubric", "bg", 6, A), ("rubric", "leaf", 6, A), ("second", "bg", 6, A), ("second", "leaf", 6, A),
             ("arc-span", "bg", 4.5, A), ("ink", "h1", 7, A), ("ink", "h2", 4.5, A), ("on-h3", "h3", 4.5, A), ("ink", "hl", 4.5, A),
             ("on-hot", "h4", 4.5, A), ("on-hot", "rubric-fill", 4.5, A), ("on-hot", "second-fill", 4.5, A)]
-    rows.append(f"dark (shared warm palette: body {rec['dark']['ink']}, headings {rec['dark']['ink-strong']}, secondary {rec['dark']['muted']})")
+    rows.append(f"dark (warm palette: body {rec['dark']['ink']}, headings {rec['dark']['ink-strong']}, secondary {rec['dark']['muted']})")
     check("dark", [p + (d,) for p in dark], rows, fails)
     for k in ("rubric", "second", "arc-near", "arc-across", "arc-span", "heat-5", "rubric-fill", "h4"):
         L, C, H = to_oklch(d[k])
         if C > 0.06 and (H < 45 or H > 350):
             fails.append(f"dark: {k} {rec['dark'][k]} reads as red (oklch hue {H:.0f})")
-    for r in [rec["site"], *rec["variations"]]:
-        if r["weights"]["dark_bump"] < 50:
-            fails.append(f"{r['nn']}: dark body weight is not a step heavier")
+    if rec["weights"]["dark_bump"] < 50:
+        fails.append("dark body weight is not a step heavier")
     print("\n".join(rows))
     print("\n".join(fails) if fails else "contrast OK")
     sys.exit(1 if fails else 0)

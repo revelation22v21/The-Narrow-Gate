@@ -29,21 +29,26 @@ kbd{font:500 12px/1 var(--mono);display:inline-flex;align-items:center;justify-c
 .clear[hidden]{display:none}
 
 /* ——— Canon strip: one column per book, height = matches ——— */
-.canon{display:flex;align-items:stretch;gap:0;padding:0 16px 6px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:var(--i-desk);border-bottom:var(--i-hair) solid var(--i-line);min-width:0}
-.canon .tlabel{font:500 12px/1 var(--mono);color:var(--i-muted);writing-mode:vertical-rl;rotate:180deg;text-align:center;padding:0 6px;letter-spacing:.06em;text-transform:uppercase;flex:none;align-self:end;height:44px}
-.canon .tl-nt{margin-left:10px;border-left:var(--i-hair) solid var(--i-line);padding-left:6px}
-.bk{flex:1 1 0;min-width:0;display:grid;grid-template-rows:1fr auto;align-items:end;justify-items:center;position:relative;height:100%;padding-top:4px;border-radius:3px}
-.bk .bars{position:relative;width:min(12px,70%);height:100%;display:flex;align-items:flex-end}
-.bk .g,.bk .v{position:absolute;left:0;right:0;bottom:0;border-radius:1px 1px 0 0}
+/* canon strip: a bar row on one shared baseline, then a fixed label row, so no label ever meets a bar */
+.canon{display:flex;align-items:stretch;gap:0;padding:8px 16px 0;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:var(--i-desk);border-bottom:var(--i-hair) solid var(--i-line);min-width:0}
+.canon .tlabel{flex:none;align-self:end;box-sizing:border-box;height:var(--i-ab);padding:6px 4px 4px;writing-mode:vertical-rl;transform:rotate(180deg);
+  font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--i-muted);white-space:nowrap}
+.canon .tdiv{flex:none;width:var(--i-hair);margin:0 4px 0 10px;background:var(--i-line)}
+.bk{flex:1 1 0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) var(--i-ab);justify-items:stretch;position:relative;height:100%;padding:4px 0 0;
+  border:0;background:none;border-radius:4px 4px 0 0;cursor:pointer;color:inherit}
+.bk .bars{position:relative;min-height:0;border-bottom:var(--i-hair) solid var(--i-line)}
+.bk .g,.bk .v{position:absolute;left:50%;bottom:0;width:min(10px,60%);translate:-50% 0;border-radius:1.5px 1.5px 0 0}
 .bk .g{background:var(--i-ghost)}
 .bk .v{background:var(--i-bar)}
-.bk .z{position:absolute;left:-1px;right:-1px;bottom:0;height:0;border-bottom:1px dotted var(--i-edge)}
-.bk .ab{font:400 12px/14px var(--mono);color:var(--i-muted);letter-spacing:-.02em;white-space:nowrap;writing-mode:vertical-rl;rotate:180deg;padding-top:4px}
+.bk .z{position:absolute;left:50%;bottom:4px;width:3px;height:3px;translate:-50% 0;border-radius:50%;background:var(--i-edge)}
+.bk .ab{display:block;box-sizing:border-box;height:var(--i-ab);padding:6px 0 4px;writing-mode:vertical-rl;transform:rotate(180deg);
+  font:400 12px/1 var(--mono);letter-spacing:0;color:var(--i-muted);white-space:nowrap;text-align:start}
 .bk[aria-pressed="true"] .ab{color:var(--i-red);font-weight:500}
 .bk[aria-pressed="true"] .v{background:var(--i-red)}
-.bk[aria-pressed="true"]::after{content:"";position:absolute;left:15%;right:15%;bottom:-6px;height:2px;background:var(--i-red)}
+.bk[aria-pressed="true"]::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:2px;border-radius:1px;background:var(--i-red)}
 .bk .tip{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--i-leaf);color:var(--i-ink);font:400 12px/1.2 var(--ui);padding:5px 8px;border-radius:4px;box-shadow:var(--i-shadow-float);pointer-events:none;opacity:0;z-index:30}
 .bk .tip b{font:500 12px var(--mono)}
+.bk:focus-visible{outline:2px solid var(--i-focus);outline-offset:-2px}
 .bk:focus-visible .tip{opacity:1}
 .bk .tip{visibility:hidden}
 .bk:focus-visible .tip{visibility:visible}
@@ -99,7 +104,7 @@ details.bg .fv{padding-left:18px;grid-template-columns:16px minmax(0,1fr) auto}
 .btn{height:28px;padding:0 10px;border-radius:5px;font-size:12.5px;box-shadow:inset 0 0 0 var(--i-hair) var(--i-edge);background:var(--i-leaf);display:inline-flex;align-items:center;gap:6px;position:relative;transition:background-color .15s ease}
 .btn:active{scale:.97}
 .btn-facets{display:none}
-.colhead{display:grid;grid-template-columns:68px minmax(0,1fr) 30px 64px 40px;white-space:nowrap;gap:10px;padding:0 16px 5px;border-bottom:2px solid var(--i-red);font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--i-muted)}
+.colhead{display:grid;grid-template-columns:80px minmax(0,1fr) 30px 64px 40px;align-items:center;white-space:nowrap;gap:10px;padding:0 16px 5px;border-bottom:2px solid var(--i-red);font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--i-muted)}
 .colhead button{text-align:left;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;display:inline-flex;gap:3px;align-items:center;min-height:24px;position:relative}
 .colhead button::before{content:"";position:absolute;inset:-8px -4px}
 .colhead button[aria-sort="ascending"],.colhead button[aria-sort="descending"]{color:var(--i-ink)}
@@ -108,7 +113,7 @@ details.bg .fv{padding-left:18px;grid-template-columns:16px minmax(0,1fr) auto}
 .colhead .r{justify-self:end}
 .list{list-style:none;margin:0;padding:0 0 32px;overflow:auto;flex:1;outline:none;scrollbar-width:thin;overscroll-behavior:contain}
 .list:focus-visible{box-shadow:inset 0 0 0 2px var(--i-focus)}
-.row{display:grid;grid-template-columns:68px minmax(0,1fr) 30px 64px 40px;gap:10px;padding:7px 16px 8px;border-bottom:var(--i-hair) solid var(--i-rule);cursor:pointer;align-items:start;scroll-margin:48px 0}
+.row{display:grid;grid-template-columns:80px minmax(0,1fr) 30px 64px 40px;gap:10px;padding:7px 16px 8px;border-bottom:var(--i-hair) solid var(--i-rule);cursor:pointer;align-items:start;scroll-margin:48px 0}
 .row .call{font:500 12px/20px var(--mono);color:var(--i-blue);white-space:nowrap}
 .row .call.rd{color:var(--i-muted)}
 .row .ttl{font-size:14.5px;line-height:20px;font-weight:500;text-wrap:pretty;overflow-wrap:anywhere}
@@ -231,8 +236,12 @@ mark,.hit{background:var(--i-mark);color:var(--i-ink);border-radius:2px;padding:
 .scrim{position:fixed;inset:0;background:oklch(0.2 0.02 60 / .38);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
 
-@media (max-width:1240px) and (min-width:761px){
-  .bk .ab{visibility:hidden}
+@media (max-width:960px) and (min-width:761px){
+  body{--i-strip:84px;--i-ab:20px}
+  .bk{grid-template-columns:minmax(0,1fr)}
+  .bk .ab,.canon .tlabel{writing-mode:horizontal-tb;transform:none;padding:4px 0 0}
+  .canon .tlabel{padding:4px 6px 0}
+  .bk .ab{visibility:hidden;justify-self:center;width:max-content}
   .bk[aria-pressed="true"] .ab{visibility:visible}
 }
 @media (max-width:1180px){
@@ -250,16 +259,17 @@ mark,.hit{background:var(--i-mark);color:var(--i-ink);border-radius:2px;padding:
   .btn-facets{display:inline-flex}
 }
 @media (max-width:760px){
-  body{--i-top:auto;--i-strip:52px;font-size:15px}
+  body{--i-top:auto;--i-strip:64px;--i-ab:22px;font-size:15px}
   .app{grid-template-rows:auto var(--i-strip) minmax(0,1fr)}
   .top{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:10px;padding-bottom:8px}
   .brand{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .search{max-width:none}
   .search input{height:44px;font-size:16px;padding-right:44px}
-  .canon{overflow-x:auto;scrollbar-width:none;gap:0;padding-bottom:4px;overscroll-behavior-x:contain}
+  .canon{overflow-x:auto;scrollbar-width:none;gap:0;padding-top:6px;overscroll-behavior-x:contain}
   .canon::-webkit-scrollbar{display:none}
   .bk{flex:0 0 32px}
-  .bk .ab{writing-mode:horizontal-tb;rotate:none;padding-top:0}
+  .bk .ab,.canon .tlabel{writing-mode:horizontal-tb;transform:none;padding:5px 0 0;text-align:center}
+  .canon .tlabel{padding:5px 6px 0}
   .bk .tip{display:none}
   .panes{grid-template-columns:minmax(0,1fr);position:relative;overflow:hidden}
   .results{border:0}
@@ -272,7 +282,7 @@ mark,.hit{background:var(--i-mark);color:var(--i-ink);border-radius:2px;padding:
   .back{display:inline-flex}
   .rbar{padding:6px 16px}
   .rhead{padding:8px 16px 6px}
-  .colhead,.row{grid-template-columns:54px minmax(0,1fr) 52px;gap:8px}
+  .colhead,.row{grid-template-columns:62px minmax(0,1fr) 52px;gap:8px}
   .colhead .cno,.colhead .c-sides,.colhead .c-yr,.row .pips,.row .yr{display:none}
   .row{padding:9px 16px 10px}
   .row .ttl{font-size:15.5px;line-height:21px}

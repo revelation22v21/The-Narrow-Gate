@@ -1120,7 +1120,6 @@
         forceFallback: c.forceFallback,
         threeModuleUrl: c.threeUrl,
         xrefsUrl: c.xrefsUrl,
-        chapterDatesUrl: c.chapterDatesUrl,
         onHover(payload) {
           outer.hoveredPayload = payload;
           renderHud();
@@ -1146,22 +1145,16 @@
       await outer.engine.ready;
     }
 
-    /* Follow document theme AND site version (01–07) token switches */
+    /* Follow the document theme */
     if (c.followDocumentTheme !== false) {
-      let lastVariantAttr = document.documentElement.getAttribute('data-variant');
       const mo = new MutationObserver(() => {
         if (outer.destroyed) return;
         const nextTheme = resolveTheme();
-        const nextVariantAttr = document.documentElement.getAttribute('data-variant');
-        if (nextTheme !== outer.theme || nextVariantAttr !== lastVariantAttr) {
-          outer.theme = nextTheme;
-          lastVariantAttr = nextVariantAttr;
-          if (outer.engine && typeof outer.engine.setTheme === 'function') {
-            outer.engine.setTheme(nextTheme);
-          }
-        }
+        if (nextTheme === outer.theme) return;
+        outer.theme = nextTheme;
+        if (outer.engine && typeof outer.engine.setTheme === 'function') outer.engine.setTheme(nextTheme);
       });
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-variant'] });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       outerCleanups.push(() => mo.disconnect());
     }
 

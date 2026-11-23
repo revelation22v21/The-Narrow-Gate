@@ -1,4 +1,4 @@
-/* Cross references: interim tab that embeds the existing page(s). Replace with a native module (see README.md). */
+/* Cross references: framed map pages (see embed.js). */
 import {embedPages} from "./embed.js";
 
 export const meta = {
@@ -13,21 +13,19 @@ const PAGES = [
     "label": "Band",
     "src": "../map-harrison.html",
     "v": "1",
-    "title": "Harrison band of 1,189 chapters and cross references",
-    "note": "Harrison band (map-harrison.html, version 1)."
+    "title": "Harrison band of 1,189 chapters and cross references"
   },
   {
     "label": "Chapter lens",
     "src": "../map-harrison.html",
     "v": "3",
-    "title": "Chapter lens",
-    "note": "Chapter lens (map-harrison.html, version 3)."
+    "title": "Chapter lens"
   }
 ];
 
 let destroy = null;
 export function mount(container, ctx) {
-  destroy = embedPages(container, ctx, PAGES, "Interim: this tab shows the standalone page in a frame, and a theme change reloads it. A native module replaces it.");
+  destroy = embedPages(container, ctx, PAGES);
 }
 export function unmount() {
   destroy?.();

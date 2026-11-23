@@ -1,4 +1,4 @@
-/* Book chord: interim tab that embeds the existing page(s). Replace with a native module (see README.md). */
+/* Book chord: framed map pages (see embed.js). */
 import {embedPages} from "./embed.js";
 
 export const meta = {
@@ -13,22 +13,19 @@ const PAGES = [
     "label": "Flat",
     "src": "../map-harrison.html",
     "v": "4",
-    "title": "Book chord of Ben’s articles",
-    "note": "Book chord (map-harrison.html, version 4)."
+    "title": "Book chord of Ben’s articles"
   },
   {
     "label": "In space",
     "src": "../map-harrison-3d.html",
     "v": "4",
-    "themeKey": "cbc-harrison3d-theme",
-    "title": "Book chord in 3D space",
-    "note": "Chord in Space (map-harrison-3d.html, version 4)."
+    "title": "Book chord in 3D space"
   }
 ];
 
 let destroy = null;
 export function mount(container, ctx) {
-  destroy = embedPages(container, ctx, PAGES, "Interim: this tab shows the standalone page in a frame, and a theme change reloads it. A native module replaces it.");
+  destroy = embedPages(container, ctx, PAGES);
 }
 export function unmount() {
   destroy?.();

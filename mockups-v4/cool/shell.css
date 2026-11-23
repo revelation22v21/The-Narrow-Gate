@@ -1,7 +1,5 @@
-/* Cool stuff shell: intro, mini tabs, tab header, helpers for tab modules, article side panel.
-   cool.html links this file; build.py inlines it into site.html and 01–07. Colours and faces come from the page's tokens. */
-.cool-intro h1{font:600 2rem/1.15 var(--read);margin:0 0 6px;color:var(--ink-strong);letter-spacing:-.01em}
-.cool-intro p{margin:0 0 24px;max-width:68ch;color:var(--muted);font:400 1rem/1.55 var(--ui);text-wrap:pretty}
+/* Cool stuff shell: mini tabs, tab header, helpers for tab modules, article side panel.
+   build.py inlines this file into index.html. Colours and faces come from the page's tokens. */
 .cool-fallback{max-width:68ch;font:400 1rem/1.6 var(--ui);color:var(--ink)}
 .cool-fallback code{font:400 .9375rem var(--mono);overflow-wrap:anywhere}
 
@@ -42,12 +40,7 @@
 .cool-arts button{display:block;width:100%;text-align:start;border:0;background:none;cursor:pointer;padding:8px 0;min-height:44px;font:var(--body-w) .9375rem/1.4 var(--read);color:var(--ink-strong)}
 .cool-arts button .d{display:block;font:400 .75rem var(--mono);color:var(--muted);margin-top:2px}
 .cool-arts .more{padding:8px 0;font:400 .8125rem var(--ui);color:var(--muted)}
-.cool-next{max-width:68ch;padding:24px;border:1px dashed var(--rule-strong);border-radius:10px;font:400 1rem/1.6 var(--ui)}
-.cool-next strong{display:block;font:600 1.125rem var(--read);color:var(--ink-strong);margin-bottom:6px}
-.cool-next p{margin:0 0 10px}
-.cool-next ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.9375rem}
 .cool-embed iframe{display:block;width:100%;height:max(560px,calc(100dvh - var(--bar) - 220px));border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
-.cool-note{margin:12px 0 0;font:400 .8125rem/1.5 var(--ui);color:var(--muted);max-width:72ch}
 @media (hover:hover) and (pointer:fine){
   .cool-tabs [role="tab"]:hover,.cool-seg button:hover{background:var(--wash)}
   .cool-arts button:hover{background:var(--hover-row)}
@@ -74,7 +67,6 @@
 .cool-article .full{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font:500 .9375rem var(--ui);color:var(--rubric)}
 
 @media (max-width:820px){
-  .cool-intro h1{font-size:1.625rem}
   .cool-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gutter)) 20px;padding:0 var(--gutter);scroll-padding:0 var(--gutter)}
   .cool-tabs::-webkit-scrollbar{display:none}
   .cool-head h2{font-size:1.3125rem}

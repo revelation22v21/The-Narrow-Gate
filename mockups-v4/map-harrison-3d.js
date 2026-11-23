@@ -9,7 +9,7 @@
      window.mountHarrison3D(container, rawData, options) -> {
        setVariant, setTheme, setThreshold, setQuery, selectArticle,
        clearSelection, stepArticle, resetCamera, setCameraPreset,
-       setTimelineScrub, getMetrics, destroy
+       getMetrics, destroy
      }
      window.Harrison3D = { mountHarrison3D, VARIANTS, _stats }
    ============================================================================ */
@@ -34,9 +34,6 @@
 
   const VARIANTS = [
     { id: 'chord', name: 'Chord in space' },
-    { id: 'timeline', name: 'Harrison timeline' },
-    { id: 'cylinder', name: 'Cylinder' },
-    { id: 'sphere', name: 'Sphere' },
   ];
 
   const SCRIPT_BASE = (function () {
@@ -57,8 +54,6 @@
   let cachedThreePromise = null;
   let cachedXref = null;
   let cachedXrefPromise = null;
-  let cachedDates = null;
-  let cachedDatesPromise = null;
   const stats = { mounts: 0, active: 0, destroys: 0 };
 
   function loadThree(url) {
@@ -122,29 +117,6 @@
         });
     }
     return cachedXrefPromise;
-  }
-
-  function loadDatesData(url) {
-    if (cachedDates) return Promise.resolve(cachedDates);
-    if (!cachedDatesPromise) {
-      const target = url || new URL('data/chapter-dates.json', SCRIPT_BASE).href;
-      cachedDatesPromise = fetch(target)
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(json => {
-          const rows = Array.isArray(json.chapters) ? json.chapters : [];
-          if (rows.length !== TOTAL) throw new Error('Unexpected chapter-dates length');
-          cachedDates = { years: rows.map(r => (typeof r[2] === 'number' ? r[2] : 0)) };
-          return cachedDates;
-        })
-        .catch(err => {
-          cachedDatesPromise = null;
-          throw err;
-        });
-    }
-    return cachedDatesPromise;
   }
 
   /* ── CSS Color Resolver ──────────────────────────────────────────────── */
@@ -388,37 +360,6 @@
   .h3d-seg button:not([aria-pressed="true"]):hover { color: var(--h3-ink); }
 }
 
-.h3d-scrub {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 260px;
-  max-width: 520px;
-}
-.h3d-scrub label {
-  font-family: var(--h3-mono);
-  font-size: 12px;
-  color: var(--h3-muted);
-  white-space: nowrap;
-}
-.h3d-scrub input[type="range"] {
-  flex: 1 1 110px;
-  min-width: 90px;
-  height: 32px;
-  margin: 0;
-  accent-color: var(--h3-across);
-  cursor: pointer;
-}
-.h3d-scrub-readout {
-  font-family: var(--h3-mono);
-  font-size: 12px;
-  color: var(--h3-ink);
-  min-width: 92px;
-  text-align: end;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .h3d-fallback {
   position: absolute;
   inset: 0;
@@ -459,8 +400,6 @@
   .h3d-bar { padding: 10px 12px; gap: 8px 10px; }
   .h3d-seg { max-width: 100%; flex-wrap: wrap; }
   .h3d-seg button { min-height: 36px; padding: 0 8px; }
-  .h3d-scrub { flex-basis: 100%; max-width: none; }
-  .h3d-scrub-readout { text-align: start; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .h3d-shell *, .h3d-shell *::before, .h3d-shell *::after { transition: none !important; animation: none !important; }
@@ -558,18 +497,6 @@
     const arced = order.filter(a => a.arcs.length > 0);
     const ticked = order.filter(a => a.arcs.length === 0 && a.anchor != null);
 
-    const benChapterHits = new Uint16Array(TOTAL);
-    for (const a of order) {
-      for (const q of a.pts) {
-        const ci = Math.max(0, Math.min(TOTAL - 1, Math.floor(q.p)));
-        benChapterHits[ci]++;
-      }
-      if (!a.pts.length && a.anchor != null) {
-        const ci = Math.max(0, Math.min(TOTAL - 1, Math.floor(a.anchor)));
-        benChapterHits[ci]++;
-      }
-    }
-
     const bundleMap = new Map();
     const bookArticles = Array.from({ length: 66 }, () => []);
     for (const a of order) {
@@ -624,11 +551,10 @@
 
     return {
       books, nt0, bookIdx, chOf, reachOf, refShort,
-      articles: order, bySlug, arced, ticked, benChapterHits,
+      articles: order, bySlug, arced, ticked,
       benBundles, bookArticles,
       xref,
       xrefLoaded: xref.linkCount > 0,
-      dates: rawData.dates || cachedDates || null,
     };
   }
 
@@ -643,12 +569,6 @@
       const span = readHex('--h3-span', 0xB89BC9);
       return {
         bg: readHex('--h3-stage-bg', 0x201D19),
-        dotOT1: 0x7A6F61,
-        dotOT2: 0x94887A,
-        dotNT1: 0x8C7B66,
-        dotNT2: 0xA8957C,
-        dotCited: 0xD4CCC0,
-        axisLine: 0x51483E,
         ntLine: 0xB8A58C,
         xrefNear: [0.44, 0.40, 0.33],
         xrefMid:  [0.52, 0.44, 0.32],
@@ -670,12 +590,6 @@
     const span = readHex('--h3-span', 0xB5361F);
     return {
       bg: readHex('--h3-stage-bg', 0xEAE0CB),
-      dotOT1: 0x7E6B52,
-      dotOT2: 0x5C4B38,
-      dotNT1: 0x4A6373,
-      dotNT2: 0x2F4E62,
-      dotCited: 0x261D14,
-      axisLine: 0xB5A07D,
       ntLine: span,
       xrefNear: [0.54, 0.44, 0.30],
       xrefMid:  [0.24, 0.41, 0.50],
@@ -702,7 +616,7 @@
     stats.active += 1;
 
     const model = normalizeDataset(rawData);
-    const { books, nt0, bookIdx, refShort, articles, bySlug, arced, ticked, benChapterHits, benBundles, bookArticles } = model;
+    const { books, nt0, bookIdx, refShort, articles, bySlug, arced, ticked, benBundles, bookArticles } = model;
 
     const st = {
       variant: opts.variant || 'chord',
@@ -710,9 +624,6 @@
         || document.documentElement.getAttribute('data-theme')
         || 'light',
       threshold: opts.threshold || '10k',
-      axisMode: 'canon',
-      scrubT: 0,
-      scrubActive: false,
       chordPreset: 'angle',
       q: '',
       matchedSet: new Set(articles.map(a => a.slug)),
@@ -735,20 +646,6 @@
 
     const ac = new AbortController();
     const sig = { signal: ac.signal };
-
-    const hasDates = () => !!(model.dates && Array.isArray(model.dates.years) && model.dates.years.length === TOTAL);
-    const yearToFrac = yr => {
-      const knots = [[-4003, 0.0], [-1600, 0.10], [-1000, 0.36], [-400, 0.72], [0, 0.82], [100, 1.0]];
-      if (yr <= knots[0][0]) return 0;
-      for (let i = 1; i < knots.length; i++) {
-        if (yr <= knots[i][0]) {
-          const [y0, f0] = knots[i - 1], [y1, f1] = knots[i];
-          return f0 + ((yr - y0) / (y1 - y0)) * (f1 - f0);
-        }
-      }
-      return 1;
-    };
-    const fmtYear = yr => (yr < 0 ? `${Math.abs(yr)} BC` : `${yr} AD`);
 
     container.innerHTML = `
       <div class="h3d-shell">
@@ -790,18 +687,6 @@
               <button type="button" data-th="off" aria-pressed="${st.threshold === 'off' ? 'true' : 'false'}">Off</button>
             </div>
           </div>
-          <div class="h3d-ctrl-group" data-h3d-axis-group hidden>
-            <span class="h3d-ctrl-lbl">Axis:</span>
-            <div class="h3d-seg" role="group" aria-label="Timeline axis order" data-h3d-axis>
-              <button type="button" data-ax="canon" aria-pressed="true">Canon</button>
-              <button type="button" data-ax="date" aria-pressed="false">Date</button>
-            </div>
-          </div>
-          <div class="h3d-scrub" data-h3d-scrub>
-            <label for="h3d-fly-range">Fly along timeline</label>
-            <input id="h3d-fly-range" type="range" min="0" max="1188" step="1" value="0" data-h3d-range>
-            <span class="h3d-scrub-readout" data-h3d-readout>Overview</span>
-          </div>
         </div>
       </div>`;
 
@@ -817,12 +702,7 @@
     const fbHost = qSel('[data-h3d-fb-host]');
     const fbReason = qSel('[data-h3d-fb-reason]');
     const threshGroup = qSel('[data-h3d-thresh]');
-    const axisGroupWrap = qSel('[data-h3d-axis-group]');
-    const axisGroup = qSel('[data-h3d-axis]');
     const bgLbl = qSel('[data-h3d-bg-lbl]');
-    const scrubWrap = qSel('[data-h3d-scrub]');
-    const scrubRange = qSel('[data-h3d-range]');
-    const scrubReadout = qSel('[data-h3d-readout]');
 
     let THREE = null;
     let renderer = null;
@@ -846,7 +726,6 @@
     let defaults = { radius: 19, phi: 1.32, theta: 0.34, target: [0, 1.3, -0.6], minR: 4.5, maxR: 44 };
     let orbit = { radius: 19, phi: 1.32, theta: 0.34, target: null };
     let pinNodes = [];
-    let timelineXFn = null;
 
     const b2bCache = new Map();
     function getBookToBook(threshold) {
@@ -875,13 +754,6 @@
       const arr = [...sums.values()].sort((x, y) => y.votes - x.votes);
       b2bCache.set(threshold, arr);
       return arr;
-    }
-
-    function thresholdCount() {
-      if (st.threshold === 'off' || !model.xref.linkCount) return 0;
-      if (st.threshold === '10k') return Math.min(10000, model.xref.linkCount);
-      if (st.threshold === '30k') return Math.min(30000, model.xref.linkCount);
-      return model.xref.linkCount;
     }
 
     function requestRender() {
@@ -1051,13 +923,8 @@
       orbit.phi = defaults.phi;
       orbit.theta = defaults.theta;
       if (THREE) orbit.target = new THREE.Vector3(...defaults.target);
-      st.scrubActive = false;
-      scrubRange.value = '0';
-      scrubReadout.textContent = 'Overview';
-      if (st.variant === 'chord') {
-        st.chordPreset = 'angle';
-        syncPresetButtons();
-      }
+      st.chordPreset = 'angle';
+      syncPresetButtons();
       if (shouldRender !== false) requestRender();
     }
 
@@ -1120,238 +987,7 @@
       }
     }
 
-    function xrefColorInto(out, offset, d, weightNorm, pal) {
-      let r, g, b;
-      if (d < 0.5) {
-        const t = d * 2;
-        r = pal.xrefNear[0] + (pal.xrefMid[0] - pal.xrefNear[0]) * t;
-        g = pal.xrefNear[1] + (pal.xrefMid[1] - pal.xrefNear[1]) * t;
-        b = pal.xrefNear[2] + (pal.xrefMid[2] - pal.xrefNear[2]) * t;
-      } else {
-        const t = (d - 0.5) * 2;
-        r = pal.xrefMid[0] + (pal.xrefFar[0] - pal.xrefMid[0]) * t;
-        g = pal.xrefMid[1] + (pal.xrefFar[1] - pal.xrefMid[1]) * t;
-        b = pal.xrefMid[2] + (pal.xrefFar[2] - pal.xrefMid[2]) * t;
-      }
-      const boost = st.theme === 'dark' ? (0.85 + 0.30 * weightNorm) : (1.05 - 0.22 * weightNorm);
-      out[offset] = Math.min(1, r * boost);
-      out[offset + 1] = Math.min(1, g * boost);
-      out[offset + 2] = Math.min(1, b * boost);
-    }
-
-    function addBenForeground(pal) {
-      const pos = [];
-      const col = [];
-      const cNear = new THREE.Color(pal.near);
-      const cAcross = new THREE.Color(pal.across);
-      const cSpan = new THREE.Color(pal.span);
-      const reachCol = r => (r === 'near' ? cNear : (r === 'across' ? cAcross : cSpan));
-      const offsetVec = new THREE.Vector3(0, 0.016, 0.016);
-
-      for (const pa of pickArcs) {
-        const c = reachCol(pa.reach);
-        appendRibbonSegments(pos, col, pa.pts, c, c, 3, 0.018, offsetVec);
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-      baseFgOpacity = st.theme === 'dark' ? 0.94 : 0.90;
-      fgLinesMat = new THREE.LineBasicMaterial({
-        vertexColors: true, transparent: true, opacity: baseFgOpacity, depthWrite: false,
-      });
-      const fgObj = new THREE.LineSegments(g, fgLinesMat);
-      fgObj.renderOrder = 2;
-      sceneRoot.add(fgObj);
-
-      if (pickDots.length) {
-        const dotGeo = new THREE.IcosahedronGeometry(0.068, 1);
-        fgDotsMat = new THREE.MeshBasicMaterial({ color: pal.across, transparent: true, opacity: 0.86 });
-        const inst = new THREE.InstancedMesh(dotGeo, fgDotsMat, pickDots.length);
-        const m4 = new THREE.Matrix4();
-        for (let i = 0; i < pickDots.length; i++) {
-          const p = pickDots[i].pos;
-          m4.makeTranslation(p.x, p.y, p.z);
-          inst.setMatrixAt(i, m4);
-        }
-        inst.instanceMatrix.needsUpdate = true;
-        sceneRoot.add(inst);
-      }
-    }
-
-    /* ── VARIANT: TIMELINE (Harrison in 3D) ────────────────────────────── */
-    function buildTimeline(pal) {
-      const W = 24.4;
-      const ntGap = 0.72;
-      const useDateAxis = st.axisMode === 'date' && hasDates();
-      const chToX = p => {
-        if (useDateAxis) {
-          const ci = Math.max(0, Math.min(TOTAL - 1, Math.floor(p)));
-          return -W / 2 + yearToFrac(model.dates.years[ci]) * W;
-        }
-        const u = p / TOTAL;
-        return -W / 2 + u * (W - ntGap) + (p >= nt0 ? ntGap : 0);
-      };
-      timelineXFn = chToX;
-
-      const guidePts = [
-        new THREE.Vector3(chToX(0), 0, 0), new THREE.Vector3(chToX(nt0 - 1), 0, 0),
-        new THREE.Vector3(chToX(nt0), 0, 0), new THREE.Vector3(chToX(TOTAL - 1), 0, 0),
-      ];
-      sceneRoot.add(new THREE.LineSegments(
-        new THREE.BufferGeometry().setFromPoints(guidePts),
-        new THREE.LineBasicMaterial({ color: pal.axisLine, transparent: true, opacity: 0.65 })
-      ));
-      if (!useDateAxis) {
-        const xNT = (chToX(nt0 - 1) + chToX(nt0)) * 0.5;
-        sceneRoot.add(new THREE.LineSegments(
-          new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(xNT, -1.7, 0), new THREE.Vector3(xNT, 0.9, 0),
-          ]),
-          new THREE.LineBasicMaterial({ color: pal.ntLine, transparent: true, opacity: 0.75 })
-        ));
-      }
-
-      const dotPositions = [];
-      const dotColors = [];
-      const cOT1 = new THREE.Color(pal.dotOT1);
-      const cOT2 = new THREE.Color(pal.dotOT2);
-      const cNT1 = new THREE.Color(pal.dotNT1);
-      const cNT2 = new THREE.Color(pal.dotNT2);
-      const cCited = new THREE.Color(pal.dotCited);
-
-      for (let c = 0; c < TOTAL; c++) {
-        const bi = model.xref.chBook[c];
-        const v = model.xref.chVerse[c] || 20;
-        const nDots = Math.max(1, Math.min(16, Math.round(v / 10)));
-        const x = chToX(c);
-        const isNT = bi >= 39;
-        const col = isNT ? (bi % 2 ? cNT2 : cNT1) : (bi % 2 ? cOT2 : cOT1);
-        const cited = benChapterHits[c] > 0;
-        for (let k = 0; k < nDots; k++) {
-          dotPositions.push(x, -0.10 - k * 0.115, 0);
-          const dc = (k === 0 && cited) ? cCited : col;
-          dotColors.push(dc.r, dc.g, dc.b);
-        }
-      }
-      const dotCount = dotPositions.length / 3;
-      const dotGeo = new THREE.IcosahedronGeometry(0.036, 0);
-      const dotMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const dotInst = new THREE.InstancedMesh(dotGeo, dotMat, dotCount);
-      const m4 = new THREE.Matrix4();
-      const tmpCol = new THREE.Color();
-      for (let i = 0; i < dotCount; i++) {
-        m4.makeTranslation(dotPositions[i * 3], dotPositions[i * 3 + 1], dotPositions[i * 3 + 2]);
-        dotInst.setMatrixAt(i, m4);
-        tmpCol.setRGB(dotColors[i * 3], dotColors[i * 3 + 1], dotColors[i * 3 + 2]);
-        dotInst.setColorAt(i, tmpCol);
-      }
-      dotInst.instanceMatrix.needsUpdate = true;
-      dotInst.instanceColor.needsUpdate = true;
-      sceneRoot.add(dotInst);
-
-      const nLinks = thresholdCount();
-      st.linksDrawn = nLinks;
-      if (nLinks > 0) {
-        const segs = nLinks <= 10000 ? 10 : (nLinks <= 30000 ? 8 : 6);
-        const vertsPerLink = segs * 2;
-        const posArr = new Float32Array(nLinks * vertsPerLink * 3);
-        const colArr = new Float32Array(nLinks * vertsPerLink * 3);
-        const u16 = model.xref.linksU16;
-        const tmpC = [0, 0, 0];
-        let ptr = 0;
-
-        for (let li = 0; li < nLinks; li++) {
-          const a = u16[li * 4];
-          const b = u16[li * 4 + 1];
-          const votes = u16[li * 4 + 3];
-          const x1 = chToX(a);
-          const x2 = chToX(b);
-          const d = Math.abs(b - a) / TOTAL;
-          const hY = 0.25 + Math.pow(d, 0.70) * 6.4;
-          const liftZ = -0.18 - Math.pow(d, 0.88) * 7.2;
-          const mx = (x1 + x2) * 0.5;
-          const wNorm = Math.min(1, Math.log1p(votes) / 7.2);
-          xrefColorInto(tmpC, 0, d, wNorm, pal);
-          const cr = tmpC[0], cg = tmpC[1], cb = tmpC[2];
-
-          let px = x1, py = 0, pz = 0;
-          for (let s = 1; s <= segs; s++) {
-            const t = s / segs;
-            const u = 1 - t;
-            const qx = u * u * x1 + 2 * u * t * mx + t * t * x2;
-            const qy = 2 * u * t * hY;
-            const qz = 2 * u * t * liftZ;
-
-            posArr[ptr] = px; posArr[ptr + 1] = py; posArr[ptr + 2] = pz;
-            colArr[ptr] = cr; colArr[ptr + 1] = cg; colArr[ptr + 2] = cb;
-            ptr += 3;
-            posArr[ptr] = qx; posArr[ptr + 1] = qy; posArr[ptr + 2] = qz;
-            colArr[ptr] = cr; colArr[ptr + 1] = cg; colArr[ptr + 2] = cb;
-            ptr += 3;
-
-            px = qx; py = qy; pz = qz;
-          }
-        }
-        const bgGeo = new THREE.BufferGeometry();
-        bgGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
-        bgGeo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
-        baseBgOpacity = nLinks <= 10000
-          ? (st.theme === 'dark' ? 0.085 : 0.11)
-          : (nLinks <= 30000 ? (st.theme === 'dark' ? 0.045 : 0.06) : (st.theme === 'dark' ? 0.022 : 0.028));
-        bgLinesMat = new THREE.LineBasicMaterial({
-          vertexColors: true, transparent: true, opacity: baseBgOpacity, depthWrite: false,
-        });
-        const bgObj = new THREE.LineSegments(bgGeo, bgLinesMat);
-        bgObj.renderOrder = 1;
-        sceneRoot.add(bgObj);
-      }
-
-      for (const a of arced) {
-        for (const r of a.arcs) {
-          const x1 = chToX(r.p1), x2 = chToX(r.p2);
-          const d = Math.abs(r.p2 - r.p1) / TOTAL;
-          const hY = 0.45 + Math.pow(d, 0.70) * 5.6;
-          const liftZ = 0.55 + Math.pow(d, 0.78) * 3.8;
-          const p1 = new THREE.Vector3(x1, 0.02, 0.14);
-          const p2 = new THREE.Vector3(x2, 0.02, 0.14);
-          const mid = new THREE.Vector3((x1 + x2) * 0.5, hY, liftZ);
-          const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
-          pickArcs.push({
-            slug: a.slug, reach: r.reach, pts: curve.getPoints(26), curve,
-            fromK: r.from.k, fromRef: r.from.ref, toK: r.to.k, toRef: r.to.ref,
-          });
-        }
-      }
-      ticked.forEach((a, idx) => {
-        const zOff = 0.36 + (idx % 3) * 0.16;
-        pickDots.push({ slug: a.slug, pos: new THREE.Vector3(chToX(a.anchor), 0.06, zOff) });
-      });
-      addBenForeground(pal);
-
-      landmarks = useDateAxis
-        ? [
-          { text: '4000 BC', pos: new THREE.Vector3(-W / 2 + yearToFrac(-4000) * W, -1.65, 0.3), priority: 45 },
-          { text: '1500 BC', pos: new THREE.Vector3(-W / 2 + yearToFrac(-1500) * W, -1.65, 0.3), priority: 40 },
-          { text: '1000 BC', pos: new THREE.Vector3(-W / 2 + yearToFrac(-1000) * W, -1.65, 0.3), priority: 42 },
-          { text: '500 BC', pos: new THREE.Vector3(-W / 2 + yearToFrac(-500) * W, -1.65, 0.3), priority: 40 },
-          { text: '1 AD', pos: new THREE.Vector3(-W / 2 + yearToFrac(1) * W, -1.65, 0.3), priority: 45 },
-          { text: '96 AD', pos: new THREE.Vector3(-W / 2 + yearToFrac(96) * W, -1.65, 0.3), priority: 45 },
-          { text: 'Historical date (approx.)', pos: new THREE.Vector3(0, 4.7, -2.0), kind: 'testament', priority: 60 },
-        ]
-        : [
-          { text: 'Genesis', pos: new THREE.Vector3(chToX(12), -1.65, 0.3), priority: 40 },
-          { text: '1–2 Kings', pos: new THREE.Vector3(chToX(315), -1.65, 0.3), priority: 20 },
-          { text: 'Psalms (Ps 119)', pos: new THREE.Vector3(chToX(596), -2.05, 0.3), priority: 35 },
-          { text: 'Isaiah', pos: new THREE.Vector3(chToX(710), -1.65, 0.3), priority: 25 },
-          { text: 'Matthew', pos: new THREE.Vector3(chToX(944), -1.65, 0.3), priority: 38 },
-          { text: 'Revelation', pos: new THREE.Vector3(chToX(1178), -1.65, 0.3), priority: 40 },
-          { text: 'Old Testament · 929 ch', pos: new THREE.Vector3(chToX(440), 4.6, -2.2), kind: 'testament', priority: 60 },
-          { text: 'New Testament · 260 ch', pos: new THREE.Vector3(chToX(1060), 3.2, -0.8), kind: 'testament', priority: 60 },
-        ];
-      defaults = { radius: 17.8, phi: 1.32, theta: 0.30, target: [0, 1.35, -0.7], minR: 4.5, maxR: 46 };
-    }
-
-    /* ── VARIANT: CHORD IN SPACE (66 Protestant books closed ring) ─────── */
+    /* ── Chord in space (66 Protestant books on a closed ring) ─────────── */
     function buildChord(pal) {
       const R = 5.4;
       const secIdxOfBook = bi => Math.max(0, SECTION_ORDER.indexOf(books[bi].group));
@@ -1642,19 +1278,11 @@
 
       if (filtering) {
         const pos = [], col = [];
-        if (st.variant === 'chord') {
-          for (const bd of pickBundles) {
-            if (!bd.articles.some(a => st.matchedSet.has(a.slug))) continue;
-            const c1 = pal.sections[secIdxOfBook(bd.b1)];
-            const c2 = pal.sections[secIdxOfBook(bd.b2)];
-            for (const sPts of bd.strands) appendRibbonSegments(pos, col, sPts, c1, c2, 1, 0, offsetVec);
-          }
-        } else {
-          for (const pa of pickArcs) {
-            if (!st.matchedSet.has(pa.slug)) continue;
-            const c = reachHex(pa.reach);
-            appendRibbonSegments(pos, col, pa.pts, c, c, 3, 0.022, offsetVec);
-          }
+        for (const bd of pickBundles) {
+          if (!bd.articles.some(a => st.matchedSet.has(a.slug))) continue;
+          const c1 = pal.sections[secIdxOfBook(bd.b1)];
+          const c2 = pal.sections[secIdxOfBook(bd.b2)];
+          for (const sPts of bd.strands) appendRibbonSegments(pos, col, sPts, c1, c2, 1, 0, offsetVec);
         }
         if (pos.length) {
           const g = new THREE.BufferGeometry();
@@ -1670,7 +1298,7 @@
         const pos = [], col = [];
         const endpoints = [];
 
-        if (active.kind === 'book' && st.variant === 'chord') {
+        if (active.kind === 'book') {
           const bi = active.bookIdx;
           for (const bd of pickBundles) {
             if (bd.b1 !== bi && bd.b2 !== bi) continue;
@@ -1680,7 +1308,7 @@
             endpoints.push(bd.pts[0], bd.pts[bd.pts.length - 1]);
           }
           if (pickBooks[bi]) endpoints.push(pickBooks[bi].pos);
-        } else if (active.kind === 'bundle' && st.variant === 'chord') {
+        } else if (active.kind === 'bundle') {
           const bd = pickBundles.find(b => b.key === active.key);
           if (bd) {
             const c1 = pal.sections[secIdxOfBook(bd.b1)];
@@ -1725,11 +1353,8 @@
     }
 
     function syncBarVisibility() {
-      scrubWrap.hidden = st.variant !== 'timeline' || st.fallback;
-      if (axisGroupWrap) axisGroupWrap.hidden = st.variant !== 'timeline' || !hasDates() || st.fallback;
-      presetsEl.hidden = st.variant !== 'chord' || st.fallback;
-      const loadingSuffix = st.xrefLoading ? ' (loading…)' : '';
-      bgLbl.textContent = (st.variant === 'chord' ? 'OpenBible book flow' : 'OpenBible field') + loadingSuffix + ':';
+      presetsEl.hidden = st.fallback;
+      bgLbl.textContent = 'OpenBible book flow' + (st.xrefLoading ? ' (loading…)' : '') + ':';
     }
 
     function rebuildScene(doResetCamera) {
@@ -1748,10 +1373,8 @@
       bgLinesMat = null;
       fgLinesMat = null;
       fgDotsMat = null;
-      timelineXFn = null;
 
-      if (st.variant === 'timeline') buildTimeline(pal);
-      else buildChord(pal);
+      buildChord(pal);
 
       syncBarVisibility();
       if (doResetCamera !== false) resetCamera(false);
@@ -1791,51 +1414,27 @@
       let bestD2 = thresh * thresh;
       const tmp = new THREE.Vector3();
 
-      if (st.variant === 'chord') {
-        let bookBestD2 = (isTouch ? 22 : 16) ** 2;
-        for (const bk of pickBooks) {
-          const p = projectToScreen(bk.pos, w, h, tmp);
-          if (p.z > 1) continue;
-          const dx = px - p.x, dy = py - p.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < bookBestD2) {
-            bookBestD2 = d2;
-            best = { kind: 'book', bookIdx: bk.bookIdx };
-          }
+      let bookBestD2 = (isTouch ? 22 : 16) ** 2;
+      for (const bk of pickBooks) {
+        const p = projectToScreen(bk.pos, w, h, tmp);
+        if (p.z > 1) continue;
+        const dx = px - p.x, dy = py - p.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < bookBestD2) {
+          bookBestD2 = d2;
+          best = { kind: 'book', bookIdx: bk.bookIdx };
         }
-        if (best) return best;
-
-        for (const bd of pickBundles) {
-          if (st.q && !bd.articles.some(a => st.matchedSet.has(a.slug))) continue;
-          let prev = null;
-          for (let i = 0; i < bd.pts.length; i++) {
-            const p = projectToScreen(bd.pts[i], w, h, tmp);
-            if (prev && prev.z <= 1 && p.z <= 1) {
-              const d2 = distPointToSegSq(px, py, prev.x, prev.y, p.x, p.y);
-              if (d2 < bestD2) { bestD2 = d2; best = { kind: 'bundle', key: bd.key }; }
-            }
-            prev = p;
-          }
-        }
-        for (const d of pickDots) {
-          if (st.q && !st.matchedSet.has(d.slug)) continue;
-          const p = projectToScreen(d.pos, w, h, tmp);
-          if (p.z > 1) continue;
-          const dx = px - p.x, dy = py - p.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < bestD2) { bestD2 = d2; best = { kind: 'article', slug: d.slug }; }
-        }
-        return best;
       }
+      if (best) return best;
 
-      for (const pa of pickArcs) {
-        if (st.q && !st.matchedSet.has(pa.slug)) continue;
+      for (const bd of pickBundles) {
+        if (st.q && !bd.articles.some(a => st.matchedSet.has(a.slug))) continue;
         let prev = null;
-        for (let i = 0; i < pa.pts.length; i++) {
-          const p = projectToScreen(pa.pts[i], w, h, tmp);
+        for (let i = 0; i < bd.pts.length; i++) {
+          const p = projectToScreen(bd.pts[i], w, h, tmp);
           if (prev && prev.z <= 1 && p.z <= 1) {
             const d2 = distPointToSegSq(px, py, prev.x, prev.y, p.x, p.y);
-            if (d2 < bestD2) { bestD2 = d2; best = { kind: 'article', slug: pa.slug }; }
+            if (d2 < bestD2) { bestD2 = d2; best = { kind: 'bundle', key: bd.key }; }
           }
           prev = p;
         }
@@ -2120,35 +1719,7 @@
       setThreshold(b.dataset.th);
     }, sig);
 
-    if (axisGroup) {
-      axisGroup.addEventListener('click', e => {
-        const b = e.target.closest('button[data-ax]');
-        if (!b || b.dataset.ax === st.axisMode) return;
-        st.axisMode = b.dataset.ax;
-        axisGroup.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.ax === st.axisMode ? 'true' : 'false'));
-        if (!st.fallback) rebuildScene(true);
-      }, sig);
-    }
-
-    function setTimelineScrub(chIndex) {
-      const ci = Math.max(0, Math.min(TOTAL - 1, Math.round(chIndex)));
-      scrubRange.value = String(ci);
-      if (!timelineXFn || st.variant !== 'timeline' || st.fallback || !orbit.target) return;
-      st.scrubActive = true;
-      const x = timelineXFn(ci);
-      orbit.target.set(x, 0.85, -0.35);
-      orbit.radius = 7.4;
-      orbit.phi = 1.28;
-      orbit.theta = 0.24;
-      scrubReadout.textContent = (st.axisMode === 'date' && hasDates())
-        ? `${refShort(ci)} · ${fmtYear(model.dates.years[ci])}`
-        : refShort(ci);
-      requestRender();
-    }
-
-    scrubRange.addEventListener('input', () => setTimelineScrub(Number(scrubRange.value)), sig);
-
-    /* ── On-demand external OpenBible & Theographic data loaders ───────── */
+    /* ── On-demand OpenBible data loader ───────────────────────────────── */
     function ensureXrefsLoaded() {
       if (model.xrefLoaded || st.xrefLoading || st.threshold === 'off') return;
       st.xrefLoading = true;
@@ -2171,59 +1742,36 @@
         });
     }
 
-    function ensureDatesLoaded() {
-      if (hasDates()) return;
-      loadDatesData(opts.chapterDatesUrl)
-        .then(d => {
-          if (st.destroyed) return;
-          model.dates = d;
-          syncBarVisibility();
-        })
-        .catch(() => {});
-    }
-
     function getSamplePickPoint() {
       if (!camera || !THREE || st.fallback) return null;
       const rect = canvas.getBoundingClientRect();
       const w = rect.width, h = rect.height;
       if (!w || !h) return null;
       const tmp = new THREE.Vector3();
-      if (st.variant === 'chord') {
-        for (const bd of pickBundles) {
-          if (bd.articles.length === 1 && bd.pts && bd.pts.length) {
-            const pt = bd.pts[Math.floor(bd.pts.length / 2)];
-            const p = projectToScreen(pt, w, h, tmp);
-            if (p.z >= -1 && p.z <= 1 && p.x > 40 && p.x < w - 40 && p.y > 60 && p.y < h - 40) {
-              return { kind: 'bundle', slug: bd.articles[0].slug, x: p.x, y: p.y, clientX: rect.left + p.x, clientY: rect.top + p.y };
-            }
-          }
-        }
-        for (const bk of pickBooks) {
-          if (!bk.articles.length) continue;
-          const p = projectToScreen(bk.pos, w, h, tmp);
-          if (p.z >= -1 && p.z <= 1 && p.x > 40 && p.x < w - 40 && p.y > 60 && p.y < h - 40) {
-            return { kind: 'book', bookIdx: bk.bookIdx, x: p.x, y: p.y, clientX: rect.left + p.x, clientY: rect.top + p.y };
-          }
-        }
-      } else {
-        for (const pa of pickArcs) {
-          if (!pa.pts || !pa.pts.length) continue;
-          const pt = pa.pts[Math.floor(pa.pts.length / 2)];
+      for (const bd of pickBundles) {
+        if (bd.articles.length === 1 && bd.pts && bd.pts.length) {
+          const pt = bd.pts[Math.floor(bd.pts.length / 2)];
           const p = projectToScreen(pt, w, h, tmp);
           if (p.z >= -1 && p.z <= 1 && p.x > 40 && p.x < w - 40 && p.y > 60 && p.y < h - 40) {
-            return { kind: 'article', slug: pa.slug, x: p.x, y: p.y, clientX: rect.left + p.x, clientY: rect.top + p.y };
+            return { kind: 'bundle', slug: bd.articles[0].slug, x: p.x, y: p.y, clientX: rect.left + p.x, clientY: rect.top + p.y };
           }
+        }
+      }
+      for (const bk of pickBooks) {
+        if (!bk.articles.length) continue;
+        const p = projectToScreen(bk.pos, w, h, tmp);
+        if (p.z >= -1 && p.z <= 1 && p.x > 40 && p.x < w - 40 && p.y > 60 && p.y < h - 40) {
+          return { kind: 'book', bookIdx: bk.bookIdx, x: p.x, y: p.y, clientX: rect.left + p.x, clientY: rect.top + p.y };
         }
       }
       return null;
     }
 
     function setVariant(v) {
-      if (v !== 'chord' && v !== 'timeline') return;
+      if (v !== 'chord') return;
       st.variant = v;
       st.hovered = null;
       if (st.selected && st.selected.kind !== 'article') st.selected = null;
-      if (v === 'timeline') ensureDatesLoaded();
       if (st.fallback) { syncBarVisibility(); render2DFallback(); onStateChange(getMetrics()); }
       else if (THREE) rebuildScene(true);
     }
@@ -2323,7 +1871,6 @@
 
     syncBarVisibility();
     ensureXrefsLoaded();
-    if (st.variant === 'timeline') ensureDatesLoaded();
 
     const ready = (async function init() {
       const urlFallback = (() => {
@@ -2386,7 +1933,7 @@
       ready,
       setVariant, setTheme, setThreshold, setQuery,
       selectArticle, clearSelection, stepArticle,
-      resetCamera, setCameraPreset, setTimelineScrub,
+      resetCamera, setCameraPreset,
       getMetrics, destroy,
     };
   }

@@ -1,7 +1,7 @@
 /* Cool stuff shell: mini tabs, tab header, article side panel and the ctx each tab module gets (contract in README.md).
-   cool.html mounts it on its own page; the reading site (site.html, 01–07) mounts it into <main> at #cool/<tab>.
+   The site (index.html) mounts it into <main> at #cool/<tab>.
 
-   host = {tabHash(id), siteHref(hash), version(), setTitle(tabLabel)} */
+   host = {tabHash(id), siteHref(hash), setTitle(tabLabel)} */
 export const TABS = [
   ["ben-map", "Ben’s map"], ["xrefs", "Cross references"], ["space", "Space"], ["books", "Books × books"], ["timeline", "Timeline"],
   ["people", "People"], ["places", "Places"], ["gospels", "Gospel parallels"], ["chord", "Book chord"], ["more", "More to explore"],
@@ -53,8 +53,7 @@ export function mountCool(container, host) {
   const life = new AbortController();
   const $ = s => container.querySelector(s);
   container.replaceChildren(
-    el("div", {class: "cool-intro"}, el("h1", {tabindex: "-1", text: "Cool stuff"}),
-      el("p", {text: "Visual ways into the Bible and Ben’s 199 articles, built from open data. Pick a view. Wherever you select a book, chapter, person, place or event, the articles that cite it are listed."})),
+    el("h1", {class: "vh", tabindex: "-1", text: "Cool stuff"}),
     el("div", {class: "cool-tabs", role: "tablist", "aria-label": "Views", id: "cool-tabs"}),
     el("section", {class: "cool-panel", role: "tabpanel", id: "cool-panel", tabindex: "-1"},
       el("header", {class: "cool-head"}, el("h2", {id: "cool-title"}), el("p", {id: "cool-desc"})),
@@ -62,18 +61,17 @@ export function mountCool(container, host) {
       el("p", {class: "cool-credit", id: "cool-credit"})),
     el("aside", {class: "cool-article", id: "cool-article", "aria-labelledby": "ca-title", hidden: true}));
 
-  /* ——— theme and version: tabs hear about both through onThemeChange, once the new faces have loaded ——— */
+  /* ——— theme: tabs hear about a change through onThemeChange ——— */
   const themeFns = new Set();
-  let seen = `${root.dataset.theme}|${root.dataset.variant}`;
+  let seen = root.dataset.theme;
   const watch = new MutationObserver(() => {
-    const now = `${root.dataset.theme}|${root.dataset.variant}`;
-    if (now === seen) return;
-    seen = now;
-    document.fonts.ready.then(() => { if (!life.signal.aborted) themeFns.forEach(fn => fn(root.dataset.theme)); });
+    if (root.dataset.theme === seen) return;
+    seen = root.dataset.theme;
+    themeFns.forEach(fn => fn(seen));
   });
-  watch.observe(root, {attributes: true, attributeFilter: ["data-theme", "data-variant"]});
+  watch.observe(root, {attributes: true, attributeFilter: ["data-theme"]});
   function tokens() {
-    const cs = getComputedStyle(root), t = {theme: root.dataset.theme, version: host.version()};
+    const cs = getComputedStyle(root), t = {theme: root.dataset.theme};
     TOKEN_NAMES.forEach(n => { t[n.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = cs.getPropertyValue("--" + n).trim(); });
     return t;
   }
@@ -221,7 +219,6 @@ export function mountCool(container, host) {
     const ctx = {
       get theme() { return root.dataset.theme; },
       get tokens() { return tokens(); },
-      get version() { return host.version(); },
       signal: abort.signal, load, ui,
       onThemeChange(fn) { fns.add(fn); themeFns.add(fn); return () => { fns.delete(fn); themeFns.delete(fn); }; },
       openArticle: (slug, trigger) => openArticle(slug, trigger),

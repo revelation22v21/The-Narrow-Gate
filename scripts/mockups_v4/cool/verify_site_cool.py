@@ -1,13 +1,16 @@
-"""Verify Cool stuff inside the one site (mockups-v4/site.html) over a local HTTP server, light and dark at 1440 and 390.
+"""Verify Cool stuff inside the site (mockups-v4/index.html, served at /) over a local HTTP server, light and dark at 1440 and 390.
 
 Checks: the nav reaches every page (Home, Map, Index, Book, Cool stuff, About) and every Cool stuff tab; Cool stuff is
 set in the site's faces (EB Garamond, Geist) on the site's light or warm dark page; the header theme button flips Cool stuff
 between light and dark in place; no console or page errors (X embed network noise listed separately); no horizontal page
-overflow; no text under 12px; the file:// fallback says how to serve the page without a console error.
+overflow; no text under 12px; no failed request; the file:// fallback says how to serve the page without a console error.
+Cool stuff opens straight on its tab strip (no intro block, no dev notes). Every framed map page (Ben's map, Cross references,
+Space, Book chord, each version) takes the site theme and page colour, shows no theme switch of its own, and carries its
+view switcher inside its header bar without overlapping the brand or search.
 
 Run:  TMPDIR=/tmp flock /tmp/cbc-playwright.lock python3 scripts/mockups_v4/cool/verify_site_cool.py
-Screenshots: mockups-v4/screenshots/site-cool-<tab>-<theme>-1440.png for SHOT_TABS; every page and tab, both widths, go to
-/tmp/site-review/ for review.
+Screenshots: mockups-v4/screenshots/cool-<tab>-<theme>-1440.png for SHOT_TABS; every page and tab, both widths, go to
+/tmp/site-review/ for review; /tmp/v4-cleanup/cool-ben-map-<theme>.png.
 """
 import functools
 import glob
@@ -27,7 +30,22 @@ REVIEW = Path("/tmp/site-review")
 CHROME = glob.glob(str(Path.home() / ".cache/ms-playwright/chromium-*/chrome-linux*/chrome"))[0]
 GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 TABS = re.findall(r'\["([\w-]+)", "[^"]+"\]', (SITE / "cool/shell.js").read_text(encoding="utf-8").split("].map(")[0])
-SHOT_TABS = {"books", "gospels", "people", "timeline", "places"}
+SHOT_TABS = {"ben-map", "books", "gospels", "people", "timeline", "places"}
+FRAMED = {"ben-map", "xrefs", "space", "chord"}
+CLEANUP = Path("/tmp/v4-cleanup")
+PAGE_BG = {"light": "rgb(242, 234, 218)", "dark": "rgb(28, 26, 23)"}
+FRAME_JS = """() => {
+  const top = document.querySelector('header.top'), pick = document.querySelector('.proto-picker');
+  const r = el => el && el.getBoundingClientRect(), hit = (a, b) => a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  const pr = r(pick), others = [...top.children].filter(c => c !== pick).map(r);
+  return {theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor,
+    themeSwitch: !!document.querySelector('[data-theme-seg], #theme-seg'),
+    pickerInHeader: !!pick && top.contains(pick), pickerFixed: !!pick && getComputedStyle(pick).position === 'fixed',
+    overlaps: others.filter(o => hit(o, pr)).length, pickerOutside: !!pr && (pr.right > innerWidth + 1 || pr.left < -1),
+    pickerClipped: !!pick && pick.scrollWidth > pick.clientWidth + 1,
+    wrapped: [...top.querySelectorAll('.top-jump, .top-links a')].filter(a => a.getClientRects().length > 1 || a.getBoundingClientRect().height > 48).length,
+    over: document.documentElement.scrollWidth - innerWidth};
+}"""
 NAV = [("home", "#"), ("map", "#map"), ("index", "#index"), ("bound", "#book"), ("cool", "#cool"), ("about", "#about")]
 X_NOISE = re.compile(r"twitter|x\.com|twimg|syndication", re.I)
 problems, noise = [], []
@@ -83,6 +101,27 @@ def nav_click(page, nav, width):
     return "none"
 
 
+def check_frames(page, tag, theme, tab, width):
+    """Each version of a framed tab: site theme and page colour, no theme switch, the view switcher inside the header bar."""
+    versions = page.locator(".cool-seg button")
+    for i in range(max(1, versions.count())):
+        if versions.count():
+            versions.nth(i).click()
+        page.frame_locator(".cool-embed iframe").locator("header.top").wait_for(timeout=30000)
+        page.wait_for_timeout(1200)
+        frame = page.query_selector(".cool-embed iframe").content_frame()
+        st = frame.evaluate(FRAME_JS)
+        name = versions.nth(i).text_content() if versions.count() else tab
+        if (st["theme"] != theme or st["bg"] != PAGE_BG[theme] or st["themeSwitch"] or not st["pickerInHeader"] or st["pickerFixed"]
+                or st["overlaps"] or st["pickerOutside"] or st["pickerClipped"] or st["wrapped"] or st["over"] > 0):
+            problems.append(f"{tag} frame {name!r}: {st}")
+        if width == 1440 and tab == "chord" and i == 0:
+            page.screenshot(path=str(CLEANUP / f"cool-chord-{theme}.png"))
+    if versions.count():
+        versions.nth(0).click()
+        page.wait_for_timeout(800)
+
+
 def run(pw, theme, width):
     browser = pw.chromium.launch(executable_path=CHROME, args=GL)
     ctx = browser.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, color_scheme=theme,
@@ -99,8 +138,9 @@ def run(pw, theme, width):
     page.on("console", on_console)
     page.on("pageerror", lambda e: problems.append(f"{tag} pageerror: {e}"))
     page.on("requestfailed", lambda r: (noise if X_NOISE.search(r.url) else problems).append(f"{tag} requestfailed: {r.url[:120]}"))
+    page.on("response", lambda r: r.status >= 400 and (noise if X_NOISE.search(r.url) else problems).append(f"{tag} HTTP {r.status}: {r.url[:120]}"))
 
-    page.goto(f"{BASE}/site.html#")
+    page.goto(f"{BASE}/#")
     page.wait_for_selector(".shelves")
     labels = page.evaluate("[...document.querySelectorAll('.site-nav a')].map(a => a.textContent)")
     if labels != ["Home", "Map", "Index", "Book", "Cool stuff", "About"]:
@@ -141,10 +181,20 @@ def run(pw, theme, width):
         if not page.title().startswith(page.text_content(f"#tab-{tab}")):
             problems.append(f"{tag} {tab}: title {page.title()!r}")
         audit(page, f"{tag} cool/{tab}")
+        shell = page.evaluate("""() => ({intro: !!document.querySelector('.cool-intro'), note: !!document.querySelector('.cool-note'),
+          h1: (h => h && getComputedStyle(h).position)(document.querySelector('main h1')),
+          firstVisible: [...document.querySelector('main').children].find(c => c.getClientRects().length && getComputedStyle(c).position !== 'absolute')?.className,
+          dev: /interim|standalone|\\.html|version \\d/i.test(document.querySelector('main').innerText)})""")
+        if shell["intro"] or shell["note"] or shell["h1"] != "absolute" or shell["firstVisible"] != "cool-tabs" or shell["dev"]:
+            problems.append(f"{tag} {tab}: Cool stuff should open on its tab strip with no intro or dev note: {shell}")
+        if tab in FRAMED:
+            check_frames(page, f"{tag} {tab}", theme, tab, width)
         page.evaluate("window.scrollTo(0, 0)")
         page.screenshot(path=str(REVIEW / f"cool-{tab}-{theme}-{width}.png"), full_page=True)
         if width == 1440 and tab in SHOT_TABS:
-            page.screenshot(path=str(SHOTS / f"site-cool-{tab}-{theme}-1440.png"), full_page=True)
+            page.screenshot(path=str(SHOTS / f"cool-{tab}-{theme}-1440.png"), full_page=True)
+        if tab == "ben-map":
+            page.screenshot(path=str(CLEANUP / f"cool-ben-map-{theme}{'' if width == 1440 else '-' + str(width)}.png"))
 
     # the article panel's full-article link leaves Cool stuff for the reader and cleans up
     page.evaluate("location.hash = '#cool/books'")
@@ -158,8 +208,8 @@ def run(pw, theme, width):
         problems.append(f"{tag}: article panel left behind after leaving Cool stuff")
 
     # Cool stuff wears the site's faces and theme, and the header theme button flips it in place
-    rcp = json.loads(page.text_content("#recipe"))
-    tokens = json.loads((ROOT / "scripts/mockups_v4/recipes.json").read_text())
+    tokens = json.loads((ROOT / "scripts/mockups_v4/theme.json").read_text())
+    rcp = tokens["fonts"]
     page.evaluate("location.hash = '#cool/books'")
     wait_tab(page, "books")
     for step in (theme, "light" if theme == "dark" else "dark"):
@@ -189,7 +239,7 @@ def file_fallback(pw):
     errs = []
     page.on("console", lambda m: m.type == "error" and errs.append(m.text))
     page.on("pageerror", lambda e: errs.append(str(e)))
-    page.goto((SITE / "site.html").as_uri() + "#cool/books")
+    page.goto((SITE / "index.html").as_uri() + "#cool/books")
     page.wait_for_selector(".cool-fallback")
     text = page.text_content(".cool-fallback")
     if "http.server" not in text:
@@ -202,6 +252,8 @@ def file_fallback(pw):
 
 if __name__ == "__main__":
     REVIEW.mkdir(exist_ok=True)
+    CLEANUP.mkdir(exist_ok=True)
+    SHOTS.mkdir(exist_ok=True)
     httpd = serve()
     BASE = f"http://127.0.0.1:{httpd.server_address[1]}"
     with sync_playwright() as pw:

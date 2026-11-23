@@ -1,4 +1,4 @@
-/* Ben’s map: interim tab that embeds the existing page(s). Replace with a native module (see README.md). */
+/* Ben’s map: framed map pages (see embed.js). */
 import {embedPages} from "./embed.js";
 
 export const meta = {
@@ -13,21 +13,19 @@ const PAGES = [
     "label": "With cross references",
     "src": "../map-harrison.html",
     "v": "2",
-    "title": "Ben’s articles on parallel testament axes over the cross-reference network",
-    "note": "Harrison on parallel axes (map-harrison.html, version 2). Set the background slider to Off for Ben’s arcs alone."
+    "title": "Ben’s articles on parallel testament axes over the cross-reference network"
   },
   {
     "label": "Ben’s arcs only",
     "src": "../map-alternatives.html",
     "v": "4",
-    "title": "Ben’s articles on parallel testament axes",
-    "note": "Parallel testament axes (map-alternatives.html, version 4)."
+    "title": "Ben’s articles on parallel testament axes"
   }
 ];
 
 let destroy = null;
 export function mount(container, ctx) {
-  destroy = embedPages(container, ctx, PAGES, "Interim: this tab shows the standalone page in a frame, and a theme change reloads it. A native module replaces it.");
+  destroy = embedPages(container, ctx, PAGES);
 }
 export function unmount() {
   destroy?.();

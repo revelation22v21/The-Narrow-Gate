@@ -1,25 +1,27 @@
 # Cool stuff tab modules
 
-The shell is `cool/shell.js` (tabs, tab header, article side panel, `ctx`) with its styles in `cool/shell.css`. It runs in two
-places: the reading site mounts it into `<main>` at `#cool/<tab>` (site.html and 01–07, under the site's header, Version and
-theme switches), and `cool.html` mounts it on a page of its own at `#/cool/<tab>`. Each tab is one ES module here,
-`cool/<id>.js`, loaded with `import()` the first time its tab opens. Build a tab by replacing its file; the shell and the other
-tabs need no change. Modules and `fetch()` do not work from `file://`, so serve the folder over HTTP, e.g.
-`python3 -m http.server -d mockups-v4`, and open `/site.html#cool/<id>` (or `/cool.html#/cool/<id>`). Opened from `file://`,
-the site's Cool stuff page says so instead of loading.
+The shell is `cool/shell.js` (tabs, tab header, article side panel, `ctx`) with its styles in `cool/shell.css`. The site
+(`index.html`) mounts it into `<main>` at `#cool/<tab>`, under the site's header and theme button. Each tab is one ES module
+here, `cool/<id>.js`, loaded with `import()` the first time its tab opens. Build a tab by replacing its file; the shell and the
+other tabs need no change. Modules and `fetch()` do not work from `file://`, so serve the folder over HTTP, e.g.
+`python3 -m http.server -d mockups-v4`, and open `/#cool/<id>`. Opened from `file://`, the Cool stuff page says so instead of
+loading.
 
-| id | Tab | State |
+| id | Tab | How it is built |
 |---|---|---|
-| `ben-map` | Ben’s map | interim: frames `map-harrison.html?v=2` and `map-alternatives.html?v=4` |
-| `xrefs` | Cross references | interim: frames `map-harrison.html?v=1` and `?v=3` |
-| `space` | Space | interim: frames `map-harrison-3d.html?v=1` and `map-space.html?v=4` |
-| `books` | Books × books | working |
-| `timeline` | Timeline | stub |
-| `people` | People | stub |
-| `places` | Places | stub |
-| `gospels` | Gospel parallels | stub |
-| `chord` | Book chord | interim: frames `map-harrison.html?v=4` and `map-harrison-3d.html?v=4` |
-| `more` | More to explore | working |
+| `ben-map` | Ben’s map | frames `map-harrison.html?v=2` and `map-alternatives.html?v=4` |
+| `xrefs` | Cross references | frames `map-harrison.html?v=1` and `?v=3` |
+| `space` | Space | frames `map-harrison-3d.html?v=1` and `map-space.html?v=4` |
+| `books` | Books × books | module |
+| `timeline` | Timeline | module |
+| `people` | People | module |
+| `places` | Places | module |
+| `gospels` | Gospel parallels | module |
+| `chord` | Book chord | frames `map-harrison.html?v=4` and `map-harrison-3d.html?v=4` |
+| `more` | More to explore | module |
+
+Framed tabs use `embed.js`: the frame gets `?theme=light|dark` and reloads on a theme change; the map pages read it, match
+the site's page colours and carry their own view switcher in their header bar.
 
 Adding a tab: add `[id, label]` to `TABS` in `cool/shell.js` and create `cool/<id>.js`. `shell.css` is inlined into the site
 by `build.py`, so rebuild after changing it.
@@ -38,20 +40,18 @@ export function unmount() {}                    // release everything mount took
 ```
 
 The shell renders `meta` as the tab header line and the credit line, so every tab carries both. Routing is
-`#cool/<id>` in the site and `#/cool/<id>` in cool.html (link with `ctx.ui.tabHref(id)`); `?v=NN` stays in the URL and reaches you
-as `ctx.version`, which in the site follows the Version switch.
+`#cool/<id>` (link with `ctx.ui.tabHref(id)`).
 
 ### `ctx`
 
 | Field | What it is |
 |---|---|
-| `theme` | `"light"` or `"dark"`, resolved from System / Light / Dark. A getter: always current. |
-| `onThemeChange(fn)` | Calls `fn(theme)` after a theme change, and in the site after a Version switch once its faces have loaded. Returns an unsubscribe. The shell removes these on unmount. |
-| `tokens` | Getter: the current theme's resolved colours and font stacks, camel-cased: `bg leaf paperHi ink inkStrong muted rubric second rule ruleStrong ruleSoft wash sel arcRest arcNear arcAcross arcSpan band1 band2 heat1…heat5 mark read ui mono`, plus `theme` and `version`. Read it again inside `onThemeChange`; canvas and WebGL need it, SVG and HTML should use the CSS variables instead. |
+| `theme` | `"light"` or `"dark"`. A getter: always current. |
+| `onThemeChange(fn)` | Calls `fn(theme)` after a theme change. Returns an unsubscribe. The shell removes these on unmount. |
+| `tokens` | Getter: the current theme's resolved colours and font stacks, camel-cased: `bg leaf paperHi ink inkStrong muted rubric second rule ruleStrong ruleSoft wash sel arcRest arcNear arcAcross arcSpan band1 band2 heat1…heat5 mark read ui mono`, plus `theme`. Read it again inside `onThemeChange`; canvas and WebGL need it, SVG and HTML should use the CSS variables instead. |
 | `load(name)` | Promise of `data/<name>.json`, fetched once per page and cached. |
 | `openArticle(slug, trigger?)` | Opens the side panel: Ben’s title, date, both passages (or the cited references when the article has no labelled sides), verdict, and a link to the full article. Focus returns to `trigger` on close. |
 | `signal` | `AbortSignal` aborted at unmount. Pass it to `addEventListener(…, {signal})` for window and document listeners, and check `signal.aborted` after each `await` in `mount`: the reader may switch tabs while you load. |
-| `version` | The `?v=NN` value or `null`. |
 | `ui` | Helpers, below. |
 
 ### `ctx.ui`
@@ -64,17 +64,17 @@ as `ctx.version`, which in the site follows the Version switch.
 - `listView(summary, open)`: the list-equivalent container, a `<details class="cool-list">`. Returns `{root, body}`.
   Every visual tab needs one so keyboard and screen-reader users get the same items.
 - `fmt(n)`, `esc(s)`, `siteHref(hash)`, `tabHref(id)`: number format, HTML escape, a link into the reading site
-  (`siteHref("#b/genesis/1")`, `siteHref("#a/<slug>")`), which honours `?v=NN`, and a link to another Cool stuff tab.
+  (`siteHref("#b/genesis/1")`, `siteHref("#a/<slug>")`), and a link to another Cool stuff tab.
 
 ### Shared CSS
 
-Tokens: everything in the site's version tokens (`--bg`, `--leaf`, `--ink`, `--muted`, `--rubric`, `--second`, `--rule*`,
+Tokens: everything in the site's theme tokens (`--bg`, `--leaf`, `--ink`, `--muted`, `--rubric`, `--second`, `--rule*`,
 `--arc-*`, `--band-*`, `--read`, `--ui`, `--mono`) plus `--heat-1` to `--heat-5` (neutral steps, colour on the top step
-only) and `--mark` (Ben’s overlay colour). Dark has no reds: `--rubric` is steel there.
+only) and `--mark` (Ben’s overlay colour). Dark has no reds: `--rubric` is amber-gold there.
 
 Classes: `.cool-controls` (control row), `.cool-seg` (segmented buttons with `aria-pressed`), `.cool-check` (checkbox
 label), `.cool-readout` (live readout line), `.cool-list` (list view), `.cool-select` (selection panel), `.cool-arts`
-(article list), `.cool-next` (stub card), `.cool-note`, `.cool-embed` (framed page). Put tab-specific CSS in a `<style>`
+(article list), `.cool-next` (stub card), `.cool-embed` (framed page). Put tab-specific CSS in a `<style>`
 inside your container, with a short prefix (`.bx-`, `.mx-`); it goes away with the container.
 
 ### Rules

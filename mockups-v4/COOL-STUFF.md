@@ -17,8 +17,7 @@ and Ben's archive visually. Keep looking for good ways to show Ben's 199 article
   - Ben's articles: `scripts/mockups_v3/07/extract.py` and the v4 site data. Ben's wording is never changed.
 - Every tab ties back to Ben where it can. Selecting a person, place, event, chapter or book lists Ben's articles that cite
   the matching verses, linking to the article page.
-- Same rules as the site: paper light theme, calm grey dark per BRIEF.md's Dark legibility section, quiet accents, no reds
-  in dark, eye-strain protocol, 1440 and 390, keyboard and list equivalents, no idle animation loops, render on demand.
+- Same rules as the site: paper light theme, the warm dark in BRIEF.md, quiet accents, no reds in dark, eye-strain protocol, 1440 and 390, keyboard and list equivalents, no idle animation loops, render on demand.
 
 ## Tabs (mini tabs across the top of the page; each tab lazy-loads its module)
 
@@ -51,7 +50,7 @@ Each tab carries one plain line saying what it shows and what it leaves out.
 
 ## Architecture
 
-- The page lives in the v4 site as a nav item, "Cool stuff". Its route is `#/cool/<tab>`.
-- Each tab is a module with `mount(container, ctx)` and `unmount()`. `ctx` holds data loaders, theme, `onOpenArticle(slug)`
-  and the current version tokens.
+- The page lives in the v4 site as a nav item, "Cool stuff". Its route is `#cool/<tab>`.
+- Each tab is a module with `mount(container, ctx)` and `unmount()`. `ctx` holds data loaders, theme, `openArticle(slug)`
+  and the current theme tokens (contract in `cool/README.md`).
 - Modules are standalone files in `mockups-v4/cool/` that the site loads on demand, so tabs can be built in parallel.

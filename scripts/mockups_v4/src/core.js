@@ -1,7 +1,6 @@
 (function(){
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
-const RECIPE = JSON.parse(document.getElementById("recipe").textContent);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = n => n.toLocaleString("en-GB");
@@ -62,7 +61,7 @@ function applyTheme(t, save) {
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("notrans")));
   root.dataset.pref = t;
   root.dataset.theme = t;
-  if (document.body.dataset.view === "bound") syncBoundTheme(true);
+  if (document.body.dataset.view === "bound") syncBoundTheme();
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim()));
   if (save) { try { localStorage.setItem("cbc-v4-theme", t); } catch (e) {} }
   const btn = $("#themebtn");
@@ -80,7 +79,7 @@ applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
   $("#n-arts").textContent = arts.length;
   $("#stats").textContent = `${fmt(D.total_refs)} citations · ${cited} of 66 books · ${fmt(chs)} chapters`;
 }
-/* ——— drawer: all 66 books (and the site nav on narrow screens). Closed by default; .site-menu opens it, a variant may pin it as a rail ——— */
+/* ——— drawer: all 66 books, closed until the Books button opens it ——— */
 const drawer = $("#drawer"), drawerBtn = $("[data-drawer-toggle]");
 {
   let list = "", g = null;
@@ -89,7 +88,7 @@ const drawer = $("#drawer"), drawerBtn = $("[data-drawer-toggle]");
     list += `<li><a href="#b/${b.s}" data-drawer-book="${b.s}" data-count="${b.c}">${esc(b.n)}<span aria-hidden="true">${b.c}</span></a></li>`;
   });
   drawer.innerHTML = `<div class="drawer-head"><h2>66 Books</h2><button class="icon-btn" type="button" data-drawer-close aria-label="Close 66 Books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <nav class="drawer-nav" aria-label="Pages">${$(".site-nav").innerHTML}</nav><div class="drawer-books">${list}</ul></div>`;
+    <div class="drawer-books">${list}</ul></div>`;
 }
 function openDrawer() {
   drawer.dataset.open = ""; drawerBtn.setAttribute("aria-expanded", "true");
@@ -109,17 +108,6 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && "open" in drawer.dataset) { e.stopPropagation(); closeDrawer(true); } }, true);
 
-/* ——— variant hooks: variants/<NN>.js registers through CBC.defineVariant and may return {onEnter, onRender} ——— */
-let hooks = {};
-function defineVariant(nn, factory) {
-  if (nn !== root.dataset.variant) return;
-  hooks = factory(window.CBC) || {};
-  if (hooks.onEnter) hooks.onEnter();
-}
-
-/* ——— hooks for variant scripts: window.CBC, CBC.defineVariant and a "cbc:render" event after every view ——— */
-window.CBC = {data: D, books, arts, recipe: () => RECIPE, esc, splitRef, chapterHref, artHref, emblem, openDrawer, closeDrawer, defineVariant,
-  variant: () => root.dataset.variant, view: () => current && current.view, render: () => render()};
 /* ——— views ——— */
 function spine(b) {
   const l = bookLevel(b.c), h = Math.round(58 + b.c * 2.6);
@@ -316,22 +304,20 @@ function viewPage(slug) {
 function viewBound() {
   return {view: "bound", nav: "bound", title: "Bound book", loc: "", module: "bound", html: `<div class="bound">
     <div class="bound-bar"><h1 tabindex="-1">Bound book</h1><p>Ben’s articles set as a printed book you page through.</p><a href="book.html" target="_blank" rel="noopener">Open full screen</a></div>
-    <iframe class="bound-frame" src="book.html" title="Bound book reading mode" loading="lazy"></iframe></div>`};
+    <iframe class="bound-frame" src="book.html?embed=1&amp;theme=${root.dataset.theme}" title="Bound book reading mode" loading="lazy"></iframe></div>`};
 }
-/* The bound book (book.html, copied from v3 06) keeps its own theme under "cbc06-theme"; hand it ours. */
-function syncBoundTheme(reload) {
-  try { localStorage.setItem("cbc06-theme", root.dataset.theme); } catch (e) {}
+/* book.html framed with ?embed=1 follows the site's theme and shows no theme switch of its own */
+function syncBoundTheme() {
   const f = main.querySelector(".bound-frame");
-  if (!f || !reload) return;
-  try { f.contentWindow.__setTheme(root.dataset.theme); } catch (e) { f.src = f.src; }
+  if (f) try { f.contentWindow.__setTheme(root.dataset.theme); } catch (e) { f.src = `book.html?embed=1&theme=${root.dataset.theme}`; }
 }
 /* Cool stuff: the shell and its tabs are ES modules in cool/, loaded on the first visit. Browsers refuse modules and
    fetch() from file://, so there the page says how to serve it instead of failing. */
 function mountCoolView(main, focus) {
-  const say = html => { main.innerHTML = `<div class="cool-intro"><h1 tabindex="-1">Cool stuff</h1></div><div class="cool-fallback">${html}</div>`; };
+  const say = html => { main.innerHTML = `<h1 class="vh" tabindex="-1">Cool stuff</h1><div class="cool-fallback">${html}</div>`; };
   if (location.protocol === "file:") {
     say(`<p>Cool stuff loads its views as modules, and browsers only allow that over http. Serve the folder and open this page from there:</p>
-      <p><code>python3 -m http.server -d mockups-v4</code>, then <code>http://localhost:8000/site.html${esc(location.search)}#cool</code></p>
+      <p><code>python3 -m http.server -d mockups-v4</code>, then <code>http://localhost:8000/#cool</code></p>
       <p>The rest of the site works from this file as it is.</p>`);
     return {route() {}, destroy() {}};
   }
@@ -342,7 +328,6 @@ function mountCoolView(main, focus) {
     app = m.mountCool(main, {
       tabHash: id => `#cool/${id}`,
       siteHref: hash => hash,
-      version: () => root.dataset.variant,
       setTitle: label => setTitle(`${label} · Cool stuff`),
     });
     app.route();
@@ -396,7 +381,6 @@ function render() {
     if (v.module === "map") setTitle(mod.route(v.sub));
     else if (v.module === "index") mod.fromURL();
     else if (v.module === "cool") mod.route();
-    document.dispatchEvent(new CustomEvent("cbc:render", {detail: {view: v.view, main, initial: false}}));
     return;
   }
   if (mod) { mod.destroy(); mod = null; }
@@ -407,7 +391,7 @@ function render() {
   if (v.module === "map") { mod = mountMap(main, D, v.sub); v.title = mod.title; }
   else if (v.module === "index") mod = mountIndex(main, D);
   else if (v.module === "cool") mod = mountCoolView(main, !firstRender);
-  else { if (v.module === "bound") syncBoundTheme(false); main.innerHTML = v.html; }
+  else main.innerHTML = v.html;
   setTitle(v.title);
   document.querySelectorAll("[data-nav]").forEach(a => { if (v.nav && a.dataset.nav === v.nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-drawer-book]").forEach(a => { if (v.book && a.dataset.drawerBook === v.book) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -421,9 +405,6 @@ function render() {
     }
   } else if (!v.module) window.scrollTo(0, 0);
   if (!firstRender && !v.keepFocus) { const h = main.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } }
-  const detail = {view: v.view, main, initial: firstRender};
-  document.dispatchEvent(new CustomEvent("cbc:render", {detail}));
-  if (hooks.onRender) hooks.onRender(detail);
   firstRender = false;
 }
 function wireArticle(v) {

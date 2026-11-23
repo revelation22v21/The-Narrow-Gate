@@ -63,6 +63,10 @@ def build() -> dict:
         v["p"] = verse_pos(v["r"], d07["books"])
     d03["cats"] = [{"n": c["name"], "g": c["group"]} for c in catalog["categories"]]
     d03["site"] = catalog["site"]
+    # build.py copies content/images next to index.html; the extractor points at the old site/ folder
+    for x in [*d03["arts"], *d03["pages"].values()]:
+        x["body"] = x["body"].replace('src="../site/assets/images/', 'src="images/')
+    assert "../site/assets" not in json.dumps(d03)
     return d03
 
 
