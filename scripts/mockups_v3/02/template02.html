@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Review · Contradicting Bible Contradictions</title>
-<meta name="description" content="B.J.E. (Ben) Van Noort’s Contradicting Bible Contradictions, set as a quarterly review: seven issues, 2010 to 2016.">
+<title>Contradicting Bible Contradictions</title>
+<meta name="description" content="B.J.E. (Ben) Van Noort’s Contradicting Bible Contradictions. 199 articles in seven yearly issues, 2010 to 2016.">
 <script>(function(){try{var t=localStorage.getItem('cbc02-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -499,7 +499,7 @@ a.chip{color:var(--ink)}
       <p class="np disp"><span class="ital">Contradicting</span><br>Bible Contradictions</p>
       <div class="credit">
         <p>Written by <b>B.J.E. (Ben) Van Noort</b> and first published at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>, 2009 to 2016.</p>
-        <p id="recovery"></p>
+        <p id="recovery">Recovered from the Internet Archive (last snapshot 11 October 2026) after the domain lapsed in 2026. The author’s wording is unchanged.</p>
         <p><b>Free copying permitted, announcing source prescribed.</b> (Name of the site or the author)</p>
       </div>
       <div class="links">
@@ -524,12 +524,12 @@ D.books.forEach(function(b, i){ b.i = i; BOOKS[b.s] = b; });
 var BOOK_BY_NAME = {}; D.books.forEach(function(b){ BOOK_BY_NAME[b.n] = b; });
 
 var DEPTS = [
-  {k:'ot', n:'Old Testament', blurb:'Contradictions claimed between passages of the Old Testament, from Genesis to Malachi.'},
+  {k:'ot', n:'Old Testament', blurb:'Alleged contradictions in the Old Testament.'},
   {k:'gospels', n:'Gospels', blurb:'Where Matthew, Mark, Luke and John are said to disagree.'},
   {k:'moral', n:'Moral questions', blurb:'The articles Ben filed under Moral ‘contradictions’.'},
   {k:'sab', n:'SAB series', blurb:'Ben’s answers to the Skeptic’s Annotated Bible list of 492 contradictions, 25 at a time.'},
   {k:'islamic', n:'Islamic series', blurb:'Ben’s answers to a list of 101 Bible contradictions by Shabir, ten at a time.'},
-  {k:'background', n:'Background on Jesus’ stenographers', blurb:'How the words of Jesus were written down: shorthand in the Roman Empire, the language Jesus spoke, and Ben’s book.'},
+  {k:'background', n:'Background on Jesus’ stenographers', blurb:'How the Hebrew Bible and the Gospels were written down, including Roman shorthand and the language Jesus spoke.'},
   {k:'letters', n:'Acts and the letters', blurb:'Acts and the letters of Paul.'}
 ];
 var DEPT = {}; DEPTS.forEach(function(d){ d.arts = A.filter(function(a){ return a.k === d.k; }); DEPT[d.k] = d; });
@@ -573,14 +573,14 @@ function vHome(){
   var v = D.verses[Math.floor(Math.random() * D.verses.length)];
   var shorts = A.filter(function(a){ return a.v && a.sides.length && a.w < 400; }).sort(function(x, y){ return x.w - y.w; }).slice(0, 5);
   var h = '<div class="wrap mast"><h1 class="nameplate disp" tabindex="-1"><span class="ital">Contradicting</span><span>Bible Contradictions</span></h1>' +
-    '<div class="folio"><span><b>A review of answers</b> by B.J.E. (Ben) Van Noort</span><span class="num">Seven issues, 2010 to 2016</span><span class="num">199 articles</span><span>Recovered from the Internet Archive, 2026</span></div><hr class="hair"></div>';
+    '<div class="folio"><span>By <b>B.J.E. (Ben) Van Noort</b></span><span class="num">Seven issues, 2010 to 2016</span><span class="num">199 articles</span><span>Recovered from the Internet Archive, 2026</span></div><hr class="hair"></div>';
   h += '<section class="wrap g cover" aria-labelledby="lead-t"><div class="lead">' +
     '<p class="label kick">Cover story · <a href="#/dept/' + lead.k + '" style="text-decoration:none">' + esc(DEPT[lead.k].n) + '</a> · ' + issueName(lead.y) + '</p>' +
     '<h2 class="lead-title disp" id="lead-t"><a href="#/a/' + lead.s + '">' + esc(lead.t) + '</a></h2>' +
     '<p class="lead-deck">' + lead.sides.map(function(s){ return esc(s.l); }).join('<span class="or">or</span>') + '</p>' +
     '<div class="lead-pages" aria-label="The two passages">' + lead.sides.map(function(s){ return '<div class="pg"><p class="lbl">' + esc(s.l) + '</p>' + s.h + '</div>'; }).join('') + '</div>' +
     '<div class="lead-foot"><a class="more" href="#/a/' + lead.s + '">Read Ben’s answer</a><span class="meta">' + esc(lead.dd) + ' · ' + mins(lead.w) + ' min read · SAB Contradiction ' + esc(lead.n) + '</span></div></div>';
-  h += '<aside class="side" aria-label="Epigraph and shorts"><figure class="epi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + v.svg + '</svg><blockquote><p>' + v.text + '</p></blockquote><figcaption>' + esc(v.ref) + ', King James Version</figcaption></figure>' +
+  h += '<aside class="side" aria-label="Verse and short articles"><figure class="epi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + v.svg + '</svg><blockquote><p>' + v.text + '</p></blockquote><figcaption>' + esc(v.ref) + ', King James Version</figcaption></figure>' +
     '<section class="shorts" aria-labelledby="sh-t"><h2 class="label" id="sh-t">Shorts</h2><p class="sub">Answered in two minutes or less</p><ul>' +
     shorts.map(function(a){ return '<li><a href="#/a/' + a.s + '"><span class="t">' + esc(a.t) + '</span>' + coverLine(a, 'c') + '</a></li>'; }).join('') + '</ul></section></aside></section>';
 
@@ -625,7 +625,7 @@ function vArticle(slug){
     '<p class="byline"><span>By <b>B.J.E. (Ben) Van Noort</b></span><time datetime="' + a.d + '">' + esc(a.dd) + '</time><span>' + mins(a.w) + ' min read</span>' +
     (a.n ? (a.sab ? '<a href="' + esc(a.sab) + '" rel="noopener">SAB Contradiction ' + esc(a.n) + ' ↗</a>' : '<span>SAB Contradiction ' + esc(a.n) + '</span>') : '') + '</p></header>';
   if (n){
-    h += '<section class="wrap spread-wrap" aria-label="The passages, side by side"><div class="spread n' + n + '">' + a.sides.map(function(s, i){
+    h += '<section class="wrap spread-wrap" aria-label="Passages compared"><div class="spread n' + n + '">' + a.sides.map(function(s, i){
       return (i ? '<p class="or-rule" aria-hidden="true">or</p>' : '') + '<div class="page"><h2 class="p-label">' + esc(s.l) + '</h2><div class="p-text">' + s.h + '</div><span class="pfol" aria-hidden="true">' + 'ABCD'[i] + '</span></div>';
     }).join('') + '</div></section>';
   }
@@ -635,14 +635,14 @@ function vArticle(slug){
   var refs = a.r.map(function(r, i){ var b = a.rb[i] && BOOK_BY_NAME[a.rb[i]]; return b ? '<a class="chip" href="#/book/' + b.s + '">' + esc(r) + '</a>' : '<span class="chip">' + esc(r) + '</span>'; }).join('');
   h += '<footer class="wrap g f-foot"><div class="inner">' +
     (refs ? '<div class="blk"><h2 class="label">Passages cited</h2><div class="chips">' + refs + '</div></div>' : '') +
-    '<div class="blk"><p class="src">Originally published ' + esc(a.dd) + ' at <a href="' + D.wayback + esc(a.src) + '" rel="noopener">contradictingbiblecontradictions.com/' + esc(a.s) + '/</a>. Recovered from the Internet Archive; Ben’s wording is unchanged. Free copying permitted, announcing source prescribed.</p></div>' +
+    '<div class="blk"><p class="src">First published ' + esc(a.dd) + ' at <a href="' + D.wayback + esc(a.src) + '" rel="noopener">contradictingbiblecontradictions.com/' + esc(a.s) + '/</a>. Recovered from the Internet Archive. Ben’s wording is unchanged. Free copying permitted, announcing source prescribed.</p></div>' +
     pager(A[a.i - 1], A[a.i + 1], 'Previous article', 'Next article') + '</div></footer>';
   var sameIssue = ISSUE[a.y].arts.filter(function(x){ return x !== a; }).slice(0, 5);
   var sameDept = d.arts.filter(function(x){ return x !== a; });
   var near = sameDept.slice().sort(function(x, y){ return Math.abs(x.i - a.i) - Math.abs(y.i - a.i); }).slice(0, 5);
   h += '<section class="wrap" aria-label="More to read"><hr class="dbl"><div class="g also" style="padding-top:28px">' +
     '<div><p class="label">Also in ' + issueName(a.y) + '</p><ul style="margin-top:12px">' + sameIssue.map(function(x){ return contentsLine(x); }).join('') + '</ul><a class="more" href="#/issue/' + a.y + '">The whole issue</a></div>' +
-    '<div><p class="label">More from ' + esc(d.n) + '</p><ul style="margin-top:12px">' + near.map(function(x){ return contentsLine(x); }).join('') + '</ul><a class="more" href="#/dept/' + a.k + '">All ' + d.arts.length + ' in the department</a></div></div></section></article>';
+    '<div><p class="label">More from ' + esc(d.n) + '</p><ul style="margin-top:12px">' + near.map(function(x){ return contentsLine(x); }).join('') + '</ul><a class="more" href="#/dept/' + a.k + '">All ' + d.arts.length + ' in ' + esc(d.n) + '</a></div></div></section></article>';
   return {title:a.t, nav:'', html:h, after:decorateProse};
 }
 function pager(prev, next, lp, ln){
@@ -662,7 +662,7 @@ function decorateProse(root){
 }
 
 function vIssues(){
-  var h = '<header class="wrap g phead"><p class="label kick">The archive by year</p><h1 class="big disp" tabindex="-1">Issues</h1><div class="aside"><p>The site ran from January 2010 to 2016. Each year is bound here as one issue, its articles in the order Ben posted them.</p></div></header>';
+  var h = '<header class="wrap g phead"><p class="label kick">The archive by year</p><h1 class="big disp" tabindex="-1">Issues</h1><div class="aside"><p>Articles from 2010 to 2016, grouped one year per issue in the order Ben posted them.</p></div></header>';
   h += '<div class="wrap"><div class="covers">' + YEARS.map(function(y){
     var is = ISSUE[y], others = is.arts.filter(function(a){ return a !== is.lead && a.sides.length === 2; }).slice(0, 2);
     return '<a class="cvr" href="#/issue/' + y + '"><span class="mn"><i>Contradicting</i> Bible Contradictions</span><span class="ni num"><span>No. ' + is.no + '</span><span>' + y + '</span></span>' +
@@ -678,27 +678,27 @@ function vIssue(y){
   var groups = DEPTS.map(function(d){ return {d:d, list:is.arts.filter(function(a){ return a.k === d.k; })}; }).filter(function(g){ return g.list.length; });
   h += '<div class="wrap"><hr class="hair"></div><div class="wrap g body2"><div class="c-side"><div class="sticky issue-cover"><p class="label">Cover story</p><a class="t disp" href="#/a/' + lead.s + '">' + esc(lead.t) + '</a>' +
     (lead.sides.length ? '<p class="d">' + lead.sides.map(function(s){ return esc(s.l); }).join('<span class="or">or</span>') + '</p>' : '') +
-    '<p class="ex">' + esc(DEPT[lead.k].n) + ' · ' + esc(lead.dd) + ' · ' + mins(lead.w) + ' min read</p><a class="more" href="#/a/' + lead.s + '">Read it</a></div></div>';
+    '<p class="ex">' + esc(DEPT[lead.k].n) + ' · ' + esc(lead.dd) + ' · ' + mins(lead.w) + ' min read</p><a class="more" href="#/a/' + lead.s + '">Read Ben’s answer</a></div></div>';
   h += '<div class="c-main"><h2 class="label" style="margin-bottom:18px">Contents</h2>' + groups.map(function(g){
     return '<section class="grp"><div class="grp-h"><h3><a href="#/dept/' + g.d.k + '">' + esc(g.d.n) + '</a></h3><span class="meta">' + g.list.length + '</span></div><ul>' +
       g.list.map(function(a){ return contentsLine(a, {folio:is.arts.indexOf(a) + 1, meta:short(a.d) + ' · ' + mins(a.w) + ' min'}); }).join('') + '</ul></section>';
   }).join('');
   var py = ISSUE[y - 1], ny = ISSUE[y + 1];
-  h += '<nav class="pager" aria-label="Neighbouring issues">' + (py ? '<a href="#/issue/' + py.y + '"><span class="pl">← Earlier issue</span><span class="pt">No. ' + py.no + ', ' + py.y + '</span></a>' : '') +
+  h += '<nav class="pager" aria-label="Earlier and later issues">' + (py ? '<a href="#/issue/' + py.y + '"><span class="pl">← Earlier issue</span><span class="pt">No. ' + py.no + ', ' + py.y + '</span></a>' : '') +
     (ny ? '<a class="nx" href="#/issue/' + ny.y + '"><span class="pl">Later issue →</span><span class="pt">No. ' + ny.no + ', ' + ny.y + '</span></a>' : '') + '</nav></div></div>';
   return {title:issueName(y), nav:'issues', html:h};
 }
 
 function vDepartments(){
-  var h = '<header class="wrap g phead"><p class="label kick">Seven departments</p><h1 class="big disp" tabindex="-1">Departments</h1><div class="aside"><p>Ben’s nineteen categories, regrouped. Every article sits in one department, by its series or by the first passage it answers.</p></div></header>';
+  var h = '<header class="wrap g phead"><p class="label kick">Seven departments</p><h1 class="big disp" tabindex="-1">Departments</h1><div class="aside"><p>Ben’s 19 categories, grouped into seven departments by series or by the first passage each article answers.</p></div></header>';
   h += '<div class="wrap"><hr class="dbl"></div><div class="wrap g depts" style="padding-top:32px">' + deptBlock('ot', 10, true) + deptBlock('gospels', 5) + deptBlock('moral', 5) + runBlock('sab') + runBlock('islamic') + deptBlock('background', 6) + deptBlock('letters', 4) + '</div>';
   return {title:'Departments', nav:'departments', html:h};
 }
 function vDept(k){
   var d = DEPT[k]; if (!d) return vMissing();
-  var byYear = YEARS.map(function(y){ var c = d.arts.filter(function(a){ return a.y === y; }).length; return c ? y + ': ' + c : null; }).filter(Boolean).join(' · ');
+  var byYear = YEARS.map(function(y){ var c = d.arts.filter(function(a){ return a.y === y; }).length; return c ? y + ' (' + c + ')' : null; }).filter(Boolean).join(' · ');
   var h = '<header class="wrap g phead"><p class="label kick"><a href="#/departments" style="text-decoration:none">Departments</a></p><h1 class="big disp" tabindex="-1">' + esc(d.n) + '</h1>' +
-    '<div class="aside"><p>' + esc(d.blurb) + '</p><p class="num">' + plural(d.arts.length, 'article', 'articles') + '. By issue, ' + byYear + '.</p></div></header><div class="wrap"><hr class="hair"></div>';
+    '<div class="aside"><p>' + esc(d.blurb) + '</p><p class="num">' + plural(d.arts.length, 'article', 'articles') + '. By year: ' + byYear + '.</p></div></header><div class="wrap"><hr class="hair"></div>';
   var groups;
   if (k === 'sab' || k === 'islamic'){
     var runs = d.arts.filter(rangeOf).sort(function(x, y){ return parseInt(rangeOf(x)) - parseInt(rangeOf(y)); });
@@ -720,7 +720,7 @@ function vDept(k){
 
 var GROUP_LABEL = {};
 function vIndex(q){
-  var h = '<header class="wrap g phead"><p class="label kick">Back of the book</p><h1 class="big disp" tabindex="-1">Index</h1><div class="aside"><p>Every book of the Bible in canonical order, with the number of articles that cite it. Or look an article up by title or reference.</p></div></header>';
+  var h = '<header class="wrap g phead"><p class="label kick">Books and search</p><h1 class="big disp" tabindex="-1">Index</h1><div class="aside"><p>All 66 books of the Bible in canonical order with article counts. Search below by title or passage.</p></div></header>';
   h += '<div class="wrap g" style="padding-bottom:40px"><div class="search"><form role="search" id="sform" action="#/index"><label for="q">Find an article</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input id="q" name="q" type="search" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="search" placeholder="Josiah, Matthew 27, horsemen" value="' + esc(q || '') + '" aria-describedby="q-hint"></div><p class="hint" id="q-hint">Searches titles, passages and books.</p></form></div></div>';
   h += '<div class="wrap" id="results-wrap"></div>';
@@ -751,7 +751,7 @@ function wireSearch(root){
     var hits = A.filter(function(a){ return a.hay.indexOf(phrase) >= 0; });
     if (!hits.length) hits = A.filter(function(a){ return terms.every(function(t){ return a.hay.indexOf(t) >= 0; }); });
     bw.hidden = true;
-    rw.innerHTML = '<div class="results"><p class="status" role="status">' + (hits.length ? plural(hits.length, 'article matches', 'articles match') + ' “' + esc(q) + '”' : 'No article matches “' + esc(q) + '”. Try a book name such as Kings, or a reference such as Matthew 27.') + '</p>' +
+    rw.innerHTML = '<div class="results"><p class="status" role="status">' + (hits.length ? plural(hits.length, 'article matches', 'articles match') + ' “' + esc(q) + '”' : 'No article matches “' + esc(q) + '”. Try a book name like Kings or a reference like Matthew 27.') + '</p>' +
       (hits.length ? '<ul>' + hits.map(function(a){ return contentsLine(a); }).join('') + '</ul>' : '') + '</div>';
     var u = '#/index' + (q ? '?q=' + encodeURIComponent(q) : '');
     if (location.hash !== u) history.replaceState(null, '', u);
@@ -768,7 +768,7 @@ function vBook(s){
     '<div class="aside"><p class="num">' + (list.length ? plural(list.length, 'article cites', 'articles cite') + ' ' + esc(b.n) + '.' : 'No article in the archive cites ' + esc(b.n) + '.') + '</p></div></header><div class="wrap"><hr class="hair"></div>';
   h += '<div class="wrap g body2"><div class="c-main" style="grid-column:1 / span 9">';
   if (!list.length){
-    h += '<p style="font-size:19px;max-width:40ch">The books beside it in the canon are below, or <a href="#/index" style="color:var(--accent)">return to the index</a>.</p>';
+    h += '<p style="font-size:19px;max-width:40ch">Browse the nearby books below, or <a href="#/index" style="color:var(--accent)">go back to the index</a>.</p>';
   } else {
     h += YEARS.map(function(y){
       var l = list.filter(function(a){ return a.y === y; });
@@ -779,7 +779,7 @@ function vBook(s){
       }).join('') + '</ul></section>';
     }).join('');
   }
-  h += '<nav class="pager" aria-label="Neighbouring books">' + (prev ? '<a href="#/book/' + prev.s + '"><span class="pl">← ' + plural(prev.a.length, 'article', 'articles') + '</span><span class="pt">' + esc(prev.n) + '</span></a>' : '') +
+  h += '<nav class="pager" aria-label="Previous and next books">' + (prev ? '<a href="#/book/' + prev.s + '"><span class="pl">← ' + plural(prev.a.length, 'article', 'articles') + '</span><span class="pt">' + esc(prev.n) + '</span></a>' : '') +
     (next ? '<a class="nx" href="#/book/' + next.s + '"><span class="pl">' + plural(next.a.length, 'article', 'articles') + ' →</span><span class="pt">' + esc(next.n) + '</span></a>' : '') + '</nav></div></div>';
   return {title:b.n, nav:'index', html:h};
 }
@@ -790,7 +790,7 @@ function vPage(s){
   return {title:p.t, nav:s === 'about-me' ? 'about' : '', html:h, after:decorateProse};
 }
 function vMissing(){
-  return {title:'Not found', nav:'', html:'<div class="wrap notfound"><p class="label">Not in this archive</p><h1 class="big disp" tabindex="-1" style="font-size:clamp(44px,7vw,100px);line-height:0.95">That page isn’t here.</h1><p style="margin-top:18px;font-size:19px">The address may be from the old site. Try the <a href="#/index" style="color:var(--accent)">index</a> or the <a href="#/" style="color:var(--accent)">cover</a>.</p></div>'};
+  return {title:'Not found', nav:'', html:'<div class="wrap notfound"><p class="label">Not found</p><h1 class="big disp" tabindex="-1" style="font-size:clamp(44px,7vw,100px);line-height:0.95">That page isn’t here.</h1><p style="margin-top:18px;font-size:19px">The address may be from the old site. Try the <a href="#/index" style="color:var(--accent)">index</a> or the <a href="#/" style="color:var(--accent)">cover</a>.</p></div>'};
 }
 
 /* ——— Router ——— */
@@ -833,7 +833,6 @@ document.querySelectorAll('input[name="theme"]').forEach(function(r){
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('no-tr'); }); });
   });
 });
-document.getElementById('recovery').textContent = D.site.recovery_note;
 route();
 })();
 </script>

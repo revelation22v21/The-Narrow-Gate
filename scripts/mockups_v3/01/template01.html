@@ -6,7 +6,7 @@
 <title>Concordance · Contradicting Bible Contradictions</title>
 <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Contradicting Bible Contradictions by B.J.E. (Ben) Van Noort, set as a concordance: {{N_ART}} articles indexed by every passage they cite.">
+<meta name="description" content="Contradicting Bible Contradictions by B.J.E. (Ben) Van Noort. {{N_ART}} articles indexed by Scripture passage.">
 <script>
 (function(){var t='system';try{t=localStorage.getItem('cbc01-theme')||'system'}catch(e){}
 if(t!=='light'&&t!=='dark')t='system';document.documentElement.setAttribute('data-theme',t);})();
@@ -456,7 +456,7 @@ a:hover{color:var(--rubric)}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the text</a>
+<a class="skip" href="#main">Skip to text</a>
 <header class="mast" id="mast">
   <a class="brand" href="#/">Concordance<i>to Contradicting Bible Contradictions</i></a>
   <p class="rh" id="rh" aria-live="off"></p>
@@ -480,7 +480,7 @@ a:hover{color:var(--rubric)}
     <div class="tp">
       <p class="tp-pre">A concordance to</p>
       <h1 id="home-title" tabindex="-1">Contradicting Bible Contradictions</h1>
-      <p class="tp-sub">{{N_ART}} answers to alleged contradictions in the Bible, indexed by every passage they cite</p>
+      <p class="tp-sub">{{N_ART}} answers to alleged Bible contradictions, indexed by passage</p>
       <p class="tp-by"><span>by</span> B.J.E. (Ben) Van Noort</p>
       <figure class="device" id="device">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
@@ -494,27 +494,27 @@ a:hover{color:var(--rubric)}
         <h2 id="toc-h">Contents</h2>
         <ol class="toc">
           <li><a href="#/register"><span class="tn">i</span><span class="tt">Register of articles <i>by number</i></span><span class="dots"></span><span class="tp-n"><span class="ss">§§</span>1–{{N_ART}}</span></a></li>
-          <li><a href="#/index"><span class="tn">ii</span><span class="tt">Index of Scripture <i>by book, chapter and verse</i></span><span class="dots"></span><span class="tp-n">{{N_LOCI}} passages</span></a></li>
-          <li><a href="#/subjects"><span class="tn">iii</span><span class="tt">Index of subjects</span><span class="dots"></span><span class="tp-n">{{N_CAT}} heads</span></a></li>
-          <li class="apx"><span class="tt" style="display:flex;gap:10px"><span class="tn" style="font-family:var(--sc);color:var(--rubric);width:2.2em">iv</span>Front matter of the original site</span><ul>{{PAGES}}</ul></li>
+          <li><a href="#/index"><span class="tn">ii</span><span class="tt">Index of Scripture <i>by chapter and verse</i></span><span class="dots"></span><span class="tp-n">{{N_LOCI}} passages</span></a></li>
+          <li><a href="#/subjects"><span class="tn">iii</span><span class="tt">Index of subjects</span><span class="dots"></span><span class="tp-n">{{N_CAT}} categories</span></a></li>
+          <li class="apx"><span class="tt" style="display:flex;gap:10px"><span class="tn" style="font-family:var(--sc);color:var(--rubric);width:2.2em">iv</span>Other pages from the original site</span><ul>{{PAGES}}</ul></li>
         </ol>
       </section>
       <section aria-labelledby="canon-h">
-        <h2 id="canon-h">Conspectus of the canon</h2>
-        <p class="lede" style="font-size:16px;margin:8px 0 0">Articles per book. {{N_BOOKS_CITED}} of the 66 books are discussed; a dash marks a book the archive never takes up.</p>
+        <h2 id="canon-h">Books of the Bible</h2>
+        <p class="lede" style="font-size:16px;margin:8px 0 0">{{N_BOOKS_CITED}} of 66 books have articles. A dash marks books with none.</p>
         <div class="canon">
           <div><h3>Old Testament</h3><ol class="clist ot">{{OT}}</ol></div>
           <div><h3>New Testament</h3><ol class="clist nt">{{NT}}</ol></div>
         </div>
       </section>
       <section aria-labelledby="begin-h">
-        <h2 id="begin-h">Where to begin</h2>
+        <h2 id="begin-h">Start here</h2>
         <ol class="key begin">{{FEATURED}}</ol>
       </section>
       <section aria-labelledby="abbr-h">
         <h2 id="abbr-h">Abbreviations</h2>
         <dl class="abbr">
-          <dt>§</dt><dd>article number in this concordance, oldest first</dd>
+          <dt>§</dt><dd>article number, oldest first</dd>
           <dt><span class="sc">SAB</span></dt><dd><i>The Skeptic’s Annotated Bible</i>, whose numbered list of contradictions Ben answers</dd>
           <dt><span class="sc">NASBu</span></dt><dd>New American Standard Bible, updated edition</dd>
           <dt><span class="sc">KJV</span></dt><dd>King James Version</dd>
@@ -530,11 +530,11 @@ a:hover{color:var(--rubric)}
   <div class="vhead">
     <div>
       <h1 id="reg-title" tabindex="-1"><span class="pn">i</span>Register of articles</h1>
-      <p class="lede">All {{N_ART}} articles in the order Ben published them, 2010 onward. Its number is its § in every index. Enter opens the first match.</p>
+      <p class="lede">All {{N_ART}} articles, oldest first (2010–2016). Each § number matches the indexes. Press Enter to open the first result.</p>
     </div>
     <form class="field" role="search">
       <label for="rq">Filter by title or passage</label>
-      <div class="row"><input id="rq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Josiah, or 2 Kings 22"></div>
+      <div class="row"><input id="rq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Josiah or 2 Kings 22"></div>
       <p class="msg" id="rmsg" aria-live="polite">{{N_ART}} articles</p>
     </form>
   </div>
@@ -550,7 +550,7 @@ a:hover{color:var(--rubric)}
     </div>
     <form class="field" role="search" id="lookup">
       <label for="lq">Find a passage</label>
-      <div class="row"><input id="lq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Matt 27:5"><button type="submit">Turn to</button></div>
+      <div class="row"><input id="lq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Matt 27:5"><button type="submit">Go</button></div>
       <p class="msg" id="lmsg" aria-live="polite"></p>
     </form>
   </div>
@@ -563,7 +563,7 @@ a:hover{color:var(--rubric)}
   <div class="vhead">
     <div>
       <h1 id="sj-title" tabindex="-1"><span class="pn">iii</span>Index of subjects</h1>
-      <p class="lede">The original site’s {{N_CAT}} categories. Only {{N_CATEGORISED}} of the {{N_ART}} articles carry one, so look up a passage in the <a href="#/index" style="border-bottom:1px solid var(--rule-s)">Index of Scripture</a> for the rest.</p>
+      <p class="lede">Ben’s {{N_CAT}} categories from the original site. Only {{N_CATEGORISED}} of {{N_ART}} articles have a category; use the <a href="#/index" style="border-bottom:1px solid var(--rule-s)">Index of Scripture</a> for the rest.</p>
     </div>
   </div>
   <div class="subjects">{{SUBJECTS}}</div>
@@ -574,7 +574,7 @@ a:hover{color:var(--rubric)}
 </main>
 
 <footer class="colo">
-  <p>Text by B.J.E. (Ben) Van Noort, first published at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed. Scripture on the title page is from the <span class="sc">KJV</span>.</p>
+  <p>Text by B.J.E. (Ben) Van Noort, first published at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed. Title-page verses are from the <span class="sc">KJV</span>.</p>
   <fieldset class="theme" data-theme-control>
     <legend>Theme</legend>
     <input type="radio" name="theme-b" id="tb-system" value="system"><label for="tb-system">System</label>
@@ -637,7 +637,7 @@ function filterReg(){
   regYears.forEach(function(y){var n=y.nextElementSibling,any=false;while(n&&!n.classList.contains('yr')){if(!n.hidden){any=true;break}n=n.nextElementSibling}y.hidden=!any});
   $('#rmsg').textContent=q?(shown+' of '+regItems.length+' articles'):(regItems.length+' articles');
   var em=$('#rempty');
-  if(!shown){em.hidden=false;em.innerHTML='No title or passage matches “'+esc(rq.value.trim())+'”. Try a book name alone, or turn to the <a href="#/index" style="border-bottom:1px solid var(--rule-s)">Index of Scripture</a>.'}
+  if(!shown){em.hidden=false;em.innerHTML='No title or passage matches “'+esc(rq.value.trim())+'”. Try a book name on its own, or browse the <a href="#/index" style="border-bottom:1px solid var(--rule-s)">Index of Scripture</a>.'}
   else em.hidden=true;
 }
 rq.addEventListener('input',filterReg);
@@ -696,9 +696,9 @@ function turnTo(book,ch,v,announce){
   target.scrollIntoView({block:r.el.classList.contains('bk')?'start':'center',behavior:'auto'});
   if(!r.el.classList.contains('bk'))flash(r.el);
   var msg='';
-  if(r.none)msg=b.name+' is not cited in the archive.';
-  else if(ch&&!r.exact)msg='No entry for '+b.abbr+' '+ch+(v?':'+v:'')+'. Nearest: '+r.el.getAttribute('data-r')+'.';
-  else if(announce)msg=ch?'Turned to '+r.el.getAttribute('data-r')+'.':'Turned to '+b.name+'.';
+  if(r.none)msg='No articles cite '+b.name+'.';
+  else if(ch&&!r.exact)msg='No entry for '+b.abbr+' '+ch+(v?':'+v:'')+'. Nearest is '+r.el.getAttribute('data-r')+'.';
+  else if(announce)msg=ch?'Showing '+r.el.getAttribute('data-r')+'.':'Showing '+b.name+'.';
   $('#lmsg').textContent=msg;
   return true;
 }
@@ -725,7 +725,7 @@ function parseQuery(q){
 $('#lookup').addEventListener('submit',function(ev){
   ev.preventDefault();
   var q=$('#lq').value.trim();
-  if(!q){$('#lmsg').textContent='Type a book, or a book with chapter and verse.';return}
+  if(!q){$('#lmsg').textContent='Enter a book name, with or without chapter and verse.';return}
   var p=parseQuery(q);
   if(!p){$('#lmsg').textContent='“'+q+'” is not a book name. Try Gen, Matt or 1 Kgs.';return}
   var h='#/index/'+p.book+(p.ch?'/'+p.ch:'')+(p.v?'/'+p.v:'');
@@ -759,7 +759,7 @@ function renderArticle(slug){
   var i=D.chrono.indexOf(slug),prev=D.chrono[i-1],next=D.chrono[i+1];
   var booksHtml=a.b.map(function(n){var b=D.books.filter(function(x){return x.name===n})[0];return '<a href="#/index/'+b.slug+'">'+esc(n)+'</a>'}).join(', ');
   var outline=a.o.length>1?'<nav class="outline" aria-label="Sections of this article"><p class="label">Sections</p><ol>'+a.o.map(function(o){return '<li><a href="#h" data-to="'+o[0]+'">'+esc(o[1])+'</a></li>'}).join('')+'</ol></nav>':'';
-  var side='<aside class="art-side" aria-label="About this article"><p class="art-n"><span class="ss">§</span>'+a.n+'</p><dl class="meta">'+
+  var side='<aside class="art-side" aria-label="Article details"><p class="art-n"><span class="ss">§</span>'+a.n+'</p><dl class="meta">'+
     '<dt>Published</dt><dd>'+esc(a.d)+'</dd>'+(a.b.length?'<dt>Books</dt><dd>'+booksHtml+'</dd>':'')+
     (a.sab?'<dt>Answers</dt><dd><span class="sc">sab</span> contradiction '+esc(a.sab)+'</dd>':'')+
     '<dt>Length</dt><dd>'+a.w.toLocaleString('en')+' words</dd></dl>'+outline+'</aside>';
@@ -770,15 +770,15 @@ function renderArticle(slug){
     sides.forEach(function(s,k){var lbl=s.querySelector('.lbl');var sig=document.createElement('div');sig.className='sig';
       sig.innerHTML='<b aria-hidden="true">'+sigla(k).toUpperCase()+'</b>';
       if(lbl){sig.appendChild(lbl)}s.insertBefore(sig,s.firstChild)});
-    card='<section class="par" style="--n:'+sides.length+'" aria-label="The passages side by side">'+sides.map(function(s){return s.outerHTML}).join('')+'</section>';
+    card='<section class="par" style="--n:'+sides.length+'" aria-label="Passages compared">'+sides.map(function(s){return s.outerHTML}).join('')+'</section>';
   }
   var app='';
   if(a.loci||a.sab){
-    app='<div class="app"><p class="label">Loci</p><ul>'+a.loci+'</ul>'+
+    app='<div class="app"><p class="label">Passages</p><ul>'+a.loci+'</ul>'+
       (a.sab?'<span class="app-sab"><span class="sc">sab</span> '+(a.su?'<a href="'+esc(a.su)+'" rel="noopener">'+esc(a.sab)+'</a>':esc(a.sab))+'</span>':'')+'</div>';
   }
   var verdict=a.v?'<div class="verdict" role="note" aria-label="Verdict"><p class="label">Verdict</p>'+a.v+'</div>':'';
-  var pager='<nav class="pager" aria-label="Neighbouring articles">'+
+  var pager='<nav class="pager" aria-label="Previous and next articles">'+
     (prev?'<a href="#/a/'+prev+'"><span class="label">← <span class="ss" style="color:inherit">§</span>'+D.articles[prev].n+'</span><span class="pt">'+esc(D.articles[prev].t)+'</span></a>':'<span></span>')+
     (next?'<a href="#/a/'+next+'"><span class="label"><span class="ss" style="color:inherit">§</span>'+D.articles[next].n+' →</span><span class="pt">'+esc(D.articles[next].t)+'</span></a>':'<span></span>')+'</nav>';
   var foot='<footer class="art-foot"><p>By B.J.E. (Ben) Van Noort. First published '+esc(a.d)+' at <a href="https://web.archive.org/web/2026/'+esc(a.src)+'" rel="noopener">contradictingbiblecontradictions.com/'+esc(slug)+'/</a>, recovered from the Internet Archive. The author’s wording is unchanged. Free copying permitted, announcing source prescribed.</p></footer>';
@@ -793,10 +793,10 @@ function renderArticle(slug){
 function renderPage(slug){
   var p=D.pages[slug];if(!p)return false;
   var el=$('#pg');
-  el.innerHTML='<aside class="art-side" aria-label="About this page"><p class="art-n" style="font-style:italic;font-family:var(--serif)">Front matter</p></aside>'+
+  el.innerHTML='<aside class="art-side" aria-label="Page details"><p class="art-n" style="font-style:italic;font-family:var(--serif)">Site page</p></aside>'+
     '<header class="art-head"><p class="label">From the original site</p><h1 id="art-title" tabindex="-1">'+esc(p.t)+'</h1><p class="art-by">B.J.E. (Ben) Van Noort</p></header>'+
     '<div class="prose">'+p.body+'</div><footer class="art-foot"><p>First published at <a href="https://web.archive.org/web/2026/'+esc(p.src)+'" rel="noopener">contradictingbiblecontradictions.com</a>, recovered from the Internet Archive. Free copying permitted, announcing source prescribed.</p></footer>';
-  rh.innerHTML='Front matter · '+esc(p.t);
+  rh.innerHTML=esc(p.t);
   document.title=p.t+' · Concordance';
   wire(el);
   return true;

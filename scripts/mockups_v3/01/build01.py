@@ -131,7 +131,7 @@ for i, b in enumerate(books):
     if not key_slugs and not loci:
         index_html.append(
             f'<section class="bk empty" data-book="{slug}" data-abbr="{abbr[name]}">{head}'
-            f'<p class="bk-none">Not cited in the archive. No article discusses {e(name)}.</p></section>')
+            f'<p class="bk-none">No article in the archive cites {e(name)}.</p></section>')
         continue
     key = "".join(f'<li><a href="#/a/{s}"><span class="kn">{num[s]}</span> <span class="kt">{e(articles[s].title)}</span></a></li>'
                   for s in key_slugs)
@@ -156,7 +156,7 @@ for i, b in enumerate(books):
     index_html.append(
         f'<section class="bk" data-book="{slug}" data-abbr="{abbr[name]}">{head}'
         f'<div class="bk-loci"><h3 class="sub">Passages</h3><ol class="loci">{"".join(rows)}</ol></div>'
-        f'<div class="bk-key"><h3 class="sub">Articles on {e(name)}, by number</h3><ol class="key">{key}</ol></div></section>')
+        f'<div class="bk-key"><h3 class="sub">Articles citing {e(name)}</h3><ol class="key">{key}</ol></div></section>')
 
 # chapter-anchor fallback ids
 for i, h in enumerate(index_html):
