@@ -129,8 +129,224 @@ def run(pw, theme, width):
             if page.evaluate("document.activeElement.closest('.cool-arts') === null"):
                 problems.append(f"{tag} books: focus did not return to the article button")
             page.evaluate("window.scrollTo(0, 0)")
-        shot = (SHOTS if width == 1440 else PHONE_SHOTS) / f"cool-{tab}-{theme}-{width}.png"
-        page.screenshot(path=str(shot), full_page=True)
+        if tab == "timeline":
+            # Verify approximate notice is visible on screen
+            if "approximate" not in (page.text_content("#cool-panel") or "").lower():
+                problems.append(f"{tag} timeline: missing 'approximate' date notice on screen")
+            # Verify zoom controls and era jump work
+            z0 = (page.text_content(".tl-zoom-val") or "").strip()
+            page.click(".tl-zoom-in")
+            page.wait_for_timeout(120)
+            z1 = (page.text_content(".tl-zoom-val") or "").strip()
+            if z1 == z0:
+                problems.append(f"{tag} timeline: zoom in button did not change zoom ({z0})")
+            page.click('.tl-eras button[data-era="jesus"]')
+            page.wait_for_timeout(120)
+            if page.get_attribute('.tl-eras button[data-era="jesus"]', "aria-pressed") != "true":
+                problems.append(f"{tag} timeline: era jump button did not activate")
+            page.click(".tl-zoom-reset")
+            page.wait_for_timeout(120)
+            # Verify search filters and clears cleanly
+            page.fill(".tl-search-input", "David")
+            page.wait_for_timeout(120)
+            if not (page.text_content(".tl-match") or "").strip():
+                problems.append(f"{tag} timeline: search did not report matches")
+            page.click(".tl-search-clear")
+            page.wait_for_timeout(120)
+            # Verify keyboard selection changes readout and opens Ben's article panel
+            before = page.text_content(".cool-readout")
+            page.focus(".tl-canvas")
+            page.keyboard.press("ArrowRight")
+            page.wait_for_timeout(150)
+            if page.text_content(".cool-readout") == before:
+                problems.append(f"{tag} timeline: arrow key did not move selection")
+            # Return to initial rich event (ArrowLeft) so Ben's articles are present
+            page.keyboard.press("ArrowLeft")
+            page.wait_for_timeout(150)
+            page.wait_for_selector(".cool-select .cool-arts button", timeout=5000)
+            btn = page.query_selector(".cool-select .cool-arts button")
+            btn.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_selector("#cool-article:not([hidden]) #ca-title", timeout=5000)
+            if not page.text_content("#ca-title").strip():
+                problems.append(f"{tag} timeline: article panel has no title")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            if not page.is_hidden("#cool-article"):
+                problems.append(f"{tag} timeline: Escape did not close article panel")
+            if page.evaluate("document.activeElement.closest('.cool-arts') === null"):
+                problems.append(f"{tag} timeline: focus did not return to the article button")
+            # Verify list view opens and renders rows
+            page.click(".cool-list > summary")
+            page.wait_for_selector(".tl-lv-rows button", timeout=5000)
+            page.click(".cool-list > summary")
+            page.wait_for_timeout(100)
+            page.evaluate("window.scrollTo(0, 0)")
+        if tab == "people":
+            # Save the initial Who lived when view before mutating state
+            page.screenshot(path=str(SHOTS / f"cool-people-{theme}-{width}.png"), full_page=True)
+            rows = page.locator(".pp-life-svg .row").count()
+            if rows < 75:
+                problems.append(f"{tag} people: expected >=75 dated Ben-touched rows, got {rows}")
+            # Search with duplicate disambiguation ("John")
+            page.fill("#pp-search-input", "John")
+            page.wait_for_selector("#pp-search-list:not([hidden]) [role=option]", timeout=5000)
+            opts = page.locator("#pp-search-list [role=option]").count()
+            if opts < 2:
+                problems.append(f"{tag} people: search for 'John' returned only {opts} option(s)")
+            page.locator("#pp-search-list [role=option]").first.click()
+            page.wait_for_timeout(150)
+            sel_after_search = page.text_content(".cool-select h3") or ""
+            if "John" not in sel_after_search:
+                problems.append(f"{tag} people: selecting search hit did not update selection ({sel_after_search!r})")
+            # Select directly on lifespan chart via keyboard
+            before_ro = page.text_content(".cool-readout")
+            page.focus(".pp-life-svg")
+            page.keyboard.press("ArrowUp")
+            page.wait_for_timeout(150)
+            if page.text_content(".cool-readout") == before_ro:
+                problems.append(f"{tag} people: ArrowUp did not move selection in lifespan chart")
+            # Switch to Family tree, jump to Abraham, audit, screenshot, then recenter on a relative
+            page.click('.cool-seg button[data-view="tree"]')
+            page.wait_for_selector(".pp-tree-svg .node", timeout=5000)
+            page.locator('.pp-jumps button', has_text="Abraham").click()
+            page.wait_for_timeout(250)
+            ta = page.evaluate(AUDIT)
+            if ta["over"] > 0:
+                problems.append(f"{tag} people-tree: horizontal overflow {ta['over']}px")
+            if ta["small"]:
+                problems.append(f"{tag} people-tree: text under 12px {ta['small']}")
+            page.screenshot(path=str(PHONE_SHOTS / f"cool-people-tree-{theme}-{width}.png"), full_page=True)
+            before_tree = page.text_content(".cool-select h3") or ""
+            rel_node = page.locator(".pp-tree-svg .node:not(.is-focus)").first
+            rel_node.click()
+            page.wait_for_timeout(200)
+            after_tree = page.text_content(".cool-select h3") or ""
+            if not after_tree or after_tree == before_tree:
+                problems.append(f"{tag} people-tree: clicking relative did not recenter ({before_tree!r} -> {after_tree!r})")
+            # Article panel opens and closes with focus returned
+            page.locator('.pp-jumps button', has_text="David").click()
+            page.wait_for_selector(".cool-select .cool-arts button", timeout=5000)
+            pbtn = page.query_selector(".cool-select .cool-arts button")
+            pbtn.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_selector("#cool-article:not([hidden]) #ca-title", timeout=5000)
+            if not (page.text_content("#ca-title") or "").strip():
+                problems.append(f"{tag} people: article panel has no title")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            if not page.is_hidden("#cool-article"):
+                problems.append(f"{tag} people: Escape did not close the article panel")
+            if page.evaluate("document.activeElement.closest('.cool-arts') === null"):
+                problems.append(f"{tag} people: focus did not return to the article button")
+            # Verify list view opens cleanly
+            page.click(".cool-list > summary")
+            page.wait_for_selector(".pp-lv-tree button", timeout=5000)
+            page.click(".cool-list > summary")
+            page.wait_for_timeout(100)
+            page.evaluate("window.scrollTo(0, 0)")
+        if tab == "places":
+            # Verify zoom controls update zoom indicator
+            z_before = (page.text_content(".pl-zoom-tag") or "").strip()
+            page.click('.pl-zoom button[data-zoom="in"]')
+            page.wait_for_timeout(150)
+            z_after = (page.text_content(".pl-zoom-tag") or "").strip()
+            if z_after == z_before:
+                problems.append(f"{tag} places: zoom button did not change zoom ({z_before})")
+            page.click('.pl-zoom button[data-zoom="reset"]')
+            page.wait_for_timeout(150)
+            # Search "Jerusalem", select it, verify chapters and Ben's articles
+            page.fill("#pl-search", "Jerusalem")
+            page.wait_for_selector("#pl-matches:not([hidden]) button", timeout=5000)
+            page.locator("#pl-matches button").first.click()
+            page.wait_for_timeout(200)
+            sel_h3 = (page.text_content(".cool-select h3") or "").strip()
+            if sel_h3 != "Jerusalem":
+                problems.append(f"{tag} places: selecting Jerusalem showed {sel_h3!r}")
+            # Open article panel from selection and close with Escape
+            page.wait_for_selector(".cool-select .cool-arts button", timeout=5000)
+            pbtn = page.query_selector(".cool-select .cool-arts button")
+            pbtn.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_selector("#cool-article:not([hidden]) #ca-title", timeout=5000)
+            if not (page.text_content("#ca-title") or "").strip():
+                problems.append(f"{tag} places: article panel has no title")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            if not page.is_hidden("#cool-article"):
+                problems.append(f"{tag} places: Escape did not close the article panel")
+            if page.evaluate("document.activeElement.closest('.cool-arts') === null"):
+                problems.append(f"{tag} places: focus did not return to the article button")
+            # Clear search and verify list view opens and switches grouping
+            page.click(".pl-clear")
+            page.click('.pl-zoom button[data-zoom="reset"]')
+            page.click(".cool-list > summary")
+            page.wait_for_selector(".pl-rows button", timeout=5000)
+            page.click('.cool-list button[data-group="type"]')
+            page.wait_for_timeout(120)
+            page.click(".cool-list > summary")
+            page.wait_for_timeout(150)
+            page.evaluate("window.scrollTo(0, 0)")
+        if tab == "gospels":
+            # Verify plain derived-harmony notice is visible on screen
+            if "derived harmony" not in (page.text_content("#cool-panel") or "").lower():
+                problems.append(f"{tag} gospels: missing 'derived harmony' notice on screen")
+            # Capture default view (all parallels, Feeding of Five Thousand selected) before mutating state
+            page.wait_for_selector(".gp-stage svg [data-band-id]", timeout=5000)
+            page.screenshot(path=str(SHOTS / f"cool-gospels-{theme}-{width}.png"), full_page=True)
+            init_title = (page.text_content(".cool-select h3") or "").strip()
+            if not init_title:
+                problems.append(f"{tag} gospels: no initial band selected")
+            # Keyboard band navigation
+            before_ro = page.text_content(".cool-readout")
+            page.focus(".gp-stage svg")
+            page.keyboard.press("ArrowDown")
+            page.wait_for_timeout(150)
+            if page.text_content(".cool-readout") == before_ro:
+                problems.append(f"{tag} gospels: ArrowDown did not change selected band")
+            # Click a band directly in SVG
+            band_els = page.query_selector_all(".gp-stage svg [data-band-id]")
+            if len(band_els) < 2:
+                problems.append(f"{tag} gospels: expected multiple bands, found {len(band_els)}")
+            else:
+                band_els[0].click(force=True)
+                page.wait_for_timeout(150)
+            if not page.query_selector(".gp-passages a"):
+                problems.append(f"{tag} gospels: side-by-side passage links missing")
+            # Test filters: triple, john, ben, back to all
+            for fk, expect_sel in (("triple", ".gp-band"), ("john", ".gp-jblock"), ("ben", ".gp-band"), ("all", ".gp-band")):
+                page.click(f".gp-seg button[data-filter='{fk}']")
+                page.wait_for_timeout(200)
+                if not page.query_selector(f".gp-stage svg {expect_sel}"):
+                    problems.append(f"{tag} gospels: filter '{fk}' rendered no {expect_sel}")
+                fa = page.evaluate(AUDIT)
+                if fa["over"] > 0:
+                    problems.append(f"{tag} gospels ({fk}): horizontal overflow {fa['over']}px")
+                if fa["small"]:
+                    problems.append(f"{tag} gospels ({fk}): text under 12px {fa['small']}")
+            # Open Ben's article panel from the selected band and close with Escape
+            page.wait_for_selector(".cool-select .cool-arts button", timeout=5000)
+            gbtn = page.query_selector(".cool-select .cool-arts button")
+            gbtn.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_selector("#cool-article:not([hidden]) #ca-title", timeout=5000)
+            if not (page.text_content("#ca-title") or "").strip():
+                problems.append(f"{tag} gospels: article panel has no title")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            if not page.is_hidden("#cool-article"):
+                problems.append(f"{tag} gospels: Escape did not close article panel")
+            if page.evaluate("document.activeElement.closest('.cool-arts') === null"):
+                problems.append(f"{tag} gospels: focus did not return to the article button")
+            # Verify list view opens cleanly
+            page.click(".cool-list > summary")
+            page.wait_for_selector(".gp-rows button", timeout=5000)
+            page.click(".cool-list > summary")
+            page.wait_for_timeout(100)
+            page.evaluate("window.scrollTo(0, 0)")
+        if tab not in ("people", "gospels"):
+            shot = (SHOTS if (width == 1440 or tab in ("timeline", "places")) else PHONE_SHOTS) / f"cool-{tab}-{theme}-{width}.png"
+            page.screenshot(path=str(shot), full_page=True)
         print(f"{tag:12} {tab:9} ok  title={a['title']!r} frames={a['frames']}")
     # wrap-around and Home/End
     page.focus(f"#tab-{TABS[-1]}")
