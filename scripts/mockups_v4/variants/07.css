@@ -349,3 +349,10 @@ main.v-read {
     padding: 28px var(--gutter) 36px;
   }
 }
+
+/* Large nav type and six items: the brand keeps its icon and label, the words give Go to its room */
+@media (max-width: 1500px) {
+  .site-brand span {
+    display: none;
+  }
+}

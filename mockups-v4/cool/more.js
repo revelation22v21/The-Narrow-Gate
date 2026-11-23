@@ -81,13 +81,13 @@ export function mount(container, ctx) {
   const works = el("ul", {class: "mx-works"}, WORKS.map(([title, by, slug, tab]) => el("li", {},
     el("a", {class: "t", href: `https://viz.bible/${slug}-gallery/`, text: title}),
     el("span", {class: "by", text: by}),
-    tab ? el("a", {class: "rel", href: `#/cool/${tab}`, text: `Ours: ${TAB_LABEL[tab]}`}) : null)));
+    tab ? el("a", {class: "rel", href: ctx.ui.tabHref(tab), text: `Ours: ${TAB_LABEL[tab]}`}) : null)));
   container.append(el("style", {text: STYLE}), el("div", {class: "mx"},
     el("section", {"aria-labelledby": "mx-post-h"},
       el("h3", {id: "mx-post-h", text: "Josh Barzon’s chord chart"}),
       el("p", {class: "sub", text: `${POST.author} (${POST.handle}) on X, ${POST.date}. If the post does not load, its words are below with a link to it.`}),
       holder,
-      el("p", {class: "mx-ours"}, "Our own ", el("a", {href: "#/cool/chord", text: "Book chord"}),
+      el("p", {class: "mx-ours"}, "Our own ", el("a", {href: ctx.ui.tabHref("chord"), text: "Book chord"}),
         " is built in the same spirit from open data, with Ben’s articles as the ribbons. ",
         el("a", {href: POST.xUrl, text: "Open the post on X"}), ".")),
     el("section", {"aria-labelledby": "mx-works-h"},

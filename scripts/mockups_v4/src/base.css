@@ -31,7 +31,7 @@ button{font:inherit;color:inherit}
 .site-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;min-height:44px;font-family:var(--ui)}
 .site-brand svg{width:30px;height:30px;color:var(--rubric)}
 .site-brand span{font-weight:600;font-size:.9375rem;line-height:1.15;letter-spacing:-.005em;max-width:12em;color:var(--ink-strong)}
-.refbar{position:relative;flex:1;min-width:0;max-width:460px;margin:0 auto}
+.refbar{position:relative;flex:1;min-width:10rem;max-width:460px;margin:0 auto}
 .refbar form{display:flex;align-items:center;height:44px;border:1px solid var(--rule);background:var(--leaf);border-radius:8px;transition:border-color .15s ease-out}
 .refbar form:focus-within{border-color:var(--second)}
 .refbar label{padding:0 4px 0 14px;color:var(--muted);font:400 .8125rem var(--ui);white-space:nowrap;cursor:text}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .site-menu{display:none}
 /* phone: the nav moves to a tab row under the sticky bar */
 .site-tabs{display:none;font-family:var(--ui);border-bottom:1px solid var(--rule)}
-.site-tabs a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font:500 .9375rem var(--ui);color:var(--ink-strong)}
+.site-tabs a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;text-decoration:none;white-space:nowrap;font:500 .9375rem var(--ui);color:var(--ink-strong)}
 
 /* ——— drawer: nav + all 66 books. Hidden in the base layout; a variant can open it from .site-menu or pin it as a rail ——— */
 .site-drawer{position:fixed;inset:0 auto 0 0;z-index:var(--z-drawer);width:min(340px,88vw);background:var(--leaf);box-shadow:var(--shadow-float);
@@ -105,9 +105,8 @@ main.v-bound{max-width:none;padding:0;min-height:0}
 .vs-name{font-size:1.125rem;line-height:1.2}
 @media (hover:hover) and (pointer:fine){.vs-menu button:hover{background:var(--wash)}}
 @media (max-width:820px){
-  .vs-btn{padding:0 10px}
-  .vs-btn .vs-label{display:none}
-  .vs-btn .vs-cur{max-width:3ch;overflow:hidden;white-space:nowrap}
+  .vs-btn{padding:0 10px;min-width:44px;justify-content:center}
+  .vs-btn .vs-label,.vs-btn .vs-cur-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .site-tabs a{font-size:.875rem}
 }
 
@@ -155,11 +154,22 @@ main.v-bound{max-width:none;padding:0;min-height:0}
 @media (min-resolution:2dppx){.v-index{--i-hair:.5px}}
 .v-index .app{height:calc(100dvh - var(--bar) - var(--tabs))}
 
+/* six nav items, Go to and the Version switch share one bar: drop the brand words first, then move the nav to the tab row */
+@media (max-width:1280px){
+  .site-brand span{display:none}
+  .site-brand{min-width:44px;justify-content:center}
+}
+@media (max-width:1100px){
+  :root{--tabs:45px}
+  .site-nav{display:none}
+  .site-tabs{display:flex;padding:0 max(8px,env(safe-area-inset-left))}
+}
 @media (max-width:820px){
   :root{--bar:60px;--gutter:16px;--tabs:45px;--verse-size:1.5rem}
   .site-bar{gap:8px}
   .site-brand span{display:none}
   .site-brand{min-width:44px;justify-content:center}
+  .refbar{min-width:0}
   .refbar label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}
   .refbar input{padding-left:14px}
   .refbar kbd{display:none}

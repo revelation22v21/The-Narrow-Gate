@@ -23,7 +23,7 @@ root.innerHTML = `
       <form class="find" role="search" data-find>
         <label class="vh" for="mapq">Filter the map</label>
         <svg class="glass" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg>
-        <input id="mapq" type="search" placeholder="Filter: Josiah, Matthew 27…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <input id="mapq" type="search" placeholder="Filter, e.g. Josiah or Matthew 27" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="clear" aria-label="Clear filter" hidden data-clear><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 3 8 8M11 3l-8 8"/></svg></button>
       </form>
       <nav class="seg map-mode" aria-label="Map view"><a href="#map" data-mode="parallel">Parallel</a><a href="#map/space" data-mode="space">Space</a></nav>

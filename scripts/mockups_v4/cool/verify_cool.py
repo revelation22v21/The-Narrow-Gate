@@ -22,7 +22,7 @@ SITE = ROOT / "mockups-v4"
 SHOTS = SITE / "screenshots"
 PHONE_SHOTS = Path("/tmp/cool-shots")
 CHROME = glob.glob(str(Path.home() / ".cache/ms-playwright/chromium-*/chrome-linux*/chrome"))[0]
-TABS = re.findall(r'\["([\w-]+)", "[^"]+"\]', (SITE / "cool.html").read_text(encoding="utf-8"))
+TABS = re.findall(r'\["([\w-]+)", "[^"]+"\]', (SITE / "cool/shell.js").read_text(encoding="utf-8").split("].map(")[0])
 X_NOISE = re.compile(r"twitter|x\.com|twimg|syndication", re.I)
 problems, noise = [], []
 
@@ -292,7 +292,7 @@ def run(pw, theme, width):
             # Verify plain derived-harmony notice is visible on screen
             if "derived harmony" not in (page.text_content("#cool-panel") or "").lower():
                 problems.append(f"{tag} gospels: missing 'derived harmony' notice on screen")
-            # Capture default view (all parallels, Feeding of Five Thousand selected) before mutating state
+            # Capture default view (all parallels, the band with the most of Ben’s own articles selected) before mutating state
             page.wait_for_selector(".gp-stage svg [data-band-id]", timeout=5000)
             page.screenshot(path=str(SHOTS / f"cool-gospels-{theme}-{width}.png"), full_page=True)
             init_title = (page.text_content(".cool-select h3") or "").strip()

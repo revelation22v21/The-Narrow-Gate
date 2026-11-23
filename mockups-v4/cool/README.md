@@ -1,8 +1,12 @@
 # Cool stuff tab modules
 
-`mockups-v4/cool.html` is the shell. Each tab is one ES module here, `cool/<id>.js`, loaded with `import()` the first
-time its tab opens. Build a tab by replacing its file; the shell and the other tabs need no change. Serve the folder over
-HTTP (modules do not load from `file://`), e.g. `python3 -m http.server -d mockups-v4` and open `/cool.html#/cool/<id>`.
+The shell is `cool/shell.js` (tabs, tab header, article side panel, `ctx`) with its styles in `cool/shell.css`. It runs in two
+places: the reading site mounts it into `<main>` at `#cool/<tab>` (site.html and 01–07, under the site's header, Version and
+theme switches), and `cool.html` mounts it on a page of its own at `#/cool/<tab>`. Each tab is one ES module here,
+`cool/<id>.js`, loaded with `import()` the first time its tab opens. Build a tab by replacing its file; the shell and the other
+tabs need no change. Modules and `fetch()` do not work from `file://`, so serve the folder over HTTP, e.g.
+`python3 -m http.server -d mockups-v4`, and open `/site.html#cool/<id>` (or `/cool.html#/cool/<id>`). Opened from `file://`,
+the site's Cool stuff page says so instead of loading.
 
 | id | Tab | State |
 |---|---|---|
@@ -17,7 +21,8 @@ HTTP (modules do not load from `file://`), e.g. `python3 -m http.server -d mocku
 | `chord` | Book chord | interim: frames `map-harrison.html?v=4` and `map-harrison-3d.html?v=4` |
 | `more` | More to explore | working |
 
-Adding a tab: add `[id, label]` to `TABS` in `cool.html` and create `cool/<id>.js`.
+Adding a tab: add `[id, label]` to `TABS` in `cool/shell.js` and create `cool/<id>.js`. `shell.css` is inlined into the site
+by `build.py`, so rebuild after changing it.
 
 ## Module contract
 
@@ -33,14 +38,15 @@ export function unmount() {}                    // release everything mount took
 ```
 
 The shell renders `meta` as the tab header line and the credit line, so every tab carries both. Routing is
-`#/cool/<id>`; `?v=NN` stays in the URL and reaches you as `ctx.version`.
+`#cool/<id>` in the site and `#/cool/<id>` in cool.html (link with `ctx.ui.tabHref(id)`); `?v=NN` stays in the URL and reaches you
+as `ctx.version`, which in the site follows the Version switch.
 
 ### `ctx`
 
 | Field | What it is |
 |---|---|
 | `theme` | `"light"` or `"dark"`, resolved from System / Light / Dark. A getter: always current. |
-| `onThemeChange(fn)` | Calls `fn(theme)` after a theme change. Returns an unsubscribe. The shell removes these on unmount. |
+| `onThemeChange(fn)` | Calls `fn(theme)` after a theme change, and in the site after a Version switch once its faces have loaded. Returns an unsubscribe. The shell removes these on unmount. |
 | `tokens` | Getter: the current theme's resolved colours and font stacks, camel-cased: `bg leaf paperHi ink inkStrong muted rubric second rule ruleStrong ruleSoft wash sel arcRest arcNear arcAcross arcSpan band1 band2 heat1…heat5 mark read ui mono`, plus `theme` and `version`. Read it again inside `onThemeChange`; canvas and WebGL need it, SVG and HTML should use the CSS variables instead. |
 | `load(name)` | Promise of `data/<name>.json`, fetched once per page and cached. |
 | `openArticle(slug, trigger?)` | Opens the side panel: Ben’s title, date, both passages (or the cited references when the article has no labelled sides), verdict, and a link to the full article. Focus returns to `trigger` on close. |
@@ -57,12 +63,12 @@ The shell renders `meta` as the tab header line and the credit line, so every ta
 - `articleList(slugs, limit = 12)`: Promise of a `<ul class="cool-arts">` of article buttons.
 - `listView(summary, open)`: the list-equivalent container, a `<details class="cool-list">`. Returns `{root, body}`.
   Every visual tab needs one so keyboard and screen-reader users get the same items.
-- `fmt(n)`, `esc(s)`, `siteHref(hash)`: number format, HTML escape, and a link into the reading site
-  (`siteHref("#b/genesis/1")`, `siteHref("#a/<slug>")`), which honours `?v=NN`.
+- `fmt(n)`, `esc(s)`, `siteHref(hash)`, `tabHref(id)`: number format, HTML escape, a link into the reading site
+  (`siteHref("#b/genesis/1")`, `siteHref("#a/<slug>")`), which honours `?v=NN`, and a link to another Cool stuff tab.
 
 ### Shared CSS
 
-Tokens: everything in `01-screen-book.html` (`--bg`, `--leaf`, `--ink`, `--muted`, `--rubric`, `--second`, `--rule*`,
+Tokens: everything in the site's version tokens (`--bg`, `--leaf`, `--ink`, `--muted`, `--rubric`, `--second`, `--rule*`,
 `--arc-*`, `--band-*`, `--read`, `--ui`, `--mono`) plus `--heat-1` to `--heat-5` (neutral steps, colour on the top step
 only) and `--mark` (Ben’s overlay colour). Dark has no reds: `--rubric` is steel there.
 

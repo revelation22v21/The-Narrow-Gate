@@ -112,6 +112,9 @@ def dark_tokens(d: dict) -> dict:
         "shadow-float": "0 0 0 1px rgb(255 255 255 / .14)", "lift": "0 1px 2px rgb(0 0 0 / .3)",
         "arc-rest": "rgb(190 190 190 / .6)", "arc-near": d["sage"], "arc-across": d["steel"], "arc-span": d["lavender"],
         "band-1": d["rule"], "band-2": d["heat3"],
+        # Cool stuff heat steps: neutral greys mixed from this version's own surfaces, quiet steel on the top step only
+        **{f"heat-{i}": f"color-mix(in srgb, var(--ink) {p}%, var(--leaf))" for i, p in ((1, 5), (2, 11), (3, 23), (4, 38))},
+        "heat-5": "#8FA2B5", "mark": d["sage"],
     }
 
 
@@ -209,7 +212,8 @@ def main() -> None:
     shared = {
         "blob": json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "js": "\n".join((SRC / n).read_text() for n in ("map.js", "index.js", "core.js")),
-        "page_css": "\n".join(scope_css((SRC / n).read_text(), s) for n, s in SCOPES),
+        "page_css": "\n".join(scope_css((SRC / n).read_text(), s) for n, s in SCOPES)
+        + "\n" + (OUT / "cool/shell.css").read_text(),  # Cool stuff shell, shared with the standalone cool.html
     }
     # Book mode embeds the bound-book reader; another agent keeps improving it, so always take the latest
     shutil.copyfile(ROOT / "mockups-v3/06-bound-book.html", OUT / "book.html")

@@ -1,4 +1,5 @@
 /* Gospel parallels: four verse-scaled Gospel columns linked by derived cross-reference bands, with Ben's articles marked. */
+import {ROUNDUP} from "./shell.js";
 export const meta = {
   title: "Gospel parallels",
   shows: "Where Matthew, Mark, Luke and John tell the same events — a derived harmony built from OpenBible’s cross references among the four Gospels, not a scholarly synopsis, with Ben’s Gospel articles marked along each column.",
@@ -116,11 +117,10 @@ let ro = null, raf = 0;
 
 export async function mount(container, ctx) {
   const {el, fmt, selection, listView, siteHref} = ctx.ui;
-  const [data, links] = await Promise.all([
+  const [data, links, articles] = await Promise.all([
     ctx.load("gospel-parallels"),
     ctx.load("ben-links"),
-    ctx.load("books"),
-    ctx.load("events"),
+    ctx.load("articles"),
   ]);
   if (ctx.signal.aborted) return;
 
@@ -129,6 +129,10 @@ export async function mount(container, ctx) {
   const bands = data.bands;
   const johnOnly = data.johnOnly;
   const maxVerses = Math.max(...gospels.map(g => g.verses));
+  /* Open on the item with the most of Ben's own Gospel articles, not one that only series roundups cite */
+  const titleOf = new Map(articles.rows.map(r => [r[0], r[1]]));
+  const ownArticles = item => item.ben.filter(i => !ROUNDUP.test(titleOf.get(artSlugs[i]) || "")).length;
+  const pickDefault = items => items.reduce((best, it) => (!best || ownArticles(it) > ownArticles(best) ? it : best), null);
 
   const counts = {
     all: bands.length,
@@ -629,12 +633,8 @@ export async function mount(container, ctx) {
     const items = visibleItems();
     const stillHere = items.some(it => it.id === selectedId);
     if (!stillHere && items.length) {
-      // Choose an iconic item with Ben articles when switching filter
-      const pick = items.find(it => it.label === "Feeding of Five Thousand")
-        || items.find(it => it.label === "Water to Wine")
-        || items.find(it => it.ben.length > 0)
-        || items[0];
-      selectedId = pick.id;
+      // The current item left the filter: open on the one with the most of Ben’s own articles
+      selectedId = pickDefault(items).id;
     }
     renderLegend();
     renderList();
@@ -715,7 +715,7 @@ export async function mount(container, ctx) {
   });
 
   /* ——— initial render & resize observer (on-demand only) ——— */
-  const defaultBand = bands.find(b => b.label === "Feeding of Five Thousand") || bands.find(b => b.gospels === 4 && b.ben.length) || bands[0];
+  const defaultBand = pickDefault(bands);
   selectedId = defaultBand ? defaultBand.id : null;
 
   ro = new ResizeObserver(() => {

@@ -215,3 +215,8 @@ main.v-read {
     padding: 24px var(--gutter) 32px;
   }
 }
+
+/* The narrow page leaves the header no room for the brand words next to six nav items and Go to */
+.site-brand span {
+  display: none;
+}

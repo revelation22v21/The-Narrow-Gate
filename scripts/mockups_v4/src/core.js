@@ -129,7 +129,7 @@ function showSetIn() {
   const r = rec();
   $("[data-setin]").textContent = "Set in " + [...new Set([r.read.family, r.ui.family, r.mono.family])].join(" · ");
   const cur = $("[data-vs-cur]");
-  if (cur) cur.textContent = `${r.nn} ${r.name}`;
+  if (cur) cur.innerHTML = `<span class="vs-cur-nn">${r.nn}</span><span class="vs-cur-name"> ${esc(r.name)}</span>`;
   document.querySelectorAll(".vs-menu [data-v]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === r.nn)));
 }
 function loadFonts(nn) {
@@ -385,7 +385,36 @@ function typeCard() {
   const row = (role, label, f, sample) => `<div class="tc-row"><dt>${label}</dt><dd data-role="${role}"><span class="tc-face">${esc(f.family)}</span><span class="tc-sample">${sample}</span></dd></div>`;
   return `<section class="typecard" aria-labelledby="type-h"><h2 id="type-h">Type</h2>
     <p class="tc-note">This version of the site is set in ${["", "one face", "two faces", "three faces"][new Set([rec().read.family, rec().ui.family, rec().mono.family]).size]}.</p>
-    <dl>${row("read", "Reading", rec().read, "Come now, and let us reason together.")}${row("ui", "Interface", rec().ui, "Home · Map · Index · Book · About · Go to Mark 15:25")}${row("mono", "References", rec().mono, "Matthew 27:5 · SAB 264 · 1,189 chapters")}</dl></section>`;
+    <dl>${row("read", "Reading", rec().read, "Come now, and let us reason together.")}${row("ui", "Interface", rec().ui, "Home · Map · Index · Book · Cool stuff · About · Go to Mark 15:25")}${row("mono", "References", rec().mono, "Matthew 27:5 · SAB 264 · 1,189 chapters")}</dl></section>`;
+}
+/* Cool stuff: the shell and its tabs are ES modules in cool/, loaded on the first visit. Browsers refuse modules and
+   fetch() from file://, so there the page says how to serve it instead of failing. */
+function mountCoolView(main, focus) {
+  const say = html => { main.innerHTML = `<div class="cool-intro"><h1 tabindex="-1">Cool stuff</h1></div><div class="cool-fallback">${html}</div>`; };
+  if (location.protocol === "file:") {
+    say(`<p>Cool stuff loads its views as modules, and browsers only allow that over http. Serve the folder and open this page from there:</p>
+      <p><code>python3 -m http.server -d mockups-v4</code>, then <code>http://localhost:8000/site.html${esc(location.search)}#cool</code></p>
+      <p>The rest of the site works from this file as it is.</p>`);
+    return {route() {}, destroy() {}};
+  }
+  say(`<p class="cool-loading">Loading…</p>`);
+  let app = null, dead = false;
+  import(new URL("cool/shell.js", location.href).href).then(m => {
+    if (dead) return;
+    app = m.mountCool(main, {
+      tabHash: id => `#cool/${id}`,
+      siteHref: hash => hash,
+      version: () => root.dataset.variant,
+      setTitle: label => setTitle(`${label} · Cool stuff`),
+    });
+    app.route();
+    if (focus) main.querySelector("h1").focus({preventScroll: true});
+  }, err => {
+    if (dead) return;
+    say(`<p>Cool stuff failed to load: ${esc(err.message)}</p>`);
+    throw err;
+  });
+  return {route() { if (app) app.route(); }, destroy() { dead = true; if (app) app.destroy(); }};
 }
 function viewMissing() {
   return {view: "missing", title: "Not found", loc: "", html: `<h1 tabindex="-1">Page not found</h1><p class="lede">Try a Bible reference above, or <a href="#">return to the home page</a>.</p>`};
@@ -408,6 +437,7 @@ function route() {
   if (parts[0] === "index") return {view: "index", nav: "index", title: "Index", loc: "", module: "index", ownSlash: true, keepFocus: true};
   if (parts[0] === "about") return viewPage("about-me");
   if (parts[0] === "book") return viewBound();
+  if (parts[0] === "cool") return {view: "cool", nav: "cool", title: "Cool stuff", loc: "", module: "cool", keepFocus: true};
   if (parts[0] === "canon") return viewCanon();
   if (parts[0] === "b" && bySlug[parts[1]]) {
     const b = bySlug[parts[1]], c = +parts[2], v = +parts[3] || 0;
@@ -427,6 +457,7 @@ function render() {
     current = v;
     if (v.module === "map") setTitle(mod.route(v.sub));
     else if (v.module === "index") mod.fromURL();
+    else if (v.module === "cool") mod.route();
     document.dispatchEvent(new CustomEvent("cbc:render", {detail: {view: v.view, main, initial: false}}));
     return;
   }
@@ -437,6 +468,7 @@ function render() {
   document.body.dataset.view = v.view;
   if (v.module === "map") { mod = mountMap(main, D, v.sub); v.title = mod.title; }
   else if (v.module === "index") mod = mountIndex(main, D);
+  else if (v.module === "cool") mod = mountCoolView(main, !firstRender);
   else { if (v.module === "bound") syncBoundTheme(false); main.innerHTML = v.html; }
   setTitle(v.title);
   document.querySelectorAll("[data-nav]").forEach(a => { if (v.nav && a.dataset.nav === v.nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -492,6 +524,8 @@ main.addEventListener("click", e => {
   if (b && current && current.art && pinTo) pinTo(+b.dataset.pin);
 });
 addEventListener("hashchange", render);
+/* The skip link targets #main, which the hash router would read as a route: move focus without touching the hash */
+$(".skip").addEventListener("click", e => { e.preventDefault(); main.focus(); });
 
 /* ——— reference bar ——— */
 const input = $("#ref"), list = $("#suggest"), form = $("#refform");

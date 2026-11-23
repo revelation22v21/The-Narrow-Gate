@@ -21,10 +21,10 @@ files for a variation's layout emphasis; the base needs no change.
 ## Selectors you can rely on
 
 - Root: `html[data-variant="NN"][data-layout="<recipe layout>"][data-theme="light|dark"]`; `body[data-view]` and
-  `main#main[data-view]` with view = `home | book | chapter | article | map | index | about | page | canon | missing`.
-  `main` also has class `v-read` (reader pages), `v-map`, `v-index` or `v-bound` (Book).
+  `main#main[data-view]` with view = `home | book | chapter | article | map | index | cool | about | page | canon | missing`.
+  `main` also has class `v-read` (reader pages), `v-map`, `v-index`, `v-bound` (Book) or `v-cool` (Cool stuff).
 - Shell: `.site-head` (sticky bar, height `--bar`) > `.site-bar` > `.site-menu` (drawer button, hidden by default),
-  `.site-brand`, `.refbar` (Go to), `.site-nav` (Home · Map · Index · Book · About, `a[data-nav]`), `.vswitch` (site.html only), `#themebtn`.
+  `.site-brand`, `.refbar` (Go to), `.site-nav` (Home · Map · Index · Book · Cool stuff · About, `a[data-nav]`), `.vswitch` (site.html only), `#themebtn`.
   `.site-tabs` is the phone nav row under the bar. `.site-foot` > `.foot` (sections, `.themes`, `.setin`).
 - Drawer: `aside.site-drawer#drawer` (`.drawer-head`, `.drawer-nav`, `.drawer-books` with `a[data-drawer-book][data-count]`),
   open state `[data-open]`, then `.drawer-scrim`. Show `.site-menu` to use it as a menu, or pin `.site-drawer` as a rail.

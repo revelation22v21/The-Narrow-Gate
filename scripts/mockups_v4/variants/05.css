@@ -55,10 +55,11 @@
 
 .refbar label {
   font-size: 0.75rem;
-  padding-left: 10px;
+  padding: 0;
 }
 
 .refbar input {
+  padding-left: 12px;
   font-size: 0.9375rem;
 }
 
@@ -200,4 +201,15 @@ main.v-read {
     grid-template-columns: 1fr;
     padding: 24px var(--gutter) 32px;
   }
+}
+
+/* The 820px bar holds menu, brand, Go to, Version and theme: keep "Version" and "Go to" for screen readers only */
+.vs-btn .vs-label,
+.refbar label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
