@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E6CC">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
-<title>Arc Map · Contradicting Bible Contradictions</title>
-<meta name="description" content="Direction 07: Ben Van Noort’s 199 answers drawn as arcs across the 1,189 chapters of the Bible. The map is the navigation.">
+<title>Arc map · Contradicting Bible Contradictions</title>
+<meta name="description" content="Ben Van Noort’s 199 articles on claimed Bible contradictions, mapped across all 1,189 chapters.">
 <script>
 (function () {
   var t = 'system';
@@ -396,19 +396,19 @@ footer.foot p { margin: 0; max-width: 70ch; }
 <body>
 <a class="skip" href="#main" data-skip>Skip to content</a>
 <header class="top">
-  <a class="mark" href="#/" aria-label="Contradicting Bible Contradictions, the map">
+  <a class="mark" href="#/" aria-label="Contradicting Bible Contradictions, home">
     <svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 14A11 11 0 0 1 24 14"/><path d="M8 14A3.5 3.5 0 0 1 15 14" opacity=".55"/><path d="M1 14.5h24" stroke-width="1.2" opacity=".5"/></svg>
     <b>Contradicting Bible Contradictions</b>
   </a>
-  <nav class="views" aria-label="Views">
+  <nav class="views" aria-label="Main">
     <a href="#/" data-nav="home">Map</a>
     <a href="#/books" data-nav="books">Books</a>
     <a href="#/p/about-me" data-nav="page">About Ben</a>
   </nav>
   <form class="find" role="search" data-find>
-    <label class="vh" for="q">Find an article by name, book, or passage</label>
+    <label class="vh" for="q">Search articles</label>
     <svg class="glass" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg>
-    <input id="q" type="search" placeholder="Josiah, Goliath, Matthew 27…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <input id="q" type="search" placeholder="Search Josiah, Matthew 27…" autocomplete="off" spellcheck="false" enterkeyhint="search">
     <button type="button" class="clear" aria-label="Clear search" hidden data-clear><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 3 8 8M11 3l-8 8"/></svg></button>
   </form>
   <div class="seg" role="group" aria-label="Theme" data-theme-seg>
@@ -419,15 +419,15 @@ footer.foot p { margin: 0; max-width: 70ch; }
 <main id="main" tabindex="-1">
   <section id="v-home" class="wrap" hidden>
     <div class="lede">
-      <h1>Ben Van Noort answered 199 claimed contradictions. Each arc joins the passages <em>he sets side by side</em>.</h1>
-      <a class="jump" href="#atlas" data-jump>Read the map as a list</a>
+      <h1>199 answers and essays by Ben Van Noort. Each arc links <em>the passages he compares</em>.</h1>
+      <a class="jump" href="#atlas" data-jump>Browse as a list</a>
     </div>
     <figure class="verse verse-top" data-verse-top></figure>
     <div class="mapbox" data-mapbox></div>
     <div class="cap idle" data-cap aria-live="off"></div>
     <div class="legend" data-legend></div>
     <section class="atlas" id="atlas" aria-labelledby="atlas-h" tabindex="-1">
-      <div class="sec-h"><h2 id="atlas-h">The map as a list</h2><p class="count" role="status" data-count></p></div>
+      <div class="sec-h"><h2 id="atlas-h">All articles</h2><p class="count" role="status" data-count></p></div>
       <div data-atlas></div>
     </section>
   </section>
@@ -439,7 +439,7 @@ footer.foot p { margin: 0; max-width: 70ch; }
 
 <footer class="foot">
   <p>Articles by B.J.E. (Ben) Van Noort, first published at <a href="https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed.</p>
-  <p>Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+  <p>Recovered from the Internet Archive. The author’s wording is unchanged.</p>
 </footer>
 
 <script type="application/json" id="cbc-data">/*DATA*/</script>
@@ -515,7 +515,7 @@ function glyph(reach, w = 26, h = 13) {
   const x1 = (w - span[0]) / 2;
   return `<svg class="gl ${reach}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="2" y1="${h - 1}" x2="${w - 2}" y2="${h - 1}" stroke="currentColor" stroke-opacity=".35"/><path d="M${x1} ${h - 1}A${span[0] / 2} ${span[1]} 0 0 1 ${x1 + span[0]} ${h - 1}" fill="none" stroke-width="1.6"/></svg>`;
 }
-const pairText = a => a.kind === 'arc' ? a.sides.map(s => s.label).filter(Boolean).join('  ·  ') : (a.kind === 'cite' ? 'Passages cited, no labelled sides' : (a.cites.length ? `Cites ${plural(a.cites.length, 'passage', 'passages')}` : 'Cites no single passage'));
+const pairText = a => a.kind === 'arc' ? a.sides.map(s => s.label).filter(Boolean).join('  ·  ') : (a.cites.length ? `Cites ${plural(a.cites.length, 'passage', 'passages')}` : 'No passage cited');
 const refShort = p => { const b = BOOKS[bookIdx(p)]; return `${b.abbr} ${chOf(p)}`; };
 const refsText = a => a.pts.length ? a.pts.map(q => refShort(q.p)).join(' → ') : (a.anchor != null ? `from ${refShort(a.anchor)}` : 'whole Bible');
 
@@ -562,7 +562,7 @@ function bookHits(f, base, vertical, extent) {
   let s = '';
   BOOKS.forEach((b, i) => {
     const a = f(b.start), z = f(b.start + b.ch);
-    const lab = `${b.name}, ${plural(b.ch, 'chapter', 'chapters')}, ${b.arts.length ? plural(b.arts.length, 'article', 'articles') : 'no articles'}. Open the book.`;
+    const lab = `${b.name}, ${plural(b.ch, 'chapter', 'chapters')}, ${b.arts.length ? plural(b.arts.length, 'article', 'articles') : 'no articles'}`;
     const r = vertical ? `x="${base - extent}" y="${a}" width="${extent}" height="${Math.max(z - a, 1)}"` : `x="${a}" y="${base}" width="${Math.max(z - a, 1)}" height="${extent}"`;
     s += `<a class="bk" href="#/b/${b.slug}" data-b="${i}" tabindex="-1" aria-label="${esc(lab)}"><rect class="bk-hit" ${r}/></a>`;
   });
@@ -617,9 +617,9 @@ function renderMap(force) {
     const hmax = Math.round(Math.min(420, Math.max(220, W * 0.27)));
     const base = hmax + 8, bandW = 12, H = base + 92;
     const f = axis(0, TOTAL, 0, W, 6);
-    svg = `<svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Arc map: ${arced.length} articles drawn as arcs and ${ticked.length} as dots, across 1,189 chapters. Arrow keys move between articles; Enter opens one.">
+    svg = `<svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Arc map showing ${arced.length} articles as arcs and ${ticked.length} as dots across 1,189 chapters. Use arrow keys to move and Enter to open.">
       <g aria-hidden="true">${bandRects(f, base, false, bandW, {})}${bandLabels(f, base, false, { groups: true })}</g>
-      <g role="list" aria-label="Books on the band">${bookHits(f, base, false, 56)}</g>
+      <g role="list" aria-label="Books of the Bible">${bookHits(f, base, false, 56)}</g>
       <g class="arcs">${arcsSvg(arced, f, base, false, hmax)}</g>
       <g class="ticks">${ticksSvg(ticked, f, base + bandW, false, 1)}</g>
       <path class="vmark" data-vmark d="M${f(vp)} ${base - 2}l4 -5 -4 -5 -4 5z" aria-hidden="true"/>
@@ -630,7 +630,7 @@ function renderMap(force) {
     const f = axis(0, TOTAL, pad, len, 6);
     const hmax = W - base - 12;
     const H = len + pad * 2;
-    svg = `<svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Arc map: ${arced.length} articles drawn as arcs and ${ticked.length} as dots, down 1,189 chapters. Arrow keys move between articles; Enter opens one.">
+    svg = `<svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Arc map showing ${arced.length} articles as arcs and ${ticked.length} as dots down 1,189 chapters. Use arrow keys to move and Enter to open.">
       <g aria-hidden="true">${bandRects(f, base, true, bandW, {})}${bandLabels(f, base, true, {})}
         <text class="tst-l" x="${base + 8}" y="${pad + 4}">Old Testament ↓</text><text class="tst-l" x="${base + 8}" y="${f(NT0) - 6}">New Testament ↓</text></g>
       <g>${bookHits(f, base, true, 64)}</g>
@@ -707,8 +707,8 @@ function renderCaption() {
   const a = state.active && BY.get(state.active);
   cap.classList.toggle('idle', !a); cap.classList.toggle('live', !!a);
   if (!a) {
-    const hint = mqPhone.matches ? '' : `<p class="cap-hint">Point at an arc to read its question. Click to open it. Or Tab in and use the arrow keys.</p>`;
-    cap.innerHTML = state.view === 'home' ? `${verseHtml()}${hint}` : `<p class="cap-hint" style="text-align:start;max-width:none">Point at an arc, or Tab into the strip, to read its question.</p>`;
+    const hint = mqPhone.matches ? '' : `<p class="cap-hint">Hover an arc to preview its question. Click to open, or use the arrow keys.</p>`;
+    cap.innerHTML = state.view === 'home' ? `${verseHtml()}${hint}` : `<p class="cap-hint" style="text-align:start;max-width:none">Hover an arc or use the arrow keys to preview its question.</p>`;
     return;
   }
   const k = a.arcs.length ? `${glyph(a.reach)}<span>${mqPhone.matches ? esc(a.pts.map(q => refShort(q.p)).join(' → ')) : a.pts.map(q => esc(q.ref.replace(/\s+(NASBu?|KJV|NIV|ESV|NKJV)\b.*$/, '').replace(/^(NASBu?|KJV)\s+/, ''))).join('  →  ')}</span><span>${REACH[a.reach]}</span>`
@@ -718,14 +718,14 @@ function renderCaption() {
   cap.innerHTML = `<div><div class="k">${k}</div><h2><a href="#/a/${a.slug}">${esc(a.title)}</a></h2>${sides}</div><div class="go">${close}<a class="btn" href="#/a/${a.slug}">Read Ben’s answer <span aria-hidden="true">→</span></a></div>`;
 }
 function verseHtml() {
-  return `<figure class="verse"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${verse.svg}</svg><blockquote><p>${verse.text}</p></blockquote><figcaption>${esc(verse.ref)} <span class="tr">KJV</span> · marked <span aria-hidden="true">◆</span> on the band</figcaption></figure>`;
+  return `<figure class="verse"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${verse.svg}</svg><blockquote><p>${verse.text}</p></blockquote><figcaption>${esc(verse.ref)} <span class="tr">KJV</span> · marked <span aria-hidden="true">◆</span> on the map</figcaption></figure>`;
 }
 
 /* ── legend + atlas list ─────────────────────────── */
 function renderLegend() {
   const sw = r => `<svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path class="gl ${r}" d="M3 11A12 ${r === 'near' ? 4 : r === 'across' ? 7 : 10} 0 0 1 27 11" fill="none" stroke-width="1.6"/></svg>`;
-  const html = `<span>Arcs stay grey until you point at one. Then:</span><span>${sw('near')}Within one book</span><span>${sw('across')}Across books</span><span>${sw('span')}Old Testament to New</span>
-    <span>Arcs rise with the distance between the passages</span><span><i class="dotk" aria-hidden="true"></i>Dots: articles with no single pair, such as roundups and essays</span>`;
+  const html = `<span>Highlighted arcs:</span><span>${sw('near')}Within one book</span><span>${sw('across')}Across books</span><span>${sw('span')}Old Testament to New</span>
+    <span>Taller arcs span more chapters</span><span><i class="dotk" aria-hidden="true"></i>Dots mark articles without paired passages, like roundups and essays</span>`;
   document.querySelectorAll('[data-legend]').forEach(el => el.innerHTML = html);
 }
 function rowHtml(a) {
@@ -737,7 +737,7 @@ function renderAtlas() {
   let html = '';
   for (const [k, list] of groups) {
     const b = BOOKS[k];
-    const head = b ? `<h3><a href="#/b/${b.slug}">${esc(b.name)}</a><small>${plural(b.ch, 'chapter', 'chapters')}</small></h3>` : `<h3>The whole Bible<small>No single book</small></h3>`;
+    const head = b ? `<h3><a href="#/b/${b.slug}">${esc(b.name)}</a><small>${plural(b.ch, 'chapter', 'chapters')}</small></h3>` : `<h3>Whole Bible<small>No single book</small></h3>`;
     html += `<div class="bgrp">${head}<ul class="rows">${list.map(rowHtml).join('')}</ul></div>`;
   }
   html += `<div class="empty" data-empty hidden></div>`;
@@ -754,11 +754,11 @@ function applyFilter() {
   document.querySelectorAll('[data-atlas] .row').forEach(li => li.hidden = !set.has(li.dataset.s));
   document.querySelectorAll('[data-atlas] .bgrp').forEach(g => g.hidden = !g.querySelector('.row:not([hidden])'));
   const c = $('[data-count]');
-  if (c) c.textContent = q ? `${hits.length} of 199 match “${state.q}”` : `199 articles, in canon order of their first passage`;
+  if (c) c.textContent = q ? `${hits.length} of 199 match “${state.q}”` : `199 articles, in Bible order by first passage`;
   const empty = $('[data-empty]');
   if (empty) {
     empty.hidden = hits.length > 0;
-    if (!hits.length) empty.innerHTML = `<p>No article mentions “${esc(q)}”. Try a name such as Josiah, a book such as Ruth, or a passage such as Matthew 27.</p><button type="button" class="linkish" data-clear>Clear the search</button>`;
+    if (!hits.length) empty.innerHTML = `<p>No articles match “${esc(q)}”. Try a name like Josiah or a reference like Matthew 27.</p><button type="button" class="linkish" data-clear>Clear search</button>`;
   }
   $('[data-clear]').hidden = !q;
 }
@@ -813,7 +813,7 @@ function miniBand(a, W) {
     lensSvg += el;
     H = lbase + lw + 58 + rows * 18;
   }
-  const label = a.arcs.length ? `Where the passages sit in the Bible: ${a.pts.map(q => `${q.k}, ${q.ref}`).join('; ')}.` : `${plural(a.cites.length, 'cited passage', 'cited passages')} marked across the Bible.`;
+  const label = a.arcs.length ? `Passage locations across the Bible: ${a.pts.map(q => `${q.k}, ${q.ref}`).join('; ')}.` : `${plural(a.cites.length, 'cited passage', 'cited passages')} marked across the Bible.`;
   return `<svg class="map" data-mini width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${s}${lensSvg}</svg>`;
 }
 function endLabels(a, f, y, W, dotY) {
@@ -843,9 +843,9 @@ function renderArticle(slug) {
   const b = a.anchor != null ? BOOKS[bookIdx(a.anchor)] : null;
   const i = ORDER_IX.get(slug), prev = ORDER[i - 1], next = ORDER[i + 1];
   const sab = a.sab ? `<a href="https://www.google.com/search?q=SAB+contradiction+${encodeURIComponent(a.sab)}" rel="noopener">SAB ${esc(a.sab)}</a>` : '';
-  const sides = a.sides.length ? `<section class="sides n${a.sides.length}" aria-label="The passages side by side">${a.sides.map((s, k) => `
+  const sides = a.sides.length ? `<section class="sides n${a.sides.length}" aria-label="Compared passages">${a.sides.map((s, k) => `
       <div class="side"><div class="s-h"><b aria-hidden="true">${LETTERS[k]}</b><strong>${esc(s.label || 'Passage ' + LETTERS[k])}</strong></div>
-      <blockquote>${s.quote}</blockquote><div class="s-r"><span class="vh">Passage ${LETTERS[k]}, </span>${esc(s.ref)}${s.p != null ? ` · <a class="pl" href="#/b/${BOOKS[bookIdx(s.p)].slug}">${BOOKS[bookIdx(s.p)].name} on the band</a>` : ''}</div></div>`).join('')}</section>` : '';
+      <blockquote>${s.quote}</blockquote><div class="s-r"><span class="vh">Passage ${LETTERS[k]}, </span>${esc(s.ref)}${s.p != null ? ` · <a class="pl" href="#/b/${BOOKS[bookIdx(s.p)].slug}">${BOOKS[bookIdx(s.p)].name} on the map</a>` : ''}</div></div>`).join('')}</section>` : '';
   const verdict = a.verdict ? `<div class="verdict" role="note" aria-label="Verdict"><svg width="46" height="26" viewBox="0 0 46 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 23A19 19 0 0 1 42 23"/><path d="M1 23.5h44" stroke-width="1.2" opacity=".5"/><circle cx="4" cy="23" r="2.4" fill="currentColor"/><circle cx="42" cy="23" r="2.4" fill="currentColor"/></svg><div class="vl">Ben’s verdict</div><div class="vt">${a.verdict}</div></div>` : '';
   const cites = a.cites.length ? `<h2>Passages cited</h2><ul>${a.cites.slice(0, 40).map(([r, p]) => `<li><a href="#/b/${BOOKS[bookIdx(p)].slug}">${esc(r)}</a></li>`).join('')}${a.cites.length > 40 ? `<li>and ${a.cites.length - 40} more</li>` : ''}</ul>` : '';
   const books = a.books.length ? `<h2>Books</h2><ul>${a.books.map(n => { const bb = BOOKS.find(x => x.name === n); return `<li><a href="#/b/${bb.slug}">${esc(n)}</a></li>`; }).join('')}</ul>` : '';
@@ -858,9 +858,9 @@ function renderArticle(slug) {
     <div class="body"><div>
       <div class="prose">${a.body}</div>
       ${verdict}
-      <p class="credit">Written by B.J.E. (Ben) Van Noort and first published ${esc(a.dd)} at <a href="${esc(a.src)}" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed. Recovered from the Internet Archive; the wording is unchanged.</p>
+      <p class="credit">Written by B.J.E. (Ben) Van Noort and first published ${esc(a.dd)} at <a href="${esc(a.src)}" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed. Recovered from the Internet Archive. The wording is unchanged.</p>
     </div><aside class="aside" aria-label="References">${cites}${books}</aside></div>
-    <nav class="pager" aria-label="Along the band">${prev ? `<a href="#/a/${prev.slug}"><small>← Earlier on the band</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#/a/${next.slug}"><small>Later on the band →</small><span>${esc(next.title)}</span></a>` : ''}</nav>`;
+    <nav class="pager" aria-label="Previous and next articles">${prev ? `<a href="#/a/${prev.slug}"><small>← Earlier in the Bible</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#/a/${next.slug}"><small>Later in the Bible →</small><span>${esc(next.title)}</span></a>` : ''}</nav>`;
   el.querySelectorAll('.prose table').forEach(t => { const w = document.createElement('div'); w.className = 'tablewrap'; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Table, scrolls sideways'); t.replaceWith(w); w.appendChild(t); });
   layoutArticle();
 }
@@ -868,7 +868,7 @@ function layoutArticle() {
   const box = $('#v-article [data-minibox]'); if (!box) return;
   const a = BY.get(state.slug); if (!a) return;
   const W = Math.round(box.clientWidth);
-  box.innerHTML = miniBand(a, W) + `<figcaption>${a.arcs.length ? `The ${a.pts.length === 2 ? 'two passages' : a.pts.length + ' passages'} at their places among the 1,189 chapters. Faint arcs are the other articles.` : `Every passage this article cites, marked on the band.`}</figcaption>`;
+  box.innerHTML = miniBand(a, W) + `<figcaption>${a.arcs.length ? `${a.pts.length === 2 ? 'Both passages' : a.pts.length + ' passages'} plotted across all 1,189 chapters. Faint arcs show other articles.` : a.cites.length ? `Passages cited in this article, marked across all 1,189 chapters.` : `No specific passages cited. Faint arcs show other articles.`}</figcaption>`;
   const svg = $('svg', box);
   svg.querySelectorAll('.art').forEach(n => { n.classList.add('on'); n.removeAttribute('href'); n.removeAttribute('tabindex'); n.setAttribute('aria-hidden', 'true'); });
   svg.classList.add('has-on');
@@ -883,15 +883,15 @@ function renderBook(slug) {
   const rest = b.arts.filter(a => !arcsIn.includes(a));
   el.innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Map</a><span class="sep" aria-hidden="true">/</span><a href="#/books">Books</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(b.name)}</span></nav>
-    <div class="bk-head"><div><h1>${esc(b.name)}</h1><p>${b.t === 'OT' ? 'Old Testament' : 'New Testament'} · ${esc(b.group)} · ${plural(b.ch, 'chapter', 'chapters')} · ${b.arts.length ? plural(b.arts.length, 'article touches it', 'articles touch it') : 'no articles'}</p></div>
+    <div class="bk-head"><div><h1>${esc(b.name)}</h1><p>${b.t === 'OT' ? 'Old Testament' : 'New Testament'} · ${esc(b.group)} · ${plural(b.ch, 'chapter', 'chapters')} · ${b.arts.length ? plural(b.arts.length, 'article', 'articles') : 'no articles'}</p></div>
       <div class="bk-nav">${prev ? `<a class="btn ghost" href="#/b/${prev.slug}" aria-label="Previous book, ${esc(prev.name)}">← ${esc(prev.abbr)}</a>` : ''}${next ? `<a class="btn ghost" href="#/b/${next.slug}" aria-label="Next book, ${esc(next.name)}">${esc(next.abbr)} →</a>` : ''}</div></div>
     <div class="mapbox" data-bookmap></div>
     <div class="edges" data-edges></div>
     <div class="cap idle" data-cap></div>
     <div class="legend" data-legend></div>
-    <section class="atlas" aria-labelledby="bl-h"><div class="sec-h"><h2 id="bl-h">Articles touching ${esc(b.name)}</h2><p class="count">${arcsIn.length} with a passage here, ${rest.length} citing it</p></div>
+    <section class="atlas" aria-labelledby="bl-h"><div class="sec-h"><h2 id="bl-h">Articles citing ${esc(b.name)}</h2><p class="count">${b.arts.length ? `${arcsIn.length} with an arc here, ${rest.length} other` : '0 articles'}</p></div>
       ${b.arts.length ? `<ul class="rows" style="padding-top:8px">${arcsIn.map(rowHtml).join('')}${rest.map(rowHtml).join('')}</ul>`
-        : `<div class="empty"><p>Ben wrote no article that draws on ${esc(b.name)}. Its ${plural(b.ch, 'chapter', 'chapters')} sit on the band without an arc.</p><p>${prev ? `<a class="btn ghost" href="#/b/${prev.slug}">← ${esc(prev.name)}</a> ` : ''}${next ? `<a class="btn ghost" href="#/b/${next.slug}">${esc(next.name)} →</a>` : ''}</p></div>`}</section>`;
+        : `<div class="empty"><p>Ben didn’t write an article on ${esc(b.name)}.</p><p>${prev ? `<a class="btn ghost" href="#/b/${prev.slug}">← ${esc(prev.name)}</a> ` : ''}${next ? `<a class="btn ghost" href="#/b/${next.slug}">${esc(next.name)} →</a>` : ''}</p></div>`}</section>`;
   state.book = i;
   renderLegend();
   layoutBook();
@@ -904,7 +904,7 @@ function layoutBook() {
   const tb = 26, f = axis(0, TOTAL, 0, W, 4);
   let s = `<g aria-hidden="true">${bandRects(f, tb, false, 8, { on: i })}</g>`;
   s += `<g>${bookHits(f, tb - 6, false, 22)}</g>`;
-  s += `<text class="tst-l" x="0" y="12" aria-hidden="true">The whole Bible · choose a book</text>`;
+  s += `<text class="tst-l" x="0" y="12" aria-hidden="true">All 66 books · pick a book</text>`;
   // zoomed chapters
   const top = 64, hmax = !b.arts.some(a => a.arcs.length) ? 24 : phone ? 150 : 230, base = top + hmax + 8, bw = 16;
   const g = p => ((p - b.start) / b.ch) * W;
@@ -942,7 +942,7 @@ function layoutBook() {
     arcs += `<a class="art" href="#/a/${a.slug}" data-s="${a.slug}" tabindex="-1" aria-label="${esc(lab)}">${paths}</a>`;
   }
   const H = base + bw + 26;
-  box.innerHTML = `<svg class="map" data-caption="1" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(b.name)} zoomed to its ${b.ch} chapters, with ${touching.length} articles drawn as arcs. Arcs leaving the edges go to other books. Arrow keys move between them.">
+  box.innerHTML = `<svg class="map" data-caption="1" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(b.name)}, ${plural(b.ch, 'chapter', 'chapters')}, with ${plural(touching.length, 'article', 'articles')} drawn as arcs. Arcs off the edges link to other books. Use arrow keys to move between them.">
     <defs><clipPath id="bkclip"><rect x="0" y="${top - 10}" width="${W}" height="${hmax + 30}"/></clipPath></defs>${s}<g class="arcs" clip-path="url(#bkclip)">${arcs}</g></svg>`;
   const svg = $('svg', box);
   svg.querySelectorAll('.bk')[i].classList.add('cur');
@@ -957,7 +957,7 @@ function layoutBook() {
 function renderBooks() {
   const el = $('#v-books');
   let html = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Map</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Books</span></nav>
-    <div class="bk-head"><div><h1>The band, book by book</h1><p>Each bar is one book at the band’s scale, one cell per chapter. Marks show chapters an article draws on.</p></div></div><div class="shelf">`;
+    <div class="bk-head"><div><h1>All 66 books</h1><p>Bar length matches chapter count. Dark ticks mark chapters compared in an article.</p></div></div><div class="shelf">`;
   let grp = '';
   for (const b of BOOKS) {
     if (b.group !== grp) { grp = b.group; html += `<h2>${esc(grp)}</h2>`; }
@@ -999,7 +999,7 @@ function route() {
   document.querySelectorAll('main > section').forEach(sec => sec.hidden = sec.id !== 'v-' + view);
   document.querySelectorAll('nav.views a').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (view === 'article' ? 'home' : view === 'book' ? 'books' : view)));
   document.querySelectorAll('nav.views a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
-  let title = 'Arc Map';
+  let title = 'Arc map';
   if (view === 'home') { renderMap(true); renderCaption(); }
   if (view === 'article') { renderArticle(s); const a = BY.get(s); title = a ? a.title : title; }
   if (view === 'book') { renderBook(s); const b = BOOKS.find(x => x.slug === s); title = b ? b.name : title; }
