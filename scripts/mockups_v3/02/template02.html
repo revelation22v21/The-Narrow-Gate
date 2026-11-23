@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Review · Contradicting Bible Contradictions</title>
+<meta name="description" content="B.J.E. (Ben) Van Noort’s Contradicting Bible Contradictions, set as a quarterly review: seven issues, 2010 to 2016.">
+<script>(function(){try{var t=localStorage.getItem('cbc02-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* ——— Tokens: uncoated stock by day, the night edition after dark ——— */
+:root{
+  --bg:oklch(0.945 0.018 88);      /* #F2ECE0 uncoated cream */
+  --leaf:oklch(0.972 0.011 88);    /* #F9F5EE the spread's pages */
+  --ink:oklch(0.235 0.014 60);     /* #231D18 14.2:1 */
+  --muted:oklch(0.475 0.026 65);   /* #67594D 5.7:1 */
+  --accent:oklch(0.505 0.16 31);   /* #AD3424 rubric red, 5.4:1 */
+  --rule:oklch(0.855 0.022 85);    /* #D6CFC0 */
+  --rule-strong:var(--ink);
+  --fold:oklch(0.3 0.03 60 / 0.09);
+  --wash:oklch(0.505 0.16 31 / 0.12);
+  --grain:0.05;
+  --w-display:330;
+  --w-text:400;
+  --display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --text:"Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --gutter:clamp(16px, 3.4vw, 48px);
+  --col-gap:clamp(16px, 2.2vw, 32px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:oklch(0.185 0.007 65);    /* #15120F warm charcoal */
+    --leaf:oklch(0.218 0.008 65);  /* #1D1916 */
+    --ink:oklch(0.89 0.014 85);    /* 13.4:1 */
+    --muted:oklch(0.735 0.018 80); /* 7.9:1 */
+    --accent:oklch(0.725 0.12 36); /* #E78A70 7.3:1 */
+    --rule:oklch(0.315 0.01 65);
+    --fold:oklch(0 0 0 / 0.38);
+    --wash:oklch(0.725 0.12 36 / 0.16);
+    --grain:0;
+    --w-display:380;
+    --w-text:440;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:oklch(0.185 0.007 65);
+  --leaf:oklch(0.218 0.008 65);
+  --ink:oklch(0.89 0.014 85);
+  --muted:oklch(0.735 0.018 80);
+  --accent:oklch(0.725 0.12 36);
+  --rule:oklch(0.315 0.01 65);
+  --fold:oklch(0 0 0 / 0.38);
+  --wash:oklch(0.725 0.12 36 / 0.16);
+  --grain:0;
+  --w-display:380;
+  --w-text:440;
+  color-scheme:dark;
+}
+
+/* ——— Base ——— */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--bg);color:var(--ink);
+  font-family:var(--text);font-weight:var(--w-text);font-size:17px;line-height:1.55;
+  font-optical-sizing:auto;font-synthesis:none;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-variant-numeric:oldstyle-nums proportional-nums;
+  overflow-x:hidden;
+}
+/* Uncoated stock: a faint fibre, day edition only. */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#app,.top,.colophon{position:relative;z-index:1}
+::selection{background:var(--wash);color:inherit}
+a{-webkit-tap-highlight-color:rgb(173 52 36 / 0.12);color:inherit;text-decoration-thickness:1px;text-underline-offset:0.18em;text-decoration-color:var(--rule)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2,h3,h4{margin:0;font-weight:inherit;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img{max-width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:3;background:var(--ink);color:var(--bg);padding:10px 14px;text-decoration:none}
+.skip:focus{top:8px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:max(var(--gutter), env(safe-area-inset-left))}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
+.disp{font-family:var(--display);font-weight:var(--w-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-optical-sizing:auto;letter-spacing:-0.012em;font-variant-numeric:lining-nums}
+.ital{font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1}
+.label{font-family:var(--text);font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);font-variant-numeric:lining-nums}
+.meta{font-size:14px;color:var(--muted);font-variant-numeric:lining-nums tabular-nums}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.end{display:inline-block;width:0.52em;height:0.52em;background:var(--accent);margin-inline-start:0.35em;vertical-align:0.02em}
+/* The house rule: a heavy line over a hairline, opening every section. */
+.dbl{border:0;height:5px;margin:0;border-top:3px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+.hair{border:0;border-top:1px solid var(--rule);margin:0}
+@media (hover:hover) and (pointer:fine){
+  a{transition:color 150ms ease-out,text-decoration-color 150ms ease-out}
+  a:hover{text-decoration-color:currentColor}
+}
+.no-tr *,.no-tr *::before,.no-tr *::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* ——— Top bar ——— */
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-block:10px}
+.np-small{font-family:var(--display);font-size:20px;line-height:1.1;font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 0;text-decoration:none;letter-spacing:-0.01em;margin-inline-end:auto}
+.np-small i{font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:400}
+.nav{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding-inline:10px;text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:0.4em}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink)}}
+.theme{border:0;margin:0;padding:0;display:flex;align-items:center}
+.theme legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:999px;padding:2px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:36px;padding-inline:11px;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+.seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+@media (pointer:coarse){.seg label{min-height:40px}.nav a,.chip,.byline a,.colophon .links a{min-height:44px}}
+
+/* ——— Home: the cover ——— */
+.mast{padding-top:clamp(20px,3vw,40px)}
+.nameplate{font-size:clamp(40px,11.3vw,176px);line-height:0.86;letter-spacing:-0.03em;margin:0}
+.nameplate span{display:block}
+.nameplate .ital{font-weight:calc(var(--w-display) - 20)}
+.folio{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-block:12px 10px;font-size:14px;color:var(--muted)}
+.folio b{font-weight:600;color:var(--ink)}
+.cover{padding-block:clamp(28px,4vw,56px) clamp(40px,5vw,72px);row-gap:48px}
+.lead{grid-column:1 / span 8;min-width:0}
+.lead .kick{margin-bottom:18px}
+.lead-title{font-size:clamp(46px,7.6vw,124px);line-height:0.92;letter-spacing:-0.028em}
+.lead-title a{text-decoration:none}
+.lead-deck{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:var(--w-display);font-size:clamp(26px,2.9vw,44px);line-height:1.1;margin-top:22px;color:var(--ink)}
+.or{font-family:var(--text);font-style:italic;font-weight:400;font-size:0.55em;color:var(--accent);padding-inline:0.35em;vertical-align:0.12em;font-variation-settings:normal}
+.lead-pages{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;background:var(--leaf)}
+.lead-pages .pg{padding:22px 26px;font-size:16px;line-height:1.5;min-width:0}
+.lead-pages .pg:first-child{background:linear-gradient(to left,var(--fold),transparent 40px)}
+.lead-pages .pg:last-child{background:linear-gradient(to right,var(--fold),transparent 40px)}
+.lead-pages .pg p.lbl{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:22px;line-height:1.15;margin-bottom:8px}
+.lead-pages blockquote{margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.lead-pages .ref{font-size:13.5px;color:var(--muted);margin-top:8px;font-variant-numeric:lining-nums}
+.lead-pages .ref strong{font-weight:600}
+.lead-foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-top:20px}
+.more{font-weight:600;font-size:16px;text-decoration:none;color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
+.more::after{content:"→";margin-inline-start:0.4em;transition:transform 150ms ease-out}
+@media (hover:hover) and (pointer:fine){.more:hover::after{transform:translateX(3px)}}
+
+.side{grid-column:9 / span 4;min-width:0;display:flex;flex-direction:column;gap:40px;padding-inline-start:var(--col-gap);border-inline-start:1px solid var(--rule)}
+.epi{margin:0}
+.epi svg{width:52px;height:52px;color:var(--accent);display:block;margin-bottom:14px}
+.epi blockquote{margin:0;font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:var(--w-display);font-size:clamp(22px,1.9vw,27px);line-height:1.22;text-wrap:pretty}
+.epi figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.lord{font-variant-caps:all-small-caps;letter-spacing:0.04em}
+.shorts h2{margin-bottom:4px}
+.shorts .sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+.shorts li{border-top:1px solid var(--rule)}
+.shorts a{display:block;padding-block:12px;text-decoration:none}
+.shorts .t{display:block;font-family:var(--display);font-size:20px;line-height:1.15;font-weight:calc(var(--w-display) + 70)}
+.shorts .c{display:block;font-style:italic;font-size:15px;color:var(--muted);margin-top:3px}
+
+/* Section heads */
+.sec{padding-block:20px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:14px 26px}
+.sec-title{font-size:clamp(32px,3.6vw,56px);line-height:1}
+.sec-head .meta a{color:var(--accent);font-weight:600;text-decoration:none}
+
+/* Departments band */
+.depts{row-gap:56px;padding-bottom:64px}
+.dept{min-width:0}
+.dept-name{font-size:clamp(28px,2.6vw,40px);line-height:1.04;margin-block:10px 4px}
+.dept-name a{text-decoration:none}
+.count{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--accent);font-size:0.62em;margin-inline-start:0.3em;font-variant-numeric:lining-nums}
+.blurb{font-size:15.5px;color:var(--muted);max-width:44ch;margin-bottom:14px;text-wrap:pretty}
+.tl li{border-top:1px solid var(--rule)}
+.tl a{display:block;padding-block:11px;text-decoration:none;font-size:17.5px;line-height:1.3}
+.tl .c{display:block;font-style:italic;font-size:14.5px;color:var(--muted);margin-top:2px}
+.tl.two{columns:2;column-gap:var(--col-gap)}
+.tl.two li{break-inside:avoid}
+.d-ot{grid-column:1 / span 6}.d-gospels{grid-column:7 / span 3}.d-moral{grid-column:10 / span 3}
+.d-sab{grid-column:1 / span 7}.d-islamic{grid-column:8 / span 5}
+.d-background{grid-column:1 / span 5}.d-letters{grid-column:6 / span 3}.d-ad{grid-column:9 / span 4}
+.runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));border-top:1px solid var(--rule)}
+.runs a{display:flex;flex-direction:column;justify-content:flex-end;min-height:76px;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.runs .r{font-family:var(--display);font-size:26px;line-height:1;font-weight:calc(var(--w-display) + 40);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-0.02em}
+.runs .y{font-size:13px;color:var(--muted);margin-top:4px}
+.runs .whole{grid-column:1 / -1;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;min-height:56px}
+.runs .whole .r{font-size:20px;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1}
+@media (hover:hover) and (pointer:fine){.runs a:hover .r,.tl a:hover,.shorts a:hover .t,.cl a:hover .cl-t{color:var(--accent)}}
+.ad{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;background:var(--leaf);padding:20px;text-decoration:none}
+.ad img{width:96px;height:auto;display:block;outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px}
+.ad .t{font-family:var(--display);font-size:24px;line-height:1.1;display:block;margin-block:6px}
+.ad .x{font-size:14.5px;color:var(--muted);display:block}
+
+/* Back issues strip: widths follow each year's article count */
+.strip{display:grid;border-top:1px solid var(--rule);padding-bottom:72px}
+.strip a{display:flex;flex-direction:column;gap:6px;padding:16px 14px 18px 0;border-inline-end:1px solid var(--rule);text-decoration:none;min-width:0}
+.strip a+a{padding-inline-start:14px}
+.strip a:last-child{border-inline-end:0}
+.strip .no{white-space:nowrap;font-family:var(--display);font-size:clamp(28px,2.5vw,40px);line-height:1;font-weight:calc(var(--w-display) + 40);font-variant-numeric:lining-nums}
+.strip .yr{font-size:14px;color:var(--muted)}
+.strip .cv{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:17px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.strip .bar{height:3px;background:var(--accent);margin-top:auto}
+
+/* ——— Contents lines (issues, departments, books, search) ——— */
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:baseline;border-top:1px solid var(--rule)}
+.cl a{display:block;padding-block:13px;text-decoration:none;min-width:0}
+.cl-t{display:block;font-size:19px;line-height:1.3;overflow-wrap:break-word}
+.cl-c{display:block;font-style:italic;font-size:15px;color:var(--muted);margin-top:2px}
+.cl-c .or,.c .or,.cl2 .or{font-size:0.92em;vertical-align:0;padding-inline:0.25em}
+.cl .cl-m{font-size:14px;color:var(--muted);text-align:end;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.cl.fol{grid-template-columns:3.2em minmax(0,1fr) auto}
+.cl .fn{font-family:var(--display);font-size:22px;color:var(--accent);font-variant-numeric:lining-nums tabular-nums;align-self:baseline}
+.grp{margin-top:36px}
+.grp:first-child{margin-top:0}
+.grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px}
+.grp-h h3{font-family:var(--display);font-size:24px;line-height:1.1;font-weight:calc(var(--w-display) + 40)}
+.grp-h h3 a{text-decoration:none}
+
+/* ——— Page heads (issue, department, book, index) ——— */
+.phead{padding-block:clamp(28px,4vw,56px) 28px;row-gap:20px;align-items:end}
+.phead .big{grid-column:1 / span 8;font-size:clamp(52px,9vw,144px);line-height:0.9;letter-spacing:-0.03em}
+.phead .aside{grid-column:9 / span 4;font-size:16px;color:var(--muted);text-wrap:pretty}
+.phead .aside p+p{margin-top:8px}
+.phead .kick{grid-column:1 / -1}
+.body2{padding-block:32px 80px;row-gap:48px}
+.c-main{grid-column:5 / span 8;min-width:0}
+.c-side{grid-column:1 / span 4;min-width:0}
+.c-side .sticky{position:sticky;top:24px}
+.issue-cover .t{font-family:var(--display);font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-0.02em;display:block;margin-block:10px 12px;text-decoration:none}
+.issue-cover .d{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:22px;line-height:1.2}
+.issue-cover p.ex{font-size:16px;color:var(--muted);margin-top:14px;text-wrap:pretty}
+.pager{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--rule);padding-block:18px;margin-top:40px}
+.pager a{text-decoration:none;display:flex;flex-direction:column;min-height:44px;justify-content:center}
+.pager .pl{font-size:13px;color:var(--muted)}
+.pager .pt{font-family:var(--display);font-size:20px;line-height:1.15}
+.pager .nx{text-align:end;margin-inline-start:auto}
+
+/* Back-issue covers */
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--col-gap);padding-bottom:80px}
+.cvr{display:flex;flex-direction:column;background:var(--leaf);padding:20px 20px 22px;min-height:400px;text-decoration:none;box-shadow:0 1px 0 var(--rule),0 0 0 1px var(--rule)}
+.cvr .mn{font-family:var(--display);font-size:15px;line-height:1.05;letter-spacing:-0.01em;padding-bottom:8px;border-bottom:3px solid var(--rule-strong)}
+.cvr .mn i{font-variation-settings:"SOFT" 100,"WONK" 1}
+.cvr .ni{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding-block:6px 0;border-top:1px solid var(--rule-strong);margin-top:2px}
+.cvr .no{font-family:var(--display);font-size:96px;line-height:0.9;letter-spacing:-0.04em;margin-block:18px 10px;font-variant-numeric:lining-nums;color:var(--accent)}
+.cvr .cs{font-family:var(--display);font-size:24px;line-height:1.08;font-weight:calc(var(--w-display) + 40)}
+.cvr .cl2{font-style:italic;font-size:15px;color:var(--muted);margin-top:auto;padding-top:16px;border-top:1px solid var(--rule)}
+.cvr .cl2 span{display:block;margin-top:4px}
+@media (hover:hover) and (pointer:fine){.cvr{transition:box-shadow 150ms ease-out}.cvr:hover{box-shadow:0 1px 0 var(--rule),0 0 0 1px var(--ink)}}
+
+/* Index of books */
+.idx{row-gap:48px;padding-bottom:80px}
+.idx-ot{grid-column:1 / span 7}.idx-nt{grid-column:9 / span 4}
+.idx-ot .cols{columns:2;column-gap:var(--col-gap)}
+.idx h2{font-size:30px;line-height:1.1;padding-bottom:12px}
+.ig{break-inside:avoid;margin-bottom:22px}
+.ig h3{padding-block:6px}
+.ig li{display:flex;align-items:baseline;gap:8px;font-size:17px;line-height:1.3}
+.ig li a,.ig li .z{display:flex;align-items:baseline;gap:8px;flex:1;min-height:34px;padding-block:5px;text-decoration:none;min-width:0}
+.ig .lead-dots{flex:1;border-bottom:1px dotted var(--muted);opacity:0.6;transform:translateY(-0.28em)}
+.ig .ct{font-variant-numeric:lining-nums tabular-nums;font-size:15px;color:var(--muted);min-width:2ch;text-align:end}
+.ig .z{color:var(--muted)}
+.ig .z .lead-dots{opacity:0.3}
+@media (hover:hover) and (pointer:fine){.ig li a:hover .bn{color:var(--accent)}}
+.search{grid-column:1 / span 7}
+.search form{display:flex;flex-direction:column;gap:8px}
+.search label{font-size:15px;font-weight:600}
+.field{position:relative}
+.field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.field input{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--leaf);border:1px solid var(--rule);border-bottom:2px solid var(--ink);border-radius:0;padding:12px 14px 12px 44px;min-height:52px;-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:var(--muted);opacity:1}
+.field input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted)}
+.results{grid-column:1 / -1}
+.results .count{font-style:normal}
+.status{font-size:15px;color:var(--muted);padding-block:6px 14px}
+
+/* ——— The feature (article) ——— */
+.f-head{padding-block:clamp(28px,4.5vw,64px) 0}
+.f-head .kick{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.f-head .kick a{text-decoration:none}
+.f-head .kick .meta a{color:var(--muted)}
+.f-title{font-size:clamp(44px,7.4vw,118px);line-height:0.94;letter-spacing:-0.028em;margin-top:18px;max-width:14.5ch;overflow-wrap:break-word;hyphens:manual}
+.f-title.long{font-size:clamp(38px,5.6vw,88px);max-width:18ch}
+.f-deck{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:var(--w-display);font-size:clamp(26px,3vw,46px);line-height:1.12;margin-top:24px;max-width:28ch;text-wrap:balance}
+.byline{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:26px;padding-block:14px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted);font-variant-numeric:lining-nums}
+.byline b{color:var(--ink);font-weight:600}
+.byline a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:24px}
+
+.spread-wrap{margin-block:clamp(28px,4vw,56px)}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--leaf);box-shadow:0 0 0 1px var(--rule)}
+.spread.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page{position:relative;padding:clamp(24px,3.2vw,48px) clamp(22px,3.4vw,56px) 56px;min-width:0}
+.spread.n2 .page:nth-of-type(1),.spread.n4 .page:nth-of-type(odd){background:linear-gradient(to left,var(--fold),transparent 56px)}
+.spread.n2 .page:nth-of-type(2),.spread.n4 .page:nth-of-type(even){background:linear-gradient(to right,var(--fold),transparent 56px)}
+.spread.n3 .page+.page{border-inline-start:1px solid var(--rule)}
+.spread.n4 .page:nth-of-type(n+3){border-top:1px solid var(--rule)}
+.p-label{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:var(--w-display);font-size:clamp(28px,2.8vw,42px);line-height:1.05;margin-bottom:18px;overflow-wrap:break-word}
+.spread.n3 .p-label,.spread.n4 .p-label{font-size:clamp(26px,2.2vw,34px)}
+.p-text{font-size:clamp(17px,1.3vw,19px);line-height:1.6}
+.p-text blockquote{margin:0 0 12px}
+.p-text .ref{font-size:14px;color:var(--muted);font-variant-numeric:lining-nums;margin-bottom:14px}
+.p-text .ref strong{font-weight:600;color:var(--ink)}
+.p-text a{color:var(--accent)}
+.pfol{position:absolute;bottom:18px;font-family:var(--display);font-size:15px;color:var(--muted);font-variant-numeric:lining-nums}
+.page:nth-of-type(odd) .pfol{left:clamp(22px,3.4vw,56px)}
+.page:nth-of-type(even) .pfol{right:clamp(22px,3.4vw,56px)}
+.spread.n3 .pfol{left:clamp(22px,3.4vw,56px);right:auto}
+.or-rule{display:none}
+
+.f-body{padding-block:8px 24px}
+.prose{grid-column:4 / span 6;min-width:0;font-size:clamp(18px,1.4vw,20px);line-height:1.62}
+.prose>*+*{margin-top:1.05em}
+.prose a{color:var(--accent);text-decoration-color:currentColor;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.prose em{font-style:italic}
+.prose strong{font-weight:650}
+.prose h2,.prose h3,.prose h4{font-family:var(--display);font-weight:calc(var(--w-display) + 60);line-height:1.12;margin-top:1.8em}
+.prose h2{font-size:1.6em}.prose h3{font-size:1.3em}.prose h4{font-size:1.1em}
+.prose blockquote{margin-inline:0;padding-inline-start:1.2em;border-inline-start:2px solid var(--rule)}
+.prose blockquote p+p{margin-top:0.6em}
+.prose ul,.prose ol{padding-inline-start:1.3em}
+.prose ul{list-style:none}
+.prose ul>li{position:relative}
+.prose ul>li::before{content:"";position:absolute;left:-1em;top:0.68em;width:0.32em;height:0.32em;background:var(--accent)}
+.prose ol{list-style:decimal}
+.prose li+li{margin-top:0.4em}
+.prose hr{border:0;text-align:center;margin-block:2em}
+.prose hr::before{content:"■  ■  ■";color:var(--accent);font-size:10px;letter-spacing:0.4em}
+.prose img{display:block;outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px}
+.prose p.sab-line{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600}
+.prose p.sab-line a{text-decoration:none}
+.prose p.sab-line strong{font-weight:600}
+/* Bold lead lines become side-heads that hang in the left margin. */
+.prose p.has-lead>.lead{display:block;font-family:var(--display);font-weight:calc(var(--w-display) + 120);font-size:0.98em;line-height:1.25;margin-bottom:0.2em;font-variation-settings:"SOFT" 100,"WONK" 0;overflow-wrap:break-word}
+.prose p.has-lead>.ltext{display:block}
+.has-dc::first-letter{float:left;font-family:var(--display);font-weight:calc(var(--w-display) + 40);font-size:4.1em;line-height:0.82;margin:0.06em 0.09em 0 0;color:var(--accent);font-variation-settings:"SOFT" 100,"WONK" 0}
+.table-wrap{overflow-x:auto;max-width:100%;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.table-wrap:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.prose table{border-collapse:collapse;width:100%;font-size:0.8em;line-height:1.4;font-variant-numeric:lining-nums tabular-nums}
+.prose th,.prose td{text-align:start;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+.prose th{font-weight:650}
+.prose tr:last-child td{border-bottom:0}
+.verdict{margin-top:2.2em;padding-top:22px;border-top:3px solid var(--rule-strong);position:relative}
+.verdict::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--rule-strong)}
+.verdict .label{display:block;margin-bottom:6px}
+.verdict-text strong,.verdict-text b{font-weight:inherit}
+.verdict-text{font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:var(--w-display);font-size:clamp(30px,2.8vw,40px);line-height:1.1}
+.rail{grid-column:10 / span 3;min-width:0}
+.pull{position:sticky;top:28px;margin:0;padding-top:8px}
+.pull blockquote{margin:0;font-family:var(--display);font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:var(--w-display);font-size:clamp(30px,2.7vw,44px);line-height:1.04;color:var(--ink);text-wrap:balance}
+.pull blockquote::before{content:"“";display:block;font-size:2.4em;line-height:0.6;color:var(--accent);margin-bottom:0.06em}
+.pull figcaption{margin-top:14px;font-size:14px;color:var(--muted)}
+.pull figcaption b{color:var(--ink);font-weight:600}
+.f-foot{padding-block:24px 72px}
+.f-foot .inner{grid-column:4 / span 6;min-width:0}
+.f-foot .blk{padding-block:18px;border-top:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding-inline:10px;border:1px solid var(--rule);border-radius:999px;font-size:14px;text-decoration:none;font-variant-numeric:lining-nums;max-width:100%}
+a.chip{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){a.chip{transition:border-color 150ms ease-out}a.chip:hover{border-color:var(--ink)}}
+.src{font-size:14.5px;color:var(--muted);text-wrap:pretty}
+.src a{color:var(--accent);overflow-wrap:anywhere}
+.also{padding-bottom:72px;row-gap:40px}
+.also>div{grid-column:span 6;min-width:0}
+
+/* Pages (about, contact, Ben's book) */
+.pg-body{padding-block:16px 80px}
+.pg-body .prose{grid-column:4 / span 6}
+
+/* Colophon */
+.colophon{padding-block:0 calc(40px + env(safe-area-inset-bottom))}
+.colophon .g{padding-top:28px;row-gap:28px}
+.colophon .np{grid-column:1 / span 5;font-size:clamp(30px,3vw,44px);line-height:0.95}
+.colophon .credit{grid-column:6 / span 4;font-size:15px;color:var(--muted);text-wrap:pretty}
+.colophon .credit p+p{margin-top:10px}
+.colophon .credit b{color:var(--ink);font-weight:600}
+.colophon .credit a{color:var(--accent)}
+.colophon .links{grid-column:10 / span 3;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.colophon .links ul{display:flex;flex-direction:column}
+.colophon .links a{display:inline-flex;align-items:center;min-height:36px;font-size:15px;text-decoration:none}
+@media (hover:hover) and (pointer:fine){.colophon .links a:hover{text-decoration:underline}}
+.notfound{padding-block:64px 96px}
+
+/* ——— Narrower desks ——— */
+@media (max-width:1100px){
+  .lead{grid-column:1 / -1}
+  .side{grid-column:1 / -1;border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--col-gap)}
+  .d-ot{grid-column:1 / -1}.d-gospels,.d-moral{grid-column:span 6}
+  .d-sab,.d-islamic{grid-column:1 / -1}
+  .d-background{grid-column:1 / span 7}.d-letters{grid-column:8 / span 5}.d-ad{grid-column:1 / -1}
+  .prose,.f-foot .inner,.pg-body .prose{grid-column:1 / span 8}
+  .rail{grid-column:9 / span 4}
+  .c-main{grid-column:1 / -1}.c-side{grid-column:1 / -1}.c-side .sticky{position:static}
+  .covers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idx-ot{grid-column:1 / span 7}.idx-nt{grid-column:8 / span 5}
+  .search{grid-column:1 / -1}
+  .phead .big{grid-column:1 / -1}.phead .aside{grid-column:1 / span 8}
+}
+/* Wide desks: side-heads hang in the margin. */
+@media (min-width:1180px){
+  .prose p.has-lead{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+  .prose p.has-lead>.lead{position:absolute;right:calc(100% + var(--col-gap));width:min(240px, 24vw);text-align:end;top:0.15em;margin:0;font-size:0.92em}
+}
+
+/* ——— Phones ——— */
+@media (max-width:720px){
+  :root{--gutter:16px;--col-gap:16px}
+  body{font-size:16.5px}
+  .g{grid-template-columns:minmax(0,1fr)}
+  .g>*{grid-column:1 / -1!important}
+  .top .wrap{flex-wrap:wrap;gap:4px 12px;min-height:0;padding-block:12px 4px}
+  .np-small{font-size:17px;max-width:10.6em}
+  .nameplate{font-size:clamp(36px,10.3vw,80px)}
+  .nav{order:3;width:100%;margin-inline:-10px;justify-content:space-between}
+  .nav a{padding-inline:10px;font-size:15px}
+  .seg label{padding-inline:8px;font-size:12.5px}
+  .folio{font-size:13px}
+  .side{grid-template-columns:minmax(0,1fr);gap:36px}
+  .lead-pages{grid-template-columns:minmax(0,1fr)}
+  .lead-pages .pg:first-child,.lead-pages .pg:last-child{background:none}
+  .lead-pages .pg+.pg{border-top:1px solid var(--rule)}
+  .tl.two{columns:1}
+  .strip{grid-template-columns:minmax(0,1fr)!important}
+  .strip a,.strip a+a{border-inline-end:0;border-bottom:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:4.2em minmax(0,1fr);column-gap:14px;row-gap:4px}
+  .strip .no{grid-row:span 3;font-size:34px}
+  .strip .bar{grid-column:2}
+  .covers{grid-template-columns:minmax(0,1fr)}
+  .cvr{min-height:0}
+  .cvr .no{font-size:72px}
+  .idx-ot .cols{columns:1}
+  .cl{grid-template-columns:minmax(0,1fr)}
+  .cl .cl-m{text-align:start;padding-bottom:12px;margin-top:-8px;white-space:normal}
+  .cl.fol{grid-template-columns:2.4em minmax(0,1fr)}
+  .cl.fol .cl-m{grid-column:2}
+  .spread,.spread.n3{grid-template-columns:minmax(0,1fr)}
+  .spread-wrap{padding-inline:0}
+  .spread{box-shadow:none;border-block:1px solid var(--rule)}
+  .page,.spread.n2 .page:nth-of-type(n),.spread.n4 .page:nth-of-type(n){background:none;border:0;padding:24px 16px 44px}
+  .spread.n3 .page+.page{border:0}
+  .page:nth-of-type(n) .pfol{left:auto;right:16px;bottom:16px}
+  .or-rule{display:flex;align-items:center;gap:12px;padding-inline:16px;color:var(--accent);font-style:italic;font-size:15px}
+  .or-rule::before,.or-rule::after{content:"";flex:1;border-top:1px solid var(--rule)}
+  .p-label{font-size:30px;margin-bottom:12px}
+  .rail{display:none}
+  .also>div{grid-column:1 / -1}
+  .colophon .links{flex-direction:column}
+  .pager{flex-direction:column}
+  .pager .nx{text-align:start;margin-inline-start:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="np-small" href="#/"><i>Contradicting</i> Bible Contradictions</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#/" data-nav="home">Cover</a>
+      <a href="#/departments" data-nav="departments">Departments</a>
+      <a href="#/issues" data-nav="issues">Issues</a>
+      <a href="#/index" data-nav="index">Index</a>
+      <a href="#/p/about-me" data-nav="about">About</a>
+    </nav>
+    <fieldset class="theme">
+      <legend>Theme</legend>
+      <div class="seg">
+        <label><input type="radio" name="theme" value="system">System</label>
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark">Dark</label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="wrap"><hr class="dbl"></div>
+</header>
+<main id="main" tabindex="-1"><div id="app"></div></main>
+<footer class="colophon">
+  <div class="wrap">
+    <hr class="dbl">
+    <div class="g">
+      <p class="np disp"><span class="ital">Contradicting</span><br>Bible Contradictions</p>
+      <div class="credit">
+        <p>Written by <b>B.J.E. (Ben) Van Noort</b> and first published at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>, 2009 to 2016.</p>
+        <p id="recovery"></p>
+        <p><b>Free copying permitted, announcing source prescribed.</b> (Name of the site or the author)</p>
+      </div>
+      <div class="links">
+        <ul>
+          <li><a href="#/p/about-me">About the author</a></li>
+          <li><a href="#/p/book-jesus-stenographers">Ben’s book, Jesus’ Stenographers</a></li>
+          <li><a href="#/p/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('data').textContent);
+var A = D.arts, BY = {}, PAGES = {}, BOOKS = {};
+A.forEach(function(a, i){ a.i = i; BY[a.s] = a; });
+D.pages.forEach(function(p){ PAGES[p.s] = p; });
+D.books.forEach(function(b, i){ b.i = i; BOOKS[b.s] = b; });
+var BOOK_BY_NAME = {}; D.books.forEach(function(b){ BOOK_BY_NAME[b.n] = b; });
+
+var DEPTS = [
+  {k:'ot', n:'Old Testament', blurb:'Contradictions claimed between passages of the Old Testament, from Genesis to Malachi.'},
+  {k:'gospels', n:'Gospels', blurb:'Where Matthew, Mark, Luke and John are said to disagree.'},
+  {k:'moral', n:'Moral questions', blurb:'The articles Ben filed under Moral ‘contradictions’.'},
+  {k:'sab', n:'SAB series', blurb:'Ben’s answers to the Skeptic’s Annotated Bible list of 492 contradictions, 25 at a time.'},
+  {k:'islamic', n:'Islamic series', blurb:'Ben’s answers to a list of 101 Bible contradictions by Shabir, ten at a time.'},
+  {k:'background', n:'Background on Jesus’ stenographers', blurb:'How the words of Jesus were written down: shorthand in the Roman Empire, the language Jesus spoke, and Ben’s book.'},
+  {k:'letters', n:'Acts and the letters', blurb:'Acts and the letters of Paul.'}
+];
+var DEPT = {}; DEPTS.forEach(function(d){ d.arts = A.filter(function(a){ return a.k === d.k; }); DEPT[d.k] = d; });
+var YEARS = [2010,2011,2012,2013,2014,2015,2016];
+var ISSUE = {};
+YEARS.forEach(function(y){ ISSUE[y] = {y:y, no:y-2009, arts:A.filter(function(a){ return a.y === y; })}; });
+YEARS.forEach(function(y){ ISSUE[y].lead = pickLead(ISSUE[y].arts); });
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function pickLead(list){
+  var f = list.filter(function(a){ return D.featured.indexOf(a.s) >= 0; });
+  if (f.length) return f[0];
+  var c = list.filter(function(a){ return a.sides.length === 2 && a.v; }).sort(function(x, y){ return y.w - x.w; });
+  return c[0] || list[0];
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function mins(w){ return Math.max(1, Math.ceil(w / 230)); }
+function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+function short(d){ var p = d.split('-'); return +p[2] + ' ' + MONTHS[+p[1] - 1]; }
+function issueName(y){ return 'Issue No. ' + (y - 2009) + ', ' + y; }
+function coverLine(a, cls){
+  if (!a.sides.length || a.sides.some(function(s){ return !s.l; })) return '';
+  return '<span class="' + (cls || 'cl-c') + '">' + a.sides.map(function(s){ return esc(s.l); }).join('<span class="or"> or </span>') + '</span>';
+}
+function plainVerdict(a){ var t = document.createElement('div'); t.innerHTML = a.v; return t.textContent.trim(); }
+function rangeOf(a){
+  var m = a.s.match(/^sab-contradictions-(\d+)-(\d+)-fully-rejected$/) || a.s.match(/^(\d+)-(\d+)-of-101-islamic/);
+  return m ? m[1] + '–' + m[2] : null;
+}
+function contentsLine(a, opts){
+  opts = opts || {};
+  var meta = opts.meta != null ? opts.meta : (short(a.d) + ' ' + a.y + ' · ' + mins(a.w) + ' min');
+  var fol = opts.folio != null ? '<span class="fn" aria-hidden="true">' + String(opts.folio).padStart(2, '0') + '</span>' : '';
+  return '<li class="cl' + (fol ? ' fol' : '') + '">' + fol + '<a href="#/a/' + a.s + '"><span class="cl-t">' + esc(a.t) + '</span>' +
+    (opts.sub ? '<span class="cl-c">' + opts.sub + '</span>' : coverLine(a)) + '</a><span class="cl-m">' + meta + '</span></li>';
+}
+
+/* ——— Views ——— */
+function vHome(){
+  var lead = BY['how-did-king-josiah-die'];
+  var v = D.verses[Math.floor(Math.random() * D.verses.length)];
+  var shorts = A.filter(function(a){ return a.v && a.sides.length && a.w < 400; }).sort(function(x, y){ return x.w - y.w; }).slice(0, 5);
+  var h = '<div class="wrap mast"><h1 class="nameplate disp" tabindex="-1"><span class="ital">Contradicting</span><span>Bible Contradictions</span></h1>' +
+    '<div class="folio"><span><b>A review of answers</b> by B.J.E. (Ben) Van Noort</span><span class="num">Seven issues, 2010 to 2016</span><span class="num">199 articles</span><span>Recovered from the Internet Archive, 2026</span></div><hr class="hair"></div>';
+  h += '<section class="wrap g cover" aria-labelledby="lead-t"><div class="lead">' +
+    '<p class="label kick">Cover story · <a href="#/dept/' + lead.k + '" style="text-decoration:none">' + esc(DEPT[lead.k].n) + '</a> · ' + issueName(lead.y) + '</p>' +
+    '<h2 class="lead-title disp" id="lead-t"><a href="#/a/' + lead.s + '">' + esc(lead.t) + '</a></h2>' +
+    '<p class="lead-deck">' + lead.sides.map(function(s){ return esc(s.l); }).join('<span class="or">or</span>') + '</p>' +
+    '<div class="lead-pages" aria-label="The two passages">' + lead.sides.map(function(s){ return '<div class="pg"><p class="lbl">' + esc(s.l) + '</p>' + s.h + '</div>'; }).join('') + '</div>' +
+    '<div class="lead-foot"><a class="more" href="#/a/' + lead.s + '">Read Ben’s answer</a><span class="meta">' + esc(lead.dd) + ' · ' + mins(lead.w) + ' min read · SAB Contradiction ' + esc(lead.n) + '</span></div></div>';
+  h += '<aside class="side" aria-label="Epigraph and shorts"><figure class="epi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + v.svg + '</svg><blockquote><p>' + v.text + '</p></blockquote><figcaption>' + esc(v.ref) + ', King James Version</figcaption></figure>' +
+    '<section class="shorts" aria-labelledby="sh-t"><h2 class="label" id="sh-t">Shorts</h2><p class="sub">Answered in two minutes or less</p><ul>' +
+    shorts.map(function(a){ return '<li><a href="#/a/' + a.s + '"><span class="t">' + esc(a.t) + '</span>' + coverLine(a, 'c') + '</a></li>'; }).join('') + '</ul></section></aside></section>';
+
+  h += '<section class="wrap sec" aria-labelledby="dp-t"><hr class="dbl"><div class="sec-head"><h2 class="sec-title disp" id="dp-t">Departments</h2><span class="meta"><a href="#/departments">All seven departments</a></span></div><div class="g depts">';
+  h += deptBlock('ot', 8, true) + deptBlock('gospels', 4) + deptBlock('moral', 4);
+  h += runBlock('sab') + runBlock('islamic');
+  h += deptBlock('background', 4) + deptBlock('letters', 4);
+  var bk = PAGES['book-jesus-stenographers'], img = (bk.body.match(/<img[^>]+src="([^"]+)"/) || [])[1];
+  h += '<div class="dept d-ad"><p class="label">From the author</p><a class="ad" href="#/p/book-jesus-stenographers" style="margin-top:14px">' + (img ? '<img src="' + img + '" alt="Cover of Jesus’ Stenographers" width="96" height="125">' : '') +
+    '<span><span class="label" style="color:var(--muted)">Book</span><span class="t">Jesus’ Stenographers</span><span class="x">Paperback, 392 pages, with indexes of names, subjects and Scripture references.</span></span></a></div>';
+  h += '</div></section>';
+
+  var cols = YEARS.map(function(y){ return 'minmax(128px,' + ISSUE[y].arts.length + 'fr)'; }).join(' ');
+  h += '<section class="wrap sec" aria-labelledby="is-t"><hr class="dbl"><div class="sec-head"><h2 class="sec-title disp" id="is-t">Back issues</h2><span class="meta">Each issue is one year of the site. <a href="#/issues">All seven</a></span></div>' +
+    '<div class="strip" style="grid-template-columns:' + cols + '">' + YEARS.map(function(y){
+      var is = ISSUE[y], max = 45;
+      return '<a href="#/issue/' + y + '"><span class="no">No. ' + is.no + '</span><span class="yr num">' + y + ' · ' + plural(is.arts.length, 'article', 'articles') + '</span><span class="cv">' + esc(is.lead.t) + '</span><span class="bar" style="width:' + Math.round(is.arts.length / max * 100) + '%" aria-hidden="true"></span></a>';
+    }).join('') + '</div></section>';
+  return {title:'Contradicting Bible Contradictions', nav:'home', html:h};
+}
+function deptBlock(k, n, two){
+  var d = DEPT[k], list = d.arts.slice().reverse().slice(0, n);
+  return '<div class="dept d-' + k + '"><p class="label">Department</p><h3 class="dept-name disp"><a href="#/dept/' + k + '">' + esc(d.n) + '</a><span class="count">' + d.arts.length + '</span></h3><p class="blurb">' + esc(d.blurb) + '</p>' +
+    '<ul class="tl' + (two ? ' two' : '') + '">' + list.map(function(a){ return '<li><a href="#/a/' + a.s + '">' + esc(a.t) + coverLine(a, 'c') + '</a></li>'; }).join('') + '</ul>' +
+    (d.arts.length > n ? '<a class="more" href="#/dept/' + k + '">All ' + d.arts.length + ' in ' + esc(d.n) + '</a>' : '') + '</div>';
+}
+function runBlock(k){
+  var d = DEPT[k];
+  var runs = d.arts.filter(rangeOf).sort(function(x, y){ return parseInt(rangeOf(x)) - parseInt(rangeOf(y)); });
+  var whole = d.arts.filter(function(a){ return !rangeOf(a); });
+  return '<div class="dept d-' + k + '"><p class="label">Series</p><h3 class="dept-name disp"><a href="#/dept/' + k + '">' + esc(d.n) + '</a><span class="count">' + d.arts.length + '</span></h3><p class="blurb">' + esc(d.blurb) + '</p>' +
+    '<div class="runs">' + runs.map(function(a){ return '<a href="#/a/' + a.s + '" aria-label="' + esc(a.t) + '"><span class="r">' + rangeOf(a) + '</span><span class="y num">' + short(a.d) + ' ' + a.y + '</span></a>'; }).join('') +
+    whole.map(function(a){ return '<a class="whole" href="#/a/' + a.s + '"><span class="r">' + esc(a.t) + '</span><span class="y num">' + a.y + '</span></a>'; }).join('') + '</div></div>';
+}
+
+function vArticle(slug){
+  var a = BY[slug]; if (!a) return vMissing();
+  var d = DEPT[a.k], n = a.sides.length;
+  var h = '<article class="feature"><header class="wrap f-head"><p class="kick"><a class="label" href="#/dept/' + a.k + '">' + esc(d.n) + '</a><span class="meta"><a href="#/issue/' + a.y + '">' + issueName(a.y) + '</a></span></p>' +
+    '<h1 class="f-title disp' + (a.t.length > 44 ? ' long' : '') + '" tabindex="-1">' + esc(a.t) + '</h1>' +
+    (n ? '<p class="f-deck">' + a.sides.map(function(s){ return esc(s.l); }).join('<span class="or">or</span>') + '</p>' : '') +
+    '<p class="byline"><span>By <b>B.J.E. (Ben) Van Noort</b></span><time datetime="' + a.d + '">' + esc(a.dd) + '</time><span>' + mins(a.w) + ' min read</span>' +
+    (a.n ? (a.sab ? '<a href="' + esc(a.sab) + '" rel="noopener">SAB Contradiction ' + esc(a.n) + ' ↗</a>' : '<span>SAB Contradiction ' + esc(a.n) + '</span>') : '') + '</p></header>';
+  if (n){
+    h += '<section class="wrap spread-wrap" aria-label="The passages, side by side"><div class="spread n' + n + '">' + a.sides.map(function(s, i){
+      return (i ? '<p class="or-rule" aria-hidden="true">or</p>' : '') + '<div class="page"><h2 class="p-label">' + esc(s.l) + '</h2><div class="p-text">' + s.h + '</div><span class="pfol" aria-hidden="true">' + 'ABCD'[i] + '</span></div>';
+    }).join('') + '</div></section>';
+  }
+  var verdict = a.v ? '<div class="verdict" role="note" aria-label="Verdict"><span class="label">Verdict</span>' + a.v.replace('</p>', '<span class="end" aria-hidden="true"></span></p>') + '</div>' : '';
+  h += '<div class="wrap g f-body"><div class="prose">' + a.body + verdict + '</div>' +
+    (a.v ? '<aside class="rail" aria-hidden="true"><figure class="pull"><blockquote><p>' + esc(plainVerdict(a)) + '</p></blockquote><figcaption><b>Ben Van Noort’s</b> verdict</figcaption></figure></aside>' : '') + '</div>';
+  var refs = a.r.map(function(r, i){ var b = a.rb[i] && BOOK_BY_NAME[a.rb[i]]; return b ? '<a class="chip" href="#/book/' + b.s + '">' + esc(r) + '</a>' : '<span class="chip">' + esc(r) + '</span>'; }).join('');
+  h += '<footer class="wrap g f-foot"><div class="inner">' +
+    (refs ? '<div class="blk"><h2 class="label">Passages cited</h2><div class="chips">' + refs + '</div></div>' : '') +
+    '<div class="blk"><p class="src">Originally published ' + esc(a.dd) + ' at <a href="' + D.wayback + esc(a.src) + '" rel="noopener">contradictingbiblecontradictions.com/' + esc(a.s) + '/</a>. Recovered from the Internet Archive; Ben’s wording is unchanged. Free copying permitted, announcing source prescribed.</p></div>' +
+    pager(A[a.i - 1], A[a.i + 1], 'Previous article', 'Next article') + '</div></footer>';
+  var sameIssue = ISSUE[a.y].arts.filter(function(x){ return x !== a; }).slice(0, 5);
+  var sameDept = d.arts.filter(function(x){ return x !== a; });
+  var near = sameDept.slice().sort(function(x, y){ return Math.abs(x.i - a.i) - Math.abs(y.i - a.i); }).slice(0, 5);
+  h += '<section class="wrap" aria-label="More to read"><hr class="dbl"><div class="g also" style="padding-top:28px">' +
+    '<div><p class="label">Also in ' + issueName(a.y) + '</p><ul style="margin-top:12px">' + sameIssue.map(function(x){ return contentsLine(x); }).join('') + '</ul><a class="more" href="#/issue/' + a.y + '">The whole issue</a></div>' +
+    '<div><p class="label">More from ' + esc(d.n) + '</p><ul style="margin-top:12px">' + near.map(function(x){ return contentsLine(x); }).join('') + '</ul><a class="more" href="#/dept/' + a.k + '">All ' + d.arts.length + ' in the department</a></div></div></section></article>';
+  return {title:a.t, nav:'', html:h, after:decorateProse};
+}
+function pager(prev, next, lp, ln){
+  return '<nav class="pager" aria-label="' + lp + ' and ' + ln.toLowerCase() + '">' +
+    (prev ? '<a href="#/a/' + prev.s + '"><span class="pl">← ' + lp + '</span><span class="pt">' + esc(prev.t) + '</span></a>' : '') +
+    (next ? '<a class="nx" href="#/a/' + next.s + '"><span class="pl">' + ln + ' →</span><span class="pt">' + esc(next.t) + '</span></a>' : '') + '</nav>';
+}
+function decorateProse(root){
+  var prose = root.querySelector('.prose'); if (!prose) return;
+  var first = Array.prototype.find.call(prose.children, function(el){ return el.tagName === 'P' && !el.classList.contains('sab-line') && el.textContent.trim().length > 80; });
+  if (first) (first.querySelector('.ltext') || first).classList.add('has-dc');
+  if (!prose.querySelector('.verdict')){
+    var last = prose.lastElementChild;
+    while (last && last.tagName !== 'P') last = last.previousElementSibling;
+    if (last){ var e = document.createElement('span'); e.className = 'end'; e.setAttribute('aria-hidden', 'true'); (last.querySelector('.ltext') || last).appendChild(e); }
+  }
+}
+
+function vIssues(){
+  var h = '<header class="wrap g phead"><p class="label kick">The archive by year</p><h1 class="big disp" tabindex="-1">Issues</h1><div class="aside"><p>The site ran from January 2010 to 2016. Each year is bound here as one issue, its articles in the order Ben posted them.</p></div></header>';
+  h += '<div class="wrap"><div class="covers">' + YEARS.map(function(y){
+    var is = ISSUE[y], others = is.arts.filter(function(a){ return a !== is.lead && a.sides.length === 2; }).slice(0, 2);
+    return '<a class="cvr" href="#/issue/' + y + '"><span class="mn"><i>Contradicting</i> Bible Contradictions</span><span class="ni num"><span>No. ' + is.no + '</span><span>' + y + '</span></span>' +
+      '<span class="no">' + is.no + '</span><span class="cs">' + esc(is.lead.t) + '</span><span class="cl2">' + others.map(function(a){ return '<span>' + esc(a.t) + '</span>'; }).join('') + '<span class="num" style="font-style:normal">' + plural(is.arts.length, 'article', 'articles') + '</span></span></a>';
+  }).join('') + '</div></div>';
+  return {title:'Issues', nav:'issues', html:h};
+}
+function vIssue(y){
+  var is = ISSUE[y]; if (!is) return vMissing();
+  var first = is.arts[0], last = is.arts[is.arts.length - 1], lead = is.lead;
+  var h = '<header class="wrap g phead"><p class="label kick"><a href="#/issues" style="text-decoration:none">Issues</a> · ' + y + '</p><h1 class="big disp" tabindex="-1">No. ' + is.no + '</h1>' +
+    '<div class="aside"><p class="num">' + plural(is.arts.length, 'article', 'articles') + ', ' + esc(first.dd) + ' to ' + esc(last.dd) + '.</p></div></header>';
+  var groups = DEPTS.map(function(d){ return {d:d, list:is.arts.filter(function(a){ return a.k === d.k; })}; }).filter(function(g){ return g.list.length; });
+  h += '<div class="wrap"><hr class="hair"></div><div class="wrap g body2"><div class="c-side"><div class="sticky issue-cover"><p class="label">Cover story</p><a class="t disp" href="#/a/' + lead.s + '">' + esc(lead.t) + '</a>' +
+    (lead.sides.length ? '<p class="d">' + lead.sides.map(function(s){ return esc(s.l); }).join('<span class="or">or</span>') + '</p>' : '') +
+    '<p class="ex">' + esc(DEPT[lead.k].n) + ' · ' + esc(lead.dd) + ' · ' + mins(lead.w) + ' min read</p><a class="more" href="#/a/' + lead.s + '">Read it</a></div></div>';
+  h += '<div class="c-main"><h2 class="label" style="margin-bottom:18px">Contents</h2>' + groups.map(function(g){
+    return '<section class="grp"><div class="grp-h"><h3><a href="#/dept/' + g.d.k + '">' + esc(g.d.n) + '</a></h3><span class="meta">' + g.list.length + '</span></div><ul>' +
+      g.list.map(function(a){ return contentsLine(a, {folio:is.arts.indexOf(a) + 1, meta:short(a.d) + ' · ' + mins(a.w) + ' min'}); }).join('') + '</ul></section>';
+  }).join('');
+  var py = ISSUE[y - 1], ny = ISSUE[y + 1];
+  h += '<nav class="pager" aria-label="Neighbouring issues">' + (py ? '<a href="#/issue/' + py.y + '"><span class="pl">← Earlier issue</span><span class="pt">No. ' + py.no + ', ' + py.y + '</span></a>' : '') +
+    (ny ? '<a class="nx" href="#/issue/' + ny.y + '"><span class="pl">Later issue →</span><span class="pt">No. ' + ny.no + ', ' + ny.y + '</span></a>' : '') + '</nav></div></div>';
+  return {title:issueName(y), nav:'issues', html:h};
+}
+
+function vDepartments(){
+  var h = '<header class="wrap g phead"><p class="label kick">Seven departments</p><h1 class="big disp" tabindex="-1">Departments</h1><div class="aside"><p>Ben’s nineteen categories, regrouped. Every article sits in one department, by its series or by the first passage it answers.</p></div></header>';
+  h += '<div class="wrap"><hr class="dbl"></div><div class="wrap g depts" style="padding-top:32px">' + deptBlock('ot', 10, true) + deptBlock('gospels', 5) + deptBlock('moral', 5) + runBlock('sab') + runBlock('islamic') + deptBlock('background', 6) + deptBlock('letters', 4) + '</div>';
+  return {title:'Departments', nav:'departments', html:h};
+}
+function vDept(k){
+  var d = DEPT[k]; if (!d) return vMissing();
+  var byYear = YEARS.map(function(y){ var c = d.arts.filter(function(a){ return a.y === y; }).length; return c ? y + ': ' + c : null; }).filter(Boolean).join(' · ');
+  var h = '<header class="wrap g phead"><p class="label kick"><a href="#/departments" style="text-decoration:none">Departments</a></p><h1 class="big disp" tabindex="-1">' + esc(d.n) + '</h1>' +
+    '<div class="aside"><p>' + esc(d.blurb) + '</p><p class="num">' + plural(d.arts.length, 'article', 'articles') + '. By issue, ' + byYear + '.</p></div></header><div class="wrap"><hr class="hair"></div>';
+  var groups;
+  if (k === 'sab' || k === 'islamic'){
+    var runs = d.arts.filter(rangeOf).sort(function(x, y){ return parseInt(rangeOf(x)) - parseInt(rangeOf(y)); });
+    groups = [{h:'In order', list:runs, meta:function(a){ return rangeOf(a) + ' · ' + a.y; }}, {h:'The whole list', list:d.arts.filter(function(a){ return !rangeOf(a); })}];
+  } else if (k === 'ot' || k === 'gospels' || k === 'letters'){
+    var bookOrder = {}; D.books.forEach(function(b){ bookOrder[b.n] = b.i; });
+    var names = []; d.arts.forEach(function(a){ if (names.indexOf(a.fb) < 0) names.push(a.fb); });
+    names.sort(function(x, y){ return bookOrder[x] - bookOrder[y]; });
+    groups = names.map(function(n){ return {h:n, href:'#/book/' + BOOK_BY_NAME[n].s, list:d.arts.filter(function(a){ return a.fb === n; })}; });
+  } else {
+    groups = YEARS.map(function(y){ return {h:issueName(y), href:'#/issue/' + y, list:d.arts.filter(function(a){ return a.y === y; })}; });
+  }
+  h += '<div class="wrap g body2"><div class="c-main" style="grid-column:1 / span 9">' + groups.filter(function(g){ return g.list.length; }).map(function(g){
+    return '<section class="grp"><div class="grp-h"><h3>' + (g.href ? '<a href="' + g.href + '">' + esc(g.h) + '</a>' : esc(g.h)) + '</h3><span class="meta">' + g.list.length + '</span></div><ul>' +
+      g.list.map(function(a){ return contentsLine(a, g.meta ? {meta:g.meta(a)} : null); }).join('') + '</ul></section>';
+  }).join('') + '</div></div>';
+  return {title:d.n, nav:'departments', html:h};
+}
+
+var GROUP_LABEL = {};
+function vIndex(q){
+  var h = '<header class="wrap g phead"><p class="label kick">Back of the book</p><h1 class="big disp" tabindex="-1">Index</h1><div class="aside"><p>Every book of the Bible in canonical order, with the number of articles that cite it. Or look an article up by title or reference.</p></div></header>';
+  h += '<div class="wrap g" style="padding-bottom:40px"><div class="search"><form role="search" id="sform" action="#/index"><label for="q">Find an article</label><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+    '<input id="q" name="q" type="search" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="search" placeholder="Josiah, Matthew 27, horsemen" value="' + esc(q || '') + '" aria-describedby="q-hint"></div><p class="hint" id="q-hint">Searches titles, passages and books.</p></form></div></div>';
+  h += '<div class="wrap" id="results-wrap"></div>';
+  var tests = [['Old Testament', 'idx-ot'], ['New Testament', 'idx-nt']];
+  h += '<div class="wrap" id="books-wrap"><hr class="dbl"><div class="g idx" style="padding-top:24px">' + tests.map(function(t){
+    var bs = D.books.filter(function(b){ return b.t === t[0]; }), groups = [];
+    bs.forEach(function(b){ if (groups.indexOf(b.g) < 0) groups.push(b.g); });
+    var total = 0; bs.forEach(function(b){ total += b.a.length; });
+    return '<section class="' + t[1] + '" aria-labelledby="t-' + t[1] + '"><h2 class="disp" id="t-' + t[1] + '">' + t[0] + '</h2><div class="cols">' + groups.map(function(g){
+      return '<div class="ig"><h3 class="label">' + esc(g) + '</h3><ul>' + bs.filter(function(b){ return b.g === g; }).map(function(b){
+        var c = b.a.length;
+        return c ? '<li><a href="#/book/' + b.s + '"><span class="bn">' + esc(b.n) + '</span><span class="lead-dots" aria-hidden="true"></span><span class="ct">' + c + '<span class="sr"> ' + (c === 1 ? 'article' : 'articles') + '</span></span></a></li>'
+                 : '<li><span class="z"><span class="bn">' + esc(b.n) + '</span><span class="lead-dots" aria-hidden="true"></span><span class="ct" aria-label="no articles">—</span></span></li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div></section>';
+  }).join('') + '</div></div>';
+  return {title:'Index', nav:'index', html:h, after:wireSearch};
+}
+function wireSearch(root){
+  var input = root.querySelector('#q'), form = root.querySelector('#sform');
+  var rw = root.querySelector('#results-wrap'), bw = root.querySelector('#books-wrap');
+  function hay(a){ return (a.t + ' ' + a.r.join(' ') + ' ' + a.b.join(' ') + ' ' + a.sides.map(function(s){ return s.l; }).join(' ') + ' ' + DEPT[a.k].n + ' ' + a.y).toLowerCase(); }
+  A.forEach(function(a){ if (!a.hay) a.hay = hay(a); });
+  function run(){
+    var q = input.value.trim(), terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length){ rw.innerHTML = ''; bw.hidden = false; return; }
+    var phrase = terms.join(' ');
+    var hits = A.filter(function(a){ return a.hay.indexOf(phrase) >= 0; });
+    if (!hits.length) hits = A.filter(function(a){ return terms.every(function(t){ return a.hay.indexOf(t) >= 0; }); });
+    bw.hidden = true;
+    rw.innerHTML = '<div class="results"><p class="status" role="status">' + (hits.length ? plural(hits.length, 'article matches', 'articles match') + ' “' + esc(q) + '”' : 'No article matches “' + esc(q) + '”. Try a book name such as Kings, or a reference such as Matthew 27.') + '</p>' +
+      (hits.length ? '<ul>' + hits.map(function(a){ return contentsLine(a); }).join('') + '</ul>' : '') + '</div>';
+    var u = '#/index' + (q ? '?q=' + encodeURIComponent(q) : '');
+    if (location.hash !== u) history.replaceState(null, '', u);
+  }
+  input.addEventListener('input', run);
+  form.addEventListener('submit', function(e){ e.preventDefault(); run(); var f = rw.querySelector('a'); if (f) f.focus(); });
+  if (input.value) run();
+}
+function vBook(s){
+  var b = BOOKS[s]; if (!b) return vMissing();
+  var list = b.a.map(function(x){ return BY[x]; }).filter(Boolean).sort(function(x, y){ return x.i - y.i; });
+  var prev = D.books[b.i - 1], next = D.books[b.i + 1];
+  var h = '<header class="wrap g phead"><p class="label kick"><a href="#/index" style="text-decoration:none">Index</a> · ' + esc(b.t) + ' · ' + esc(b.g) + '</p><h1 class="big disp" tabindex="-1">' + esc(b.n) + '</h1>' +
+    '<div class="aside"><p class="num">' + (list.length ? plural(list.length, 'article cites', 'articles cite') + ' ' + esc(b.n) + '.' : 'No article in the archive cites ' + esc(b.n) + '.') + '</p></div></header><div class="wrap"><hr class="hair"></div>';
+  h += '<div class="wrap g body2"><div class="c-main" style="grid-column:1 / span 9">';
+  if (!list.length){
+    h += '<p style="font-size:19px;max-width:40ch">The books beside it in the canon are below, or <a href="#/index" style="color:var(--accent)">return to the index</a>.</p>';
+  } else {
+    h += YEARS.map(function(y){
+      var l = list.filter(function(a){ return a.y === y; });
+      if (!l.length) return '';
+      return '<section class="grp"><div class="grp-h"><h3><a href="#/issue/' + y + '">' + issueName(y) + '</a></h3><span class="meta">' + l.length + '</span></div><ul>' + l.map(function(a){
+        var mine = a.r.filter(function(r, i){ return a.rb[i] === b.n; });
+        return contentsLine(a, {meta:esc(mine.slice(0, 3).join(', ') + (mine.length > 3 ? ' +' + (mine.length - 3) : '')) || short(a.d)});
+      }).join('') + '</ul></section>';
+    }).join('');
+  }
+  h += '<nav class="pager" aria-label="Neighbouring books">' + (prev ? '<a href="#/book/' + prev.s + '"><span class="pl">← ' + plural(prev.a.length, 'article', 'articles') + '</span><span class="pt">' + esc(prev.n) + '</span></a>' : '') +
+    (next ? '<a class="nx" href="#/book/' + next.s + '"><span class="pl">' + plural(next.a.length, 'article', 'articles') + ' →</span><span class="pt">' + esc(next.n) + '</span></a>' : '') + '</nav></div></div>';
+  return {title:b.n, nav:'index', html:h};
+}
+function vPage(s){
+  var p = PAGES[s]; if (!p) return vMissing();
+  var h = '<header class="wrap f-head"><p class="kick"><span class="label">From the author</span>' + (p.dd ? '<span class="meta">' + esc(p.dd) + '</span>' : '') + '</p><h1 class="f-title disp" tabindex="-1">' + esc(p.t) + '</h1>' +
+    '<p class="byline"><span>By <b>B.J.E. (Ben) Van Noort</b></span></p></header><div class="wrap g pg-body"><div class="prose">' + p.body + '</div></div>';
+  return {title:p.t, nav:s === 'about-me' ? 'about' : '', html:h, after:decorateProse};
+}
+function vMissing(){
+  return {title:'Not found', nav:'', html:'<div class="wrap notfound"><p class="label">Not in this archive</p><h1 class="big disp" tabindex="-1" style="font-size:clamp(44px,7vw,100px);line-height:0.95">That page isn’t here.</h1><p style="margin-top:18px;font-size:19px">The address may be from the old site. Try the <a href="#/index" style="color:var(--accent)">index</a> or the <a href="#/" style="color:var(--accent)">cover</a>.</p></div>'};
+}
+
+/* ——— Router ——— */
+var app = document.getElementById('app'), firstRender = true;
+function route(){
+  var raw = location.hash.replace(/^#\/?/, ''), qs = '';
+  var qi = raw.indexOf('?'); if (qi >= 0){ qs = raw.slice(qi + 1); raw = raw.slice(0, qi); }
+  var p = raw.split('/').map(decodeURIComponent), v;
+  if (!p[0]) v = vHome();
+  else if (p[0] === 'a') v = vArticle(p[1]);
+  else if (p[0] === 'issues') v = vIssues();
+  else if (p[0] === 'issue') v = vIssue(+p[1]);
+  else if (p[0] === 'departments') v = vDepartments();
+  else if (p[0] === 'dept') v = vDept(p[1]);
+  else if (p[0] === 'index') v = vIndex(new URLSearchParams(qs).get('q'));
+  else if (p[0] === 'book') v = vBook(p[1]);
+  else if (p[0] === 'p') v = vPage(p[1]);
+  else v = vMissing();
+  app.innerHTML = v.html;
+  if (v.after) v.after(app);
+  document.title = v.title === 'Contradicting Bible Contradictions' ? v.title : v.title + ' · Contradicting Bible Contradictions';
+  document.querySelectorAll('.nav a').forEach(function(a){ if (a.dataset.nav === v.nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (!firstRender){
+    window.scrollTo(0, 0);
+    var h1 = app.querySelector('h1'); if (h1) h1.focus({preventScroll:true});
+  }
+  firstRender = false;
+}
+window.addEventListener('hashchange', route);
+
+/* ——— Theme ——— */
+var root = document.documentElement, stored = 'system';
+try { stored = localStorage.getItem('cbc02-theme') || 'system'; } catch (e) {}
+document.querySelectorAll('input[name="theme"]').forEach(function(r){
+  r.checked = r.value === stored;
+  r.addEventListener('change', function(){
+    root.classList.add('no-tr');
+    if (r.value === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', r.value);
+    try { if (r.value === 'system') localStorage.removeItem('cbc02-theme'); else localStorage.setItem('cbc02-theme', r.value); } catch (e) {}
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('no-tr'); }); });
+  });
+});
+document.getElementById('recovery').textContent = D.site.recovery_note;
+route();
+})();
+</script>
+</body>
+</html>
