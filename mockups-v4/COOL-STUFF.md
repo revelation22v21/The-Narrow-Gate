@@ -34,7 +34,18 @@ and Ben's archive visually. Keep looking for good ways to show Ben's 199 article
    No tile service and no external map API. Ben's articles are attached to each place.
 8. **Gospel parallels**: where the four Gospels tell the same events, derived from the cross references among the
    Gospels, with Ben's Gospel articles marked.
-9. **More to explore**: a short, credited link list to standout works on viz.bible (titles, authors, links).
+9. **Book chord**: the 66 books on a ring coloured by section, ribbons between books for Ben's articles, and an optional
+   OpenBible background flow. Flat version from `map-harrison.html` v4; a 3D "Chord in space" version from
+   `map-harrison-3d.html`.
+10. **More to explore**: a short, credited link list to standout works on viz.bible (titles, authors, links), plus the
+   owner's pick, Josh Barzon's cross-reference chord chart on X
+   (https://x.com/JoshuaBarzon/status/2035177831630553230, posted 21 March 2026). Its text reads: "Every line in this
+   chart represents a cross-reference between any two books of the Bible. The New Testament does not replace the Old. It is
+   saturated with it. Revelation alone contains over 800 allusions to the Old Testament. Scripture is its own best
+   commentary."
+   - Embed it with X's official embed (blockquote plus `platform.twitter.com/widgets.js`, loaded only when the tab opens).
+   - Fallback card: author, the quoted text and a link. Don't rehost his image.
+   - Put it next to our own Book chord tab, which is built from open data in the same spirit.
 
 Each tab carries one plain line saying what it shows and what it leaves out.
 
