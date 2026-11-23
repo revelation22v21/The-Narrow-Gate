@@ -121,10 +121,11 @@ def main() -> None:
                 if i not in lst:
                     lst.append(i)
 
+    emblems = json.loads((Path(__file__).resolve().parent / "book_emblems.json").read_text())
     books = []
     for i, b in enumerate(catalog["books"]):
         books.append({"n": b["name"], "s": b["slug"], "g": SHELF[b["group"]], "t": "OT" if b["testament"] == "Old Testament" else "NT",
-                      "ch": CHAPTERS[i], "c": b["article_count"], "h": heat[i]})
+                      "ch": CHAPTERS[i], "c": b["article_count"], "h": heat[i], "e": emblems[b["slug"]]["svg"]})
 
     pg = {s: {"t": d.title, "body": links(d.html_body)} for s, d in pages.items()}
     verses = [{"r": r, "t": t.replace('<span class="lord">Lord</span>', '<span class="lord">Lord</span>'), "e": bs.EMBLEMS[ic]}

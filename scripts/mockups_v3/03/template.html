@@ -15,14 +15,15 @@ d.dataset.pref=p;d.dataset.theme=p==="system"?(m.matches?"dark":"light"):p;})();
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap">
 <style>
 :root{
-  --bg:#F2EADA; --leaf:#FAF5EA; --ink:#211A12; --muted:#655644; --rubric:#9E2B1B; --second:#2D5847; --rule:#DDD0B4;
+  --bg:#F2EADA; --leaf:#FAF5EA; --ink:#2C251C; --muted:#655644; --rubric:#9E2B1B; --second:#2D5847; --rule:#DDD0B4;
+  --ink-strong:var(--ink); --rubric-fill:var(--rubric); --second-fill:var(--second); --emblem-o:.26;
   --rule-soft:rgb(60 40 10 / .09);
   --on-hot:#FAF5EA;
   --h0:transparent;
   --h1:color-mix(in oklch, var(--rubric) 12%, var(--leaf));
   --h2:color-mix(in oklch, var(--rubric) 26%, var(--leaf));
   --h3:color-mix(in oklch, var(--rubric) 48%, var(--leaf));
-  --h4:var(--rubric);
+  --h4:var(--rubric-fill);
   --on-h3:var(--ink);
   --wash:color-mix(in oklch, var(--second) 8%, transparent);
   --body-w:400; --body-w-strong:650;
@@ -33,17 +34,16 @@ d.dataset.pref=p;d.dataset.theme=p==="system"?(m.matches?"dark":"light"):p;})();
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#17140F; --leaf:#211D17; --ink:#E3DACA; --muted:#A89D8B; --rubric:#E3876B; --second:#92C0A8; --rule:#332D25;
-  --rule-soft:#2A251E;
-  --on-hot:#17140F;
-  --h1:color-mix(in oklch, var(--rubric) 14%, var(--leaf));
-  --h2:color-mix(in oklch, var(--rubric) 28%, var(--leaf));
-  --h3:color-mix(in oklch, var(--rubric) 52%, var(--leaf));
-  --h4:var(--rubric);
-  --on-h3:var(--ink);
-  --wash:color-mix(in oklch, var(--second) 9%, transparent);
+  --bg:#0A0A0A; --leaf:#1A1A1A; --ink:#D4D4D4; --ink-strong:#EDEDED; --muted:#A1A1A1;
+  --rubric:#FF6166; --rubric-fill:#E5484D; --second:#62C073; --second-fill:#45A557; --rule:#2E2E2E;
+  --rule-soft:rgb(255 255 255 / .09);
+  --on-hot:#0A0A0A;
+  --h1:#292929; --h2:#454545; --h3:#878787; --h4:var(--rubric-fill);
+  --on-h3:#0A0A0A;
+  --wash:rgb(255 255 255 / .06);
+  --emblem-o:.34;
   --body-w:430; --body-w-strong:660;
-  --shadow-float:0 0 0 1px #3A342B;
+  --shadow-float:0 0 0 1px rgb(255 255 255 / .14);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -102,14 +102,17 @@ button{font:inherit;color:inherit}
 main{max-width:1240px;margin:0 auto;padding:40px 32px 72px;min-height:calc(100vh - var(--bar) - 200px)}
 main:focus,[tabindex="-1"]:focus{outline:0}
 .eyebrow{font:400 .8125rem var(--mono);color:var(--muted);letter-spacing:.02em;margin:0 0 10px}
-h1,h2,h3{font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1,h2,h3{font-weight:600;line-height:1.15;text-wrap:balance;margin:0;color:var(--ink-strong)}
 h1{font-size:2.5rem;letter-spacing:-.015em}
 h2{font-size:1.5rem;letter-spacing:-.005em}
 .lede{color:var(--muted);max-width:52ch;text-wrap:pretty;margin:14px 0 0}
 footer{border-top:1px solid var(--rule);margin-top:24px}
-.foot{max-width:1240px;margin:0 auto;padding:28px 32px 40px;display:flex;gap:32px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;
-  font-size:.9375rem;color:var(--muted)}
-.foot p{margin:0;max-width:66ch;text-wrap:pretty}
+.foot{max-width:1240px;margin:0 auto;padding:32px 32px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:32px 48px;
+  align-items:start;font-size:.9375rem;line-height:1.6;color:var(--muted)}
+.foot p{margin:0;max-width:52ch;text-wrap:pretty}
+.foot h2{font-size:1rem;margin:0 0 8px}
+.foot .stats{margin-top:12px;font:400 .8125rem var(--mono);font-variant-numeric:tabular-nums}
+.foot .credit-h{color:var(--ink-strong)}
 .foot q{font-style:italic;color:var(--ink)}
 .themes{display:inline-flex;border:1px solid var(--rule);border-radius:8px;padding:2px;gap:2px;flex:none}
 .themes legend{float:left;font:400 .75rem var(--mono);padding:0 8px 0 6px;align-self:center;line-height:40px;color:var(--muted)}
@@ -121,20 +124,17 @@ fieldset.themes{margin:0}
 .themes label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
 
 /* ——— home ——— */
-.open{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:end;padding:8px 0 48px;border-bottom:1px solid var(--rule)}
+.open{padding:8px 0 48px;border-bottom:1px solid var(--rule)}
 .verse{margin:0;display:grid;grid-template-columns:56px 1fr;gap:4px 22px}
 .verse svg{width:56px;height:56px;color:var(--rubric);grid-row:span 2}
-.verse blockquote{margin:0;font-size:2.125rem;line-height:1.28;font-weight:400;letter-spacing:-.01em;text-wrap:pretty;font-variation-settings:"opsz" 60}
+.verse blockquote{margin:0;max-width:46ch;font-size:2.5rem;line-height:1.25;font-weight:400;letter-spacing:-.01em;text-wrap:pretty;font-variation-settings:"opsz" 60}
 .verse .lord{font-variant-caps:all-small-caps;letter-spacing:.04em}
 .verse figcaption{grid-column:2;margin-top:14px;font:400 .9375rem var(--mono);color:var(--muted)}
 .verse figcaption a{color:var(--rubric)}
-.intro p{margin:0 0 12px;max-width:44ch;text-wrap:pretty}
-.intro .stats{font:400 .875rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px}
-.intro .stats b{font-weight:500;color:var(--ink)}
 .shelves{padding-top:40px}
 .shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 6px}
 .shelf-head h2{font-size:1.25rem}
-.shelf-head p{margin:0;font:400 .8125rem var(--mono);color:var(--muted)}
+.shelf-note{margin:-28px 0 40px;font:400 .8125rem var(--mono);color:var(--muted)}
 .shelf{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:44px}
 .group{display:flex;flex-direction:column}
 .spines{display:flex;align-items:flex-end;gap:3px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding:0 2px;row-gap:14px}
@@ -177,7 +177,12 @@ fieldset.themes{margin:0}
 .strip a[aria-current]{box-shadow:0 0 0 2px var(--second)}
 
 /* book */
-.bookhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.bookhead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t e" "t l";align-items:end;gap:12px 32px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.bookhead>div:first-child{grid-area:t}
+.bookhead>.legend{grid-area:l;justify-self:end}
+.emblem{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);opacity:var(--emblem-o);pointer-events:none}
+.bookhead .emblem{grid-area:e;justify-self:end;width:168px;height:168px}
+.chhead .emblem{width:56px;height:56px;align-self:center}
 .bookhead h1{font-size:4rem;font-weight:500;letter-spacing:-.025em;font-variation-settings:"opsz" 72}
 .bookhead .meta{font:400 .875rem var(--mono);color:var(--muted);margin-top:8px}
 .chgrid{list-style:none;padding:0;margin:28px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
@@ -206,7 +211,7 @@ fieldset.themes{margin:0}
 
 
 /* chapter */
-.chhead{display:grid;grid-template-columns:auto 1fr;gap:0 28px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.chhead{display:grid;grid-template-columns:auto 1fr auto;gap:0 28px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--rule)}
 .initial{font-size:8.5rem;line-height:.78;font-weight:500;color:var(--rubric);font-variation-settings:"opsz" 72;letter-spacing:-.04em;
   font-variant-numeric:lining-nums;margin-bottom:4px}
 .chhead h1{font-size:2.25rem}
@@ -239,7 +244,7 @@ fieldset.themes{margin:0}
 .gloss .ru a:hover{color:var(--second)}
 
 /* ribbon: marks where the book is held open */
-.ribbon{position:absolute;top:-1px;width:12px;height:36px;background:var(--second);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.ribbon{position:absolute;top:-1px;width:12px;height:36px;background:var(--second-fill);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
 .vrow .ribbon{left:-2px}
 .vrow.here .ribbon{left:-14px}
 
@@ -313,9 +318,17 @@ fieldset.themes{margin:0}
 .near li a:hover .tt{text-decoration:underline;text-decoration-thickness:from-font}
 .credit{font-size:.9375rem;color:var(--muted);margin-top:32px}
 .page-body{max-width:66ch}
+.about{max-width:66ch;margin:0 auto;padding-top:8px}
+.about-head{text-align:center;margin-bottom:40px}
+.about-head .eyebrow{margin-bottom:12px}
+.about-head .note{margin:14px 0 0;color:var(--muted);font-style:italic;font-size:1.125rem}
+.about .prose p{margin:0 0 1.1em}
+.why{margin-top:56px;padding-top:40px;border-top:1px solid var(--rule)}
+.why h2{font-size:1.5rem;margin:0 0 18px}
+.why p{margin:0 0 1.1em;text-wrap:pretty}
 
 @keyframes land{from{opacity:.22}to{opacity:0}}
-.vrow.here.landed::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--second);opacity:0;pointer-events:none;animation:land 1.2s cubic-bezier(.23,1,.32,1)}
+.vrow.here.landed::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--second-fill);opacity:0;pointer-events:none;animation:land 1.2s cubic-bezier(.23,1,.32,1)}
 
 @media (max-width:1100px){
   .hot ol{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -338,9 +351,10 @@ fieldset.themes{margin:0}
   .nav .about{display:none}
   .nav a{padding:0 8px}
   main{padding:24px 16px 56px}
-  .foot{padding:24px 16px 32px}
+  .foot{padding:24px 16px 32px;grid-template-columns:1fr;gap:24px}
   h1{font-size:2rem}
-  .open{grid-template-columns:1fr;gap:28px;padding-bottom:32px}
+  .open{padding-bottom:32px}
+  .shelf-note{margin-top:-18px}
   .verse{grid-template-columns:40px 1fr;gap:4px 14px}
   .verse svg{width:40px;height:40px}
   .verse blockquote{font-size:1.5rem;line-height:1.32}
@@ -352,6 +366,10 @@ fieldset.themes{margin:0}
   .crow .strip{grid-column:1/-1}
   .strip a,.strip span{width:20px;height:20px}
   .bookhead h1{font-size:2.75rem}
+  .bookhead{grid-template-areas:"t e" "l l";align-items:start;gap:16px}
+  .bookhead>.legend{justify-self:start}
+  .bookhead .emblem{width:88px;height:88px}
+  .chhead .emblem{width:40px;height:40px}
   .chgrid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
   .chgrid .cn{font-size:1.25rem}
   .chhead{gap:0 18px}
@@ -365,10 +383,11 @@ fieldset.themes{margin:0}
   .study{grid-template-columns:1fr;gap:20px;padding-top:0;border-top:0}
   .pin{top:var(--bar);margin:0 -16px;border-radius:0;padding:16px 16px 12px;z-index:var(--z-pin);max-height:none;overflow:visible;
     box-shadow:0 1px 0 var(--rule),0 10px 18px -14px rgb(40 25 5 / .35)}
+  :root[data-theme="dark"] .pin{box-shadow:0 1px 0 var(--rule),0 10px 18px -14px rgb(0 0 0 / .8)}
   .pin .ribbon{right:16px;height:28px}
   .pin h2{font-size:1.125rem;margin-bottom:6px}
-  .pin .scripture{font-size:1.0625rem;line-height:1.5}
-  .pin[data-open="false"][data-clip="true"] .parts{max-height:6.4em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .pin .scripture{font-size:1.0625rem;line-height:1.6}
+  .pin[data-open="false"][data-clip="true"] .parts{max-height:6.8em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
   .pin[data-open="true"] .parts{max-height:46dvh;overflow:auto;overscroll-behavior:contain}
   .pin .vref{margin-top:6px;font-size:.8125rem}
   .pin .foot-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -389,9 +408,9 @@ fieldset.themes{margin:0}
   .pinbtn{min-height:44px}
 }
 @media (hover:hover) and (pointer:fine){
-  .spine:hover{background:var(--second);color:var(--on-hot)}
-  .strip a:hover{background:var(--second)}
-  .chgrid a:hover{background:var(--second);color:var(--on-hot)}
+  .spine:hover{background:var(--second-fill);color:var(--on-hot)}
+  .strip a:hover{background:var(--second-fill)}
+  .chgrid a:hover{background:var(--second-fill);color:var(--on-hot)}
   .hot ol a:hover{box-shadow:inset 0 0 0 1px var(--second)}
   .nav a:hover,.icon-btn:hover{background:var(--wash)}
   a.chip:hover{box-shadow:inset 0 0 0 1px var(--second);color:var(--second)}
@@ -431,7 +450,15 @@ fieldset.themes{margin:0}
 <main id="main" tabindex="-1"></main>
 <footer>
   <div class="foot">
-    <p>Every article is by B.J.E. (Ben) Van Noort, recovered unchanged from <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/">contradictingbiblecontradictions.com</a>. The original site’s notice: <q>Free copying permitted, announcing source prescribed.</q></p>
+    <section aria-labelledby="about-h">
+      <h2 id="about-h">About this archive</h2>
+      <p>Ben Van Noort answered <span id="n-arts"></span> alleged Bible contradictions, and each answer is filed under the verses it cites. Pick a book from <a href="#">the shelf</a>, then a chapter and a verse, or type a reference in the bar above.</p>
+      <p class="stats" id="stats"></p>
+    </section>
+    <section aria-labelledby="credit-h">
+      <h2 id="credit-h">Credit</h2>
+      <p>Every article is by B.J.E. (Ben) Van Noort, recovered unchanged from <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/">contradictingbiblecontradictions.com</a>. The original site’s notice: <q>Free copying permitted, announcing source prescribed.</q> <a href="#p/about-me">Why this site exists</a></p>
+    </section>
     <fieldset class="themes" id="themes">
       <legend>Theme</legend>
       <label><input type="radio" name="theme" value="system"><span>System</span></label>
@@ -491,6 +518,7 @@ function refHref(r) { const p = splitRef(r); return p ? chapterHref(p.b, p.c, p.
 function artHref(a, from) { return `#a/${a.s}${from ? "?from=" + encodeURIComponent(from) : ""}`; }
 const verseNums = html => html.replace(/(<blockquote><p>|<br\/?>\s*)(<em>)?(\d{1,3})\s(?=\S)/g, '$1$2<sup class="vn">$3</sup>');
 const ribbon = '<span class="ribbon" aria-hidden="true"></span>';
+const emblem = b => `<svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${b.e}</svg>`;
 
 /* ——— theme ——— */
 const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
@@ -518,6 +546,13 @@ $("#themebtn").addEventListener("click", () => applyTheme(ORDER[(ORDER.indexOf(r
 $("#themes").addEventListener("change", e => applyTheme(e.target.value, true));
 applyTheme(root.dataset.pref || "system");
 
+/* ——— footer facts ——— */
+{
+  const cited = books.filter(b => b.c > 0).length;
+  let chs = 0; books.forEach(b => b.chs.forEach(c => { if (c && c.n) chs++; }));
+  $("#n-arts").textContent = arts.length;
+  $("#stats").textContent = `${fmt(D.total_refs)} citations · ${cited} of 66 books · ${fmt(chs)} chapters`;
+}
 /* ——— views ——— */
 function spine(b) {
   const l = bookLevel(b.c), h = Math.round(58 + b.c * 2.6);
@@ -531,11 +566,9 @@ function viewHome() {
     const out = []; books.filter(b => b.t === t).forEach(b => { let g = out[out.length - 1]; if (!g || g.name !== b.g) out.push(g = {name: b.g, books: []}); g.books.push(b); });
     return out.map(g => `<div class="group"><div class="spines">${g.books.map(spine).join("")}</div><span class="group-name">${g.name}</span></div>`).join("");
   };
-  const cited = books.filter(b => b.c > 0).length;
   const all = [];
   books.forEach(b => b.chs.forEach((c, n) => { if (c && c.n) all.push({b, c: n, n: c.n}); }));
   all.sort((x, y) => y.n - x.n || x.b.i - y.b.i);
-  const chCount = all.length;
   const hot = all.slice(0, 8).map(x => `<li><a href="${chapterHref(x.b, x.c)}"><span class="num">${x.c}</span><span class="bk">${esc(x.b.n)}</span><span class="ct">${plural(x.n, "article")}</span></a></li>`).join("");
   const ot = books.filter(b => b.t === "OT").reduce((s, b) => s + b.c, 0);
   return {title: "Contradicting Bible Contradictions", loc: "", html: `
@@ -543,17 +576,13 @@ function viewHome() {
   <section class="open">
     <figure class="verse"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v.e}</svg>
       <blockquote>${v.t}</blockquote><figcaption>${vlink} · KJV</figcaption></figure>
-    <div class="intro">
-      <p>Ben Van Noort answered ${arts.length} alleged Bible contradictions. Each answer is filed under the verses it cites.</p>
-      <p>Pick a book from the shelf, then a chapter, then the verse. Or type a reference in the bar above.</p>
-      <div class="stats"><span><b>${fmt(D.total_refs)}</b> citations</span><span><b>${cited}</b> of 66 books</span><span><b>${fmt(chCount)}</b> chapters</span></div>
-    </div>
   </section>
   <section class="shelves" aria-labelledby="shelf-ot">
-    <div class="shelf-head"><h2 id="shelf-ot">Old Testament</h2><p>Spine height is the number of articles citing the book</p></div>
+    <div class="shelf-head"><h2 id="shelf-ot">Old Testament</h2></div>
     <div class="shelf">${groupsOf("OT")}</div>
     <div class="shelf-head"><h2>New Testament</h2></div>
     <div class="shelf">${groupsOf("NT")}</div>
+    <p class="shelf-note">Spine height is the number of articles citing the book.</p>
   </section>
   <section class="hot" aria-labelledby="hot-h">
     <div class="shelf-head"><h2 id="hot-h">Most-questioned chapters</h2><a href="#canon" class="mono" style="font-size:.875rem">Every chapter, on one page</a></div>
@@ -600,7 +629,7 @@ function viewBook(b) {
       ${ru.length ? `<aside><h2>Roundups</h2><p>${plural(ru.length, "roundup")} of the SAB and Islamic series also cite ${esc(b.n)}.</p><div class="rulist">${ru.map(a => `<a class="chip" href="${artHref(a)}">${esc(shortTitle(a))}</a>`).join("")}</div></aside>` : ""}</div>`;
   return {title: b.n, loc: b.n, html: `
   <div class="bookhead"><div><p class="eyebrow">${b.t === "OT" ? "Old" : "New"} Testament · ${b.g}</p><h1 tabindex="-1">${esc(b.n)}</h1>
-    <p class="meta">${plural(b.c, "article")} · ${citedCh} of ${plural(b.ch, "chapter")} cited</p></div>${LEGEND}</div>
+    <p class="meta">${plural(b.c, "article")} · ${citedCh} of ${plural(b.ch, "chapter")} cited</p></div>${emblem(b)}${LEGEND}</div>
   <ol class="chgrid" aria-label="Chapters of ${esc(b.n)}">${cells}</ol>${body}`};
 }
 function viewChapter(b, c, v) {
@@ -627,7 +656,7 @@ function viewChapter(b, c, v) {
   return {title: `${b.n} ${c}`, loc: v ? `${b.n} ${c}:${v}` : `${b.n} ${c}`, focusV: v && vs[v] ? v : 0, html: `
   <div class="chhead"><span class="initial" aria-hidden="true">${c}</span>
     <div><p class="eyebrow">${b.g}</p><h1 tabindex="-1"><a href="#b/${b.s}">${esc(b.n)}</a> <span class="vh">chapter</span><span class="vh">${c}</span></h1>
-    <p class="meta">${ch.n ? `${plural(ch.verses, "verse")} cited · ${plural(ch.n, "article")}` : "No article cites this chapter"}</p></div></div>
+    <p class="meta">${ch.n ? `${plural(ch.verses, "verse")} cited · ${plural(ch.n, "article")}` : "No article cites this chapter"}</p></div>${emblem(b)}</div>
   <div class="chnav">${strip(b, c)}<div class="pn mono" style="font-size:.875rem">${pi ? `<a class="chip" href="${chapterHref(b, pi)}" rel="prev">← ${pi}</a>` : ""}${ni ? `<a class="chip" href="${chapterHref(b, ni)}" rel="next">${ni} →</a>` : ""}</div></div>
   ${notice}<div class="verses">${rows || `<p class="notice">No article in the archive cites ${esc(b.n)} ${c}. ${ni ? `<a href="${chapterHref(b, ni)}">Next cited chapter: ${ni}</a>` : ""}</p>`}</div>`};
 }
@@ -700,6 +729,16 @@ function viewArticle(a, from) {
 }
 function viewPage(slug) {
   const p = D.pages[slug]; if (!p) return null;
+  if (slug === "about-me") return {title: p.t, loc: "", nav: "about", html: `<article class="about">
+    <header class="about-head"><p class="eyebrow">From Ben</p><h1 tabindex="-1">${esc(p.t)}</h1>
+      <p class="note">In his own words, as he wrote them on the original site.</p></header>
+    <div class="prose">${p.body}</div>
+    <section class="why" aria-labelledby="why-h"><h2 id="why-h">Why this site exists</h2>
+      <p>Contradicting Bible Contradictions was written by B.J.E. (Ben) Van Noort, who answered 199 alleged Bible contradictions between 2010 and 2016 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/">contradictingbiblecontradictions.com</a>.</p>
+      <p>In October 2026 the domain lapsed and the site went offline. We don’t know why, or how Ben is doing.</p>
+      <p>So the articles wouldn’t be lost, we recovered them from the Internet Archive and keep them here unchanged. Ben’s own notice allows it: “Free copying permitted, announcing source prescribed.” Every page names him and the original site.</p>
+      <p>If you are Ben, or you know him, please <a href="#p/contact">get in touch</a>. We would gladly hand the site back or follow his wishes.</p>
+    </section></article>`};
   return {title: p.t, loc: "", nav: slug === "about-me" ? "about" : "", html: `<p class="eyebrow">Page</p><h1 tabindex="-1">${esc(p.t)}</h1><div class="prose page-body" style="margin-top:24px">${p.body}</div>`};
 }
 function viewMissing() {

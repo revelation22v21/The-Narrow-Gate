@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E8D6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1A1815">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
 <title>Pair Diff · Contradicting Bible Contradictions</title>
 <meta name="description" content="Direction 04: every article as a pair of passages, set side by side like a careful diff, with Ben Van Noort’s answer spanning both.">
 <script>
@@ -22,9 +22,13 @@
 :root {
   --bg: #F1E8D6;
   --leaf: #F8F2E6;
-  --ink: #261E16;
+  --ink: #2B231B;
+  --read: var(--ink);
   --muted: #62554A;
   --accent: #8E2F1E;
+  --accent-fill: var(--accent);
+  --cell-hi: oklch(0.55 0.025 70);
+  --cell-lo: var(--leaf);
   --second: #2E5848;
   --mark: #EDD08A;
   --mark-edge: #B98A1F;
@@ -51,14 +55,18 @@
 @media (min-resolution: 2dppx) { :root { --hair: 0.5px; } }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1A1815; --leaf: #23201C; --ink: #E5DDCF; --muted: #A9A092; --accent: #E69072; --second: #8FC3A9;
-    --mark: #584623; --mark-edge: #C9A04A; --rule: #34302A; --rule-strong: #4A443B; --on-accent: #1A1815; --focus: #E5DDCF;
-    --serif-w: 500; --serif-w-strong: 700;
+      --bg: #0A0A0A; --leaf: #1A1A1A; --ink: #EDEDED; --read: #D4D4D4; --muted: #A1A1A1;
+      --accent: #FF6166; --accent-fill: #E5484D; --second: #62C073;
+      --mark: #FFB224; --mark-edge: #FFB224; --rule: #2E2E2E; --rule-strong: #454545; --on-accent: #0A0A0A; --focus: #EDEDED;
+      --cell-hi: #878787; --cell-lo: #1A1A1A;
+      --serif-w: 500; --serif-w-strong: 700;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1A1815; --leaf: #23201C; --ink: #E5DDCF; --muted: #A9A092; --accent: #E69072; --second: #8FC3A9;
-  --mark: #584623; --mark-edge: #C9A04A; --rule: #34302A; --rule-strong: #4A443B; --on-accent: #1A1815; --focus: #E5DDCF;
+  --bg: #0A0A0A; --leaf: #1A1A1A; --ink: #EDEDED; --read: #D4D4D4; --muted: #A1A1A1;
+  --accent: #FF6166; --accent-fill: #E5484D; --second: #62C073;
+  --mark: #FFB224; --mark-edge: #FFB224; --rule: #2E2E2E; --rule-strong: #454545; --on-accent: #0A0A0A; --focus: #EDEDED;
+  --cell-hi: #878787; --cell-lo: #1A1A1A;
   --serif-w: 500; --serif-w-strong: 700;
 }
 
@@ -172,7 +180,7 @@ main:focus { outline: none; }
 }
 .hero-label.long { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -0.025em; }
 .hero-passage {
-  font: var(--serif-w) 17px/1.55 var(--serif); font-optical-sizing: auto; margin: 0; max-width: 46ch;
+  font: var(--serif-w) 17px/1.6 var(--serif); font-optical-sizing: auto; margin: 0; max-width: 46ch; color: var(--read);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .hero-passage em { font-style: normal; }
@@ -281,7 +289,7 @@ details.how dd { margin: 0; }
 .col-head .ref { overflow-wrap: anywhere; }
 .col-label { font: 600 22px/1.2 var(--sans); letter-spacing: -0.02em; margin: 0; padding: var(--s5) var(--s5) var(--s3); text-wrap: balance; overflow-wrap: break-word; }
 .col-label.ref-only { font: 500 15px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; }
-.passage { margin: 0; padding: 0 var(--s5) var(--s6); font: var(--serif-w) 19px/1.6 var(--serif); font-optical-sizing: auto; overflow-wrap: break-word; }
+.passage { margin: 0; padding: 0 var(--s5) var(--s6); font: var(--serif-w) 19px/1.6 var(--serif); font-optical-sizing: auto; overflow-wrap: break-word; color: var(--read); }
 .passage p { margin: 0; }
 .passage em { font-style: normal; }
 .passage strong { font-weight: var(--serif-w-strong); }
@@ -321,7 +329,8 @@ mark.tm {
 .band-aside li { padding: 2px 0; color: var(--ink); }
 .band-aside a { text-decoration: none; border-bottom: var(--hair) solid var(--rule-strong); }
 
-.prose { font: var(--serif-w) 18px/1.65 var(--serif); font-optical-sizing: auto; overflow-wrap: break-word; }
+.prose { font: var(--serif-w) 18px/1.65 var(--serif); font-optical-sizing: auto; overflow-wrap: break-word; color: var(--read); max-width: 66ch; }
+.prose h2, .prose h3, .prose .has-lead .lead { color: var(--ink); }
 .prose > * { margin: 0 0 1.1em; }
 .prose > *:last-child { margin-bottom: 0; }
 .prose h2, .prose h3 { font: 600 17px/1.35 var(--sans); letter-spacing: -0.01em; margin: 1.8em 0 0.5em; }
@@ -334,6 +343,14 @@ mark.tm {
 .prose blockquote { margin-left: 0; padding-left: var(--s5); border-left: 2px solid var(--rule-strong); }
 .prose img { max-width: 100%; height: auto; outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
 .prose ul, .prose ol { padding-left: 1.3em; }
+:root[data-theme="dark"] .prose img { outline-color: rgb(255 255 255 / 0.1); }
+:root[data-theme="dark"] .table-wrap::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.24); }
+:root[data-theme="dark"] mark.tm { color: var(--on-accent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose img { outline-color: rgb(255 255 255 / 0.1); }
+  :root:not([data-theme="light"]) .table-wrap::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.24); }
+  :root:not([data-theme="light"]) mark.tm { color: var(--on-accent); }
+}
 .table-wrap { overflow-x: auto; border: var(--hair) solid var(--rule-strong); border-radius: var(--r1); margin: 0 0 1.1em; }
 .table-wrap::-webkit-scrollbar { height: 8px; }
 .table-wrap::-webkit-scrollbar-thumb { background: rgb(0 0 0 / 0.2); border-radius: 4px; }
@@ -378,17 +395,18 @@ mark.tm {
 .mx td button {
   width: 100%; height: 100%; border: 0; border-radius: 3px; cursor: pointer; padding: 0;
   font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums;
-  background: var(--cell, transparent); color: var(--cell-ink, var(--ink));
+  background: var(--cell, transparent); color: var(--ink);
 }
 .mx td.z { color: var(--rule-strong); text-align: center; }
 .mx td.self { background-image: linear-gradient(135deg, transparent 48%, var(--rule) 48% 52%, transparent 52%); }
 .mx td button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: -2px; }
+.mx td button[data-hot] { background: var(--accent-fill); color: var(--on-accent); }
 .mx-note { font: 400 12px/1.6 var(--mono); color: var(--muted); margin: var(--s3) 0 0; max-width: 64ch; }
 .top-pairs h2, .canon h2 { font: 600 18px/1.3 var(--sans); letter-spacing: -0.01em; margin: 0 0 var(--s3); }
 .tp { list-style: none; margin: 0; padding: 0; }
 .tp li a { display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-bottom: var(--hair) solid var(--rule); text-decoration: none; font-size: 14px; }
 .tp .bar { grid-column: 1 / -1; height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; margin-top: -2px; }
-.tp .bar i { display: block; height: 100%; background: var(--accent); }
+.tp .bar i { display: block; height: 100%; background: var(--accent-fill); }
 .tp .c { text-align: right; font: 500 13px/1 var(--mono); }
 @media (hover: hover) and (pointer: fine) { .tp li a:hover span:first-child { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 3px; } }
 .canon { padding: var(--s10) 0 var(--s12); }
@@ -423,10 +441,12 @@ dialog.cmd {
   background: var(--leaf); color: var(--ink); overflow: hidden;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.03), 0 8px 24px -6px rgb(40 24 8 / 0.22), 0 24px 64px -12px rgb(40 24 8 / 0.25);
 }
-:root[data-theme="dark"] dialog.cmd { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog.cmd { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); } }
+:root[data-theme="dark"] dialog.cmd { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog.cmd { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); } }
 dialog.cmd[open] { display: flex; flex-direction: column; }
 dialog.cmd::backdrop { background: rgb(26 18 10 / 0.35); }
+:root[data-theme="dark"] dialog.cmd::backdrop { background: rgb(0 0 0 / 0.6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog.cmd::backdrop { background: rgb(0 0 0 / 0.6); } }
 .cmd form { display: flex; align-items: center; gap: var(--s3); padding: 0 var(--s4); border-bottom: var(--hair) solid var(--rule-strong); }
 .cmd label svg { display: block; color: var(--muted); }
 .cmd input {
@@ -479,7 +499,7 @@ dialog.cmd::backdrop { background: rgb(26 18 10 / 0.35); }
   .hero-side + .hero-side { padding-left: var(--s3); }
   .hero-label { font-size: 30px; letter-spacing: -0.03em; }
   .hero-label.long { font-size: 22px; }
-  .hero-passage { font-size: 15px; -webkit-line-clamp: 4; }
+  .hero-passage { font-size: 17px; -webkit-line-clamp: 4; }
   .hero-q { font-size: 17px; width: 100%; }
   .field { grid-template-columns: minmax(0, 1fr); }
   .tile.wide { grid-column: auto; }
@@ -869,11 +889,11 @@ const DATA = {"articles":[{"s":"7000-or-1700-horsemen","t":"7000 or 1700 horseme
   const PC = pairCounts();
   const pc = (x, y) => PC.get([x, y].sort((p, q) => canon.get(p) - canon.get(q)).join('|')) || 0;
 
+  const cellP = (c, max) => Math.round(10 + 70 * Math.pow(c / max, 0.6));
   function cellStyle(c, max) {
     if (!c) return '';
-    const p = Math.round(10 + 70 * Math.pow(c / max, 0.6));
-    const ink = p >= 46 ? 'var(--on-accent)' : 'var(--ink)';
-    return `--cell: color-mix(in oklch, var(--accent) ${p}%, var(--leaf)); --cell-ink: ${ink}`;
+    const p = cellP(c, max);
+    return `--cell: color-mix(in oklch, var(--cell-hi) ${p}%, var(--cell-lo))`;
   }
 
   function viewBooks() {
@@ -888,7 +908,7 @@ const DATA = {"articles":[{"s":"7000-or-1700-horsemen","t":"7000 or 1700 horseme
       if (j === i) return '<td class="self" aria-hidden="true"></td>';
       const v = pc(r, c);
       if (!v) return `<td class="z" title="${esc(r)} and ${esc(c)}: none">·</td>`;
-      return `<td><button type="button" style="${cellStyle(v, max)}" data-pair="${bookByName.get(r).s}|${bookByName.get(c).s}" aria-label="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}" title="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}">${v}</button></td>`;
+      return `<td><button type="button" style="${cellStyle(v, max)}"${cellP(v, max) >= 70 ? ' data-hot' : ''} data-pair="${bookByName.get(r).s}|${bookByName.get(c).s}" aria-label="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}" title="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}">${v}</button></td>`;
     }).join('')}</tr>`).join('');
     const ranked = [...PC.entries()].sort((x, y) => y[1] - x[1] || canon.get(x[0].split('|')[0]) - canon.get(y[0].split('|')[0])).slice(0, 12);
     const tmax = ranked[0][1];
@@ -1045,7 +1065,7 @@ const DATA = {"articles":[{"s":"7000-or-1700-horsemen","t":"7000 or 1700 horseme
     { t: 'A pair at random', sub: 'Open any pair', go: () => { location.hash = '#/a/' + PAIRS[Math.floor(Math.random() * PAIRS.length)].s; } },
     { t: 'Theme: Auto', sub: 'Follow the system', go: () => setTheme('system') },
     { t: 'Theme: Light', sub: 'Warm paper', go: () => setTheme('light') },
-    { t: 'Theme: Dark', sub: 'Warm charcoal', go: () => setTheme('dark') },
+    { t: 'Theme: Dark', sub: 'Neutral black', go: () => setTheme('dark') },
   ];
   function search(q) {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
