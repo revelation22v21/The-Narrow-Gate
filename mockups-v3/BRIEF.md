@@ -56,6 +56,17 @@ Don't copy Pivot's look.
       green `#45A557`, teal `#12A594`, blue `#0072F5`). Keep your direction's accent role (rubric red stays red, a green
       ribbon stays green) but take the value from these scales.
     - Shadows translucent, never opaque. Thin serifs still get one weight step heavier in dark.
+    - **Grey/black, never brown (owner).** Every dark surface, mix, rule, heat cell and shadow is built from the neutral grays
+      above (sampled pixels must have R≈G≈B). Accents colour text and small marks only; never mix them into surfaces.
+  - **Eye-strain protocol (owner, both themes):**
+    - Dark: page `#0A0A0A`, never `#000000` behind text. Long-form reading text (articles, passages, About) is neutral
+      `#D4D4D4` (13.4:1), not `#EDEDED`; `#EDEDED` (16.9:1) is for headings and short UI labels only; secondary `#A1A1A1`
+      (7.7:1). This avoids halation on long reads while staying on the Geist neutral ramp.
+    - Light: no pure white anywhere; body ink 12:1 to 14:1 on the paper.
+    - Both: reading measure 60 to 70ch, line-height 1.6 or more for body, no body text under 17px, no long italic
+      passages under 18px, saturated colour only in small areas (no large saturated fills; heat scales are mostly
+      neutral with colour on the top steps), and every text-on-fill pair at least 4.5:1. No flashing, no animation
+      loops, `prefers-reduced-motion` respected.
 - **Type:** Google Fonts only; one distinctive type decision per direction, no two directions sharing a primary reading face.
 - Standalone `.html` in `mockups-v3/`, inline CSS and JS, works from `file://`, no build step. 1440px and 390px with no horizontal
   scroll and a 16px gutter on phones. `prefers-reduced-motion` respected. Focus states and keyboard work.
