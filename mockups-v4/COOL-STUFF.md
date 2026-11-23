@@ -34,7 +34,7 @@ and Ben's archive visually. Keep looking for good ways to show Ben's 199 article
    No tile service and no external map API. Ben's articles are attached to each place.
 8. **Gospel parallels**: where the four Gospels tell the same events, derived from the cross references among the
    Gospels, with Ben's Gospel articles marked.
-9. **Book chord**: the 66 books on a ring coloured by section, ribbons between books for Ben's articles, and an optional
+9. **Book chord**: the 66 canon books only (no Apocrypha; owner trimmed them from the reference) on a ring coloured by section, ribbons between books for Ben's articles, and an optional
    OpenBible background flow. Flat version from `map-harrison.html` v4; a 3D "Chord in space" version from
    `map-harrison-3d.html`.
 10. **More to explore**: a short, credited link list to standout works on viz.bible (titles, authors, links), plus the
