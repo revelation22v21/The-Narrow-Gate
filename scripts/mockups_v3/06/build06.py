@@ -154,7 +154,9 @@ data = {
 }
 assert sum(len(p["ch"]) for p in parts) + len(back) == len(articles) + len(pages), "every document placed once"
 payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-version = hashlib.sha1(payload.encode()).hexdigest()[:10]
-out = TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", payload).replace("__VERSION__", version)
+template = TEMPLATE.read_text(encoding="utf-8")
+# Page counts are cached in the browser per version: the template sets the type, so it is part of the key.
+version = hashlib.sha1((payload + template).encode()).hexdigest()[:10]
+out = template.replace("__DATA__", payload).replace("__VERSION__", version)
 OUT.write_text(out, encoding="utf-8")
 print(f"wrote {OUT} ({len(out) / 1e6:.2f} MB)", {p["k"]: len(p["ch"]) for p in parts})
