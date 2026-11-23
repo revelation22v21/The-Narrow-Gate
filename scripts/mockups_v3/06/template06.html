@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#D7C6A4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <title>Contradicting Bible Contradictions · Bound book</title>
-<meta name="description" content="B.J.E. (Ben) Van Noort’s Contradicting Bible Contradictions, set as a bound volume: title page, contents, chapters and an index of Bible books and Scripture references.">
+<meta name="description" content="199 articles and 4 pages by B.J.E. (Ben) Van Noort from contradictingbiblecontradictions.com, laid out as a book with contents and Scripture indexes.">
 <script>
 (function () {
   var d = document.documentElement, pref = "system";
@@ -406,11 +406,11 @@ button, input { font: inherit; color: inherit; }
       <section class="page" id="pA" aria-roledescription="page"></section>
       <section class="page" id="pB" aria-roledescription="page"></section>
       <span class="edge r" aria-hidden="true"></span>
-      <nav class="tabs" id="tabs" aria-label="Thumb index"></nav>
+      <nav class="tabs" id="tabs" aria-label="Book sections"></nav>
     </div>
   </div>
   <div class="flow measure" id="measure" aria-hidden="true"></div>
-  <noscript><p style="padding:24px">This book sets its pages with JavaScript. Turn it on to read.</p></noscript>
+  <noscript><p style="padding:24px">Turn on JavaScript to read this book.</p></noscript>
 </main>
 
 <footer class="foot">
@@ -420,7 +420,7 @@ button, input { font: inherit; color: inherit; }
     <label for="gotoIn">Page</label>
     <input id="gotoIn" name="page" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="gotoHint gotoMsg">
     <span class="of" id="of"></span>
-    <span class="vh" id="gotoHint">A page number, a roman numeral for the front matter, or a Bible book.</span>
+    <span class="vh" id="gotoHint">Enter a page number, Roman numeral, or Bible book.</span>
     <span class="goto-msg" id="gotoMsg" role="alert" hidden></span>
   </form>
   <button class="btn turn next" type="button" id="next" aria-label="Next page" aria-keyshortcuts="ArrowRight">
@@ -470,7 +470,7 @@ function dashes(s) { return String(s).replace(/(\d)-(\d)/g, "$1–$2"); }
 function chapterHtml(slug, num) {
   var d = D.docs[slug];
   var refs = d.r.map(dashes);
-  var refLine = refs.length > 6 ? refs.slice(0, 5).join(" · ") + " · and " + (refs.length - 5) + " more passages" : refs.join(" · ");
+  var refLine = refs.length > 6 ? refs.slice(0, 5).join(" · ") + " · and " + (refs.length - 5) + " more" : refs.join(" · ");
   var meta = [];
   if (d.k === "a") meta.push(esc(d.dd));
   if (d.n && d.body.indexOf("sab-line") < 0) meta.push("SAB contradiction " + esc(d.n));
@@ -481,7 +481,7 @@ function chapterHtml(slug, num) {
     (meta.length ? '<p class="ch-meta">' + meta.join(" · ") + "</p>" : "") +
     "</header>";
   if (d.sides.length) {
-    h += '<div class="par n' + d.sides.length + '" role="group" aria-label="The passages side by side">' + d.sides.map(function (s) {
+    h += '<div class="par n' + d.sides.length + '" role="group" aria-label="Passages compared">' + d.sides.map(function (s) {
       var len = s.h.replace(/<[^>]+>/g, "").length;
       return '<div class="side' + (len > 360 ? " long" : "") + '">' + (s.l ? '<p class="lbl">' + s.l + "</p>" : "") + s.h + "</div>";
     }).join("") + "</div>";
@@ -500,7 +500,7 @@ function chapterHtml(slug, num) {
   h += body.innerHTML;
   if (d.v) h += '<div class="verdict">' + d.v + "</div>";
   var src = D.wayback + d.src;
-  h += '<p class="endnote">' + (d.k === "a" ? "First published " + esc(d.dd) + " at " : "From ") +
+  h += '<p class="endnote">' + (d.k === "a" ? "Published " + esc(d.dd) + " on " : "From ") +
     '<a href="' + esc(src) + '" rel="noopener" target="_blank">contradictingbiblecontradictions.com</a>' +
     ' by B.J.E. (Ben) Van Noort. ' + esc(D.notice) + "</p>";
   return h;
@@ -511,7 +511,7 @@ function firstTextBlock(frag) {
 
 function titlePage() {
   return '<div class="tp"><h1 class="tp-title"><span>Contradicting</span><span class="mid">Bible</span><span>Contradictions</span></h1>' +
-    '<div class="tp-rule"></div><p class="tp-by">B. J. E. (Ben) Van Noort</p>' +
+    '<div class="tp-rule"></div><p class="tp-by">B.J.E. (Ben) Van Noort</p>' +
     '<svg class="device" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + D.device + "</svg>" +
     '<p class="tp-imprint"><span class="sc">contradictingbiblecontradictions.com</span><i>' + esc(D.notice) + "</i></p></div>";
 }
@@ -519,9 +519,9 @@ function imprintPage() {
   var s = D.site;
   return '<div class="imprint">' +
     '<p><span class="sc">Contradicting Bible Contradictions</span><br>by B.J.E. (Ben) Van Noort</p>' +
-    "<p>" + esc(s.recovery_note) + "</p>" +
+    "<p>Recovered from the Internet Archive (last snapshot 11 October 2026) after the domain lapsed. The author’s text is unchanged.</p>" +
     "<p>" + esc(D.notice) + "<br>Original site: " + esc(s.original_url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</p>" +
-    "<p>Set in Crimson Pro, with the IM Fell types for titles, running heads and folios.</p></div>";
+    "<p>Set in Crimson Pro and IM Fell English.</p></div>";
 }
 function epigraphPage() {
   var v = D.verses[Math.floor(Math.random() * D.verses.length)];
@@ -534,8 +534,11 @@ function partPage(p) {
     '<p class="pt-count">' + p.ch.length + " chapters</p></div>";
 }
 function colophonPage() {
+  var counts = { a: 0, p: 0 };
+  Object.keys(D.docs).forEach(function (k) { counts[D.docs[k].k]++; });
   return '<div class="colophon"><svg class="device" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + D.device + "</svg>" +
-    "<p>" + esc(D.site.license_notice) + "</p><p><i>" + esc(D.notice) + "</i></p></div>";
+    "<p>" + counts.a + " articles and " + counts.p + " pages by B.J.E. (Ben) Van Noort, archived from contradictingbiblecontradictions.com.</p>" +
+    "<p><i>" + esc(D.notice) + "</i></p></div>";
 }
 function leader(n, t, f, href, cls) {
   return '<a class="le' + (cls ? " " + cls : "") + '" href="' + href + '">' + (n !== null ? '<span class="n">' + n + "</span>" : "") +
@@ -641,7 +644,7 @@ function bind(done) {
     toc += '<a class="toc-part" href="#/books">Index of Bible books</a><a class="toc-part" href="#/scripture">Index of Scripture references</a>';
     secs[bodyIdx - 1].html = function () { return toc; };
     // Indexes
-    var booksHtml = '<h1 class="fm-head">Index of Bible books</h1><p class="headnote">Each chapter is listed under every book it discusses, with the page on which the chapter begins. Books with no chapter carry a dash.</p>';
+    var booksHtml = '<h1 class="fm-head">Index of Bible books</h1><p class="headnote">Chapters appear under every book they discuss, with the starting page. Books without chapters show a dash.</p>';
     var lastT = "";
     D.books.forEach(function (b) {
       if (b.t !== lastT) { booksHtml += '<p class="ix-tm">' + esc(b.t) + "</p>"; lastT = b.t; }
@@ -661,7 +664,7 @@ function bind(done) {
         (m[v] = m[v] || {})[slug] = folio(slug);
       });
     });
-    var refsHtml = '<h1 class="fm-head">Index of Scripture references</h1><p class="headnote">Passages as cited at the head of each chapter; the page is where the chapter begins.</p>';
+    var refsHtml = '<h1 class="fm-head">Index of Scripture references</h1><p class="headnote">Passages cited at the top of each chapter, with the starting page.</p>';
     D.books.forEach(function (b) {
       var m = refsByBook[b.n]; if (!m) return;
       var keys = Object.keys(m).sort(function (x, y) {
@@ -805,9 +808,9 @@ var TABS = [
   { k: "front", label: "Contents", go: function () { return secById("contents").start; } },
   { k: "intro", label: "Introduction", go: function () { return secById("ch-about-me").start; } },
   { k: "ot", label: "Old Testament", go: function () { return secById("part-ot").start; } },
-  { k: "nt", label: "Gospels", go: function () { return secById("part-nt").start; } },
+  { k: "nt", label: "New Testament", go: function () { return secById("part-nt").start; } },
   { k: "moral", label: "Moral", go: function () { return secById("part-moral").start; } },
-  { k: "series", label: "Series", go: function () { return secById("part-series").start; } },
+  { k: "series", label: "SAB & Islamic", go: function () { return secById("part-series").start; } },
   { k: "background", label: "Stenographers", go: function () { return secById("part-background").start; } },
   { k: "index", label: "Index", go: function () { return secById("ix-books").start; } }
 ];
@@ -964,7 +967,7 @@ $("goto").addEventListener("submit", function (e) {
   var book = D.books.find(function (b) { return b.n.toLowerCase() === ql; }) ||
     D.books.find(function (b) { return b.n.toLowerCase().indexOf(ql) === 0; });
   if (book) { say(""); gotoBook(book.n, true); gotoIn.blur(); return; }
-  say("No page or book called “" + q + "”.");
+  say("No page or book matches “" + q + "”.");
 });
 
 /* ——— Theme ——— */

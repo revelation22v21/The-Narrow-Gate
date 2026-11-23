@@ -134,10 +134,10 @@ grouped["background"].sort(key=lambda a: (a["date"], a["slug"]))
 
 parts = [
     {"k": "intro", "title": "Introduction", "ch": ["about-me"]},
-    {"k": "ot", "num": "One", "title": "The Old Testament", "ch": [a["slug"] for a in grouped["ot"]]},
-    {"k": "nt", "num": "Two", "title": "The Gospels and the Letters", "ch": [a["slug"] for a in grouped["nt"]]},
+    {"k": "ot", "num": "One", "title": "Old Testament", "ch": [a["slug"] for a in grouped["ot"]]},
+    {"k": "nt", "num": "Two", "title": "New Testament", "ch": [a["slug"] for a in grouped["nt"]]},
     {"k": "moral", "num": "Three", "title": "Moral questions", "ch": [a["slug"] for a in grouped["moral"]]},
-    {"k": "series", "num": "Four", "title": "The SAB and Islamic series", "ch": [a["slug"] for a in grouped["series"]]},
+    {"k": "series", "num": "Four", "title": "SAB and Islamic series", "ch": [a["slug"] for a in grouped["series"]]},
     {"k": "background", "num": "Five", "title": "Jesus’ stenographers", "sub": "Background articles",
      "ch": [a["slug"] for a in grouped["background"]] + ["book-jesus-stenographers", "book-jesuss-stenographers-new-edition"]},
 ]
