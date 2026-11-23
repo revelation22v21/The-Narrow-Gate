@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E6CC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
+<title>Arc Map · Contradicting Bible Contradictions</title>
+<meta name="description" content="Direction 07: Ben Van Noort’s 199 answers drawn as arcs across the 1,189 chapters of the Bible. The map is the navigation.">
+<script>
+(function () {
+  var t = 'system';
+  try { t = localStorage.getItem('cbc07-theme') || 'system'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Petrona:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+:root {
+  --bg: #F1E6CC;
+  --leaf: #F8F0DE;
+  --ink: #2A2016;
+  --read-ink: #2A2016;
+  --arc-rest: rgb(42 32 22 / 0.5);
+  --muted: #64523C;
+  --link: #9A2F1B;
+  --rule: rgb(74 52 22 / 0.16);
+  --rule-strong: rgb(74 52 22 / 0.32);
+  --band-1: #E2D2AC;
+  --band-2: #D3BF91;
+  --band-on: #2A2016;
+  --near: #A27420;
+  --across: #0F6A9A;
+  --span: #B5361F;
+  --focus: #2A2016;
+  --sel: rgb(181 54 31 / 0.16);
+  --read-w: 400;
+  --read-w-strong: 600;
+  --shadow-float: 0 0 0 1px rgb(74 52 22 / 0.1), 0 2px 4px rgb(74 52 22 / 0.06), 0 12px 28px -8px rgb(74 52 22 / 0.18);
+
+  --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Petrona", ui-serif, Georgia, "Times New Roman", serif;
+  --gutter: 40px;
+  --max: 1520px;
+  --read: 33em;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0A0A; --leaf: #1A1A1A; --ink: #EDEDED; --read-ink: #D4D4D4; --arc-rest: rgb(135 135 135 / 0.75); --muted: #A1A1A1; --link: #FF6166;
+    --rule: #2E2E2E; --rule-strong: #454545; --band-1: #1F1F1F; --band-2: #292929; --band-on: #EDEDED;
+    --near: #F2A20D; --across: #52A8FF; --span: #FF6166; --focus: #EDEDED; --sel: #FFFFFF24;
+    --read-w: 450; --read-w-strong: 650;
+    --shadow-float: 0 0 0 1px #FFFFFF17, 0 12px 28px -8px rgb(0 0 0 / 0.6);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A0A0A; --leaf: #1A1A1A; --ink: #EDEDED; --read-ink: #D4D4D4; --arc-rest: rgb(135 135 135 / 0.75); --muted: #A1A1A1; --link: #FF6166;
+  --rule: #2E2E2E; --rule-strong: #454545; --band-1: #1F1F1F; --band-2: #292929; --band-on: #EDEDED;
+  --near: #F2A20D; --across: #52A8FF; --span: #FF6166; --focus: #EDEDED; --sel: #FFFFFF24;
+  --read-w: 450; --read-w-strong: 650;
+  --shadow-float: 0 0 0 1px #FFFFFF17, 0 12px 28px -8px rgb(0 0 0 / 0.6);
+}
+@media (max-width: 720px) { :root { --gutter: 16px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+html.no-tx *, html.no-tx *::before, html.no-tx *::after { transition: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none; font-optical-sizing: auto;
+}
+::selection { background: var(--sel); }
+a { color: inherit; }
+button, a, input { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 4px; text-decoration: none; }
+.skip:focus { top: 10px; }
+
+/* ── Header ─────────────────────────────────────────── */
+.top {
+  max-width: var(--max); margin: 0 auto; padding: 18px var(--gutter) 0;
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px 28px;
+}
+.mark { display: flex; align-items: baseline; gap: 10px; text-decoration: none; min-height: 40px; align-items: center; }
+.mark svg { flex-shrink: 0; color: var(--span); }
+.mark b { font-weight: 650; font-size: 16px; letter-spacing: -0.01em; font-variation-settings: "wdth" 88; }
+nav.views { display: flex; gap: 4px; }
+nav.views a {
+  text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+  padding: 0 10px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 4px;
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+nav.views a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+@media (hover: hover) and (pointer: fine) { nav.views a:hover { color: var(--ink); } }
+form.find { position: relative; }
+form.find input {
+  font: inherit; font-size: 15px; color: var(--ink); background: var(--leaf);
+  border: 1px solid var(--rule-strong); border-radius: 6px; height: 40px; width: 300px;
+  padding: 0 34px 0 34px; outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color 150ms ease-out;
+}
+form.find input::placeholder { color: var(--muted); opacity: 1; }
+form.find input:focus-visible { border-color: var(--ink); outline: 2px solid var(--focus); outline-offset: 1px; }
+form.find input::-webkit-search-cancel-button { display: none; }
+form.find .glass { position: absolute; left: 11px; top: 12px; color: var(--muted); pointer-events: none; }
+form.find .clear {
+  position: absolute; right: 2px; top: 2px; width: 36px; height: 36px; border: 0; background: none; color: var(--muted);
+  border-radius: 4px; cursor: pointer; display: grid; place-items: center;
+}
+.seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; padding: 2px; gap: 2px; }
+.seg button {
+  font: inherit; font-size: 13px; font-weight: 500; color: var(--muted); background: none; border: 0; border-radius: 4px;
+  min-height: 34px; padding: 0 10px; cursor: pointer; user-select: none; -webkit-user-select: none;
+  transition: color 150ms ease-out, background-color 150ms ease-out, scale 150ms ease-out;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:active { scale: 0.96; }
+@media (hover: hover) and (pointer: fine) { .seg button:not([aria-pressed="true"]):hover { color: var(--ink); } }
+
+@media (max-width: 1100px) { form.find input { width: 220px; } }
+@media (max-width: 900px) {
+  .top { grid-template-columns: 1fr auto; padding-top: 12px; }
+  nav.views { order: 3; }
+  form.find { order: 4; grid-column: 1 / -1; }
+  form.find input { width: 100%; font-size: 16px; }
+}
+@media (max-width: 720px) {
+  .mark b { font-size: 15px; }
+  .seg button { padding: 0 8px; min-height: 40px; }
+  nav.views { grid-column: 1 / -1; margin-left: -10px; }
+}
+
+main { display: block; }
+main:focus, .atlas:focus { outline: none; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ── Home: the map ──────────────────────────────────── */
+.lede { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 34px 0 6px; flex-wrap: wrap; }
+.lede h1 {
+  margin: 0; font-weight: 600; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.08; letter-spacing: -0.02em;
+  max-width: 30ch; text-wrap: balance; font-variation-settings: "wdth" 92;
+}
+.lede h1 em { font-family: var(--serif); font-style: italic; font-weight: var(--read-w); letter-spacing: 0; }
+.lede .jump { color: var(--muted); font-size: 14px; text-underline-offset: 3px; text-decoration-thickness: 1px; min-height: 40px; display: inline-flex; align-items: center; }
+
+.mapbox { position: relative; margin-top: 10px; }
+svg.map { display: block; overflow: visible; user-select: none; -webkit-user-select: none; }
+svg.map text { font-family: var(--sans); fill: var(--muted); }
+svg.map .bk-r { fill: var(--band-1); }
+svg.map .bk-r.alt { fill: var(--band-2); }
+svg.map .bk-r.on { fill: var(--band-on); }
+svg.map .bk-l { font-size: 11px; font-variation-settings: "wdth" 75; font-weight: 500; letter-spacing: 0.01em; }
+svg.map .bk-l.on { fill: var(--ink); font-weight: 650; }
+svg.map .grp-l { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink); }
+svg.map .grp-r { stroke: var(--rule-strong); stroke-width: 1; fill: none; }
+svg.map .tst-l { font-size: 12px; font-weight: 500; fill: var(--muted); }
+svg.map .hit { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; }
+svg.map .art, svg.map .bk { cursor: pointer; outline: none; }
+svg.map .vis { fill: none; stroke-width: 1.25; vector-effect: non-scaling-stroke; transition: opacity 120ms ease-out, stroke-width 120ms ease-out; pointer-events: none; }
+svg.map .vis { stroke: var(--arc-rest); }
+.gl.near, svg.map .on .vis.near, svg.map.filtering .match .vis.near { stroke: var(--near); }
+.gl.across, svg.map .on .vis.across, svg.map.filtering .match .vis.across { stroke: var(--across); }
+.gl.span, svg.map .on .vis.span, svg.map.filtering .match .vis.span { stroke: var(--span); }
+svg.map .halo { fill: none; stroke: var(--bg); stroke-width: 0; pointer-events: none; }
+svg.map .dot { fill: var(--muted); transition: opacity 120ms ease-out; }
+svg.map .dot-hit { fill: transparent; }
+svg.map.has-on .vis, svg.map.has-on .dot { opacity: 0.16; }
+svg.map.filtering .art:not(.match) .vis, svg.map.filtering .art:not(.match) .dot { opacity: 0.1; }
+svg.map.filtering .art.match .vis { stroke-width: 1.75; }
+svg.map .art.on .vis, svg.map.has-on .art.on .vis { opacity: 1; stroke-width: 2.75; }
+svg.map .art.on .halo { stroke-width: 6; }
+svg.map .art.on .dot, svg.map.has-on .art.on .dot { opacity: 1; fill: var(--ink); }
+svg.map .art:focus-visible .halo { stroke: var(--focus); stroke-width: 5; opacity: 0.35; }
+svg.map .bk:focus-visible .bk-hit { stroke: var(--focus); stroke-width: 2; }
+svg.map .bk-hit { fill: transparent; }
+svg.map .end { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }
+svg.map .end-l { font-size: 12px; font-weight: 650; fill: var(--ink); }
+svg.map .end-r { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+svg.map .vmark { fill: var(--ink); }
+svg.map .lens-edge { stroke: var(--rule-strong); fill: none; stroke-dasharray: 2 3; }
+svg.map .lens-win { fill: var(--sel); }
+svg.map .ch-l { font-size: 11px; font-variant-numeric: tabular-nums; }
+svg.map .cite { stroke: var(--ink); stroke-width: 1; opacity: 0.7; }
+svg.map .edge-fade { pointer-events: none; }
+
+/* caption: the reading line under the map */
+.cap {
+  min-height: 150px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: start;
+  border-top: 1px solid var(--rule); padding: 18px 0 10px; margin-top: 6px;
+}
+.cap .k { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cap .k .gl { flex-shrink: 0; }
+.cap h2 { margin: 4px 0 10px; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; max-width: 44ch; }
+.cap h2 a { text-decoration: none; }
+.cap ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.cap ol li { display: flex; gap: 8px; align-items: baseline; font-size: 15px; max-width: 46ch; }
+.cap ol li b { font-weight: 650; font-size: 12px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; border: 1px solid var(--rule-strong); border-radius: 50%; flex-shrink: 0; position: relative; top: -1px; }
+.cap ol li span { font-family: var(--serif); font-style: italic; font-weight: var(--read-w); }
+.cap ol li small { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cap .go { align-self: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px;
+  background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap;
+  border: 0; cursor: pointer; font-family: inherit;
+  transition: scale 150ms ease-out, opacity 150ms ease-out;
+}
+.btn:active { scale: 0.96; }
+.btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.verse { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-items: start; max-width: 70ch; margin: 0; }
+.verse svg { width: 44px; height: 44px; color: var(--muted); grid-row: span 2; }
+.verse blockquote { color: var(--read-ink); margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.45; font-weight: var(--read-w); text-wrap: pretty; }
+.verse figcaption { font-size: 13px; color: var(--muted); }
+.verse figcaption .tr { letter-spacing: 0.06em; font-size: 11px; }
+.lord { font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.03em; }
+.cap-hint { font-size: 13px; color: var(--muted); align-self: end; text-align: end; max-width: 26ch; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 13px; color: var(--muted); padding: 12px 0 0; border-top: 1px solid var(--rule); }
+.legend span { display: inline-flex; gap: 8px; align-items: center; }
+.legend svg { flex-shrink: 0; }
+.legend .dotk { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); display: inline-block; }
+
+/* list: the accessible map */
+.atlas { margin: 64px 0 40px; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 4px; }
+.sec-h h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.sec-h p { margin: 0; color: var(--muted); font-size: 14px; }
+.count { font-variant-numeric: tabular-nums; }
+.bgrp { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 32px; border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.bgrp h3 { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.bgrp h3 a { text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; }
+.bgrp h3 small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline; padding: 8px 8px; margin: 0 -8px; border-radius: 4px; }
+.row .gl { align-self: center; }
+.row .t { font-family: var(--serif); font-size: 18px; font-weight: var(--read-w); line-height: 1.3; text-decoration: none; text-wrap: pretty; }
+.row .t::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+.row .pair { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.row .refs { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
+@media (hover: hover) and (pointer: fine) { .row:hover { background: var(--leaf); } .row:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } }
+.row:has(.t:focus-visible) { outline: 2px solid var(--focus); outline-offset: 0; }
+.row .t:focus-visible { outline: none; }
+.empty { padding: 28px 0; font-size: 16px; max-width: 60ch; }
+.empty p { margin: 0 0 12px; }
+.empty .linkish { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+
+@media (max-width: 720px) {
+  .lede { margin-top: 20px; }
+  .cap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cap.idle { display: none; }
+  .cap.live {
+    position: sticky; bottom: 0; z-index: 10; background: var(--leaf); margin: 0 calc(var(--gutter) * -1);
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-float); border-top: 0;
+  }
+  .cap h2 { font-size: 20px; margin-bottom: 8px; }
+  .cap ol { gap: 4px; flex-direction: column; }
+  .cap ol li { font-size: 14px; }
+  .cap .go { display: flex; gap: 8px; }
+  .cap .go .btn { flex: 1; justify-content: center; }
+  .verse-top { display: grid !important; margin: 18px 0 8px; }
+  .verse blockquote { font-size: 18px; line-height: 1.5; }
+  .verse { grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; }
+  .verse svg { width: 36px; height: 36px; }
+  .bgrp { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 30px minmax(0, 1fr); }
+  .row .refs { grid-column: 2; text-align: start; white-space: normal; }
+  .row .t { font-size: 17px; }
+  .legend { font-size: 12.5px; }
+}
+.verse-top { display: none; }
+
+/* ── Article ─────────────────────────────────────────── */
+.crumbs { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--muted); margin: 28px 0 8px; }
+.crumbs a { color: var(--muted); text-underline-offset: 3px; text-decoration-thickness: 1px; min-height: 40px; display: inline-flex; align-items: center; }
+.crumbs .sep { opacity: 0.6; }
+.figure { margin: 0 0 8px; }
+.figure figcaption { font-size: 13px; color: var(--muted); padding-top: 4px; }
+.art-h { max-width: 980px; }
+.art-h h1 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600; margin: 26px 0 14px; text-wrap: balance; max-width: 26ch; font-variation-settings: "wdth" 92; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+.meta a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sides { display: grid; gap: 0; margin: 34px 0 10px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.sides.n2 { grid-template-columns: 1fr 1fr; }
+.sides.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sides.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.side { padding: 18px 24px 22px; border-left: 1px solid var(--rule); min-width: 0; }
+.side:first-child { border-left: 0; padding-left: 0; }
+.side .s-h { display: flex; gap: 10px; align-items: baseline; margin-bottom: 10px; }
+.side .s-h b { font-weight: 650; font-size: 12px; min-width: 20px; height: 20px; display: inline-grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; flex-shrink: 0; position: relative; top: -2px; }
+.side .s-h strong { font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; }
+.side blockquote { color: var(--read-ink); max-width: 32em; margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; font-weight: var(--read-w); overflow-wrap: break-word; }
+.side blockquote p { margin: 0 0 8px; }
+.side .s-r { margin-top: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.side .s-r .pl { color: var(--ink); font-weight: 500; }
+.body { font-family: var(--serif); font-size: 19px; display: grid; grid-template-columns: minmax(0, var(--read)) minmax(0, 1fr); gap: 48px; margin-top: 30px; }
+.aside { font-family: var(--sans); font-size: 14px; color: var(--muted); position: sticky; top: 20px; align-self: start; }
+.aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 8px; font-weight: 600; }
+.aside ul { list-style: none; margin: 0 0 22px; padding: 0; }
+.aside li { padding: 3px 0; font-variant-numeric: tabular-nums; }
+.aside a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose { color: var(--read-ink); font-family: var(--serif); font-size: 19px; line-height: 1.65; font-weight: var(--read-w); max-width: var(--read); overflow-wrap: break-word; }
+.prose p { margin: 0 0 1.6em; }
+.prose strong, .prose b { font-weight: var(--read-w-strong); }
+.prose a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose .lead { display: block; font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: -0.005em; margin-bottom: 2px; }
+.prose .lead-br { display: none; }
+.prose .sab-line { font-family: var(--sans); font-size: 14px; }
+.prose h2, .prose h3 { font-family: var(--sans); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; margin: 1.6em 0 0.5em; text-wrap: balance; }
+.prose h2 { font-size: 24px; } .prose h3 { font-size: 20px; }
+.prose blockquote { margin: 0 0 1.6em; padding-left: 18px; border-left: 2px solid var(--rule-strong); }
+.prose img { max-width: 100%; height: auto; outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
+.prose ul, .prose ol { padding-left: 1.2em; margin: 0 0 1.6em; }
+.tablewrap { overflow-x: auto; margin: 0 0 1.6em; border: 1px solid var(--rule); border-radius: 4px; }
+.tablewrap::-webkit-scrollbar { height: 8px; } .tablewrap::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 4px; }
+.prose table { border-collapse: collapse; font-family: var(--sans); font-size: 14px; line-height: 1.4; min-width: 100%; }
+.prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 7px 12px; text-align: start; vertical-align: top; font-variant-numeric: tabular-nums; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose th { font-weight: 600; background: var(--leaf); }
+.verdict { font-family: var(--sans); display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 4px 16px; align-items: center; max-width: var(--read); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 0; margin: 8px 0 30px; }
+.verdict svg { grid-row: span 2; color: var(--span); }
+.verdict .vl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.verdict .vt { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.verdict .vt p { margin: 0; } .verdict .vt strong { font-weight: 600; }
+.credit { font-family: var(--sans); font-size: 14px; color: var(--muted); max-width: var(--read); border-top: 1px solid var(--rule); padding-top: 14px; }
+.credit a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0 10px; border-top: 1px solid var(--ink); }
+.pager a { text-decoration: none; padding: 14px 0; display: grid; gap: 4px; min-width: 0; }
+.pager a:last-child { text-align: end; }
+.pager small { font-size: 13px; color: var(--muted); }
+.pager span { font-family: var(--serif); font-size: 18px; font-weight: var(--read-w); line-height: 1.3; }
+@media (hover: hover) and (pointer: fine) { .pager a:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } }
+
+@media (max-width: 1000px) {
+  .body { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .aside { position: static; order: 2; }
+  .sides.n4 { grid-template-columns: 1fr 1fr; }
+  .sides.n4 .side:nth-child(3) { border-left: 0; padding-left: 0; }
+  .sides.n4 .side:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 720px) {
+  .art-h h1 { font-size: 30px; margin-top: 18px; }
+  .sides.n2, .sides.n3, .sides.n4 { grid-template-columns: minmax(0, 1fr); }
+  .side, .sides.n4 .side:nth-child(3) { padding: 16px 0 18px; border-left: 0; }
+  .side + .side { border-top: 1px solid var(--rule); }
+  .side .s-h strong { font-size: 17px; }
+  .prose { font-size: 18px; }
+  .verdict .vt { font-size: 19px; }
+  .pager { grid-template-columns: 1fr; gap: 0; }
+  .pager a:last-child { text-align: start; border-top: 1px solid var(--rule); }
+}
+
+/* ── Book zoom & books index ─────────────────────────── */
+.bk-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; margin: 10px 0 18px; }
+.bk-head h1 { margin: 0; font-size: clamp(34px, 4vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variation-settings: "wdth" 88; }
+.bk-head p { margin: 8px 0 0; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.bk-nav { display: flex; gap: 8px; }
+.edges { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.edges div { max-width: 48%; }
+.edges div:last-child { text-align: end; }
+.edges a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.shelf { margin: 22px 0 40px; }
+.shelf h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin: 28px 0 4px; color: var(--muted); }
+.shelf h2:first-of-type { margin-top: 10px; }
+.brow { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 18px; align-items: center; padding: 7px 8px; margin: 0 -8px; border-radius: 4px; border-bottom: 1px solid var(--rule); }
+.brow a { text-decoration: none; font-weight: 500; font-size: 15px; }
+.brow a::after { content: ""; position: absolute; inset: 0; }
+.brow .n { text-align: end; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.brow .n.zero { opacity: 0.8; }
+.brow svg { display: block; }
+.brow:has(a:focus-visible) { outline: 2px solid var(--focus); }
+.brow a:focus-visible { outline: none; }
+@media (hover: hover) and (pointer: fine) { .brow:hover { background: var(--leaf); } }
+@media (max-width: 720px) { .brow { grid-template-columns: 96px minmax(0, 1fr) 46px; gap: 10px; } .brow a { font-size: 14px; } }
+
+.page-prose { margin: 30px 0 50px; }
+.page-prose h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; font-weight: 600; line-height: 1.1; margin: 0 0 20px; text-wrap: balance; }
+.page-links { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 14px; margin: 26px 0 0; }
+.page-links a { color: var(--muted); text-underline-offset: 3px; text-decoration-thickness: 1px; min-height: 40px; display: inline-flex; align-items: center; }
+.page-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+footer.foot { max-width: var(--max); margin: 40px auto 0; padding: 22px var(--gutter) calc(30px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); display: flex; gap: 8px 30px; flex-wrap: wrap; justify-content: space-between; }
+footer.foot a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+footer.foot p { margin: 0; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to content</a>
+<header class="top">
+  <a class="mark" href="#/" aria-label="Contradicting Bible Contradictions, the map">
+    <svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 14A11 11 0 0 1 24 14"/><path d="M8 14A3.5 3.5 0 0 1 15 14" opacity=".55"/><path d="M1 14.5h24" stroke-width="1.2" opacity=".5"/></svg>
+    <b>Contradicting Bible Contradictions</b>
+  </a>
+  <nav class="views" aria-label="Views">
+    <a href="#/" data-nav="home">Map</a>
+    <a href="#/books" data-nav="books">Books</a>
+    <a href="#/p/about-me" data-nav="page">About Ben</a>
+  </nav>
+  <form class="find" role="search" data-find>
+    <label class="vh" for="q">Find an article by name, book, or passage</label>
+    <svg class="glass" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+    <input id="q" type="search" placeholder="Josiah, Goliath, Matthew 27…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button type="button" class="clear" aria-label="Clear search" hidden data-clear><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 3 8 8M11 3l-8 8"/></svg></button>
+  </form>
+  <div class="seg" role="group" aria-label="Theme" data-theme-seg>
+    <button type="button" data-t="system">Auto</button><button type="button" data-t="light">Paper</button><button type="button" data-t="dark">Dark</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="v-home" class="wrap" hidden>
+    <div class="lede">
+      <h1>Ben Van Noort answered 199 claimed contradictions. Each arc joins the passages <em>he sets side by side</em>.</h1>
+      <a class="jump" href="#atlas" data-jump>Read the map as a list</a>
+    </div>
+    <figure class="verse verse-top" data-verse-top></figure>
+    <div class="mapbox" data-mapbox></div>
+    <div class="cap idle" data-cap aria-live="off"></div>
+    <div class="legend" data-legend></div>
+    <section class="atlas" id="atlas" aria-labelledby="atlas-h" tabindex="-1">
+      <div class="sec-h"><h2 id="atlas-h">The map as a list</h2><p class="count" role="status" data-count></p></div>
+      <div data-atlas></div>
+    </section>
+  </section>
+  <section id="v-article" class="wrap" hidden></section>
+  <section id="v-book" class="wrap" hidden></section>
+  <section id="v-books" class="wrap" hidden></section>
+  <section id="v-page" class="wrap" hidden></section>
+</main>
+
+<footer class="foot">
+  <p>Articles by B.J.E. (Ben) Van Noort, first published at <a href="https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed.</p>
+  <p>Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+</footer>
+
+<script type="application/json" id="cbc-data">/*DATA*/</script>
+<script type="application/json" id="cbc-verses">/*VERSES*/</script>
+<script>
+(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('cbc-data').textContent);
+const VERSES = JSON.parse(document.getElementById('cbc-verses').textContent);
+const BOOKS = D.books, TOTAL = 1189, NT0 = BOOKS[39].start;
+const SHORT = 'Gen Ex Lv Nu Dt Jos Jdg Ru 1S 2S 1K 2K 1Ch 2Ch Ezr Ne Es Jb Ps Pr Ec So Is Je La Ez Da Ho Jl Am Ob Jon Mi Na Hb Zp Hg Zc Ml Mt Mk Lk Jn Ac Ro 1Co 2Co Ga Ep Ph Col 1Th 2Th 1Ti 2Ti Ti Phm He Ja 1P 2P 1J 2J 3J Jd Re'.split(' ');
+const GROUP = { 'Pentateuch': 'Law', 'History': 'History', 'Wisdom': 'Wisdom', 'Major Prophets': 'Prophets', 'Minor Prophets': 'The Twelve',
+  'Gospels': 'Gospels', 'Acts': 'Acts', 'Pauline Epistles': 'Paul', 'General Epistles': 'Letters', 'Prophecy': 'Rev.' };
+const REACH = { near: 'within one book', across: 'across books', span: 'Old Testament to New' };
+const RANK = { near: 0, across: 1, span: 2 };
+const LETTERS = 'ABCD';
+const mqPhone = matchMedia('(max-width: 720px)');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+const $ = (s, el = document) => el.querySelector(s);
+
+const bookIdx = p => { let lo = 0, hi = 65; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (BOOKS[m].start <= p) lo = m; else hi = m - 1; } return lo; };
+const chOf = p => Math.floor(p - BOOKS[bookIdx(p)].start) + 1;
+const reachOf = (p, q) => bookIdx(p) === bookIdx(q) ? 'near' : ((p < NT0) === (q < NT0) ? 'across' : 'span');
+
+/* ── model ───────────────────────────────────────── */
+const ARTS = D.articles;
+const BY = new Map(ARTS.map(a => [a.slug, a]));
+for (const a of ARTS) {
+  const pts = [];
+  if (a.kind === 'arc') a.sides.forEach((s, i) => { if (s.p != null) pts.push({ p: s.p, k: LETTERS[i], lbl: s.label, ref: s.ref }); });
+  else if (a.kind === 'cite') { const seen = new Set(); for (const [r, p] of a.cites) if (!seen.has(p)) { seen.add(p); pts.push({ p, k: LETTERS[pts.length], lbl: '', ref: r }); } }
+  a.pts = pts;
+  a.arcs = [];
+  if (pts.length >= 2) {
+    const o = pts.reduce((m, q) => q.p < m.p ? q : m);
+    for (const q of pts) if (q !== o && q.p !== o.p) a.arcs.push({ a, p1: o.p, p2: q.p, from: o, to: q, reach: reachOf(o.p, q.p) });
+  }
+  a.reach = a.arcs.length ? a.arcs.reduce((m, r) => RANK[r.reach] > RANK[m] ? r.reach : m, 'near') : null;
+  a.span = a.arcs.reduce((m, r) => Math.max(m, r.p2 - r.p1), 0);
+  a.hay = [a.title, a.sab && `sab ${a.sab}`, ...a.books, ...a.sides.map(s => s.label + ' ' + s.ref), ...a.cites.map(c => c[0])].join(' ').toLowerCase().replace(/[’']/g, '');
+  a.bookSet = new Set([...a.pts.map(q => bookIdx(q.p)), ...a.cites.map(c => bookIdx(c[1]))]);
+  a.books.forEach(n => { const i = BOOKS.findIndex(b => b.name === n); if (i >= 0) a.bookSet.add(i); });
+}
+const ORDER = ARTS.slice().sort((x, y) => (x.anchor ?? 1e9) - (y.anchor ?? 1e9) || x.title.localeCompare(y.title));
+const ORDER_IX = new Map(ORDER.map((a, i) => [a.slug, i]));
+const ON_BAND = ORDER.filter(a => a.anchor != null);
+BOOKS.forEach((b, i) => { b.i = i; b.arts = ORDER.filter(a => a.bookSet.has(i)); });
+
+/* ── state ───────────────────────────────────────── */
+const state = { q: '', active: null, pinned: null, view: 'home', homeScroll: 0, ptr: 'mouse' };
+const verse = VERSES[Math.floor(Math.random() * VERSES.length)];
+const matches = a => { if (!state.q) return true; return state.q.split(/\s+/).every(t => a.hay.includes(t)); };
+
+/* ── geometry ────────────────────────────────────── */
+function axis(c0, c1, off, len, gap) {
+  const useGap = gap && c0 < NT0 && c1 > NT0 ? gap : 0;
+  const k = (len - useGap) / (c1 - c0);
+  const f = p => off + (p - c0) * k + (useGap && p >= NT0 ? useGap : 0);
+  f.k = k; return f;
+}
+function arcD(a1, a2, h, base, vertical) {
+  const r = Math.max((a2 - a1) / 2, 0.4);
+  return vertical
+    ? `M${base.toFixed(1)} ${a1.toFixed(1)}A${h.toFixed(1)} ${r.toFixed(2)} 0 0 1 ${base.toFixed(1)} ${(a1 + 2 * r).toFixed(1)}`
+    : `M${a1.toFixed(1)} ${base.toFixed(1)}A${r.toFixed(2)} ${h.toFixed(1)} 0 0 1 ${(a1 + 2 * r).toFixed(1)} ${base.toFixed(1)}`;
+}
+const arcH = (spanCh, spanPx, hmax, total = TOTAL) => Math.max(5, Math.min(hmax * Math.sqrt(spanCh / total), spanPx * 1.6 + 7));
+
+function glyph(reach, w = 26, h = 13) {
+  if (!reach) return `<svg class="gl" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="2" y1="${h - 1}" x2="${w - 2}" y2="${h - 1}" stroke="currentColor" stroke-opacity=".35"/><circle cx="${w / 2}" cy="${h - 4}" r="2" fill="currentColor" opacity=".7"/></svg>`;
+  const span = { near: [9, 4], across: [16, 8], span: [22, 11.5] }[reach];
+  const x1 = (w - span[0]) / 2;
+  return `<svg class="gl ${reach}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="2" y1="${h - 1}" x2="${w - 2}" y2="${h - 1}" stroke="currentColor" stroke-opacity=".35"/><path d="M${x1} ${h - 1}A${span[0] / 2} ${span[1]} 0 0 1 ${x1 + span[0]} ${h - 1}" fill="none" stroke-width="1.6"/></svg>`;
+}
+const pairText = a => a.kind === 'arc' ? a.sides.map(s => s.label).filter(Boolean).join('  ·  ') : (a.kind === 'cite' ? 'Passages cited, no labelled sides' : (a.cites.length ? `Cites ${plural(a.cites.length, 'passage', 'passages')}` : 'Cites no single passage'));
+const refShort = p => { const b = BOOKS[bookIdx(p)]; return `${b.abbr} ${chOf(p)}`; };
+const refsText = a => a.pts.length ? a.pts.map(q => refShort(q.p)).join(' → ') : (a.anchor != null ? `from ${refShort(a.anchor)}` : 'whole Bible');
+
+/* ── the band (shared by home, article, book) ────── */
+function bandLabels(f, base, vertical, opts) {
+  let s = '';
+  const minPx = vertical ? 9 : 0;
+  BOOKS.forEach((b, i) => {
+    const a = f(b.start), z = f(b.start + b.ch), w = z - a, mid = (a + z) / 2;
+    if (vertical) {
+      if (w >= minPx) s += `<text class="bk-l${opts.on === i ? ' on' : ''}" x="${base - 36}" y="${mid + 4}" text-anchor="end">${b.abbr}</text>`;
+    } else {
+      const label = w >= b.abbr.length * 5.6 + 6 ? b.abbr : (w >= SHORT[i].length * 5.8 + 3 ? SHORT[i] : '');
+      if (label) s += `<text class="bk-l${opts.on === i ? ' on' : ''}" x="${mid}" y="${base + 30}" text-anchor="middle">${label}</text>`;
+    }
+  });
+  if (!vertical && opts.groups) {
+    let g0 = 0;
+    for (let i = 1; i <= 66; i++) {
+      if (i === 66 || BOOKS[i].group !== BOOKS[g0].group) {
+        const a = f(BOOKS[g0].start) + 1, z = f(BOOKS[i - 1].start + BOOKS[i - 1].ch) - 1, name = GROUP[BOOKS[g0].group];
+        const y = base + 44;
+        s += `<path class="grp-r" d="M${a} ${y - 4}V${y}H${z}V${y - 4}"/>`;
+        if (z - a >= name.length * 6.6 + 4) s += `<text class="grp-l" x="${(a + z) / 2}" y="${y + 15}" text-anchor="middle">${name}</text>`;
+        g0 = i;
+      }
+    }
+    s += `<text class="tst-l" x="${f(0)}" y="${base + 80}">Old Testament · 929 chapters</text>`;
+    s += `<text class="tst-l" x="${f(TOTAL)}" y="${base + 80}" text-anchor="end">New Testament · 260 chapters</text>`;
+  }
+  return s;
+}
+function bandRects(f, base, vertical, bandW, opts) {
+  let s = '';
+  BOOKS.forEach((b, i) => {
+    const a = f(b.start), z = f(b.start + b.ch);
+    const cls = `bk-r${i % 2 ? ' alt' : ''}${opts.on === i ? ' on' : ''}`;
+    s += vertical ? `<rect class="${cls}" x="${base - bandW}" y="${a}" width="${bandW}" height="${Math.max(z - a, 0.5)}"/>`
+                  : `<rect class="${cls}" x="${a}" y="${base}" width="${Math.max(z - a, 0.5)}" height="${bandW}"/>`;
+  });
+  return s;
+}
+function bookHits(f, base, vertical, extent) {
+  let s = '';
+  BOOKS.forEach((b, i) => {
+    const a = f(b.start), z = f(b.start + b.ch);
+    const lab = `${b.name}, ${plural(b.ch, 'chapter', 'chapters')}, ${b.arts.length ? plural(b.arts.length, 'article', 'articles') : 'no articles'}. Open the book.`;
+    const r = vertical ? `x="${base - extent}" y="${a}" width="${extent}" height="${Math.max(z - a, 1)}"` : `x="${a}" y="${base}" width="${Math.max(z - a, 1)}" height="${extent}"`;
+    s += `<a class="bk" href="#/b/${b.slug}" data-b="${i}" tabindex="-1" aria-label="${esc(lab)}"><rect class="bk-hit" ${r}/></a>`;
+  });
+  return s;
+}
+function arcsSvg(list, f, base, vertical, hmax, opts = {}) {
+  const sorted = list.slice().sort((x, y) => y.span - x.span);
+  let s = '';
+  for (const a of sorted) {
+    let paths = '';
+    for (const r of a.arcs) {
+      const a1 = f(r.p1), a2 = f(r.p2), lo = Math.min(a1, a2), hi = Math.max(a1, a2);
+      const d = arcD(lo, hi, arcH(Math.abs(r.p2 - r.p1), hi - lo, hmax, opts.total), base, vertical);
+      paths += `<path class="halo" d="${d}"/><path class="vis ${r.reach}" d="${d}"/><path class="hit" d="${d}"/>`;
+    }
+    const lab = `${a.title} ${a.sides.length ? a.sides.map((sd, i) => `${LETTERS[i]}: ${sd.label} (${sd.ref})`).join('; ') : a.pts.map(q => q.ref).join(', ')}. ${REACH[a.reach]}.`;
+    s += `<a class="art" href="#/a/${a.slug}" data-s="${a.slug}" tabindex="-1" aria-label="${esc(lab)}">${paths}</a>`;
+  }
+  return s;
+}
+function ticksSvg(list, f, base, vertical, dir) {
+  const cell = 5, rows = 5, used = new Set();
+  let s = '';
+  for (const a of list) {
+    const want = Math.round(f(a.anchor) / cell);
+    let col = want, row = 0, found = false;
+    for (let d = 0; d < 60 && !found; d++) for (const c of d ? [want + d, want - d] : [want]) {
+      for (let r = 0; r < rows; r++) if (!used.has(c + ':' + r)) { col = c; row = r; found = true; break; }
+      if (found) break;
+    }
+    used.add(col + ':' + row);
+    const along = col * cell, perp = base + dir * (7 + row * cell);
+    const [x, y] = vertical ? [perp, along] : [along, perp];
+    const lab = `${a.title}. ${pairText(a)}.`;
+    s += `<a class="art tick" href="#/a/${a.slug}" data-s="${a.slug}" tabindex="-1" aria-label="${esc(lab)}"><circle class="halo" cx="${x}" cy="${y}" r="3"/><circle class="dot" cx="${x}" cy="${y}" r="1.9"/><circle class="dot-hit" cx="${x}" cy="${y}" r="5"/></a>`;
+  }
+  return s;
+}
+
+/* ── home map ────────────────────────────────────── */
+let homeSvg = null, lastW = 0;
+function renderMap(force) {
+  const box = $('[data-mapbox]');
+  const W = Math.round(box.clientWidth);
+  if (!force && W === lastW && homeSvg) return;
+  lastW = W;
+  const vertical = mqPhone.matches;
+  const arced = ON_BAND.filter(a => a.arcs.length), ticked = ON_BAND.filter(a => !a.arcs.length);
+  let svg;
+  const vp = verse.p;
+  if (!vertical) {
+    const hmax = Math.round(Math.min(420, Math.max(220, W * 0.27)));
+    const base = hmax + 8, bandW = 12, H = base + 92;
+    const f = axis(0, TOTAL, 0, W, 6);
+    svg = `<svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Arc map: ${arced.length} articles drawn as arcs and ${ticked.length} as dots, across 1,189 chapters. Arrow keys move between articles; Enter opens one.">
+      <g aria-hidden="true">${bandRects(f, base, false, bandW, {})}${bandLabels(f, base, false, { groups: true })}</g>
+      <g role="list" aria-label="Books on the band">${bookHits(f, base, false, 56)}</g>
+      <g class="arcs">${arcsSvg(arced, f, base, false, hmax)}</g>
+      <g class="ticks">${ticksSvg(ticked, f, base + bandW, false, 1)}</g>
+      <path class="vmark" data-vmark d="M${f(vp)} ${base - 2}l4 -5 -4 -5 -4 5z" aria-hidden="true"/>
+    </svg>`;
+  } else {
+    const base = 74, bandW = 10, pad = 10;
+    const len = TOTAL * 2.1 + 6;
+    const f = axis(0, TOTAL, pad, len, 6);
+    const hmax = W - base - 12;
+    const H = len + pad * 2;
+    svg = `<svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Arc map: ${arced.length} articles drawn as arcs and ${ticked.length} as dots, down 1,189 chapters. Arrow keys move between articles; Enter opens one.">
+      <g aria-hidden="true">${bandRects(f, base, true, bandW, {})}${bandLabels(f, base, true, {})}
+        <text class="tst-l" x="${base + 8}" y="${pad + 4}">Old Testament ↓</text><text class="tst-l" x="${base + 8}" y="${f(NT0) - 6}">New Testament ↓</text></g>
+      <g>${bookHits(f, base, true, 64)}</g>
+      <g class="arcs">${arcsSvg(arced, f, base, true, hmax)}</g>
+      <g class="ticks">${ticksSvg(ticked, f, base - bandW, true, -1)}</g>
+      <path class="vmark" data-vmark d="M${base + 2} ${f(vp)}l5 -4 5 4 -5 4z" aria-hidden="true"/>
+    </svg>`;
+  }
+  box.innerHTML = svg;
+  homeSvg = $('svg', box);
+  wireMap(homeSvg, { seq: ON_BAND });
+  applyFilter();
+  if (state.active) setActive(state.active, true);
+}
+
+/* roving focus + hover for any band svg */
+let lastDown = 0;
+function wireMap(svg, { seq, caption = true }) {
+  const arts = [...svg.querySelectorAll('.art')];
+  const order = seq.map(a => arts.find(el => el.dataset.s === a.slug)).filter(Boolean);
+  const bks = [...svg.querySelectorAll('.bk')];
+  if (order[0]) order[0].tabIndex = 0;
+  if (bks.length) (bks.find(b => b.classList.contains('cur')) || bks[0]).tabIndex = 0;
+  svg.addEventListener('keydown', e => {
+    const el = e.target.closest('.art, .bk'); if (!el) return;
+    const list = el.classList.contains('bk') ? bks : order.filter(o => !svg.classList.contains('filtering') || o.classList.contains('match'));
+    let i = list.indexOf(el), n = i;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = Math.min(list.length - 1, i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = Math.max(0, i - 1);
+    else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = list.length - 1;
+    else if (e.key === 'Escape') { setActive(null); state.pinned = null; return; }
+    else return;
+    e.preventDefault();
+    if (n === i || n < 0) return;
+    el.tabIndex = -1; list[n].tabIndex = 0; list[n].focus();
+  });
+  svg.addEventListener('focusin', e => {
+    const el = e.target.closest('.art'); if (el && caption) { if (performance.now() - lastDown > 600) state.pinned = el.dataset.s; setActive(el.dataset.s); }
+    const bk = e.target.closest('.bk'); if (bk) hiliteBook(svg, +bk.dataset.b);
+  });
+  svg.addEventListener('focusout', e => { const bk = e.target.closest('.bk'); if (bk) hiliteBook(svg, null); });
+  svg.addEventListener('pointerdown', e => { state.ptr = e.pointerType; lastDown = performance.now(); });
+  svg.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const el = e.target.closest('.art'); if (el && caption) setActive(el.dataset.s);
+    const bk = e.target.closest('.bk'); hiliteBook(svg, bk ? +bk.dataset.b : null);
+  });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; hiliteBook(svg, null); if (caption) setActive(state.pinned); });
+  svg.addEventListener('click', e => {
+    const el = e.target.closest('.art'); if (!el || !caption) return;
+    if (state.ptr === 'touch' && state.pinned !== el.dataset.s) { e.preventDefault(); state.pinned = el.dataset.s; setActive(el.dataset.s); }
+  });
+}
+function hiliteBook(svg, i) {
+  svg.querySelectorAll('.bk-r.on, .bk-l.on').forEach(n => n.classList.remove('on'));
+  if (i == null) return;
+  const rects = svg.querySelectorAll('.bk-r'); if (rects[i]) rects[i].classList.add('on');
+  [...svg.querySelectorAll('.bk-l')].filter(t => t.textContent === BOOKS[i].abbr || t.textContent === SHORT[i]).forEach(t => t.classList.add('on'));
+}
+function setActive(slug, quiet) {
+  state.active = slug || null;
+  document.querySelectorAll('svg.map').forEach(svg => {
+    if (!svg.dataset.caption && svg !== homeSvg && !svg.closest('[data-bookmap]')) return;
+    svg.querySelectorAll('.art.on').forEach(n => n.classList.remove('on'));
+    svg.classList.toggle('has-on', !!slug);
+    if (slug) svg.querySelectorAll(`.art[data-s="${slug}"]`).forEach(n => n.classList.add('on'));
+  });
+  renderCaption();
+}
+
+/* ── caption ─────────────────────────────────────── */
+function renderCaption() {
+  const cap = document.querySelector(`#v-${state.view} [data-cap]`); if (!cap) return;
+  const a = state.active && BY.get(state.active);
+  cap.classList.toggle('idle', !a); cap.classList.toggle('live', !!a);
+  if (!a) {
+    const hint = mqPhone.matches ? '' : `<p class="cap-hint">Point at an arc to read its question. Click to open it. Or Tab in and use the arrow keys.</p>`;
+    cap.innerHTML = state.view === 'home' ? `${verseHtml()}${hint}` : `<p class="cap-hint" style="text-align:start;max-width:none">Point at an arc, or Tab into the strip, to read its question.</p>`;
+    return;
+  }
+  const k = a.arcs.length ? `${glyph(a.reach)}<span>${mqPhone.matches ? esc(a.pts.map(q => refShort(q.p)).join(' → ')) : a.pts.map(q => esc(q.ref.replace(/\s+(NASBu?|KJV|NIV|ESV|NKJV)\b.*$/, '').replace(/^(NASBu?|KJV)\s+/, ''))).join('  →  ')}</span><span>${REACH[a.reach]}</span>`
+                         : `${glyph(null)}<span>${esc(pairText(a))}</span>`;
+  const sides = a.kind === 'arc' ? `<ol>${a.sides.map((s, i) => `<li><b>${LETTERS[i]}</b><span>${esc(s.label || '(no label)')}</span></li>`).join('')}</ol>` : '';
+  const close = mqPhone.matches ? `<button type="button" class="btn ghost" data-unpin>Close</button>` : '';
+  cap.innerHTML = `<div><div class="k">${k}</div><h2><a href="#/a/${a.slug}">${esc(a.title)}</a></h2>${sides}</div><div class="go">${close}<a class="btn" href="#/a/${a.slug}">Read Ben’s answer <span aria-hidden="true">→</span></a></div>`;
+}
+function verseHtml() {
+  return `<figure class="verse"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${verse.svg}</svg><blockquote><p>${verse.text}</p></blockquote><figcaption>${esc(verse.ref)} <span class="tr">KJV</span> · marked <span aria-hidden="true">◆</span> on the band</figcaption></figure>`;
+}
+
+/* ── legend + atlas list ─────────────────────────── */
+function renderLegend() {
+  const sw = r => `<svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path class="gl ${r}" d="M3 11A12 ${r === 'near' ? 4 : r === 'across' ? 7 : 10} 0 0 1 27 11" fill="none" stroke-width="1.6"/></svg>`;
+  const html = `<span>Arcs stay grey until you point at one. Then:</span><span>${sw('near')}Within one book</span><span>${sw('across')}Across books</span><span>${sw('span')}Old Testament to New</span>
+    <span>Arcs rise with the distance between the passages</span><span><i class="dotk" aria-hidden="true"></i>Dots: articles with no single pair, such as roundups and essays</span>`;
+  document.querySelectorAll('[data-legend]').forEach(el => el.innerHTML = html);
+}
+function rowHtml(a) {
+  return `<li class="row" data-s="${a.slug}">${glyph(a.reach)}<a class="t" href="#/a/${a.slug}">${esc(a.title)}</a><span class="refs">${esc(refsText(a))}</span><span class="pair">${esc(pairText(a))}</span></li>`;
+}
+function renderAtlas() {
+  const groups = new Map();
+  for (const a of ORDER) { const k = a.anchor == null ? -1 : bookIdx(a.anchor); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+  let html = '';
+  for (const [k, list] of groups) {
+    const b = BOOKS[k];
+    const head = b ? `<h3><a href="#/b/${b.slug}">${esc(b.name)}</a><small>${plural(b.ch, 'chapter', 'chapters')}</small></h3>` : `<h3>The whole Bible<small>No single book</small></h3>`;
+    html += `<div class="bgrp">${head}<ul class="rows">${list.map(rowHtml).join('')}</ul></div>`;
+  }
+  html += `<div class="empty" data-empty hidden></div>`;
+  $('[data-atlas]').innerHTML = html;
+}
+function applyFilter() {
+  const q = state.q;
+  const hits = ORDER.filter(matches);
+  const set = new Set(hits.map(a => a.slug));
+  document.querySelectorAll('svg.map').forEach(svg => {
+    svg.classList.toggle('filtering', !!q);
+    svg.querySelectorAll('.art').forEach(el => el.classList.toggle('match', set.has(el.dataset.s)));
+  });
+  document.querySelectorAll('[data-atlas] .row').forEach(li => li.hidden = !set.has(li.dataset.s));
+  document.querySelectorAll('[data-atlas] .bgrp').forEach(g => g.hidden = !g.querySelector('.row:not([hidden])'));
+  const c = $('[data-count]');
+  if (c) c.textContent = q ? `${hits.length} of 199 match “${state.q}”` : `199 articles, in canon order of their first passage`;
+  const empty = $('[data-empty]');
+  if (empty) {
+    empty.hidden = hits.length > 0;
+    if (!hits.length) empty.innerHTML = `<p>No article mentions “${esc(q)}”. Try a name such as Josiah, a book such as Ruth, or a passage such as Matthew 27.</p><button type="button" class="linkish" data-clear>Clear the search</button>`;
+  }
+  $('[data-clear]').hidden = !q;
+}
+
+/* ── article ─────────────────────────────────────── */
+function miniBand(a, W) {
+  const H0 = 96, base = 78, bandW = 8;
+  const f = axis(0, TOTAL, 0, W, 4);
+  const others = ON_BAND.filter(x => x.arcs.length && x !== a);
+  let s = `<g aria-hidden="true">${bandRects(f, base, false, bandW, {})}</g>`;
+  s += `<g class="ctx" aria-hidden="true" opacity=".5">${arcsSvg(others, f, base, false, base - 8).replace(/<a [^>]*>|<\/a>/g, '').replace(/class="vis/g, 'opacity=".22" class="vis')}</g>`;
+  let lens = null, extra = 0;
+  if (a.arcs.length) {
+    s += `<g class="arcs">${arcsSvg([a], f, base, false, base - 8)}</g>`;
+    const ps = a.pts.map(q => q.p), lo = Math.min(...ps), hi = Math.max(...ps);
+    if ((hi - lo) * f.k < 150) {
+      const pad = Math.max(1.5, (hi - lo) * 0.25);
+      let c0 = Math.max(0, Math.floor(lo - pad)), c1 = Math.min(TOTAL, Math.ceil(hi + pad));
+      if (c1 - c0 < 8) { const m = (c0 + c1) / 2; c0 = Math.max(0, Math.floor(m - 4)); c1 = Math.min(TOTAL, c0 + 8); }
+      lens = [c0, c1];
+      s += `<rect class="lens-win" x="${f(c0)}" y="${base - 3}" width="${Math.max(2, f(c1) - f(c0))}" height="${bandW + 6}"/>`;
+    } else {
+      const [el, rows] = endLabels(a, f, base + bandW + 30, W, base + bandW / 2);
+      s += el; extra = rows * 18;
+    }
+  } else {
+    for (const [r, p] of a.cites) s += `<line class="cite" x1="${f(p)}" x2="${f(p)}" y1="${base - 10}" y2="${base + bandW + 2}"/>`;
+  }
+  s += `<g aria-hidden="true">${bandLabels(f, base, false, {}).replace(/y="(\d+(\.\d+)?)"/g, (m, y) => `y="${+y - 6}"`)}</g>`;
+  let H = H0 + 22 + (lens ? 0 : (a.arcs.length ? 48 + extra : 0));
+  let lensSvg = '';
+  if (lens) {
+    const [c0, c1] = lens, top = H - 6, lbase = top + 84, lw = 12;
+    const g = axis(c0, c1, 0, W, 0);
+    lensSvg += `<path class="lens-edge" d="M${f(c0)} ${base + bandW + 3}L0 ${lbase}M${f(c1)} ${base + bandW + 3}L${W} ${lbase}"/>`;
+    const labs = [], taken = [];
+    for (let c = c0; c < c1; c++) {
+      const bi = bookIdx(c + 0.01), x = g(c), w = g(c + 1) - x, ch = c - BOOKS[bi].start + 1;
+      lensSvg += `<rect class="bk-r${(c - BOOKS[bi].start) % 2 ? ' alt' : ''}" x="${x + 0.5}" y="${lbase}" width="${Math.max(w - 1, 0.5)}" height="${lw}"/>`;
+      const every = w >= 22 ? 1 : w >= 9 ? 5 : 10;
+      if (ch === 1) labs.unshift({ x: x + w / 2, t: BOOKS[bi].abbr + ' 1' });
+      else if (ch % every === 0) labs.push({ x: x + w / 2, t: String(ch) });
+    }
+    for (const l of labs) {
+      const half = l.t.length * 3.4 + 4, L = Math.max(0, l.x - half), R = Math.min(W, l.x + half);
+      if (taken.some(([a, b]) => R > a && L < b)) continue;
+      taken.push([L, R]);
+      lensSvg += `<text class="ch-l" x="${Math.min(Math.max(l.x, half), W - half)}" y="${lbase + lw + 14}" text-anchor="middle">${l.t}</text>`;
+    }
+    lensSvg += `<g class="arcs">${arcsSvg([a], g, lbase, false, 76, { total: c1 - c0 })}</g>`;
+    const [el, rows] = endLabels(a, g, lbase + lw + 40, W, lbase + lw / 2);
+    lensSvg += el;
+    H = lbase + lw + 58 + rows * 18;
+  }
+  const label = a.arcs.length ? `Where the passages sit in the Bible: ${a.pts.map(q => `${q.k}, ${q.ref}`).join('; ')}.` : `${plural(a.cites.length, 'cited passage', 'cited passages')} marked across the Bible.`;
+  return `<svg class="map" data-mini width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${s}${lensSvg}</svg>`;
+}
+function endLabels(a, f, y, W, dotY) {
+  let s = '', placed = [];
+  const pts = a.pts.slice().sort((x, z) => x.p - z.p);
+  for (const q of pts) {
+    let x = f(q.p);
+    const txt = q.ref.replace(/\s+(NASBu?|KJV|NIV|ESV|NKJV)\b.*$/, '').replace(/^(NASBu?|KJV)\s+/, '');
+    const w = 20 + txt.length * 6.4;
+    let anchor = 'start', lx = x - 5;
+    if (lx + w > W) { anchor = 'end'; lx = x + 5; }
+    let row = 0; const L = anchor === 'start' ? lx : lx - w, R = L + w;
+    while (placed.some(p => p.row === row && !(R < p.L - 6 || L > p.R + 6))) row++;
+    placed.push({ L, R, row });
+    const yy = y + row * 18;
+    const dy = dotY ?? y - 18;
+    s += `<line x1="${x}" x2="${x}" y1="${dy}" y2="${yy - 4}" class="lens-edge" style="stroke-dasharray:none;opacity:.6"/>`;
+    s += `<circle class="end" cx="${x}" cy="${dy}" r="3.5"/>`;
+    s += `<text class="end-l" x="${lx}" y="${yy + 9}" text-anchor="${anchor}">${anchor === 'start' ? `${q.k}  ` : ''}<tspan class="end-r">${esc(txt)}</tspan>${anchor === 'end' ? `  ${q.k}` : ''}</text>`;
+  }
+  return [s, placed.reduce((m, p) => Math.max(m, p.row + 1), 0)];
+}
+function renderArticle(slug) {
+  const a = BY.get(slug);
+  const el = $('#v-article');
+  if (!a) { el.innerHTML = `<div class="empty"><p>That article isn’t in the archive.</p><a class="btn" href="#/">Back to the map</a></div>`; return; }
+  const b = a.anchor != null ? BOOKS[bookIdx(a.anchor)] : null;
+  const i = ORDER_IX.get(slug), prev = ORDER[i - 1], next = ORDER[i + 1];
+  const sab = a.sab ? `<a href="https://www.google.com/search?q=SAB+contradiction+${encodeURIComponent(a.sab)}" rel="noopener">SAB ${esc(a.sab)}</a>` : '';
+  const sides = a.sides.length ? `<section class="sides n${a.sides.length}" aria-label="The passages side by side">${a.sides.map((s, k) => `
+      <div class="side"><div class="s-h"><b aria-hidden="true">${LETTERS[k]}</b><strong>${esc(s.label || 'Passage ' + LETTERS[k])}</strong></div>
+      <blockquote>${s.quote}</blockquote><div class="s-r"><span class="vh">Passage ${LETTERS[k]}, </span>${esc(s.ref)}${s.p != null ? ` · <a class="pl" href="#/b/${BOOKS[bookIdx(s.p)].slug}">${BOOKS[bookIdx(s.p)].name} on the band</a>` : ''}</div></div>`).join('')}</section>` : '';
+  const verdict = a.verdict ? `<div class="verdict" role="note" aria-label="Verdict"><svg width="46" height="26" viewBox="0 0 46 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 23A19 19 0 0 1 42 23"/><path d="M1 23.5h44" stroke-width="1.2" opacity=".5"/><circle cx="4" cy="23" r="2.4" fill="currentColor"/><circle cx="42" cy="23" r="2.4" fill="currentColor"/></svg><div class="vl">Ben’s verdict</div><div class="vt">${a.verdict}</div></div>` : '';
+  const cites = a.cites.length ? `<h2>Passages cited</h2><ul>${a.cites.slice(0, 40).map(([r, p]) => `<li><a href="#/b/${BOOKS[bookIdx(p)].slug}">${esc(r)}</a></li>`).join('')}${a.cites.length > 40 ? `<li>and ${a.cites.length - 40} more</li>` : ''}</ul>` : '';
+  const books = a.books.length ? `<h2>Books</h2><ul>${a.books.map(n => { const bb = BOOKS.find(x => x.name === n); return `<li><a href="#/b/${bb.slug}">${esc(n)}</a></li>`; }).join('')}</ul>` : '';
+  el.innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Map</a><span class="sep" aria-hidden="true">/</span>${b ? `<a href="#/b/${b.slug}">${esc(b.name)}</a><span class="sep" aria-hidden="true">/</span>` : ''}<span aria-current="page">${a.arcs.length ? esc(REACH[a.reach]) : esc(pairText(a))}</span></nav>
+    <figure class="figure" data-minibox></figure>
+    <header class="art-h"><h1>${esc(a.title)}</h1>
+      <div class="meta"><span>B.J.E. (Ben) Van Noort</span><time datetime="${a.date}">${esc(a.dd)}</time><span>${Math.max(1, Math.round(a.words / 230))} min read</span>${sab}</div></header>
+    ${sides}
+    <div class="body"><div>
+      <div class="prose">${a.body}</div>
+      ${verdict}
+      <p class="credit">Written by B.J.E. (Ben) Van Noort and first published ${esc(a.dd)} at <a href="${esc(a.src)}" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed. Recovered from the Internet Archive; the wording is unchanged.</p>
+    </div><aside class="aside" aria-label="References">${cites}${books}</aside></div>
+    <nav class="pager" aria-label="Along the band">${prev ? `<a href="#/a/${prev.slug}"><small>← Earlier on the band</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#/a/${next.slug}"><small>Later on the band →</small><span>${esc(next.title)}</span></a>` : ''}</nav>`;
+  el.querySelectorAll('.prose table').forEach(t => { const w = document.createElement('div'); w.className = 'tablewrap'; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Table, scrolls sideways'); t.replaceWith(w); w.appendChild(t); });
+  layoutArticle();
+}
+function layoutArticle() {
+  const box = $('#v-article [data-minibox]'); if (!box) return;
+  const a = BY.get(state.slug); if (!a) return;
+  const W = Math.round(box.clientWidth);
+  box.innerHTML = miniBand(a, W) + `<figcaption>${a.arcs.length ? `The ${a.pts.length === 2 ? 'two passages' : a.pts.length + ' passages'} at their places among the 1,189 chapters. Faint arcs are the other articles.` : `Every passage this article cites, marked on the band.`}</figcaption>`;
+  const svg = $('svg', box);
+  svg.querySelectorAll('.art').forEach(n => { n.classList.add('on'); n.removeAttribute('href'); n.removeAttribute('tabindex'); n.setAttribute('aria-hidden', 'true'); });
+  svg.classList.add('has-on');
+}
+
+/* ── book zoom ───────────────────────────────────── */
+function renderBook(slug) {
+  const i = BOOKS.findIndex(b => b.slug === slug), el = $('#v-book');
+  if (i < 0) { el.innerHTML = `<div class="empty"><p>No book by that name.</p><a class="btn" href="#/books">All books</a></div>`; return; }
+  const b = BOOKS[i], prev = BOOKS[i - 1], next = BOOKS[i + 1];
+  const arcsIn = b.arts.filter(a => a.arcs.some(r => bookIdx(r.p1) === i || bookIdx(r.p2) === i));
+  const rest = b.arts.filter(a => !arcsIn.includes(a));
+  el.innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Map</a><span class="sep" aria-hidden="true">/</span><a href="#/books">Books</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(b.name)}</span></nav>
+    <div class="bk-head"><div><h1>${esc(b.name)}</h1><p>${b.t === 'OT' ? 'Old Testament' : 'New Testament'} · ${esc(b.group)} · ${plural(b.ch, 'chapter', 'chapters')} · ${b.arts.length ? plural(b.arts.length, 'article touches it', 'articles touch it') : 'no articles'}</p></div>
+      <div class="bk-nav">${prev ? `<a class="btn ghost" href="#/b/${prev.slug}" aria-label="Previous book, ${esc(prev.name)}">← ${esc(prev.abbr)}</a>` : ''}${next ? `<a class="btn ghost" href="#/b/${next.slug}" aria-label="Next book, ${esc(next.name)}">${esc(next.abbr)} →</a>` : ''}</div></div>
+    <div class="mapbox" data-bookmap></div>
+    <div class="edges" data-edges></div>
+    <div class="cap idle" data-cap></div>
+    <div class="legend" data-legend></div>
+    <section class="atlas" aria-labelledby="bl-h"><div class="sec-h"><h2 id="bl-h">Articles touching ${esc(b.name)}</h2><p class="count">${arcsIn.length} with a passage here, ${rest.length} citing it</p></div>
+      ${b.arts.length ? `<ul class="rows" style="padding-top:8px">${arcsIn.map(rowHtml).join('')}${rest.map(rowHtml).join('')}</ul>`
+        : `<div class="empty"><p>Ben wrote no article that draws on ${esc(b.name)}. Its ${plural(b.ch, 'chapter', 'chapters')} sit on the band without an arc.</p><p>${prev ? `<a class="btn ghost" href="#/b/${prev.slug}">← ${esc(prev.name)}</a> ` : ''}${next ? `<a class="btn ghost" href="#/b/${next.slug}">${esc(next.name)} →</a>` : ''}</p></div>`}</section>`;
+  state.book = i;
+  renderLegend();
+  layoutBook();
+}
+function layoutBook() {
+  const box = $('#v-book [data-bookmap]'); if (!box || state.book == null) return;
+  const i = state.book, b = BOOKS[i], W = Math.round(box.clientWidth);
+  const phone = mqPhone.matches;
+  // canon thumb
+  const tb = 26, f = axis(0, TOTAL, 0, W, 4);
+  let s = `<g aria-hidden="true">${bandRects(f, tb, false, 8, { on: i })}</g>`;
+  s += `<g>${bookHits(f, tb - 6, false, 22)}</g>`;
+  s += `<text class="tst-l" x="0" y="12" aria-hidden="true">The whole Bible · choose a book</text>`;
+  // zoomed chapters
+  const top = 64, hmax = !b.arts.some(a => a.arcs.length) ? 24 : phone ? 150 : 230, base = top + hmax + 8, bw = 16;
+  const g = p => ((p - b.start) / b.ch) * W;
+  s += `<path class="lens-edge" d="M${f(b.start)} ${tb + 10}L0 ${base - 2}M${f(b.start + b.ch)} ${tb + 10}L${W} ${base - 2}" opacity=".5" aria-hidden="true"/>`;
+  let cells = '';
+  const cw = W / b.ch, every = cw >= 22 ? 1 : cw >= 10 ? 5 : 10;
+  for (let c = 0; c < b.ch; c++) {
+    cells += `<rect class="bk-r${c % 2 ? ' alt' : ''}" x="${g(b.start + c) + 0.5}" y="${base}" width="${Math.max(cw - 1, 0.5)}" height="${bw}"/>`;
+    if (c === 0 || (c + 1) % every === 0) cells += `<text class="ch-l" x="${g(b.start + c) + cw / 2}" y="${base + bw + 15}" text-anchor="middle">${c + 1}</text>`;
+  }
+  s += `<g aria-hidden="true">${cells}</g>`;
+  const inside = p => bookIdx(p) === i;
+  const left = new Map(), right = new Map();
+  let arcs = '';
+  const touching = b.arts.filter(a => a.arcs.some(r => inside(r.p1) || inside(r.p2)));
+  for (const a of touching.slice().sort((x, y) => y.span - x.span)) {
+    let paths = '';
+    for (const r of a.arcs) {
+      const ia = inside(r.p1), ib = inside(r.p2);
+      if (!ia && !ib) continue;
+      let x1 = g(r.p1), x2 = g(r.p2), h;
+      if (ia && ib) h = arcH(Math.abs(r.p2 - r.p1), Math.abs(x2 - x1), hmax, b.ch);
+      else {
+        const out = ia ? r.p2 : r.p1, dist = Math.abs(r.p2 - r.p1), side = out < b.start ? -1 : 1;
+        const vx = side < 0 ? -(30 + 34 * Math.log2(1 + dist / 8)) : W + 30 + 34 * Math.log2(1 + dist / 8);
+        if (ia) x2 = vx; else x1 = vx;
+        h = hmax * (0.35 + 0.65 * Math.sqrt(dist / TOTAL));
+        const ob = BOOKS[bookIdx(out)], m = side < 0 ? left : right;
+        m.set(ob.i, (m.get(ob.i) || 0) + 1);
+      }
+      const lo = Math.min(x1, x2), hi = Math.max(x1, x2), d = arcD(lo, hi, h, base, false);
+      paths += `<path class="halo" d="${d}"/><path class="vis ${r.reach}" d="${d}"/><path class="hit" d="${d}"/>`;
+    }
+    const lab = `${a.title} ${a.sides.map((sd, k) => `${LETTERS[k]}: ${sd.label} (${sd.ref})`).join('; ')}`;
+    arcs += `<a class="art" href="#/a/${a.slug}" data-s="${a.slug}" tabindex="-1" aria-label="${esc(lab)}">${paths}</a>`;
+  }
+  const H = base + bw + 26;
+  box.innerHTML = `<svg class="map" data-caption="1" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(b.name)} zoomed to its ${b.ch} chapters, with ${touching.length} articles drawn as arcs. Arcs leaving the edges go to other books. Arrow keys move between them.">
+    <defs><clipPath id="bkclip"><rect x="0" y="${top - 10}" width="${W}" height="${hmax + 30}"/></clipPath></defs>${s}<g class="arcs" clip-path="url(#bkclip)">${arcs}</g></svg>`;
+  const svg = $('svg', box);
+  svg.querySelectorAll('.bk')[i].classList.add('cur');
+  wireMap(svg, { seq: touching.slice().sort((x, y) => Math.min(...x.pts.map(q => q.p)) - Math.min(...y.pts.map(q => q.p))) });
+  const list = (m, dir) => [...m].sort((x, y) => x[0] - y[0]).map(([bi, n]) => `<a href="#/b/${BOOKS[bi].slug}">${esc(BOOKS[bi].name)}</a>${n > 1 ? ` ×${n}` : ''}`).join(', ');
+  $('#v-book [data-edges]').innerHTML = `<div>${left.size ? `← Arcs to earlier books: ${list(left)}` : ''}</div><div>${right.size ? `Arcs to later books: ${list(right)} →` : ''}</div>`;
+  applyFilter();
+  renderCaption();
+}
+
+/* ── books index ─────────────────────────────────── */
+function renderBooks() {
+  const el = $('#v-books');
+  let html = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Map</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Books</span></nav>
+    <div class="bk-head"><div><h1>The band, book by book</h1><p>Each bar is one book at the band’s scale, one cell per chapter. Marks show chapters an article draws on.</p></div></div><div class="shelf">`;
+  let grp = '';
+  for (const b of BOOKS) {
+    if (b.group !== grp) { grp = b.group; html += `<h2>${esc(grp)}</h2>`; }
+    html += `<div class="brow"><a href="#/b/${b.slug}">${esc(b.name)}</a><div data-bar="${b.i}"></div><span class="n${b.arts.length ? '' : ' zero'}">${b.arts.length ? plural(b.arts.length, 'article', 'articles') : 'none'}</span></div>`;
+  }
+  el.innerHTML = html + '</div>';
+  layoutBooks();
+}
+function layoutBooks() {
+  const cells = document.querySelectorAll('#v-books [data-bar]'); if (!cells.length) return;
+  const W = Math.round(cells[0].clientWidth);
+  cells.forEach(c => {
+    const b = BOOKS[+c.dataset.bar], k = W / 150, w = Math.max(2, b.ch * k);
+    const hit = new Set();
+    for (const a of b.arts) for (const q of a.pts) if (bookIdx(q.p) === b.i) hit.add(chOf(q.p));
+    let s = `<rect class="bk-r" x="0" y="5" width="${w}" height="8"/>`;
+    for (const ch of hit) s += `<rect x="${(ch - 0.5) * k - 1}" y="2" width="2" height="14" style="fill:var(--ink)"/>`;
+    c.innerHTML = `<svg class="map" width="${W}" height="18" viewBox="0 0 ${W} 18" aria-hidden="true">${s}</svg>`;
+  });
+}
+
+/* ── pages ───────────────────────────────────────── */
+function renderPage(slug) {
+  const p = D.pages[slug], el = $('#v-page');
+  const links = Object.entries(D.pages).map(([k, v]) => `<a href="#/p/${k}"${k === slug ? ' aria-current="page"' : ''}>${esc(v.title)}</a>`).join('');
+  el.innerHTML = p ? `<div class="page-links">${links}</div><article class="page-prose"><h1>${esc(p.title)}</h1><div class="prose">${p.body}</div><p class="credit">By B.J.E. (Ben) Van Noort, from <a href="https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed.</p></article>`
+                   : `<div class="empty"><p>No page by that name.</p><a class="btn" href="#/">Back to the map</a></div>`;
+}
+
+/* ── router ──────────────────────────────────────── */
+function route() {
+  const h = location.hash.replace(/^#/, '');
+  if (h && !h.startsWith('/')) return;  // in-page anchors
+  const [, v = '', s = ''] = h.split('/');
+  const prev = state.view;
+  if (prev === 'home') state.homeScroll = scrollY;
+  const view = v === 'a' ? 'article' : v === 'b' ? 'book' : v === 'books' ? 'books' : v === 'p' ? 'page' : 'home';
+  state.view = view; state.slug = s; state.pinned = null; state.active = null;
+  document.querySelectorAll('main > section').forEach(sec => sec.hidden = sec.id !== 'v-' + view);
+  document.querySelectorAll('nav.views a').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (view === 'article' ? 'home' : view === 'book' ? 'books' : view)));
+  document.querySelectorAll('nav.views a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
+  let title = 'Arc Map';
+  if (view === 'home') { renderMap(true); renderCaption(); }
+  if (view === 'article') { renderArticle(s); const a = BY.get(s); title = a ? a.title : title; }
+  if (view === 'book') { renderBook(s); const b = BOOKS.find(x => x.slug === s); title = b ? b.name : title; }
+  if (view === 'books') { renderBooks(); title = 'Books'; }
+  if (view === 'page') { renderPage(s); title = D.pages[s] ? D.pages[s].title : title; }
+  document.title = `${title} · Contradicting Bible Contradictions`;
+  if (view === 'home' && prev !== 'home') requestAnimationFrame(() => scrollTo(0, state.homeScroll));
+  else if (prev !== view || view !== 'home') scrollTo(0, 0);
+  if (prev && prev !== view) $('#main').focus({ preventScroll: true });
+}
+
+/* ── wiring ──────────────────────────────────────── */
+function setTheme(t) {
+  const root = document.documentElement;
+  root.classList.add('no-tx');
+  root.setAttribute('data-theme', t);
+  try { localStorage.setItem('cbc07-theme', t); } catch (e) {}
+  document.querySelectorAll('[data-theme-seg] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-tx')));
+}
+document.querySelectorAll('[data-theme-seg] button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+setTheme(document.documentElement.getAttribute('data-theme') || 'system');
+
+const input = $('#q');
+let qTimer = 0;
+input.addEventListener('input', () => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.q = input.value.trim().toLowerCase().replace(/[’']/g, ''); applyFilter(); }, 120);
+});
+input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; state.q = ''; applyFilter(); } });
+$('[data-find]').addEventListener('submit', e => {
+  e.preventDefault();
+  state.q = input.value.trim().toLowerCase().replace(/[’']/g, ''); applyFilter();
+  if (state.view !== 'home' && state.view !== 'book') location.hash = '#/';
+  else if (state.view === 'home' && mqPhone.matches) $('#atlas').scrollIntoView();
+  input.blur();
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-clear]')) { input.value = ''; state.q = ''; applyFilter(); input.focus(); }
+  if (e.target.closest('[data-unpin]')) { state.pinned = null; setActive(null); }
+  if (e.target.closest('[data-skip]')) { e.preventDefault(); $('#main').focus(); }
+  if (e.target.closest('[data-jump]')) { e.preventDefault(); const at = $('#atlas'); at.scrollIntoView(); at.focus({ preventScroll: true }); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== input && !e.metaKey && !e.ctrlKey) { e.preventDefault(); input.focus(); }
+  if (e.key === 'Escape' && state.pinned) { state.pinned = null; setActive(null); }
+});
+let raf = 0;
+addEventListener('resize', () => {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    if (state.view === 'home') renderMap();
+    if (state.view === 'article') layoutArticle();
+    if (state.view === 'book') layoutBook();
+    if (state.view === 'books') layoutBooks();
+  });
+});
+mqPhone.addEventListener('change', () => { if (state.view === 'home') { renderMap(true); renderCaption(); } });
+addEventListener('hashchange', route);
+
+$('[data-verse-top]').innerHTML = verseHtml().replace(/^<figure class="verse">|<\/figure>$/g, '');
+renderLegend();
+renderAtlas();
+route();
+})();
+</script>
+</body>
+</html>
