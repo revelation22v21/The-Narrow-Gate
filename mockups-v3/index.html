@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven directions</title>
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = "system";
+  try { t = localStorage.getItem("cbc-gallery-theme") || "system"; } catch (e) {}
+  var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.pref = t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&family=Geist:wght@400;500&family=Geist+Mono&display=swap">
+<style>
+:root {
+  --bg: #EFE3C8; --leaf: #F4EAD3; --ink: #2B2117; --read: #3A2E21; --muted: #6A5843; --accent: #8C2F1E; --rule: #D6C49E;
+  --serif: "EB Garamond", Georgia, serif; --ui: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0A0A0A; --leaf: #1A1A1A; --ink: #EDEDED; --read: #D4D4D4; --muted: #A1A1A1; --accent: #FF6166; --rule: #2E2E2E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--read); font-family: var(--ui); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+header.top { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+header.top b { font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--ink); margin-right: auto; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; padding: 2px; gap: 2px; background: var(--leaf); }
+.seg button { border: 0; background: transparent; cursor: pointer; min-height: 30px; padding: 0 10px; border-radius: 6px; color: var(--muted); font: inherit; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); }
+.intro { padding: 48px 0 16px; max-width: 66ch; }
+.intro h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; color: var(--ink); margin: 0 0 14px; }
+.intro p { margin: 0 0 10px; font-size: 16px; }
+.list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 40px; }
+.dir { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.no { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.dir h2 { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.1; margin: 4px 0 10px; color: var(--ink); }
+.dir h2 a { text-decoration: none; }
+.dir p { margin: 0 0 12px; max-width: 60ch; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 14px 0 16px; font-size: 13.5px; }
+.facts dt { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 2px; }
+.facts dd { margin: 0; }
+.open { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14px; background: var(--leaf); }
+@media (hover: hover) and (pointer: fine) { .open:hover { border-color: var(--accent); } }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shots a { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--leaf); aspect-ratio: 16 / 11; }
+.shots img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.shots figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.shots figure { margin: 0; }
+.pick { color: var(--accent); font-family: var(--mono); font-size: 11.5px; margin-left: 8px; }
+footer { margin: 64px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer p { margin: 0 0 6px; max-width: 80ch; }
+@media (max-width: 860px) {
+  .wrap { padding: 0 16px; }
+  .dir { grid-template-columns: 1fr; gap: 16px; }
+  .intro { padding-top: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b>Contradicting Bible Contradictions</b>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-pref="system">System</button>
+      <button type="button" data-pref="light">Paper</button>
+      <button type="button" data-pref="dark">Dark</button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h1>Seven directions</h1>
+    <p>Each one is a different layout, type system and way to move through Ben’s 199 articles, built with real content. All of them have a paper light theme and a grey Geist dark theme. The screenshots follow the theme switch above.</p>
+    <p>Open one, try a book, an article and the search, then pick a direction.</p>
+  </section>
+
+  <ol class="list" id="list"></ol>
+
+  <footer>
+    <p>Every article is by B.J.E. (Ben) Van Noort, first published at contradictingbiblecontradictions.com. Free copying permitted, announcing source prescribed.</p>
+    <p>Also here: <a href="fonts.html">the type specimen</a>, 52 Google faces set in Ben’s text.</p>
+  </footer>
+</div>
+<script>
+const DIRS = [
+  { n: "01", file: "01-concordance.html", name: "Scholarly concordance", art: "article",
+    line: "The archive as a reference work. Every article has a number, and every cited verse is indexed with cross-references in the margin.",
+    type: "Alegreya with Alegreya SC small caps", nav: "Index of Scripture with thumb-index tabs, a numbered register, a subject index" },
+  { n: "02", file: "02-editorial.html", name: "Editorial magazine", art: "article-josiah",
+    line: "A quarterly review. Each year is an issue, the categories become departments, and each article is a long read with facing-page passages.",
+    type: "Fraunces display over Source Serif 4", nav: "Cover, departments, yearly issues, a book index" },
+  { n: "03", file: "03-verse-first.html", name: "Verse-first reader", art: "article", note: "owner: about 80% there",
+    line: "Start from Scripture. Pick a book from the shelf, then a chapter, then the verse; the passage you came from stays pinned while you read.",
+    type: "Literata with DM Mono references", nav: "Book, chapter, verse; a Go to bar for references like mk 15" },
+  { n: "04", file: "04-pair-diff.html", name: "Contradiction-pair diff", art: "article-josiah",
+    line: "Each article as lettered passage columns that join into one answer band, with the phrases in tension marked.",
+    type: "Geist and Geist Mono with Spectral", nav: "Filter by kind of tension, a book pairing matrix, ⌘K search" },
+  { n: "05", file: "05-index-tool.html", name: "Index and search tool", art: "article",
+    line: "A three-pane research tool: live filters, a dense list filed by Bible call number, and a reader beside it.",
+    type: "IBM Plex Sans, Mono and Serif", nav: "Search and keyboard first, shareable URLs, a 66-book strip" },
+  { n: "06", file: "06-bound-book.html", name: "Bound book", art: "article",
+    line: "The archive as a printed volume read on screen, with real pages, a contents list, running heads and an index at the back.",
+    type: "Crimson Pro with IM Fell English", nav: "Contents, parts, thumb-index tabs, page jump, back-of-book indexes" },
+  { n: "07", file: "07-arc-map.html", name: "Arc map", art: "article-josiah",
+    line: "The whole Bible as one band of 1,189 chapters, with each article drawn as an arc between the passages it compares.",
+    type: "Bricolage Grotesque with Petrona", nav: "The map is the navigation, with a full list, book zoom and search" },
+];
+const root = document.documentElement;
+function render() {
+  const t = root.dataset.theme;
+  document.getElementById("list").innerHTML = DIRS.map(d => `
+    <li class="dir">
+      <div>
+        <div class="no">Direction ${d.n}${d.note ? `<span class="pick">${d.note}</span>` : ""}</div>
+        <h2><a href="${d.file}">${d.name}</a></h2>
+        <p>${d.line}</p>
+        <dl class="facts"><dt>Type</dt><dd>${d.type}</dd><dt>Navigation</dt><dd>${d.nav}</dd></dl>
+        <a class="open" href="${d.file}">Open ${d.name} →</a>
+      </div>
+      <div class="shots">
+        <figure><a href="${d.file}" aria-label="${d.name}, home"><img loading="lazy" alt="" src="screenshots/${d.n}-home-${t}-1440.png"></a><figcaption>Home</figcaption></figure>
+        <figure><a href="${d.file}" aria-label="${d.name}, article"><img loading="lazy" alt="" src="screenshots/${d.n}-${d.art}-${t}-1440.png"></a><figcaption>Article: How did king Josiah die?</figcaption></figure>
+      </div>
+    </li>`).join("");
+}
+const mq = matchMedia("(prefers-color-scheme: dark)");
+function apply(pref) {
+  root.dataset.pref = pref;
+  root.dataset.theme = pref === "dark" || (pref === "system" && mq.matches) ? "dark" : "light";
+  document.querySelectorAll("[data-pref]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pref === pref)));
+  render();
+}
+document.querySelectorAll("[data-pref]").forEach(b => b.addEventListener("click", () => {
+  try { localStorage.setItem("cbc-gallery-theme", b.dataset.pref); } catch (e) {}
+  apply(b.dataset.pref);
+}));
+mq.addEventListener("change", () => { if (root.dataset.pref === "system") apply("system"); });
+apply(root.dataset.pref || "system");
+</script>
+</body>
+</html>
