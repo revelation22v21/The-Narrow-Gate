@@ -8,7 +8,10 @@ is seven genuinely different directions. Each has its own layout idea, its own t
 ## Before designing, load and follow these skills
 
 `unslop-design`, `design-foundations`, `design-vocabulary`, `typography`, `color`, `surfaces`, `marketing-pages`, `ui-prototype`
-(all in `/home/chris/projects/BIBLE/.claude/skills/<name>/SKILL.md`). Also read
+(all in `/home/chris/projects/BIBLE/.claude/skills/<name>/SKILL.md`). The owner wants all the design skills referenced, so
+before you finish also run: `ui-polish`, `touch-and-accessibility`, `mobile-native`, `forms-and-inputs` (search fields),
+`animations` (only where motion earns it), `performance`, `break-ui` (worst-case content), `unslop-writing` (interface copy),
+and a final `ui-review`. Name each skill and what it changed in your report. Also read
 `/home/chris/projects/PIVOT/.agents/skills/desk-design/SKILL.md`, its `DEPARTURES.md`, and
 `/home/chris/projects/PIVOT/.agents/skills/prototype/SKILL.md` for the owner's quality bar and how he likes prototypes run.
 Don't copy Pivot's look.
