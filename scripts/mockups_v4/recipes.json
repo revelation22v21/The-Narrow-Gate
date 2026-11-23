@@ -5,6 +5,36 @@
     "mono": "ui-monospace, \"SFMono-Regular\", Menlo, monospace"
   },
   "light": {"bg": "#F2EADA", "leaf": "#FAF5EA", "paper-hi": "#FCF8F0", "ink": "#2C251C", "ink-strong": "#2C251C", "muted": "#655644", "rubric": "#9E2B1B", "rubric-fill": "#9E2B1B", "second": "#2D5847", "second-fill": "#2D5847", "rule": "#DDD0B4", "rule-strong": "#C2AE88", "rule-soft": "rgb(60 40 10 / .09)", "on-hot": "#FAF5EA", "h1": "color-mix(in oklch, var(--rubric) 12%, var(--leaf))", "h2": "color-mix(in oklch, var(--rubric) 26%, var(--leaf))", "h3": "color-mix(in oklch, var(--rubric) 48%, var(--leaf))", "h4": "var(--rubric-fill)", "on-h3": "var(--ink)", "wash": "color-mix(in oklch, var(--second) 8%, transparent)", "sel": "color-mix(in oklch, var(--rubric) 22%, transparent)", "sel-row": "color-mix(in oklch, var(--second) 13%, var(--leaf))", "hover-row": "color-mix(in oklch, var(--second) 6%, var(--leaf))", "hl": "oklch(0.89 0.1 95)", "focus": "var(--ink)", "emblem-o": ".26", "shadow-float": "0 0 0 1px rgb(40 25 5 / .07), 0 2px 4px rgb(40 25 5 / .06), 0 12px 28px -8px rgb(40 25 5 / .18)", "lift": "0 1px 2px rgb(60 40 10 / .12)", "arc-rest": "rgb(42 32 22 / .5)", "arc-near": "#A27420", "arc-across": "#0F6A9A", "arc-span": "#B5361F", "band-1": "#E4D8BD", "band-2": "#D6C6A2", "heat-1": "#ECE2CC", "heat-2": "#DCCCAA", "heat-3": "#C4AD80", "heat-4": "#9C7F52", "heat-5": "#955545", "mark": "#2D5847"},
+  "dark": {"bg": "#1C1A17", "leaf": "#24211D", "paper-hi": "#1C1A17", "fill2": "#2C2823", "fill3": "#353029", "ink": "#D4CCC0", "ink-strong": "#E0D9CE", "muted": "#ABA194", "rubric": "#CFA170", "rubric-fill": "#745535", "second": "#8EB29A", "second-fill": "#3A4E42", "rule": "#38322B", "rule-strong": "#51483E", "rule-soft": "rgb(224 217 206 / .08)", "on-hot": "#F2ECE1", "h1": "#292520", "h2": "#3E352B", "h3": "#5A4937", "h4": "#7A5E3E", "on-h3": "#E0D9CE", "wash": "rgb(224 217 206 / .06)", "sel": "rgb(207 161 112 / .28)", "sel-row": "#353029", "hover-row": "#2C2823", "hl": "#5A4937", "focus": "#E0D9CE", "emblem-o": ".34", "shadow-float": "0 0 0 1px rgb(224 217 206 / .10), 0 12px 28px -8px rgb(0 0 0 / .55)", "lift": "0 1px 2px rgb(0 0 0 / .35)", "arc-rest": "rgb(212 204 192 / .42)", "arc-near": "#8EB29A", "arc-across": "#CFA170", "arc-span": "#B89BC9", "band-1": "#38322B", "band-2": "#4A4034", "heat-1": "#2C2823", "heat-2": "#3A332B", "heat-3": "#4F4436", "heat-4": "#6E5A42", "heat-5": "#B88B5C", "mark": "#8EB29A"},
+  "dark_note": "Warm 'midnight parchment' dark, shared by every recipe: lifted espresso #1C1A17 (no pure-black halation), cream ink #D4CCC0 (~9.6:1, not glaring #E8E8E8), amber-gold rubric #CFA170 in place of crimson, sage second. Body text one 50-weight step heavier.",
+  "site": {
+    "nn": "site",
+    "slug": "site",
+    "name": "Garamond",
+    "layout": "book-drawer",
+    "fonts": {
+      "read": {
+        "family": "EB Garamond",
+        "spec": "ital,wght@0,400..800;1,400..800",
+        "kind": "serif"
+      },
+      "ui": {
+        "family": "Geist",
+        "spec": "wght@100..900",
+        "kind": "sans"
+      },
+      "mono": {
+        "family": "Geist Mono",
+        "spec": "wght@100..900",
+        "kind": "mono"
+      }
+    },
+    "weights": {
+      "body": 400,
+      "strong": 650,
+      "dark_bump": 50
+    }
+  },
   "variations": [
     {
       "nn": "01",
@@ -12,12 +42,27 @@
       "name": "Screen book",
       "layout": "control",
       "fonts": {
-        "read": {"family": "Literata", "spec": "ital,opsz,wght@0,7..72,200..900;1,7..72,200..900", "kind": "serif"},
-        "ui": {"family": "Geist", "spec": "wght@100..900", "kind": "sans"},
-        "mono": {"family": "Geist Mono", "spec": "wght@100..900", "kind": "mono"}
+        "read": {
+          "family": "Literata",
+          "spec": "ital,opsz,wght@0,7..72,200..900;1,7..72,200..900",
+          "kind": "serif"
+        },
+        "ui": {
+          "family": "Geist",
+          "spec": "wght@100..900",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "Geist Mono",
+          "spec": "wght@100..900",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 50},
-      "dark": {"bg": "#0A0A0A", "leaf": "#1A1A1A", "fill2": "#1F1F1F", "fill3": "#292929", "heat2": "#343434", "heat3": "#404040", "rule": "#333333", "rule_strong": "#555555", "ink": "#DADADA", "ink_strong": "#E8E8E8", "muted": "#B5B5B5", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"}
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     },
     {
       "nn": "02",
@@ -25,12 +70,27 @@
       "name": "Garamond",
       "layout": "wide-margins",
       "fonts": {
-        "read": {"family": "EB Garamond", "spec": "ital,wght@0,400..800;1,400..800", "kind": "serif"},
-        "ui": {"family": "Geist", "spec": "wght@100..900", "kind": "sans"},
-        "mono": {"family": "Geist Mono", "spec": "wght@100..900", "kind": "mono"}
+        "read": {
+          "family": "EB Garamond",
+          "spec": "ital,wght@0,400..800;1,400..800",
+          "kind": "serif"
+        },
+        "ui": {
+          "family": "Geist",
+          "spec": "wght@100..900",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "Geist Mono",
+          "spec": "wght@100..900",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 100},
-      "dark": {"bg": "#121212", "leaf": "#1C1C1C", "fill2": "#222222", "fill3": "#2B2B2B", "heat2": "#353535", "heat3": "#414141", "rule": "#333333", "rule_strong": "#555555", "ink": "#DCDCDC", "ink_strong": "#E8E8E8", "muted": "#BABABA", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"}
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     },
     {
       "nn": "03",
@@ -38,13 +98,27 @@
       "name": "Newsreader",
       "layout": "book-sidebar",
       "fonts": {
-        "read": {"family": "Newsreader", "spec": "ital,opsz,wght@0,6..72,200..800;1,6..72,200..800", "kind": "serif"},
-        "ui": {"family": "Inter", "spec": "opsz,wght@14..32,100..900", "kind": "sans"},
-        "mono": {"family": "IBM Plex Mono", "spec": "wght@400;500;600", "kind": "mono"}
+        "read": {
+          "family": "Newsreader",
+          "spec": "ital,opsz,wght@0,6..72,200..800;1,6..72,200..800",
+          "kind": "serif"
+        },
+        "ui": {
+          "family": "Inter",
+          "spec": "opsz,wght@14..32,100..900",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "IBM Plex Mono",
+          "spec": "wght@400;500;600",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 50},
-      "dark": {"bg": "#121212", "leaf": "#1E1E1E", "fill2": "#232323", "fill3": "#2C2C2C", "heat2": "#363636", "heat3": "#424242", "rule": "#333333", "rule_strong": "#555555", "ink": "#DCDCDC", "ink_strong": "#E8E8E8", "muted": "#BABABA", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"},
-      "note": "Body text raised from the table's #DEDEDE floor rule to the 2026-11-23 dark-legibility range; #DCDCDC on #121212."
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     },
     {
       "nn": "04",
@@ -52,12 +126,27 @@
       "name": "Source",
       "layout": "tile-shelf",
       "fonts": {
-        "read": {"family": "Source Serif 4", "spec": "ital,opsz,wght@0,8..60,200..900;1,8..60,200..900", "kind": "serif"},
-        "ui": {"family": "Source Sans 3", "spec": "wght@200..900", "kind": "sans"},
-        "mono": {"family": "Source Code Pro", "spec": "wght@200..900", "kind": "mono"}
+        "read": {
+          "family": "Source Serif 4",
+          "spec": "ital,opsz,wght@0,8..60,200..900;1,8..60,200..900",
+          "kind": "serif"
+        },
+        "ui": {
+          "family": "Source Sans 3",
+          "spec": "wght@200..900",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "Source Code Pro",
+          "spec": "wght@200..900",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 50},
-      "dark": {"bg": "#1A1A1A", "leaf": "#242424", "fill2": "#2A2A2A", "fill3": "#313131", "heat2": "#3A3A3A", "heat3": "#454545", "rule": "#333333", "rule_strong": "#555555", "ink": "#DEDEDE", "ink_strong": "#E8E8E8", "muted": "#C0C0C0", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"}
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     },
     {
       "nn": "05",
@@ -65,12 +154,27 @@
       "name": "Merriweather",
       "layout": "drawer-column",
       "fonts": {
-        "read": {"family": "Merriweather", "spec": "ital,opsz,wght@0,18..144,300..900;1,18..144,300..900", "kind": "serif"},
-        "ui": {"family": "Merriweather Sans", "spec": "wght@300..800", "kind": "sans"},
-        "mono": {"family": "DM Mono", "spec": "wght@400;500", "kind": "mono"}
+        "read": {
+          "family": "Merriweather",
+          "spec": "ital,opsz,wght@0,18..144,300..900;1,18..144,300..900",
+          "kind": "serif"
+        },
+        "ui": {
+          "family": "Merriweather Sans",
+          "spec": "wght@300..800",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "DM Mono",
+          "spec": "wght@400;500",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 50},
-      "dark": {"bg": "#181818", "leaf": "#222222", "fill2": "#282828", "fill3": "#303030", "heat2": "#393939", "heat3": "#444444", "rule": "#333333", "rule_strong": "#555555", "ink": "#DEDEDE", "ink_strong": "#E8E8E8", "muted": "#BEBEBE", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"}
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     },
     {
       "nn": "06",
@@ -78,12 +182,27 @@
       "name": "Crimson",
       "layout": "margin-notes",
       "fonts": {
-        "read": {"family": "Crimson Pro", "spec": "ital,wght@0,200..900;1,200..900", "kind": "serif"},
-        "ui": {"family": "Instrument Sans", "spec": "wght@400..700", "kind": "sans"},
-        "mono": {"family": "Spline Sans Mono", "spec": "wght@300..700", "kind": "mono"}
+        "read": {
+          "family": "Crimson Pro",
+          "spec": "ital,wght@0,200..900;1,200..900",
+          "kind": "serif"
+        },
+        "ui": {
+          "family": "Instrument Sans",
+          "spec": "wght@400..700",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "Spline Sans Mono",
+          "spec": "wght@300..700",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 50},
-      "dark": {"bg": "#15181C", "leaf": "#1E2125", "fill2": "#24272B", "fill3": "#2D3035", "heat2": "#36393E", "heat3": "#424549", "rule": "#333333", "rule_strong": "#555555", "ink": "#DCDEE0", "ink_strong": "#E8E9EA", "muted": "#BBBDC0", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"}
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     },
     {
       "nn": "07",
@@ -91,13 +210,27 @@
       "name": "Hyperlegible",
       "layout": "large-type",
       "fonts": {
-        "read": {"family": "Atkinson Hyperlegible Next", "spec": "ital,wght@0,200..800;1,200..800", "kind": "sans"},
-        "ui": {"family": "Atkinson Hyperlegible Next", "spec": "ital,wght@0,200..800;1,200..800", "kind": "sans"},
-        "mono": {"family": "Atkinson Hyperlegible Mono", "spec": "wght@200..800", "kind": "mono"}
+        "read": {
+          "family": "Atkinson Hyperlegible Next",
+          "spec": "ital,wght@0,200..800;1,200..800",
+          "kind": "sans"
+        },
+        "ui": {
+          "family": "Atkinson Hyperlegible Next",
+          "spec": "ital,wght@0,200..800;1,200..800",
+          "kind": "sans"
+        },
+        "mono": {
+          "family": "Atkinson Hyperlegible Mono",
+          "spec": "wght@200..800",
+          "kind": "mono"
+        }
       },
-      "weights": {"body": 400, "strong": 650, "dark_bump": 50},
-      "dark": {"bg": "#202022", "leaf": "#29292C", "fill2": "#2E2E31", "fill3": "#343437", "heat2": "#3C3C40", "heat3": "#454548", "rule": "#333333", "rule_strong": "#555555", "ink": "#E0E0E2", "ink_strong": "#EAEAEC", "muted": "#C4C4C7", "steel": "#A7B9CB", "sage": "#B4C6AE", "lavender": "#BFB5D6", "slate": "#3B4754", "slate_2": "#4B5D6E", "slate_text": "#EDEDED"}
+      "weights": {
+        "body": 400,
+        "strong": 650,
+        "dark_bump": 50
+      }
     }
-  ],
-  "dark_rules": "BRIEF.md 'Dark legibility': body #DADADA-#E0E0E0, headings #E8E8E8, secondary >= #B5B5B5 and 8:1, rules #333/#555, resting arcs rgb(190 190 190 / .6), accents steel #A7B9CB sage #B4C6AE lavender #BFB5D6, body one weight step heavier."
+  ]
 }

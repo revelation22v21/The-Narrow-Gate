@@ -1,9 +1,9 @@
 """Verify Cool stuff inside the one site (mockups-v4/site.html) over a local HTTP server, light and dark at 1440 and 390.
 
-Checks: the nav reaches every page (Home, Map, Index, Book, Cool stuff, About) and every Cool stuff tab; switching the
-Version while on Cool stuff keeps the tab, applies that version's reading face and dark tokens to it; no console or page
-errors (X embed network noise listed separately); no horizontal page overflow; no text under 12px; the file:// fallback
-says how to serve the page without a console error.
+Checks: the nav reaches every page (Home, Map, Index, Book, Cool stuff, About) and every Cool stuff tab; Cool stuff is
+set in the site's faces (EB Garamond, Geist) on the site's light or warm dark page; the header theme button flips Cool stuff
+between light and dark in place; no console or page errors (X embed network noise listed separately); no horizontal page
+overflow; no text under 12px; the file:// fallback says how to serve the page without a console error.
 
 Run:  TMPDIR=/tmp flock /tmp/cbc-playwright.lock python3 scripts/mockups_v4/cool/verify_site_cool.py
 Screenshots: mockups-v4/screenshots/site-cool-<tab>-<theme>-1440.png for SHOT_TABS; every page and tab, both widths, go to
@@ -73,22 +73,21 @@ def audit(page, tag):
 
 
 def nav_click(page, nav, width):
-    """Click the visible nav for this width: the header nav, the phone tab row, or the drawer when a version uses one."""
+    """Click the visible nav for this width: the header nav or the tab row under it."""
     for sel in (f'.site-nav a[data-nav="{nav}"]', f'.site-tabs a[data-nav="{nav}"]'):
         loc = page.locator(sel)
         if loc.count() and loc.first.is_visible():
             loc.first.click()
             return sel
-    page.click(".site-menu")
-    page.click(f'#drawer .drawer-nav a[data-nav="{nav}"]')
-    return "drawer"
+    problems.append(f"no visible nav link for {nav} at {width}")
+    return "none"
 
 
 def run(pw, theme, width):
     browser = pw.chromium.launch(executable_path=CHROME, args=GL)
     ctx = browser.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, color_scheme=theme,
                               device_scale_factor=1)
-    ctx.add_init_script(f"try{{localStorage.setItem('cbc-v4-theme','{theme}');localStorage.removeItem('cbc-v4-version')}}catch(e){{}}")
+    ctx.add_init_script(f"try{{localStorage.setItem('cbc-v4-theme','{theme}')}}catch(e){{}}")
     page = ctx.new_page()
     tag = f"{theme}@{width}"
 
@@ -101,7 +100,7 @@ def run(pw, theme, width):
     page.on("pageerror", lambda e: problems.append(f"{tag} pageerror: {e}"))
     page.on("requestfailed", lambda r: (noise if X_NOISE.search(r.url) else problems).append(f"{tag} requestfailed: {r.url[:120]}"))
 
-    page.goto(f"{BASE}/site.html?v=01#")
+    page.goto(f"{BASE}/site.html#")
     page.wait_for_selector(".shelves")
     labels = page.evaluate("[...document.querySelectorAll('.site-nav a')].map(a => a.textContent)")
     if labels != ["Home", "Map", "Index", "Book", "Cool stuff", "About"]:
@@ -139,8 +138,6 @@ def run(pw, theme, width):
         wait_tab(page, tab)
         if page.evaluate("location.hash") != f"#cool/{tab}":
             problems.append(f"{tag} {tab}: hash {page.evaluate('location.hash')!r}")
-        if "v=01" not in page.evaluate("location.search"):
-            problems.append(f"{tag} {tab}: ?v= lost")
         if not page.title().startswith(page.text_content(f"#tab-{tab}")):
             problems.append(f"{tag} {tab}: title {page.title()!r}")
         audit(page, f"{tag} cool/{tab}")
@@ -160,42 +157,29 @@ def run(pw, theme, width):
     if page.query_selector("#cool-article"):
         problems.append(f"{tag}: article panel left behind after leaving Cool stuff")
 
-    # Version switch while on Cool stuff: tab stays, faces and dark tokens follow
-    recipes = json.loads(page.text_content("#recipe"))["all"]
-    rec_json = json.loads((ROOT / "scripts/mockups_v4/recipes.json").read_text())
-    dark_bg = {r["nn"]: r["dark"]["bg"].lower() for r in rec_json["variations"]}
+    # Cool stuff wears the site's faces and theme, and the header theme button flips it in place
+    rcp = json.loads(page.text_content("#recipe"))
+    tokens = json.loads((ROOT / "scripts/mockups_v4/recipes.json").read_text())
     page.evaluate("location.hash = '#cool/books'")
     wait_tab(page, "books")
-    for nn in ("03", "07", "05", "01"):
-        if page.locator(".vs-btn").is_visible():
-            page.click(".vs-btn")
-            page.click(f'.vs-menu [data-v="{nn}"]')
-        else:
-            page.evaluate(f"CBC.setVariant('{nn}')")
-        page.wait_for_timeout(300)
+    for step in (theme, "light" if theme == "dark" else "dark"):
         page.evaluate("document.fonts.ready")
-        st = page.evaluate("""() => ({v: document.documentElement.dataset.variant, q: new URLSearchParams(location.search).get('v'),
-          hash: location.hash, mounted: document.querySelector('#cool-panel')?.dataset.mounted,
-          h2: getComputedStyle(document.querySelector('#cool-title')).fontFamily,
-          ui: getComputedStyle(document.querySelector('.cool-tabs [role=tab]')).fontFamily,
-          bg: getComputedStyle(document.body).backgroundColor,
-          heat1: getComputedStyle(document.querySelector('.bx .s1') || document.body).fill})""")
-        fam = recipes[nn]["read"]["family"]
-        if st["v"] != nn or st["q"] != nn or st["hash"] != "#cool/books" or st["mounted"] != "books":
-            problems.append(f"{tag} version {nn} on Cool stuff: state {st}")
-        if fam not in st["h2"] or recipes[nn]["ui"]["family"] not in st["ui"]:
-            problems.append(f"{tag} version {nn}: Cool stuff faces {st['h2']!r} / {st['ui']!r}, want {fam}")
-        if theme == "dark":
-            want = tuple(int(dark_bg[nn][i:i + 2], 16) for i in (1, 3, 5))
-            got = tuple(int(x) for x in re.findall(r"\d+", st["bg"])[:3])
-            if got != want:
-                problems.append(f"{tag} version {nn}: dark page bg {st['bg']}, want {dark_bg[nn]}")
-        if not page.evaluate("f => [...document.fonts].some(x => x.family.replace(/\"/g, '') === f && x.status === 'loaded')", fam):
-            problems.append(f"{tag} version {nn}: {fam} not loaded")
-        audit(page, f"{tag} v{nn} cool/books")
-        if width == 1440 and nn in ("03", "07"):
-            page.screenshot(path=str(REVIEW / f"cool-books-v{nn}-{theme}-{width}.png"), full_page=True)
-    print(f"{tag:10} nav {len(NAV)} pages, {len(TABS)} tabs, version switch on Cool stuff: done")
+        st = page.evaluate("""() => ({theme: document.documentElement.dataset.theme, hash: location.hash, mounted: document.querySelector('#cool-panel')?.dataset.mounted,
+          h2: getComputedStyle(document.querySelector('#cool-title')).fontFamily, ui: getComputedStyle(document.querySelector('.cool-tabs [role=tab]')).fontFamily,
+          bg: getComputedStyle(document.body).backgroundColor})""")
+        want = tuple(int(tokens[step]["bg"][i:i + 2], 16) for i in (1, 3, 5))
+        got = tuple(int(x) for x in re.findall(r"\d+", st["bg"])[:3])
+        if st["theme"] != step or st["hash"] != "#cool/books" or st["mounted"] != "books" or got != want:
+            problems.append(f"{tag} Cool stuff in {step}: {st}, want bg {tokens[step]['bg']}")
+        if rcp["read"]["family"] not in st["h2"] or rcp["ui"]["family"] not in st["ui"]:
+            problems.append(f"{tag} Cool stuff faces {st['h2']!r} / {st['ui']!r}, want {rcp['read']['family']} / {rcp['ui']['family']}")
+        audit(page, f"{tag} {step} cool/books")
+        if width == 1440:
+            page.screenshot(path=str(REVIEW / f"cool-books-{step}-from-{theme}-{width}.png"), full_page=True)
+        if step == theme:
+            page.click("#themebtn")
+            page.wait_for_timeout(400)
+    print(f"{tag:10} nav {len(NAV)} pages, {len(TABS)} tabs, theme flip on Cool stuff: done")
     browser.close()
 
 

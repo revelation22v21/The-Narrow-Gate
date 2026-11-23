@@ -1,7 +1,8 @@
 """Contrast rules from mockups-v4/BRIEF.md, checked on every recipe in recipes.json.
 
-Dark ("Dark legibility", 2026-11-23): body #DADADA to #E0E0E0 (about 12.5:1 to 14:1), headings #E8E8E8, secondary at least
-#B5B5B5 and 8:1 on the page, no grey or accent text under 7:1 on any surface it sits on, rules #333 / #555, body a weight step heavier.
+Dark (warm "midnight parchment", 2026-11-23, shared by every recipe): body 8.5:1 to 11:1 on page and leaf (cream, not glaring),
+headings at least 10:1, secondary at least 5:1, accents at least 6:1, text on fills and heat steps at least 4.5:1, no red hue in
+any accent (amber-gold rubric, not crimson), and the body a weight step heavier.
 Light (shared paper): body ink 12:1 to 14:1; secondary, accents and text-on-fill at least 4.5:1.
 color-mix(in oklch, …) tokens are mixed in OKLab-with-polar-hue here the same way the browser does.
 """
@@ -94,27 +95,21 @@ def main():
              ("ink", "h3", 4.5, A, c), ("muted", "sel-row", 4.5, A, c), ("ink-strong", "sel-row", 4.5, A, c)]
     rows.append("light (shared paper)")
     check("light", light, rows, fails)
-    for r in rec["variations"]:
-        d = {k: hex_rgb(v) for k, v in r["dark"].items()}
-        g = lambda k: round(sum(d[k]) / 3 * 255)
-        pairs = [("ink", "bg", 12, 15), ("ink", "leaf", 11, 15), ("ink_strong", "bg", 7, A), ("ink_strong", "leaf", 7, A),
-                 ("muted", "bg", 8, A), ("muted", "leaf", 7, A), ("muted", "fill2", 7, A), ("muted", "fill3", 7, A),
-                 ("steel", "bg", 7, A), ("steel", "leaf", 7, A), ("sage", "bg", 7, A), ("sage", "leaf", 7, A),
-                 ("lavender", "bg", 7, A), ("lavender", "leaf", 7, A),
-                 ("ink", "fill3", 7, A), ("ink", "heat2", 7, A), ("ink", "heat3", 7, A), ("ink_strong", "heat3", 7, A),
-                 ("slate_text", "slate", 7, A), ("slate_text", "slate_2", 4.5, A)]
-        rows.append(f"{r['nn']} {r['name']} dark  (body {r['dark']['ink']}, headings {r['dark']['ink_strong']}, secondary {r['dark']['muted']})")
-        check(r["nn"], [p + (d,) for p in pairs], rows, fails)
-        if not 218 <= g("ink") <= 226:
-            fails.append(f"{r['nn']}: dark body text {r['dark']['ink']} outside #DADADA to #E0E0E0")
-        if g("ink_strong") < 232 or g("muted") < 181:
-            fails.append(f"{r['nn']}: dark headings under #E8E8E8 or secondary under #B5B5B5")
-        if (r["dark"]["rule"], r["dark"]["rule_strong"]) != ("#333333", "#555555"):
-            fails.append(f"{r['nn']}: dark rules are not #333 / #555")
+    d = resolve(rec["dark"])
+    dark = [("ink", "bg", 8.5, 11), ("ink", "leaf", 8, 11), ("ink-strong", "bg", 10, A), ("ink-strong", "leaf", 9.5, A),
+            ("muted", "bg", 5.5, A), ("muted", "leaf", 5, A), ("muted", "fill2", 4.5, A), ("muted", "sel-row", 4.5, A),
+            ("rubric", "bg", 6, A), ("rubric", "leaf", 6, A), ("second", "bg", 6, A), ("second", "leaf", 6, A),
+            ("arc-span", "bg", 4.5, A), ("ink", "h1", 7, A), ("ink", "h2", 4.5, A), ("on-h3", "h3", 4.5, A), ("ink", "hl", 4.5, A),
+            ("on-hot", "h4", 4.5, A), ("on-hot", "rubric-fill", 4.5, A), ("on-hot", "second-fill", 4.5, A)]
+    rows.append(f"dark (shared warm palette: body {rec['dark']['ink']}, headings {rec['dark']['ink-strong']}, secondary {rec['dark']['muted']})")
+    check("dark", [p + (d,) for p in dark], rows, fails)
+    for k in ("rubric", "second", "arc-near", "arc-across", "arc-span", "heat-5", "rubric-fill", "h4"):
+        L, C, H = to_oklch(d[k])
+        if C > 0.06 and (H < 45 or H > 350):
+            fails.append(f"dark: {k} {rec['dark'][k]} reads as red (oklch hue {H:.0f})")
+    for r in [rec["site"], *rec["variations"]]:
         if r["weights"]["dark_bump"] < 50:
             fails.append(f"{r['nn']}: dark body weight is not a step heavier")
-        if any(max(d[k]) - min(d[k]) > 12 / 255 for k in ("bg", "leaf", "fill2", "fill3", "rule", "rule_strong", "ink", "muted")):
-            fails.append(f"{r['nn']}: a dark surface or text grey is tinted")
     print("\n".join(rows))
     print("\n".join(fails) if fails else "contrast OK")
     sys.exit(1 if fails else 0)

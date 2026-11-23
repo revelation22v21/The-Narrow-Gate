@@ -201,14 +201,20 @@ h2{font-size:1.5rem;letter-spacing:-.005em}
 .near li a:hover .tt{text-decoration:underline;text-decoration-thickness:from-font}
 .credit{font-size:.9375rem;color:var(--muted);margin-top:32px}
 .page-body{max-width:66ch}
-.about{max-width:66ch;margin:0 auto;padding-top:8px}
-.about-head{text-align:center;margin-bottom:40px}
+/* About: Ben's own page is a raised book leaf in his reading face; our note sits on the desk in the interface face */
+.about{max-width:48rem;margin:0 auto;padding-top:8px}
+.about-ben{background:var(--leaf);border:1px solid var(--rule);border-top:3px solid var(--rubric);border-radius:10px;box-shadow:var(--lift);
+  padding:40px 48px 42px;font-family:var(--read)}
+.about-head{text-align:center;margin-bottom:32px}
 .about-head .eyebrow{margin-bottom:12px}
 .about-head .note{margin:14px 0 0;color:var(--muted);font-style:italic;font-size:1.125rem}
 .about .prose p{margin:0 0 1.1em}
-.why{margin-top:56px;padding-top:40px;border-top:1px solid var(--rule)}
-.why h2{font-size:1.5rem;margin:0 0 18px}
-.why p{margin:0 0 1.1em;text-wrap:pretty}
+.about-sig{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--rule-soft);font:400 .8125rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.why{margin-top:48px;border-left:3px solid var(--second);padding:4px 0 4px 24px;font-family:var(--ui)}
+.why-kicker{margin:0 0 6px;font:500 .8125rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--second)}
+.why h2{font:600 1.25rem/1.3 var(--ui);letter-spacing:-.005em;margin:0 0 12px}
+.why p{margin:0 0 .9em;max-width:62ch;font-size:.96875rem;line-height:1.65;text-wrap:pretty}
+.why p:last-child{margin-bottom:0}
 
 @keyframes land{from{opacity:.22}to{opacity:0}}
 .vrow.here.landed::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--second-fill);opacity:0;pointer-events:none;animation:land 1.2s cubic-bezier(.23,1,.32,1)}
@@ -269,6 +275,8 @@ h2{font-size:1.5rem;letter-spacing:-.005em}
   .side{padding:16px}
   .side .top{flex-wrap:wrap}
   .near li a,.toc li a{grid-template-columns:1fr;gap:2px}
+  .about-ben{padding:28px 20px 30px}
+  .why{padding-left:18px}
 }
 @media (pointer:coarse){
   .chip{min-height:40px}

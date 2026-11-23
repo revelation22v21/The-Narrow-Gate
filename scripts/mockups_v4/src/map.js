@@ -16,7 +16,7 @@ const VERSES = DATA.verses.map(v => ({ ref: v.r, text: v.t, svg: v.e, p: v.p }))
 root.innerHTML = `
   <section id="v-home" class="wrap map-view" data-map-view="home" hidden>
     <div class="lede">
-      <h1>199 answers and essays by Ben Van Noort. Each arc links <em>the passages he compares</em>.</h1>
+      <div><h1>Passage map</h1><p class="lede-sub">199 articles by Ben Van Noort, linked by the passages he compares.</p></div>
       <a class="jump" href="#atlas" data-jump>Browse as a list</a>
     </div>
     <div class="map-tools">
@@ -31,7 +31,7 @@ root.innerHTML = `
     </div>
     <section id="map-space" class="map-space" data-map-space hidden aria-label="Space view">
       <div class="space-stage" data-space-stage></div>
-      <p class="space-note">3D view coming. Until then, Parallel and the list below show the same 199 articles.</p>
+      <p class="space-note">The 3D view could not load. Parallel and the list below show the same 199 articles.</p>
     </section>
     <figure class="verse verse-top" data-verse-top></figure>
     <div class="mapbox" data-mapbox></div>
@@ -54,7 +54,7 @@ const LETTERS = 'ABCD';
 const mqPhone = matchMedia('(max-width: 720px)');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const plural = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
-const $ = (s, el = document) => el.querySelector(s);
+const $ = (s, el = root) => el.querySelector(s);  // scoped to the map: the drawer's book links carry data-count too
 
 const bookIdx = p => { let lo = 0, hi = 65; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (BOOKS[m].start <= p) lo = m; else hi = m - 1; } return lo; };
 const chOf = p => Math.floor(p - BOOKS[bookIdx(p)].start) + 1;

@@ -50,33 +50,28 @@ const verseNums = html => html.replace(/(<blockquote><p>|<br\/?>\s*)(<em>)?(\d{1
 const ribbon = '<span class="ribbon" aria-hidden="true"></span>';
 const emblem = b => `<svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${b.e}</svg>`;
 
-/* ——— theme ——— */
-const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
-const THEME_NAMES = {system: "System", light: "Light", dark: "Dark"};
+/* ——— theme: light or dark. The boot script in template.html resolves a first visit from the OS setting ——— */
+const root = document.documentElement;
+const THEME_NAMES = {light: "Light", dark: "Dark"};
 const ICONS = {
-  system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
   light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',
   dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>'};
-const ORDER = ["system", "light", "dark"];
-function applyTheme(p, save) {
+const otherTheme = t => (t === "dark" ? "light" : "dark");
+function applyTheme(t, save) {
   root.classList.add("notrans");
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("notrans")));
-  root.dataset.pref = p;
-  root.dataset.theme = p === "system" ? (mq.matches ? "dark" : "light") : p;
+  root.dataset.pref = t;
+  root.dataset.theme = t;
   if (document.body.dataset.view === "bound") syncBoundTheme(true);
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim()));
-  if (save) { try { localStorage.setItem("cbc-v4-theme", p); } catch (e) {} }
-  const next = ORDER[(ORDER.indexOf(p) + 1) % 3];
+  if (save) { try { localStorage.setItem("cbc-v4-theme", t); } catch (e) {} }
   const btn = $("#themebtn");
-  btn.innerHTML = ICONS[p];
-  btn.setAttribute("aria-label", `Theme: ${THEME_NAMES[p]}. Switch to ${THEME_NAMES[next]}`);
-  btn.title = `Theme: ${THEME_NAMES[p]}`;
-  document.querySelectorAll('#themes input').forEach(i => { i.checked = i.value === p; });
+  btn.innerHTML = ICONS[t];
+  btn.setAttribute("aria-label", `Theme: ${THEME_NAMES[t]}. Switch to ${THEME_NAMES[otherTheme(t)]}`);
+  btn.title = `Theme: ${THEME_NAMES[t]}`;
 }
-mq.addEventListener("change", () => { if (root.dataset.pref === "system") applyTheme("system"); });
-$("#themebtn").addEventListener("click", () => applyTheme(ORDER[(ORDER.indexOf(root.dataset.pref) + 1) % 3], true));
-$("#themes").addEventListener("change", e => applyTheme(e.target.value, true));
-applyTheme(root.dataset.pref || "system");
+$("#themebtn").addEventListener("click", () => applyTheme(otherTheme(root.dataset.theme), true));
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
 /* ——— footer facts ——— */
 {
@@ -85,7 +80,7 @@ applyTheme(root.dataset.pref || "system");
   $("#n-arts").textContent = arts.length;
   $("#stats").textContent = `${fmt(D.total_refs)} citations · ${cited} of 66 books · ${fmt(chs)} chapters`;
 }
-/* ——— drawer: site nav and all 66 books. The base layout hides it; a variant shows .site-menu to open it, or pins it as a rail ——— */
+/* ——— drawer: all 66 books (and the site nav on narrow screens). Closed by default; .site-menu opens it, a variant may pin it as a rail ——— */
 const drawer = $("#drawer"), drawerBtn = $("[data-drawer-toggle]");
 {
   let list = "", g = null;
@@ -93,10 +88,15 @@ const drawer = $("#drawer"), drawerBtn = $("[data-drawer-toggle]");
     if (b.g !== g) { if (g) list += "</ul>"; g = b.g; list += `<h3>${esc(g)}</h3><ul>`; }
     list += `<li><a href="#b/${b.s}" data-drawer-book="${b.s}" data-count="${b.c}">${esc(b.n)}<span aria-hidden="true">${b.c}</span></a></li>`;
   });
-  drawer.innerHTML = `<div class="drawer-head"><h2>Contents</h2><button class="icon-btn" type="button" data-drawer-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  drawer.innerHTML = `<div class="drawer-head"><h2>66 Books</h2><button class="icon-btn" type="button" data-drawer-close aria-label="Close 66 Books"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <nav class="drawer-nav" aria-label="Pages">${$(".site-nav").innerHTML}</nav><div class="drawer-books">${list}</ul></div>`;
 }
-function openDrawer() { drawer.dataset.open = ""; drawerBtn.setAttribute("aria-expanded", "true"); drawer.querySelector("a,button").focus(); }
+function openDrawer() {
+  drawer.dataset.open = ""; drawerBtn.setAttribute("aria-expanded", "true");
+  const cur = drawer.querySelector('[data-drawer-book][aria-current="page"]');
+  drawer.scrollTop = cur ? cur.getBoundingClientRect().top - drawer.getBoundingClientRect().top - drawer.clientHeight / 3 : 0;
+  drawer.querySelector("a,button").focus({preventScroll: true});
+}
 function closeDrawer(refocus) {
   if (!("open" in drawer.dataset)) return;
   delete drawer.dataset.open; drawerBtn.setAttribute("aria-expanded", "false");
@@ -109,76 +109,16 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && "open" in drawer.dataset) { e.stopPropagation(); closeDrawer(true); } }, true);
 
-/* ——— versions: recipe fonts and tokens are pinned to <html data-variant>; site.html can switch them at runtime ——— */
-const rec = () => RECIPE.all[root.dataset.variant] || Object.values(RECIPE.all)[0];
-const VARIANTS = {};
-let activeVariant = null;
-function enterVariant(nn) {
-  if (activeVariant === nn) return;
-  const prev = VARIANTS[activeVariant];
-  if (prev && prev.onLeave) prev.onLeave();
-  activeVariant = nn;
-  const next = VARIANTS[nn];
-  if (next && next.onEnter) next.onEnter();
-}
+/* ——— variant hooks: variants/<NN>.js registers through CBC.defineVariant and may return {onEnter, onRender} ——— */
+let hooks = {};
 function defineVariant(nn, factory) {
-  VARIANTS[nn] = factory(window.CBC) || {};
-  if (nn === root.dataset.variant) { activeVariant = null; enterVariant(nn); }
+  if (nn !== root.dataset.variant) return;
+  hooks = factory(window.CBC) || {};
+  if (hooks.onEnter) hooks.onEnter();
 }
-function showSetIn() {
-  const r = rec();
-  $("[data-setin]").textContent = "Set in " + [...new Set([r.read.family, r.ui.family, r.mono.family])].join(" · ");
-  const cur = $("[data-vs-cur]");
-  if (cur) cur.innerHTML = `<span class="vs-cur-nn">${r.nn}</span><span class="vs-cur-name"> ${esc(r.name)}</span>`;
-  document.querySelectorAll(".vs-menu [data-v]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === r.nn)));
-}
-function loadFonts(nn) {
-  if (document.querySelector(`link[data-fonts="${nn}"]`)) return;
-  const l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = RECIPE.all[nn].fonts; l.dataset.fonts = nn;
-  document.head.appendChild(l);
-}
-function keepVersion(nn) {  // ?v=NN survives hash routes because they never touch location.search
-  try { localStorage.setItem("cbc-v4-version", nn); } catch (e) {}
-  const q = new URLSearchParams(location.search);
-  if (q.get("v") === nn) return;
-  q.set("v", nn);
-  history.replaceState(history.state, "", `${location.pathname}?${q}${location.hash}`);
-}
-function setVariant(nn) {
-  if (!RECIPE.all[nn]) return;
-  keepVersion(nn);
-  if (nn === root.dataset.variant) return;
-  loadFonts(nn);
-  root.dataset.variant = nn;
-  root.dataset.layout = RECIPE.all[nn].layout;
-  enterVariant(nn);
-  showSetIn();
-  render();
-}
-if (RECIPE.site) {
-  const sw = $(".vswitch"), btn = $(".vs-btn", sw), menu = $(".vs-menu", sw);
-  const items = () => [...menu.querySelectorAll("[data-v]")];
-  const close = refocus => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); if (refocus) btn.focus(); };
-  btn.addEventListener("click", () => {
-    if (!menu.hidden) return close(false);
-    menu.hidden = false; btn.setAttribute("aria-expanded", "true");
-    (items().find(b => b.getAttribute("aria-checked") === "true") || items()[0]).focus();
-  });
-  menu.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { close(true); setVariant(b.dataset.v); } });
-  menu.addEventListener("keydown", e => {
-    const list = items(), i = list.indexOf(document.activeElement);
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); list[(i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus(); }
-    else if (e.key === "Home" || e.key === "End") { e.preventDefault(); list[e.key === "Home" ? 0 : list.length - 1].focus(); }
-    else if (e.key === "Escape" || e.key === "Tab") close(e.key === "Escape");
-  });
-  document.addEventListener("click", e => { if (!menu.hidden && !sw.contains(e.target)) close(false); });
-  keepVersion(root.dataset.variant);
-}
-showSetIn();
 
 /* ——— hooks for variant scripts: window.CBC, CBC.defineVariant and a "cbc:render" event after every view ——— */
-window.CBC = {data: D, books, arts, recipe: () => rec(), esc, splitRef, chapterHref, artHref, emblem, openDrawer, closeDrawer, defineVariant, setVariant,
+window.CBC = {data: D, books, arts, recipe: () => RECIPE, esc, splitRef, chapterHref, artHref, emblem, openDrawer, closeDrawer, defineVariant,
   variant: () => root.dataset.variant, view: () => current && current.view, render: () => render()};
 /* ——— views ——— */
 function spine(b) {
@@ -339,7 +279,8 @@ function viewArticle(a, from) {
   const near = nearArticles(a);
   const loc = pi >= 0 && a.sides[pi].k ? a.sides[pi].k : (from || a.refs[0] || "");
   const src = a.src ? `https://web.archive.org/web/2026/${a.src}` : "";
-  return {view: "article", title: a.t, loc, art: a, pi, html: `
+  const lp = splitRef(loc);
+  return {view: "article", book: lp ? lp.b.s : undefined, title: a.t, loc, art: a, pi, html: `
   <header class="ahead"><ul class="refs" aria-label="Passages cited">${refs}</ul>
     <h1 tabindex="-1">${esc(a.t)}</h1>
     <div class="ameta"><span>${esc(a.d)}</span>${a.sab ? `<span>${a.sabu ? `<a href="${esc(a.sabu)}">SAB contradiction ${esc(a.sab)}</a>` : `SAB contradiction ${esc(a.sab)}`}</span>` : ""}<span>${Math.max(1, Math.round(a.w / 230))} min read</span>${src ? `<a href="${esc(src)}">Archived original</a>` : ""}</div></header>
@@ -358,15 +299,18 @@ function viewArticle(a, from) {
 function viewPage(slug) {
   const p = D.pages[slug]; if (!p) return null;
   if (slug === "about-me") return {view: "about", title: p.t, loc: "", nav: "about", html: `<article class="about">
-    <header class="about-head"><p class="eyebrow">From Ben</p><h1 tabindex="-1">${esc(p.t)}</h1>
-      <p class="note">In his own words, as he wrote them on the original site.</p></header>
-    <div class="prose">${p.body}</div>
-    <section class="why" aria-labelledby="why-h"><h2 id="why-h">Why this site exists</h2>
+    <section class="about-ben" aria-labelledby="about-ben-h">
+      <header class="about-head"><p class="eyebrow">From Ben</p><h1 tabindex="-1" id="about-ben-h">${esc(p.t)}</h1>
+        <p class="note">In his own words, as he wrote them on the original site.</p></header>
+      <div class="prose">${p.body}</div>
+      <p class="about-sig">— B.J.E. (Ben) Van Noort · contradictingbiblecontradictions.com</p>
+    </section>
+    <section class="why" aria-labelledby="why-h"><p class="why-kicker">Archivist’s note</p><h2 id="why-h">Why this site exists</h2>
       <p>Contradicting Bible Contradictions was written by B.J.E. (Ben) Van Noort, who answered 199 alleged Bible contradictions between 2010 and 2016 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/">contradictingbiblecontradictions.com</a>.</p>
       <p>In October 2026 the domain lapsed and the site went offline. We don’t know why, or how Ben is doing.</p>
       <p>So the articles wouldn’t be lost, we recovered them from the Internet Archive and keep them here unchanged. Ben’s own notice allows it: “Free copying permitted, announcing source prescribed.” Every page names him and the original site.</p>
-      <p>If you are Ben, or you know him, please <a href="#p/contact">get in touch</a>. We would gladly hand the site back or follow his wishes.</p>
-    </section>${typeCard()}</article>`};
+      <p>If you are Ben, or you know him, please <a href="#p/contact">get in touch</a>.</p>
+    </section></article>`};
   return {view: "page", title: p.t, loc: "", html: `<p class="eyebrow">Page</p><h1 tabindex="-1">${esc(p.t)}</h1><div class="prose page-body" style="margin-top:24px">${p.body}</div>`};
 }
 function viewBound() {
@@ -376,16 +320,10 @@ function viewBound() {
 }
 /* The bound book (book.html, copied from v3 06) keeps its own theme under "cbc06-theme"; hand it ours. */
 function syncBoundTheme(reload) {
-  try { localStorage.setItem("cbc06-theme", root.dataset.pref || "system"); } catch (e) {}
+  try { localStorage.setItem("cbc06-theme", root.dataset.theme); } catch (e) {}
   const f = main.querySelector(".bound-frame");
   if (!f || !reload) return;
-  try { f.contentWindow.__setTheme(root.dataset.pref); } catch (e) { f.src = f.src; }
-}
-function typeCard() {
-  const row = (role, label, f, sample) => `<div class="tc-row"><dt>${label}</dt><dd data-role="${role}"><span class="tc-face">${esc(f.family)}</span><span class="tc-sample">${sample}</span></dd></div>`;
-  return `<section class="typecard" aria-labelledby="type-h"><h2 id="type-h">Type</h2>
-    <p class="tc-note">This version of the site is set in ${["", "one face", "two faces", "three faces"][new Set([rec().read.family, rec().ui.family, rec().mono.family]).size]}.</p>
-    <dl>${row("read", "Reading", rec().read, "Come now, and let us reason together.")}${row("ui", "Interface", rec().ui, "Home · Map · Index · Book · Cool stuff · About · Go to Mark 15:25")}${row("mono", "References", rec().mono, "Matthew 27:5 · SAB 264 · 1,189 chapters")}</dl></section>`;
+  try { f.contentWindow.__setTheme(root.dataset.theme); } catch (e) { f.src = f.src; }
 }
 /* Cool stuff: the shell and its tabs are ES modules in cool/, loaded on the first visit. Browsers refuse modules and
    fetch() from file://, so there the page says how to serve it instead of failing. */
@@ -485,8 +423,7 @@ function render() {
   if (!firstRender && !v.keepFocus) { const h = main.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } }
   const detail = {view: v.view, main, initial: firstRender};
   document.dispatchEvent(new CustomEvent("cbc:render", {detail}));
-  const hooks = VARIANTS[activeVariant];
-  if (hooks && hooks.onRender) hooks.onRender(detail);
+  if (hooks.onRender) hooks.onRender(detail);
   firstRender = false;
 }
 function wireArticle(v) {

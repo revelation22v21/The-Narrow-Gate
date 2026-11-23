@@ -2,7 +2,8 @@
    CBC Harrison 3D Engine (scripts/mockups_v4/space/map-harrison-3d.js)
    ----------------------------------------------------------------------------
    Standalone extracted engine from mockups-v4/map-harrison-3d.html, lazy-loaded
-   by map-space.js only when "Chord in space" or "Harrison timeline" is chosen.
+   by map-space.js for the site's Map → Space view, which mounts "Chord in space" only.
+   build.py copies this file to mockups-v4/.
 
    Public API:
      window.mountHarrison3D(container, rawData, options) -> {
@@ -636,29 +637,30 @@
     const readHex = (prop, fallback) => cssColorToHex(cs ? cs.getPropertyValue(prop) : '', fallback);
 
     if (theme === 'dark') {
-      const near = readHex('--h3-near', 0xB4C6AE);
-      const across = readHex('--h3-across', 0xA7B9CB);
-      const span = readHex('--h3-span', 0xBFB5D6);
+      /* Warm "midnight parchment": espresso stage, stone dots, cream labels, amber-gold accents (no cold greys, no red) */
+      const near = readHex('--h3-near', 0x8EB29A);
+      const across = readHex('--h3-across', 0xCFA170);
+      const span = readHex('--h3-span', 0xB89BC9);
       return {
-        bg: readHex('--h3-stage-bg', 0x151515),
-        dotOT1: 0x6E7379,
-        dotOT2: 0x868C94,
-        dotNT1: 0x7A8C9C,
-        dotNT2: 0x94A6B8,
-        dotCited: 0xC8D2DC,
-        axisLine: 0x454950,
-        ntLine: 0x9AA9B9,
-        xrefNear: [0.34, 0.37, 0.41],
-        xrefMid:  [0.37, 0.45, 0.53],
-        xrefFar:  [0.45, 0.42, 0.56],
+        bg: readHex('--h3-stage-bg', 0x201D19),
+        dotOT1: 0x7A6F61,
+        dotOT2: 0x94887A,
+        dotNT1: 0x8C7B66,
+        dotNT2: 0xA8957C,
+        dotCited: 0xD4CCC0,
+        axisLine: 0x51483E,
+        ntLine: 0xB8A58C,
+        xrefNear: [0.44, 0.40, 0.33],
+        xrefMid:  [0.52, 0.44, 0.32],
+        xrefFar:  [0.47, 0.41, 0.50],
         near,
         across,
         span,
-        dimLine: 0x3A3D42,
-        endpoint: 0xE8E8E8,
+        dimLine: 0x38322B,
+        endpoint: 0xE0D9CE,
         sections: [
-          0xA7B9CB, 0x98B3B8, 0xB4C6AE, 0xA4BDA5, 0x9EB0C4,
-          0xBFB5D6, 0xB0B7CE, 0xA3B3C2, 0xB6BFB3, 0xC4BCD8,
+          0xCFA170, 0xC4A27A, 0x8EB29A, 0xA3B58F, 0xB8A58C,
+          0xB89BC9, 0xA9A2BD, 0xBCA98F, 0xA8B39C, 0xD0B48C,
         ],
       };
     }

@@ -14,7 +14,9 @@
   }
 
   .site-drawer {
-    display: block;
+    transform: none;
+    visibility: visible;
+    transition: none;
     position: fixed;
     top: var(--bar);
     left: 0;

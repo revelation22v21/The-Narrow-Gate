@@ -1,13 +1,20 @@
 """Verify mockups-v4 in Chromium: every view in light and dark at 1440 and 390, no console errors, no horizontal overflow,
-no red pixels and neutral surfaces in dark, and Ben's text and the About copy identical to the v3 sources.
+no harsh red and no off-palette tint in dark, Ben's text and footer credit identical to v3 03, and the About page's two voices.
+site.html also gets: the 66 Books drawer (closed by default, opens on Genesis 57, closes on Esc, close button and scrim), the
+two-way theme button, a footer without theme switch or "Set in", and Map → Space mounting Chord in space alone.
 
 Run under the shared lock:  TMPDIR=/tmp flock /tmp/cbc-playwright.lock python3 scripts/mockups_v4/verify.py [NN:views ...] [site]
-Default: 01 and 02 get every view; 03 to 07 get home and article. Screenshots: mockups-v4/screenshots/<NN>-<view>-<theme>-<width>.png
+Default: site, 01 and 02 get every view; 03 to 07 get home and article; then the site.html checks.
+Screenshots: mockups-v4/screenshots/<NN>-<view>-<theme>-<width>.png; review set in /tmp/v4-review/site-*.png
 """
+import colorsys
+import functools
 import glob
+import http.server
 import json
 import re
 import sys
+import threading
 from collections import Counter
 from pathlib import Path
 
@@ -18,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "mockups-v4"
 SHOTS = OUT / "screenshots"
 SHOTS.mkdir(exist_ok=True)
+REVIEW = Path("/tmp/v4-review")
+GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 CHROME = glob.glob(str(Path.home() / ".cache/ms-playwright/chromium-*/chrome-linux*/chrome"))[0]
 V3_03 = ROOT / "mockups-v3/03-verse-first.html"
 
@@ -70,7 +79,7 @@ AUDIT_JS = """(dark) => {
 
 
 def files():
-    return {p.name[:2]: p for p in sorted(OUT.glob("[0-9][0-9]-*.html"))}  # site.html is checked by run_site
+    return {"site": OUT / "site.html", **{p.name[:2]: p for p in sorted(OUT.glob("[0-9][0-9]-*.html"))}}
 
 
 def plan(argv):
@@ -81,7 +90,7 @@ def plan(argv):
             nn, _, vs = a.partition(":")
             out.append((nn, vs.split(",") if vs else ALL))
         return fs, out
-    return fs, [(nn, ALL if nn in ("01", "02") else ["home", "article"]) for nn in fs]
+    return fs, [(nn, ALL if nn in ("site", "01", "02") else ["home", "article"]) for nn in fs]
 
 
 def blob(html: str, sid: str):
@@ -107,19 +116,57 @@ def check_text_identity(fs):
 
 def rendered_about(page, url):
     page.goto(url + "#p/about-me")
-    page.wait_for_selector(".about .why")
-    return page.evaluate("""() => ({prose: document.querySelector('.about .prose').innerHTML,
-        why: document.querySelector('.about .why').outerHTML, head: document.querySelector('.about-head').outerHTML,
-        credit: document.querySelector('#credit-h').parentElement.textContent.replace(/\\s+/g, ' ').trim()})""")
+    page.wait_for_selector(".about .prose")
+    return page.evaluate("""() => {
+        const q = s => document.querySelector(s), cs = s => q(s) && getComputedStyle(q(s));
+        return {prose: q('.about .prose').innerHTML, head: q('.about-head').textContent.replace(/\\s+/g, ' ').trim(),
+          credit: q('#credit-h').parentElement.textContent.replace(/\\s+/g, ' ').trim(),
+          why: q('.about .why') ? q('.about .why').textContent.replace(/\\s+/g, ' ') : '',
+          sameFace: (r => !!r && !!r.read && r.read.family === r.ui.family)(q('#recipe') && JSON.parse(q('#recipe').textContent)),
+          typecard: !!q('.typecard'), themes: !!q('#themes'), setin: !!q('.setin, [data-setin]'),
+          ben: q('.about-ben') ? {bg: cs('.about-ben').backgroundColor, font: cs('.about-ben .prose').fontFamily, top: cs('.about-ben').borderTopWidth, inProse: !!q('.about-ben .prose')} : null,
+          note: q('.about .why') ? {bg: cs('.about .why').backgroundColor, font: cs('.about .why p').fontFamily, left: cs('.about .why').borderLeftWidth, kicker: (q('.why-kicker') || {}).textContent || ''} : null};
+    }""")
+
+
+def check_about(nn, got, ref):
+    """Ben's words and the footer credit stay byte-identical to v3 03; our note is a separate, plainly different voice."""
+    if got["prose"] != ref["prose"]:
+        problems.append(f"{nn}: rendered About prose differs from v3 03")
+    if got["head"] != ref["head"]:
+        problems.append(f"{nn}: About heading text differs from v3 03: {got['head']!r}")
+    if got["credit"] != ref["credit"]:
+        problems.append(f"{nn}: footer credit differs from v3 03")
+    if "please get in touch." not in got["why"] or "hand the site back" in got["why"]:
+        problems.append(f"{nn}: About note should end at 'please get in touch.' without 'hand the site back': {got['why'][-120:]!r}")
+    for k in ("typecard", "themes", "setin"):
+        if got[k]:
+            problems.append(f"{nn}: {k} should be gone")
+    ben, note = got["ben"], got["note"]
+    if not ben or not ben["inProse"] or not note:
+        problems.append(f"{nn}: About needs .about-ben around Ben's prose and a separate .why")
+        return
+    if ben["bg"] in ("rgba(0, 0, 0, 0)", note["bg"]) or note["bg"] != "rgba(0, 0, 0, 0)":
+        problems.append(f"{nn}: About card and note share a surface: ben {ben['bg']} note {note['bg']}")
+    if (ben["font"] == note["font"] and not got["sameFace"]) or ben["top"] != "3px" or note["left"] != "3px" or "Archivist" not in note["kicker"]:
+        problems.append(f"{nn}: About card and note are not distinct: {ben} {note}")
 
 
 def dark_pixels(path: Path, allowed):
+    """Harsh red: saturated pixels with a red hue (under 18° or over 340°); amber-gold (about 30°) is the dark accent and passes.
+    Tinted: a large flat area off the warm palette band (hue 15° to 55°) that isn't one of the page's own fills."""
     im = Image.open(path).convert("RGB")
     im.thumbnail((720, 720))
     px = list(im.get_flattened_data()) if hasattr(im, "get_flattened_data") else list(im.getdata())
-    red = sum(1 for r, g, b in px if r > 110 and r - max(g, b) > 45)
+    def hue(c):
+        h, sat, v = colorsys.rgb_to_hsv(*(x / 255 for x in c))
+        return h * 360, sat, v
+    red = 0
+    for c in px:
+        h, sat, v = hue(c)
+        red += (h < 18 or h > 340) and sat > .45 and v > .43
     common = Counter(px).most_common(6)
-    tinted = [(c, n) for c, n in common if n / len(px) > 0.02 and max(c) - min(c) > 12 and c not in allowed]
+    tinted = [(c, n) for c, n in common if n / len(px) > 0.02 and max(c) - min(c) > 12 and c not in allowed and not 15 <= hue(c)[0] <= 55]
     return red, tinted
 
 
@@ -137,16 +184,11 @@ def open_index_reader(page, width):
 def run(fs, todo):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
-        # About copy and footer credit rendered identically to v3 03
+        # Ben's About words and footer credit rendered identically to v3 03; our note and the footer per the owner's edits
         pg = b.new_page()
         ref_about = rendered_about(pg, V3_03.as_uri())
         for nn, f in fs.items():
-            got = rendered_about(pg, f.as_uri())
-            for k in ("prose", "why", "head"):
-                if got[k] != ref_about[k]:
-                    problems.append(f"{nn}: rendered About {k} differs from v3 03")
-            if got["credit"] != ref_about["credit"]:
-                problems.append(f"{nn}: footer credit differs from v3 03")
+            check_about(nn, rendered_about(pg, f.as_uri()), ref_about)
         pg.close()
         print(f"About copy: {len(fs)} files rendered against v3 03")
 
@@ -162,7 +204,8 @@ def run(fs, todo):
                     page.on("console", lambda m: m.type == "error" and errs.append(m.text))
                     page.on("pageerror", lambda e: errs.append(str(e)))
                     page.goto(url)
-                    accent_fills = page.evaluate("""() => ['--h4', '--second-fill'].map(t => { const c = getComputedStyle(document.documentElement).getPropertyValue(t).trim(); return [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); })""")
+                    accent_fills = page.evaluate("""() => ['--h1', '--h2', '--h3', '--h4', '--second-fill', '--rubric-fill', '--fill2', '--fill3'].map(t => getComputedStyle(document.documentElement).getPropertyValue(t).trim())
+                        .filter(c => /^#[0-9a-f]{6}$/i.test(c)).map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)))""")
                     accent_fills = {tuple(c) for c in accent_fills}
                     page.evaluate("document.fonts.ready")
                     for v in views:
@@ -189,7 +232,7 @@ def run(fs, todo):
                             if tinted:
                                 problems.append(f"{nn} {v} dark {w}: tinted surfaces {tinted}")
                     fams = page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
-                    rcp = json.loads(page.text_content("#recipe"))["all"][nn]
+                    rcp = json.loads(page.text_content("#recipe"))
                     want = set(rcp[k]["family"] for k in ("read", "ui", "mono"))
                     missing = want - {x.strip('"') for x in fams}
                     if missing:
@@ -201,88 +244,142 @@ def run(fs, todo):
         b.close()
 
 
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(OUT)))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+DRAWER_JS = """() => {
+  const d = document.querySelector('#drawer'), r = d.getBoundingClientRect(), cs = getComputedStyle(d);
+  const first = d.querySelector('[data-drawer-book]'), fr = first.getBoundingClientRect(), head = d.querySelector('.drawer-head').getBoundingClientRect();
+  const hit = document.elementFromPoint(fr.left + 8, fr.top + fr.height / 2);
+  return {open: 'open' in d.dataset, visible: cs.visibility === 'visible' && r.right > 1, right: Math.round(r.right), width: Math.round(r.width),
+    title: d.querySelector('.drawer-head h2').textContent, first: first.textContent.replace(/\\s+/g, ' ').trim(),
+    firstClear: !!hit && first.contains(hit) && fr.top >= head.bottom - 1 && fr.bottom <= innerHeight,
+    expanded: document.querySelector('.site-menu').getAttribute('aria-expanded'), navShown: getComputedStyle(d.querySelector('.drawer-nav')).display !== 'none',
+    menuShown: getComputedStyle(document.querySelector('.site-menu')).display !== 'none'};
+}"""
+SPACE_GONE = ("Cylinder", "Harrison timeline", "Sphere", "3-Axis", "Historical")
+
+
 def run_site():
-    """site.html: switch all seven versions on Home, the article and Map, light and dark, 1440 and 390."""
-    url = (OUT / "site.html").as_uri()
+    """site.html over http: theme button, 66 Books drawer, Map → Space, and the review screenshots."""
+    httpd = serve()
+    url = f"http://127.0.0.1:{httpd.server_address[1]}/site.html"
+    REVIEW.mkdir(exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=CHROME)
+        b = p.chromium.launch(executable_path=CHROME, args=GL)
+        # first visit with no stored theme, or a stored "system" from the old three-way switch, resolves to light or dark
+        for stored, scheme in ((None, "light"), (None, "dark"), ("system", "dark"), ("system", "light")):
+            ctx = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme=scheme)
+            if stored:
+                ctx.add_init_script(f"try{{localStorage.setItem('cbc-v4-theme','{stored}')}}catch(e){{}}")
+            page = ctx.new_page()
+            page.goto(url)
+            got = page.evaluate("[document.documentElement.dataset.pref, document.documentElement.dataset.theme]")
+            if got != [scheme, scheme]:
+                problems.append(f"site: stored {stored!r} with OS {scheme} gave pref/theme {got}")
+            seen = [got[1]]
+            for _ in range(3):
+                page.click("#themebtn")
+                seen.append(page.evaluate("document.documentElement.dataset.pref + '/' + document.documentElement.dataset.theme + '/' + localStorage.getItem('cbc-v4-theme')"))
+            want = [scheme] + [f"{t}/{t}/{t}" for t in ([("dark" if scheme == "light" else "light"), scheme] * 2)[:3]]
+            if seen != want:
+                problems.append(f"site: theme button is not a two-way light/dark toggle: {seen}")
+            ctx.close()
+
         for theme in ("light", "dark"):
             for w, h in ((1440, 900), (390, 844)):
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
-                ctx.add_init_script(f"try{{localStorage.setItem('cbc-v4-theme','{theme}');localStorage.removeItem('cbc-v4-version')}}catch(e){{}}")
+                ctx.add_init_script(f"try{{localStorage.setItem('cbc-v4-theme','{theme}')}}catch(e){{}}")
                 page = ctx.new_page()
                 errs = []
                 page.on("console", lambda m: m.type == "error" and errs.append(m.text))
                 page.on("pageerror", lambda e: errs.append(str(e)))
-                page.goto(url)
-                page.evaluate("document.fonts.ready")
                 tag = f"site {theme} {w}"
-                css2 = lambda: page.evaluate("performance.getEntriesByType('resource').map(e => e.name).filter(n => n.includes('/css2?'))")
-                links = lambda: page.evaluate("[...document.querySelectorAll('link[data-fonts]')].map(l => l.dataset.fonts)")
-                if links() != ["01"] or len(css2()) != 1:
-                    problems.append(f"{tag}: first load fetched fonts beyond 01: {links()} {css2()}")
-                recipes = json.loads(page.text_content("#recipe"))["all"]
-                for nn in recipes:
-                    before = css2()
-                    page.goto(url + "#")
-                    page.click(".vs-btn")
-                    page.click(f'.vs-menu [data-v="{nn}"]')
-                    page.wait_for_timeout(150)
-                    page.evaluate("document.fonts.ready")
-                    fam = recipes[nn]["read"]["family"].replace(" ", "+")
-                    new = [n for n in css2() if n not in before]
-                    first_use = nn not in [l for l in links()[:-1]] and nn != "01"
-                    if first_use and not any(fam in n for n in new):
-                        problems.append(f"{tag} v{nn}: fonts not fetched on first selection")
-                    if not first_use and new:
-                        problems.append(f"{tag} v{nn}: fonts fetched again {new}")
-                    for v, hsh in (("home", "#"), ("article", VIEWS["article"]), ("map", VIEWS["map"])):
+                page.goto(url + "#")
+                page.wait_for_selector(".shelves")
+                page.evaluate("document.fonts.ready")
+                if page.query_selector(".vswitch, .vs-btn, #themes, .setin"):
+                    problems.append(f"{tag}: Version picker, footer theme switch or 'Set in' still present")
+                fams = page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/\"/g, ''))")
+                if "EB Garamond" not in fams:
+                    problems.append(f"{tag}: EB Garamond not loaded ({sorted(set(fams))})")
+                if w == 1440:
+                    page.screenshot(path=str(REVIEW / f"site-home-{theme}.png"))
+                # drawer: closed by default, opens on Genesis 57, closes on Esc, the close button and the scrim
+                st = page.evaluate(DRAWER_JS)
+                if st["open"] or st["visible"] or not st["menuShown"]:
+                    problems.append(f"{tag}: drawer should start closed with the Books button showing: {st}")
+                if page.evaluate("document.documentElement.scrollWidth - innerWidth") > 0:
+                    problems.append(f"{tag}: horizontal overflow with the drawer closed")
+                for close in ("Escape", "button", "scrim"):
+                    page.click(".site-menu")
+                    page.wait_for_timeout(400)
+                    st = page.evaluate(DRAWER_JS)
+                    if not (st["open"] and st["visible"] and st["expanded"] == "true" and st["title"] == "66 Books" and st["first"] == "Genesis57"
+                            and st["firstClear"] and st["right"] <= min(296, w * .88) + 1 and not st["navShown"]):
+                        problems.append(f"{tag}: drawer did not open cleanly on Genesis 57: {st}")
+                    if close == "Escape" and w == 1440 and theme == "light":
+                        page.screenshot(path=str(REVIEW / "site-home-sidebar-open.png"))
+                    if close == "Escape":
+                        page.keyboard.press("Escape")
+                    elif close == "button":
+                        page.click("#drawer [data-drawer-close]")
+                    else:
+                        page.mouse.click(w - 10, h // 2)
+                    page.wait_for_timeout(400)
+                    st = page.evaluate(DRAWER_JS)
+                    if st["open"] or st["visible"] or st["expanded"] != "false":
+                        problems.append(f"{tag}: drawer did not close on {close}: {st}")
+                # the drawer marks the book you are in and opens scrolled to it
+                page.evaluate("location.hash = '#b/2-kings/22/20'")
+                page.wait_for_timeout(300)
+                page.click(".site-menu")
+                page.wait_for_timeout(400)
+                cur = page.evaluate("""() => { const a = document.querySelector('#drawer [aria-current="page"]'), d = document.querySelector('#drawer');
+                  if (!a) return null; const r = a.getBoundingClientRect(), dr = d.getBoundingClientRect(); return [a.dataset.drawerBook, r.top >= dr.top && r.bottom <= dr.bottom]; }""")
+                if cur != ["2-kings", True]:
+                    problems.append(f"{tag}: drawer does not show the current book (2 Kings) in view: {cur}")
+                page.keyboard.press("Escape")
+                page.wait_for_timeout(300)
+                if w == 1440:
+                    for name, hsh in (("article", "#a/how-did-king-josiah-die"), ("about", "#about"), ("map", "#map")):
                         page.evaluate(f"location.hash = '{hsh}'")
-                        page.wait_for_timeout(250)
-                        state = page.evaluate("[document.documentElement.dataset.variant, new URLSearchParams(location.search).get('v'), getComputedStyle(document.documentElement).getPropertyValue('--read').trim()]")
-                        if state[0] != nn or state[1] != nn or recipes[nn]["read"]["family"] not in state[2]:
-                            problems.append(f"{tag} v{nn} {v}: version not kept {state}")
-                        over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
-                        if over > 0:
-                            problems.append(f"{tag} v{nn} {v}: horizontal overflow {over}px")
-                        if v == "home" and w == 1440:
-                            page.evaluate("document.fonts.ready")
-                            shot = SHOTS / f"site-v{nn}-home-{theme}-1440.png"
-                            page.screenshot(path=str(shot))
-                            if theme == "dark":
-                                red, tinted = dark_pixels(shot, set())
-                                if red:
-                                    problems.append(f"{tag} v{nn}: {red} red pixels")
-                # residue check: switch 01 -> 02..07 -> 01 on Home and Article without leaving variant DOM residue
-                for vname, hsh, sel in (("home", "#", ".shelves"), ("article", VIEWS["article"], ".prose")):
-                    page.goto(url + "?v=01" + hsh)
-                    page.wait_for_timeout(200)
-                    snap = lambda: page.evaluate("""(sel) => ({
-                        html: (document.querySelector(sel) || {}).innerHTML || '',
-                        drawerTitle: (document.querySelector('#drawer .drawer-head h2') || {}).textContent || '',
-                        drawerOpen: 'open' in (document.querySelector('#drawer') || {dataset:{}}).dataset,
-                        leftovers: document.querySelectorAll('[data-v03-active],[data-v04],[data-v04-orig],[data-v06],[data-v06-note],[data-v06-wrap],[data-v06-mark]').length,
-                    })""", sel)
-                    baseline = snap()
-                    for nn in ("02", "03", "04", "05", "06", "07", "01"):
-                        page.click(".vs-btn")
-                        page.click(f'.vs-menu [data-v="{nn}"]')
-                        page.wait_for_timeout(150)
-                    after = snap()
-                    if after != baseline:
-                        problems.append(f"{tag} residue on {vname} after 01->07->01: leftovers={after['leftovers']} drawerTitle={after['drawerTitle']!r} drawerOpen={after['drawerOpen']} htmlMatch={after['html'] == baseline['html']}")
-                # one reload keeps the version from ?v=
-                page.goto(url + "?v=05#map")
-                page.wait_for_timeout(200)
-                if page.evaluate("document.documentElement.dataset.variant") != "05" or links() != ["05"]:
-                    problems.append(f"{tag}: ?v=05 on load gave {page.evaluate('document.documentElement.dataset.variant')} {links()}")
-                page.goto(url + "?v=05#book")
-                page.wait_for_selector(".bound-frame")
+                        page.wait_for_timeout(500)
+                        page.evaluate("document.fonts.ready")
+                        page.screenshot(path=str(REVIEW / f"site-{name}-{theme}.png"))
+                # Map → Space: Chord in space alone
+                page.evaluate("location.hash = '#map/space'")
+                page.wait_for_function("() => window.CBCMapSpace && CBCMapSpace._current && CBCMapSpace._current.getDebugState().engine === 'harrison'", timeout=20000)
+                page.wait_for_timeout(2500)
+                sp = page.evaluate("""() => ({dbg: CBCMapSpace._current.getDebugState().variantId, variants: CBCMapSpace.VARIANTS.map(v => v.id),
+                  buttons: [...document.querySelectorAll('#map-space button')].map(b => b.textContent.trim()),
+                  seg: !!document.querySelector('.sp-seg, [data-sp-variant]'), desc: (document.querySelector('[data-sp-desc]') || {}).textContent})""")
+                gone = [n for n in SPACE_GONE if n in sp["buttons"]]
+                need = [n for n in ("3/4", "Top", "Side", "Reset", "Top 10k", "Top 30k", "All 141k", "Off") if n not in sp["buttons"]]
+                if sp["dbg"] != "chord" or sp["variants"] != ["chord"] or sp["seg"] or gone or need:
+                    problems.append(f"{tag}: Space is not Chord in space alone: {sp['dbg']} {sp['variants']} seg={sp['seg']} extra={gone} missing={need}")
+                if sp["desc"] != "66 canon books on a ring, with Ben’s bundles lifted by canon distance.":
+                    problems.append(f"{tag}: Space caption {sp['desc']!r}")
+                if page.evaluate("document.documentElement.scrollWidth - innerWidth") > 0:
+                    problems.append(f"{tag}: horizontal overflow on Map → Space")
+                if theme == "dark" and w == 1440:
+                    shot = REVIEW / "site-space-chord-dark.png"
+                    page.screenshot(path=str(shot))
+                    red, _ = dark_pixels(shot, set())
+                    if red:
+                        problems.append(f"{tag}: {red} red pixels on Chord in space")
                 if errs:
                     problems.append(f"{tag}: console errors {errs[:3]}")
-                print(f"{tag}: 7 versions × home, article, map; errors {len(errs)}")
+                print(f"{tag}: drawer, theme, Space checked; errors {len(errs)}")
                 ctx.close()
         b.close()
+    httpd.shutdown()
 
 
 if __name__ == "__main__":
