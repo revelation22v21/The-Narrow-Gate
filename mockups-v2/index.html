@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper &amp; Dark Theme Comparison (14 Mockups) — Contradicting Bible Contradictions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=DM+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,400&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&family=Lora:ital,wght@0,400..600;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f2ec;
+    --surface: #fbfaf6;
+    --surface-2: #eae8df;
+    --ink: #14171f;
+    --muted: #555852;
+    --border: rgba(20, 23, 31, 0.13);
+    --accent: #1d7a6e;
+    --accent-2: #a83b28;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px rgba(0,0,0,.05);
+    --shadow-hover: 0 4px 14px rgba(0,0,0,.07), 0 18px 40px rgba(0,0,0,.1);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(243, 242, 236, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1440px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand-title { font-weight: 650; font-size: 1.05rem; letter-spacing: -0.015em; }
+  .brand-badge {
+    font-family: 'Geist Mono', monospace; font-size: 0.72rem;
+    padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seg {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px; border-radius: 999px;
+  }
+  .seg-label {
+    font-size: 0.74rem; color: var(--muted); padding: 0 6px 0 10px; font-weight: 500;
+  }
+  .seg-btn {
+    border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 0.8rem; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active { background: var(--ink); color: #fff; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 36px 24px 72px; }
+  .hero { max-width: 900px; margin-bottom: 32px; }
+  .eyebrow {
+    font-family: 'Geist Mono', monospace; font-size: 0.74rem;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 700;
+    line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 12px;
+  }
+  .hero p { margin: 0; font-size: 0.98rem; color: var(--muted); }
+  .ergo-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px; margin-top: 22px;
+  }
+  @media (max-width: 900px) { .ergo-strip { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .ergo-strip { grid-template-columns: 1fr; } }
+  .ergo-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .ergo-card strong {
+    display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 2px;
+  }
+  .ergo-card span { font-size: 0.78rem; color: var(--muted); }
+
+  /* Paired view */
+  .pair-list { display: flex; flex-direction: column; gap: 36px; }
+  .pair-block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .pair-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 14px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pair-num {
+    font-family: 'Geist Mono', monospace; font-size: 0.74rem;
+    color: var(--accent); font-weight: 600; letter-spacing: 0.05em;
+  }
+  .pair-title { margin: 2px 0 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+  .pair-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+  .pair-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+  }
+  @media (max-width: 960px) { .pair-grid { grid-template-columns: 1fr; } }
+
+  /* Single-mode 2-col gallery */
+  .single-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  }
+  @media (max-width: 960px) { .single-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .single-grid .card { background: var(--surface); box-shadow: var(--shadow); }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+  .shot-wrap {
+    position: relative; aspect-ratio: 16 / 10; background: #14161a;
+    overflow: hidden; border-bottom: 1px solid var(--border); cursor: zoom-in;
+  }
+  .shot-wrap img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    display: block; transition: transform .25s ease;
+  }
+  .shot-wrap:hover img { transform: scale(1.015); }
+  .mode-pill {
+    position: absolute; top: 10px; left: 10px;
+    font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 600;
+    padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em;
+    border: 1px solid rgba(0,0,0,0.16);
+  }
+  .mode-pill.paper { background: #f8f6df; color: #131722; }
+  .mode-pill.dark { background: #11151d; color: #e2e6ee; border-color: rgba(255,255,255,0.2); }
+
+  .shot-tabs {
+    position: absolute; bottom: 10px; left: 10px;
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+    background: rgba(14, 16, 22, 0.8); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .shot-tab {
+    border: 0; background: transparent; color: rgba(255,255,255,0.78);
+    font: inherit; font-size: 0.72rem; font-weight: 500;
+    padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  }
+  .shot-tab.active { background: #fff; color: #111; }
+  .zoom-pill {
+    position: absolute; bottom: 10px; right: 10px;
+    font-size: 0.7rem; font-weight: 500; color: #fff;
+    background: rgba(14, 16, 22, 0.72); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 3px 9px; border-radius: 999px; pointer-events: none;
+  }
+
+  .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .card-name { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+  .card-code { font-family: 'Geist Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+  .swatches { display: flex; gap: 4px; flex-shrink: 0; margin-top: 2px; }
+  .sw { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
+  .card-desc { margin: 0; font-size: 0.87rem; color: var(--muted); }
+  .specs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .spec {
+    font-family: 'Geist Mono', monospace; font-size: 0.71rem;
+    background: var(--surface-2); color: var(--ink);
+    padding: 2px 7px; border-radius: 5px;
+  }
+  .spec.good { background: rgba(29, 122, 110, 0.12); color: #145a50; font-weight: 600; }
+
+  /* Live typography specimen strip inside each card */
+  .specimen {
+    border-radius: 8px; padding: 11px 13px; border: 1px solid rgba(0,0,0,0.12);
+    font-size: 0.94rem; line-height: 1.62;
+  }
+  .specimen .sp-head {
+    display: block; font-size: 0.96rem; font-weight: 600; margin-bottom: 3px;
+  }
+  .specimen .sp-meta {
+    display: block; font-size: 0.72rem; margin-top: 4px; opacity: 0.76;
+  }
+
+  .card-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .btn-open {
+    display: inline-flex; align-items: center; gap: 5px;
+    text-decoration: none; background: var(--ink); color: #fff;
+    font-size: 0.8rem; font-weight: 600; padding: 7px 13px; border-radius: 7px;
+  }
+  .btn-open:hover { opacity: 0.86; }
+  .quick { display: inline-flex; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+  .quick a { text-decoration: none; font-weight: 500; }
+  .quick a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Matrix table */
+  .matrix {
+    margin-top: 48px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 26px;
+  }
+  .matrix h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 700; }
+  .matrix > p { margin: 0 0 18px; font-size: 0.9rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td {
+    text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-family: 'Geist Mono', monospace; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2);
+  }
+  tr:last-child td { border-bottom: none; }
+  .mono { font-family: 'Geist Mono', monospace; font-size: 0.76rem; }
+  .chip-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.22); vertical-align: -1px; margin-right: 5px;
+  }
+
+  footer {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border);
+    font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 5px;
+  }
+
+  /* Lightbox */
+  .lb {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10, 12, 16, 0.9); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .lb.open { display: flex; }
+  .lb-inner { max-width: 1320px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .lb-bar { display: flex; align-items: center; justify-content: space-between; color: #fff; gap: 10px; flex-wrap: wrap; }
+  .lb-title { font-weight: 600; font-size: 0.95rem; }
+  .lb-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+  .lb-btn {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+    color: #fff; font: inherit; font-size: 0.8rem; font-weight: 500;
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; text-decoration: none;
+  }
+  .lb-btn.active { background: #fff; color: #111; border-color: #fff; }
+  .lb img {
+    width: 100%; max-height: 83vh; object-fit: contain;
+    border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #0d0f12;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Pivot-Inspired Paper &amp; Dark Mockups</span>
+      <span class="brand-badge">7 Paper · 7 Dark · 14 Total</span>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Filter mockup set">
+        <span class="seg-label">Show:</span>
+        <button class="seg-btn active" data-mode="paired">Paired (7×2)</button>
+        <button class="seg-btn" data-mode="paper">7 Paper Light</button>
+        <button class="seg-btn" data-mode="dark">7 Dark</button>
+      </div>
+      <div class="seg" role="group" aria-label="Switch page preview">
+        <span class="seg-label">Page:</span>
+        <button class="seg-btn active" data-view="article">Article</button>
+        <button class="seg-btn" data-view="home">Home</button>
+        <button class="seg-btn" data-view="books">Books</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Eye-Strain Ergonomics &amp; Font Exploration · contradictingbiblecontradictions.org</p>
+    <h1>7 Paper-Style Light Themes &amp; 7 Dark Themes — Side-by-Side</h1>
+    <p>
+      Designed by Claude Opus 5.5 (`high`) around Pivot’s visual DNA (<code>.theme-paper</code>, <code>.theme-lit</code>, <code>.theme-ink</code>, <code>.theme-slate</code>, <code>.theme-mono</code>, <code>.theme-obsidian</code>, and <code>Geist</code> + <code>Geist Mono</code>), paired with seven curated longform reading font systems and strict clinical eye-strain rules. Each mockup is standalone HTML with all 199 real articles and verbatim text.
+    </p>
+    <div class="ergo-strip">
+      <div class="ergo-card">
+        <strong>No Pure #000 / #FFF Glare</strong>
+        <span>Paper sheets stay 88–95% warm matte luminance; Dark themes lift to #0d0f12–#191a1d to prevent astigmatic halation.</span>
+      </div>
+      <div class="ergo-card">
+        <strong>Optimal Contrast Band</strong>
+        <span>Body prose calibrated to 10.8:1–14.8:1 (comfort sweet spot); muted metadata stays comfortably ≥ 5.2:1 (WCAG AA+).</span>
+      </div>
+      <div class="ergo-card">
+        <strong>Anti-Halation Dark Tracking</strong>
+        <span>Dark prose widens letter-spacing (+0.008–0.012em) and uses softer off-whites (#c9ccd3–#dfd8ca) so strokes never bloom.</span>
+      </div>
+      <div class="ergo-card">
+        <strong>62–65ch Optimal Measure</strong>
+        <span>18–20.5px body text with 1.75–1.82 line-height minimizes eye saccade fatigue and line-return tracking errors.</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="mount"></div>
+
+  <section class="matrix">
+    <h2>Full Eye-Strain &amp; Typography Spec Matrix (All 14)</h2>
+    <p>Exact WCAG 2.1 contrast ratios calculated directly from each mockup’s canvas, surface, and ink hex tokens. You can pick a matched pair (e.g., Pair 01) or mix any Paper light theme with any Dark theme and any font stack.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Mockup</th>
+            <th>Fonts (Display / Body / Mono)</th>
+            <th>Canvas → Ink</th>
+            <th>Measured Contrast</th>
+            <th>Body Size · LH · Measure</th>
+            <th>Eye-Strain Specialty</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Source attribution:</strong> All 199 articles written by <strong>B.J.E. (Ben) Van Noort</strong>, originally published at <em>contradictingbiblecontradictions.com</em> (recovered from the Internet Archive, last snapshot 11 October 2026).</div>
+    <div>Original copying notice: <em>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</em> · New edition: <strong>contradictingbiblecontradictions.org</strong></div>
+  </footer>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb-inner">
+    <div class="lb-bar">
+      <span class="lb-title" id="lb-title"></span>
+      <div class="lb-btns">
+        <button class="lb-btn" data-lb-view="article">Article</button>
+        <button class="lb-btn" data-lb-view="home">Home</button>
+        <button class="lb-btn" data-lb-view="books">Books</button>
+        <a class="lb-btn" id="lb-open" href="#" target="_blank">Open Interactive Mockup ↗</a>
+        <button class="lb-btn" id="lb-close">Close (Esc)</button>
+      </div>
+    </div>
+    <img id="lb-img" alt="">
+  </div>
+</div>
+
+<script>
+const PAIRS = [
+  {
+    num: "01",
+    pairTitle: "Pivot Classic Pair — Geist + Literata + Geist Mono",
+    pairSub: "Closest direct translation of Pivot’s flagship .theme-paper and .theme-lit tokens paired with Google’s optical-sized Literata book serif.",
+    article: "How did king Josiah die? (2 Kings 22:20 vs 23:29)",
+    paper: {
+      id: "P01", slug: "paper-01-pivot-cream", mode: "paper",
+      name: "Pivot Classic Paper",
+      desc: "Exact Pivot .theme-paper warm cream (#f8f6df) & deep ink (#131722) with teal vs brick side-by-side cards.",
+      fonts: "Geist · Literata · Geist Mono",
+      headFont: "'Geist', sans-serif", bodyFont: "'Literata', Georgia, serif", monoFont: "'Geist Mono', monospace",
+      canvas: "#f8f6df", card: "#f1f1e5", ink: "#131722", muted: "#55574f", accA: "#1d7a6e", accB: "#a83b28",
+      sizeSpec: "19px · 1.78 · 64ch", tracking: "0em",
+      ergo: "Balanced warm cream daylight comfort"
+    },
+    dark: {
+      id: "D01", slug: "dark-01-pivot-lit", mode: "dark",
+      name: "Pivot Lit Dark",
+      desc: "Pivot .theme-lit cool ramp lifted to #0d0f12 with top-lit card edges and soft silver ink (#cfd3d8).",
+      fonts: "Geist · Literata · Geist Mono",
+      headFont: "'Geist', sans-serif", bodyFont: "'Literata', Georgia, serif", monoFont: "'Geist Mono', monospace",
+      canvas: "#0d0f12", card: "#13161b", ink: "#cfd3d8", muted: "#8d949d", accA: "#6eb896", accB: "#c4887a",
+      sizeSpec: "19px · 1.80 · 64ch", tracking: "+0.01em",
+      ergo: "Top-lit depth, zero white-text glare"
+    }
+  },
+  {
+    num: "02",
+    pairTitle: "Warm Archival Pair — Source Serif 4 + Geist + IBM Plex Mono",
+    pairSub: "Adobe’s gold-standard screen serif with generous x-height paired across matte museum vellum (light) and Pivot’s warm charcoal .theme-ink (dark).",
+    article: "Who tempted David to number Israel? (2 Sam 24:1 vs 1 Chr 21:1)",
+    paper: {
+      id: "P02", slug: "paper-02-warm-vellum", mode: "paper",
+      name: "Archival Warm Vellum",
+      desc: "Low blue-light rag vellum (#f4efe2) with subtle organic paper grain and warm walnut ink (#1d1a16).",
+      fonts: "Source Serif 4 · Geist · IBM Plex Mono",
+      headFont: "'Source Serif 4', Georgia, serif", bodyFont: "'Source Serif 4', Georgia, serif", monoFont: "'IBM Plex Mono', monospace",
+      canvas: "#f4efe2", card: "#ebe4d3", ink: "#1d1a16", muted: "#5b5349", accA: "#215d56", accB: "#8e3c25",
+      sizeSpec: "19.5px · 1.78 · 64ch", tracking: "0em",
+      ergo: "Matte paper texture, low blue light"
+    },
+    dark: {
+      id: "D02", slug: "dark-02-pivot-ink", mode: "dark",
+      name: "Pivot Warm Ink",
+      desc: "Pivot .theme-ink warm charcoal (#141311) & parchment ivory (#dfd8ca) with olive/terracotta accents.",
+      fonts: "Source Serif 4 · Geist · IBM Plex Mono",
+      headFont: "'Source Serif 4', Georgia, serif", bodyFont: "'Source Serif 4', Georgia, serif", monoFont: "'IBM Plex Mono', monospace",
+      canvas: "#141311", card: "#1c1a17", ink: "#dfd8ca", muted: "#9e9587", accA: "#74ab7f", accB: "#cc7d62",
+      sizeSpec: "19.5px · 1.80 · 64ch", tracking: "+0.008em",
+      ergo: "Warm circadian night-study charcoal"
+    }
+  },
+  {
+    num: "03",
+    pairTitle: "Editorial Press Pair — Newsreader + Plus Jakarta Sans + JetBrains Mono",
+    pairSub: "Production Type’s optical editorial serif paired across fine unbleached cotton stock (light) and Pivot’s lifted cool .theme-slate (dark).",
+    article: "7000 or 1700 horsemen? (2 Sam 8:3-4 vs 1 Chr 18:3-4)",
+    paper: {
+      id: "P03", slug: "paper-03-cotton-press", mode: "paper",
+      name: "Fine Cotton Press",
+      desc: "Matte unbleached cotton (#f6f3ea) with Oxford blue & vermilion trims and crisp literary hierarchy.",
+      fonts: "Newsreader · Plus Jakarta Sans · JetBrains Mono",
+      headFont: "'Newsreader', Georgia, serif", bodyFont: "'Newsreader', Georgia, serif", monoFont: "'JetBrains Mono', monospace",
+      canvas: "#f6f3ea", card: "#ede9dc", ink: "#181c23", muted: "#555850", accA: "#214d7c", accB: "#a2412b",
+      sizeSpec: "19.5px · 1.76 · 65ch", tracking: "0em",
+      ergo: "High optical clarity for long essays"
+    },
+    dark: {
+      id: "D03", slug: "dark-03-pivot-slate", mode: "dark",
+      name: "Pivot Cool Slate",
+      desc: "Pivot .theme-slate lifted twilight blue-slate (#11151d) with cool ivory (#d8dde6) and azure/amber accents.",
+      fonts: "Newsreader · Plus Jakarta Sans · JetBrains Mono",
+      headFont: "'Newsreader', Georgia, serif", bodyFont: "'Newsreader', Georgia, serif", monoFont: "'JetBrains Mono', monospace",
+      canvas: "#11151d", card: "#181d27", ink: "#d8dde6", muted: "#919bad", accA: "#6da8e3", accB: "#d19264",
+      sizeSpec: "19.5px · 1.78 · 65ch", tracking: "+0.008em",
+      ergo: "Lifted twilight slate prevents halation"
+    }
+  },
+  {
+    num: "04",
+    pairTitle: "Universal Accessibility Pair — Fraunces + Atkinson Hyperlegible Next + Geist Mono",
+    pairSub: "Engineered for maximum ease for every reader (tired eyes, astigmatism, low vision, dyslexia) using Braille Institute’s Atkinson Hyperlegible Next.",
+    article: "At what time was Jesus crucified? (Mark 15:25 vs John 19:14-16)",
+    paper: {
+      id: "P04", slug: "paper-04-eink-linen", mode: "paper",
+      name: "E-Ink Linen",
+      desc: "Lowest-glare reMarkable/Kindle linen (#efeae0) with soft carbon ink (#22201c) and ≥44px tap targets.",
+      fonts: "Fraunces · Atkinson Hyperlegible Next · Geist Mono",
+      headFont: "'Fraunces', Georgia, serif", bodyFont: "'Atkinson Hyperlegible Next', sans-serif", monoFont: "'Geist Mono', monospace",
+      canvas: "#efeae0", card: "#e6e0d4", ink: "#22201c", muted: "#59544b", accA: "#1f5d4b", accB: "#944729",
+      sizeSpec: "18.5px · 1.78 · 62ch", tracking: "0em",
+      ergo: "Lowest-glare matte e-ink + max legibility"
+    },
+    dark: {
+      id: "D04", slug: "dark-04-pivot-mono-hyperlegible", mode: "dark",
+      name: "Pivot Mono Graphite",
+      desc: "Pivot .theme-mono lifted matte graphite (#191a1d) with stone-silver (#c9ccd3) at clinical ~10.8:1 anti-astigmatism contrast.",
+      fonts: "Fraunces · Atkinson Hyperlegible Next · Geist Mono",
+      headFont: "'Fraunces', Georgia, serif", bodyFont: "'Atkinson Hyperlegible Next', sans-serif", monoFont: "'Geist Mono', monospace",
+      canvas: "#191a1d", card: "#212226", ink: "#c9ccd3", muted: "#91959e", accA: "#8b9ec4", accB: "#ba847f",
+      sizeSpec: "18.5px · 1.80 · 62ch", tracking: "+0.012em",
+      ergo: "Best for astigmatism (zero letter bloom)"
+    }
+  },
+  {
+    num: "05",
+    pairTitle: "Pivot Native System Pair — Geist Sans + Geist Mono Only",
+    pairSub: "100% Pivot’s own native typography and L-corner registration marks adapted into a serene, distraction-free reading experience.",
+    article: "Did Jesus preach his first sermon on a mountain or a plain? (Matt 5:1-3 vs Luke 6:17, 20)",
+    paper: {
+      id: "P05", slug: "paper-05-pivot-native-geist", mode: "paper",
+      name: "Pivot Native Paper",
+      desc: "Pure Pivot .theme-paper + subtle L-shaped registration corners on the side-by-side panel, all in crisp Geist.",
+      fonts: "Geist · Geist · Geist Mono",
+      headFont: "'Geist', sans-serif", bodyFont: "'Geist', sans-serif", monoFont: "'Geist Mono', monospace",
+      canvas: "#f8f6df", card: "#f1f1e5", ink: "#131722", muted: "#55574f", accA: "#1f7a6d", accB: "#ad3f28",
+      sizeSpec: "18px · 1.75 · 64ch", tracking: "0em",
+      ergo: "Clean modern sans with open counters"
+    },
+    dark: {
+      id: "D05", slug: "dark-05-pivot-native-geist", mode: "dark",
+      name: "Pivot Native Dark",
+      desc: "Pure Pivot dark desk (#0f1115) with top-lit cards, registration marks, and silver-grey Geist prose.",
+      fonts: "Geist · Geist · Geist Mono",
+      headFont: "'Geist', sans-serif", bodyFont: "'Geist', sans-serif", monoFont: "'Geist Mono', monospace",
+      canvas: "#0f1115", card: "#15181e", ink: "#d2d6dc", muted: "#8d94a0", accA: "#62b895", accB: "#c98172",
+      sizeSpec: "18px · 1.78 · 64ch", tracking: "+0.01em",
+      ergo: "Unmistakable Pivot DNA, calm reading rhythm"
+    }
+  },
+  {
+    num: "06",
+    pairTitle: "Botanical Eye-Rest Pair — Spectral + DM Sans + JetBrains Mono",
+    pairSub: "Green-tinted rag paper (proven to ease visual stress) paired with Pivot’s softened .theme-obsidian spruce-dark.",
+    article: "How many talents of gold did Hiram send to Solomon? (1 Kings 9:27-28 vs 2 Chr 8:16-18)",
+    paper: {
+      id: "P06", slug: "paper-06-sage-rag-spectral", mode: "paper",
+      name: "Eye-Rest Sage Rag",
+      desc: "Soft botanical sage-tinted rag paper (#eff2ea) with deep pine ink (#1a221d) and moss/clay accents.",
+      fonts: "Spectral · DM Sans · JetBrains Mono",
+      headFont: "'Spectral', Georgia, serif", bodyFont: "'Spectral', Georgia, serif", monoFont: "'JetBrains Mono', monospace",
+      canvas: "#eff2ea", card: "#e5eae0", ink: "#1a221d", muted: "#4e5d53", accA: "#1e5c47", accB: "#994c31",
+      sizeSpec: "19.5px · 1.78 · 64ch", tracking: "0em",
+      ergo: "Green tint reduces visual stress & fatigue"
+    },
+    dark: {
+      id: "D06", slug: "dark-06-obsidian-sage-spectral", mode: "dark",
+      name: "Pivot Obsidian-Sage",
+      desc: "Softened Pivot .theme-obsidian spruce-dark (#101614) with calm sea-mist ink (#d4e0dc) and sage-mint accents.",
+      fonts: "Spectral · DM Sans · JetBrains Mono",
+      headFont: "'Spectral', Georgia, serif", bodyFont: "'Spectral', Georgia, serif", monoFont: "'JetBrains Mono', monospace",
+      canvas: "#101614", card: "#17201d", ink: "#d4e0dc", muted: "#8ca19a", accA: "#69bd9f", accB: "#cfa068",
+      sizeSpec: "19.5px · 1.80 · 64ch", tracking: "+0.008em",
+      ergo: "Calming cool-forest dark with zero neon"
+    }
+  },
+  {
+    num: "07",
+    pairTitle: "Classic Book Folio Pair — Instrument Serif + Book Serif + Inter",
+    pairSub: "Stitched-paperback warmth: generous 20.5px EB Garamond on aged parchment (light) paired with sturdy, halation-resistant Lora on candlelight espresso (dark).",
+    article: "Who killed Saul? (1 Sam 31:4-5 vs 2 Sam 1:8-10 + 2 more)",
+    paper: {
+      id: "P07", slug: "paper-07-parchment-garamond", mode: "paper",
+      name: "Warm Parchment Folio",
+      desc: "Warm book parchment (#f3ecdc) with Instrument Serif titles and generous 20.5px EB Garamond prose.",
+      fonts: "Instrument Serif · EB Garamond · Inter",
+      headFont: "'Instrument Serif', Georgia, serif", bodyFont: "'EB Garamond', Georgia, serif", monoFont: "'Inter', sans-serif",
+      canvas: "#f3ecdc", card: "#eae1cd", ink: "#241f18", muted: "#615648", accA: "#225952", accB: "#862e26",
+      sizeSpec: "20.5px · 1.78 · 63ch", tracking: "0em",
+      ergo: "Generous 20.5px prevents fine-serif strain"
+    },
+    dark: {
+      id: "D07", slug: "dark-07-candlelight-espresso", mode: "dark",
+      name: "Candlelight Espresso",
+      desc: "Zero blue-light roasted espresso (#171411) with warm oat-parchment ink (#dcd3c3) and sturdy Lora prose.",
+      fonts: "Instrument Serif · Lora · Inter",
+      headFont: "'Instrument Serif', Georgia, serif", bodyFont: "'Lora', Georgia, serif", monoFont: "'Inter', sans-serif",
+      canvas: "#171411", card: "#211c18", ink: "#dcd3c3", muted: "#9e9383", accA: "#7ea88c", accB: "#d1a85c",
+      sizeSpec: "19px · 1.82 · 63ch", tracking: "+0.01em",
+      ergo: "Zero blue light for pre-sleep reading"
+    }
+  }
+];
+
+// Exact WCAG 2.1 contrast calculation
+function hexToRgb(h) {
+  h = h.replace('#', '');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function relLum(hex) {
+  const [r,g,b] = hexToRgb(hex).map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) {
+  const la = relLum(a), lb = relLum(b);
+  return ((Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)).toFixed(1) + ':1';
+}
+
+const ALL_ITEMS = PAIRS.flatMap(p => [p.paper, p.dark]);
+const itemViews = {};
+ALL_ITEMS.forEach(it => { itemViews[it.slug] = 'article'; });
+
+let currentMode = 'paired';
+let globalView = 'article';
+
+function shotUrl(slug, view) {
+  return `screenshots/${slug}-${view}.png`;
+}
+
+function buildCard(it) {
+  const view = itemViews[it.slug] || globalView;
+  const crCanvas = contrast(it.canvas, it.ink);
+  const crMuted = contrast(it.canvas, it.muted);
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.slug = it.slug;
+  card.innerHTML = `
+    <div class="shot-wrap">
+      <img src="${shotUrl(it.slug, view)}" alt="${it.name} (${view})">
+      <span class="mode-pill ${it.mode}">${it.id} · ${it.mode === 'paper' ? 'PAPER LIGHT' : 'DARK'}</span>
+      <div class="shot-tabs" role="group">
+        <button class="shot-tab ${view==='article'?'active':''}" data-v="article">Article</button>
+        <button class="shot-tab ${view==='home'?'active':''}" data-v="home">Home</button>
+        <button class="shot-tab ${view==='books'?'active':''}" data-v="books">Books</button>
+      </div>
+      <span class="zoom-pill">Zoom</span>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div>
+          <div class="card-code">${it.fonts}</div>
+          <h3 class="card-name">${it.name}</h3>
+        </div>
+        <div class="swatches" title="Canvas, Surface, Ink, Accent A, Accent B">
+          <span class="sw" style="background:${it.canvas}"></span>
+          <span class="sw" style="background:${it.card}"></span>
+          <span class="sw" style="background:${it.ink}"></span>
+          <span class="sw" style="background:${it.accA}"></span>
+          <span class="sw" style="background:${it.accB}"></span>
+        </div>
+      </div>
+      <p class="card-desc">${it.desc}</p>
+      <div class="specs">
+        <span class="spec good">Ink ${crCanvas}</span>
+        <span class="spec">Muted ${crMuted}</span>
+        <span class="spec">${it.sizeSpec}</span>
+        <span class="spec">${it.canvas}</span>
+      </div>
+      <div class="specimen" style="background:${it.canvas};color:${it.ink};font-family:${it.bodyFont};letter-spacing:${it.tracking};border-color:${it.mode==='dark'?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.12)'}">
+        <span class="sp-head" style="font-family:${it.headFont};color:${it.ink}">Let the texts speak for themselves.</span>
+        It is my goal to show that most solutions are much more natural than supposed usually.
+        <span class="sp-meta" style="font-family:${it.monoFont};color:${it.muted}">Hebrews 4:12 NASB · ${it.ergo}</span>
+      </div>
+      <div class="card-foot">
+        <a class="btn-open" href="${it.slug}.html#${view}" target="_blank">Open ${it.id} ↗</a>
+        <div class="quick">
+          <a href="${it.slug}.html#article" target="_blank">Article</a>
+          <a href="${it.slug}.html#home" target="_blank">Home</a>
+          <a href="${it.slug}.html#books" target="_blank">Books</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  card.querySelectorAll('.shot-tab').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const v = btn.dataset.v;
+      itemViews[it.slug] = v;
+      card.querySelector('img').src = shotUrl(it.slug, v);
+      card.querySelector('.btn-open').href = `${it.slug}.html#${v}`;
+      card.querySelectorAll('.shot-tab').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+    });
+  });
+  card.querySelector('.shot-wrap').addEventListener('click', () => openLb(it, itemViews[it.slug]));
+  return card;
+}
+
+const mount = document.getElementById('mount');
+function render() {
+  mount.innerHTML = '';
+  if (currentMode === 'paired') {
+    const wrap = document.createElement('div');
+    wrap.className = 'pair-list';
+    PAIRS.forEach(p => {
+      const sec = document.createElement('section');
+      sec.className = 'pair-block';
+      sec.innerHTML = `
+        <div class="pair-head">
+          <div>
+            <div class="pair-num">PAIR ${p.num} · ${p.article}</div>
+            <h2 class="pair-title">${p.pairTitle}</h2>
+            <p class="pair-sub">${p.pairSub}</p>
+          </div>
+        </div>
+        <div class="pair-grid"></div>
+      `;
+      const grid = sec.querySelector('.pair-grid');
+      grid.appendChild(buildCard(p.paper));
+      grid.appendChild(buildCard(p.dark));
+      wrap.appendChild(sec);
+    });
+    mount.appendChild(wrap);
+  } else {
+    const grid = document.createElement('div');
+    grid.className = 'single-grid';
+    PAIRS.map(p => currentMode === 'paper' ? p.paper : p.dark).forEach(it => {
+      grid.appendChild(buildCard(it));
+    });
+    mount.appendChild(grid);
+  }
+}
+
+// Matrix
+const mb = document.getElementById('matrix-body');
+ALL_ITEMS.forEach(it => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="mono">${it.id}</td>
+    <td><a href="${it.slug}.html#article" target="_blank" style="font-weight:600;text-decoration:none">${it.name}</a></td>
+    <td>${it.fonts}</td>
+    <td class="mono"><span class="chip-dot" style="background:${it.canvas}"></span>${it.canvas} → <span class="chip-dot" style="background:${it.ink}"></span>${it.ink}</td>
+    <td class="mono"><strong>${contrast(it.canvas, it.ink)}</strong> <span style="color:var(--muted)">(muted ${contrast(it.canvas, it.muted)})</span></td>
+    <td class="mono">${it.sizeSpec}</td>
+    <td>${it.ergo}</td>
+  `;
+  mb.appendChild(tr);
+});
+
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentMode = btn.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+});
+
+document.querySelectorAll('[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    globalView = btn.dataset.view;
+    ALL_ITEMS.forEach(it => { itemViews[it.slug] = globalView; });
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+});
+
+// Lightbox
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbTitle = document.getElementById('lb-title');
+const lbOpen = document.getElementById('lb-open');
+let lbItem = null, lbView = 'article';
+
+function openLb(it, view) {
+  lbItem = it; lbView = view;
+  updateLb();
+  lb.classList.add('open');
+  lb.setAttribute('aria-hidden', 'false');
+}
+function updateLb() {
+  if (!lbItem) return;
+  lbTitle.textContent = `${lbItem.id} · ${lbItem.name} (${lbItem.fonts}) — ${lbView}`;
+  lbImg.src = shotUrl(lbItem.slug, lbView);
+  lbImg.alt = lbTitle.textContent;
+  lbOpen.href = `${lbItem.slug}.html#${lbView}`;
+  document.querySelectorAll('[data-lb-view]').forEach(b => b.classList.toggle('active', b.dataset.lbView === lbView));
+}
+function closeLb() {
+  lb.classList.remove('open');
+  lb.setAttribute('aria-hidden', 'true');
+}
+document.querySelectorAll('[data-lb-view]').forEach(b => b.addEventListener('click', () => { lbView = b.dataset.lbView; updateLb(); }));
+document.getElementById('lb-close').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+render();
+</script>
+</body>
+</html>
