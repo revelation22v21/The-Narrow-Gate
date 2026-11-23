@@ -60,7 +60,8 @@ def series_key(a):
     s = a["slug"]
     nums = re.findall(r"\d+", s)
     group = 0 if s.startswith("sab-") else 1 if "islamic" in s else 2
-    return (group, int(nums[0]) if nums else 0, a["date"])
+    overview = 0 if "tested-and-falsified" in s else 1
+    return (group, overview, int(nums[0]) if nums else 0, a["date"])
 
 
 def canon_key(a):

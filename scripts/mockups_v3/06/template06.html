@@ -1,1 +1,1049 @@
-__DATA__
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D7C6A4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<title>Contradicting Bible Contradictions · Bound book</title>
+<meta name="description" content="B.J.E. (Ben) Van Noort’s Contradicting Bible Contradictions, set as a bound volume: title page, contents, chapters and an index of Bible books and Scripture references.">
+<script>
+(function () {
+  var d = document.documentElement, pref = "system";
+  try { pref = localStorage.getItem("cbc06-theme") || "system"; } catch (e) {}
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function apply() { d.dataset.pref = pref; d.dataset.theme = pref === "system" ? (mq.matches ? "dark" : "light") : pref; }
+  apply();
+  window.__setTheme = function (p) { pref = p; try { localStorage.setItem("cbc06-theme", p); } catch (e) {} apply(); };
+  mq.addEventListener("change", function () { if (pref === "system") apply(); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..600;1,400..600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  /* Paper: two-colour letterpress, ink and rubric, on laid paper */
+  --desk: oklch(0.80 0.042 76);
+  --desk-ink: oklch(0.26 0.03 55);
+  --desk-muted: oklch(0.38 0.035 58);
+  --desk-line: oklch(0.26 0.03 55 / 0.16);
+  --paper: #F4EAD3;
+  --paper-edge: oklch(0.87 0.035 80);
+  --paper-edge-line: oklch(0.70 0.04 72);
+  --ink: #2B2117;
+  --head: #2B2117;
+  --bar: oklch(0.80 0.042 76);
+  --muted: #6A5843;
+  --rubric: #8C2F1E;
+  --rule: #D6C49E;
+  --laid: oklch(0.42 0.04 65 / 0.045);
+  --chain: oklch(0.42 0.04 65 / 0.05);
+  --gutter: oklch(0.30 0.04 60 / 0.16);
+  --book-shadow: 0 1px 2px oklch(0.25 0.03 55 / 0.18), 0 8px 18px -6px oklch(0.25 0.03 55 / 0.28), 0 30px 60px -20px oklch(0.25 0.03 55 / 0.35);
+  --field: oklch(0.86 0.04 78);
+  --field-line: oklch(0.26 0.03 55 / 0.38);
+  --sel: oklch(0.80 0.08 50 / 0.45);
+  --w-text: 400;
+  --w-bold: 600;
+  --stroke: 0px;
+  --focus: #8C2F1E;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Geist dark, exact values (owner direction) */
+  --desk: #000000;
+  --bar: #0A0A0A;
+  --desk-ink: #EDEDED;
+  --desk-muted: #A1A1A1;
+  --desk-line: #2E2E2E;
+  --paper: #0A0A0A;
+  --paper-edge: #1A1A1A;
+  --paper-edge-line: #2E2E2E;
+  --ink: #D4D4D4;
+  --head: #EDEDED;
+  --muted: #A1A1A1;
+  --rubric: #FF6166;
+  --rule: #2E2E2E;
+  --laid: transparent;
+  --chain: transparent;
+  --gutter: #00000080;
+  --book-shadow: 0 0 0 1px #2E2E2E, 0 16px 40px -12px #00000099;
+  --field: #1A1A1A;
+  --field-line: #454545;
+  --sel: #FFFFFF3D;
+  --w-text: 400;
+  --w-bold: 600;
+  /* One weight step heavier without changing advance widths, so folios match the light theme */
+  --stroke: 0.3px;
+  --focus: #FF6166;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bar); color: var(--desk-ink);
+  font: var(--w-text) 16px/1.4 "Crimson Pro", Georgia, serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto; height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: var(--sel); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sc { font-family: "IM Fell English SC", "Crimson Pro", serif; font-weight: 400; letter-spacing: 0.04em; }
+
+/* ——— Desk chrome ——— */
+.top {
+  display: flex; align-items: center; gap: 8px; padding: 6px 20px;
+  padding-top: max(6px, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--desk-line); min-height: 52px;
+}
+.brand {
+  font-family: "IM Fell English SC", serif; font-size: 17px; letter-spacing: 0.05em; color: var(--desk-ink);
+  text-decoration: none; white-space: nowrap; margin-right: auto; padding: 8px 4px;
+}
+.brand .by { color: var(--desk-muted); font-size: 15px; }
+.nav { display: flex; gap: 2px; }
+.btn {
+  appearance: none; background: none; border: 0; cursor: pointer; color: var(--desk-ink);
+  font-family: "IM Fell English SC", serif; font-size: 16px; letter-spacing: 0.04em;
+  min-height: 40px; padding: 0 12px; border-radius: 3px; white-space: nowrap;
+  transition: background-color 150ms ease-out;
+  touch-action: manipulation; user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn[aria-current="true"] { color: var(--rubric); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--desk-line); } }
+.theme { display: flex; border: 1px solid var(--desk-line); border-radius: 4px; padding: 2px; margin-left: 8px; }
+.theme button { min-height: 36px; padding: 0 10px; font-size: 14px; border-radius: 2px; }
+.theme button[aria-pressed="true"] { background: var(--desk-line); color: var(--desk-ink); }
+.theme-cycle { display: none; }
+
+.stage { position: relative; overflow: hidden; background: var(--desk); touch-action: pan-y pinch-zoom; user-select: text; }
+.book { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.spread { position: relative; display: flex; height: 100%; border-radius: 2px 3px 3px 2px; }
+.spread::before { content: ""; position: absolute; inset: 0; box-shadow: var(--book-shadow); border-radius: inherit; pointer-events: none; z-index: -1; }
+.spread.only-recto::before { left: 50%; }
+.spread.only-recto .edge.l { right: 50%; }
+.spread.swipe-in { animation: swipe-in 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes swipe-in { from { transform: translateX(var(--from, 0)); opacity: 0.5; } to { transform: none; opacity: 1; } }
+
+/* Page-block edges: the stack of leaves read grows on the left, the rest thins on the right */
+.edge { position: absolute; top: 3px; bottom: 3px; width: var(--w, 4px); z-index: -1;
+  background: repeating-linear-gradient(90deg, var(--paper-edge) 0 1px, var(--paper-edge-line) 1px 1.5px); }
+.edge.l { right: 100%; border-radius: 3px 0 0 3px; }
+.edge.r { left: 100%; border-radius: 0 3px 3px 0; }
+.single .edge.l { display: var(--edge-l, block); }
+
+.page {
+  position: relative; width: var(--pw); height: var(--ph); flex: none; color: var(--ink); overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, var(--laid) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--chain-gap) - 1px), var(--chain) calc(var(--chain-gap) - 1px) var(--chain-gap));
+  --chain-gap: 96px;
+}
+.page.verso { border-radius: 2px 0 0 2px; }
+.page.recto { border-radius: 0 3px 3px 0; }
+.page::after { content: ""; position: absolute; top: 0; bottom: 0; width: 36px; pointer-events: none; }
+.page.verso::after { right: 0; background: linear-gradient(to left, var(--gutter), transparent); }
+.page.recto::after { left: 0; background: linear-gradient(to right, var(--gutter), transparent); }
+.single .page::after { display: none; }
+.page.empty { visibility: hidden; }
+:root[data-theme="dark"] .spread:not(.single) .page.recto { box-shadow: inset 1px 0 0 #2E2E2E; }
+
+.rh { position: absolute; top: var(--rh-top); left: var(--m-l); right: var(--m-r); display: flex; align-items: baseline; gap: 16px;
+  font: 400 14px/1 "IM Fell English SC", serif; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+.recto .rh { flex-direction: row-reverse; }
+.rh .rt { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.verso .rh .rt { margin-right: auto; }
+.folio { font: 400 15px/1 "IM Fell English", serif; color: var(--ink); letter-spacing: 0; }
+.drop { position: absolute; bottom: var(--drop-bottom); left: 0; right: 0; text-align: center; }
+.win { position: absolute; top: var(--m-t); left: var(--m-l); width: var(--tw); height: var(--th); overflow: clip; overflow-clip-margin: 10px;  contain: layout size style; }
+.verso { --m-l: var(--m-outer); --m-r: var(--m-inner); }
+.recto { --m-l: var(--m-inner); --m-r: var(--m-outer); }
+
+/* ——— The text flow, paginated by CSS columns ——— */
+.flow {
+  width: var(--tw); height: var(--th);
+  column-width: var(--tw); column-gap: var(--cg); column-fill: auto;
+  font: var(--w-text) var(--fs)/1.6 "Crimson Pro", Georgia, serif;
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3;
+  hanging-punctuation: first allow-end last;
+  font-kerning: normal; font-variant-ligatures: common-ligatures;
+  overflow-wrap: break-word; orphans: 2; widows: 2;
+  color: var(--ink);
+  -webkit-text-stroke: var(--stroke) currentColor;
+}
+.measure { position: fixed; left: -20000px; top: 0; visibility: hidden; pointer-events: none; }
+.flow p { margin: 0; text-indent: 1.3em; text-wrap: pretty; }
+.flow > :first-child, .flow h2 + p, .flow h3 + p, .flow .par + p, .flow blockquote + p, .flow ul + p, .flow .table-wrap + p,
+.flow hr + p, .flow .sab-line + p, .flow .opener + p, .flow p.has-lead { text-indent: 0; }
+.flow strong, .flow b { font-weight: var(--w-bold); }
+.flow a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--rubric) 55%, transparent);
+  text-decoration-thickness: from-font; text-underline-offset: 0.16em; }
+@media (hover: hover) and (pointer: fine) { .flow a:hover, .ix-run a:hover { text-decoration: underline; text-decoration-color: var(--rubric); } .goto input:hover { border-color: var(--desk-ink); } }
+.flow h2 { font: italic 400 1.22em/1.3 "IM Fell English", serif; color: var(--head); margin: 1.6em 0 0.4em; text-align: left; hyphens: manual;
+  break-after: avoid; text-wrap: balance; }
+.flow h2 strong { font-weight: 400; }
+.flow h3 { font: 400 1em/1.3 "IM Fell English SC", serif; letter-spacing: 0.04em; margin: 1.1em 0 0.3em; break-after: avoid; text-align: left; }
+.flow p.has-lead { margin-top: 0.8em; }
+.flow strong.lead { font: 400 1.02em/1 "IM Fell English SC", serif; letter-spacing: 0.035em; color: var(--rubric); }
+.flow p.sab-line { text-indent: 0; text-align: left; font-size: 0.9em; margin-bottom: 0.4em; }
+.flow p.sab-line strong { font: 400 1.05em "IM Fell English SC", serif; letter-spacing: 0.04em; }
+.flow blockquote { margin: 0.5em 0 0.6em 1.3em; padding-left: 0.8em; border-left: 1px solid var(--rule); text-align: left; }
+.flow blockquote em, .par em { font-style: normal; }
+.flow blockquote p { text-indent: 0; }
+.flow ul, .flow ol { margin: 0.5em 0; padding-left: 1.3em; text-align: left; }
+.flow li { margin: 0.15em 0; }
+.flow hr { border: 0; text-align: center; margin: 0.9em 0; height: 1.42em; }
+.flow hr::before { content: "⁂"; font-family: "IM Fell English", serif; color: var(--muted); }
+.flow img { max-width: 100%; max-height: calc(var(--th) * 0.7); height: auto; display: block; margin: 0.5em auto; }
+.flow .table-wrap { margin: 0.6em 0; font-size: 0.92em; line-height: 1.45; text-align: left; }
+.flow table { width: 100%; border-collapse: collapse; }
+.flow th, .flow td { padding: 0.25em 0.4em 0.25em 0; border-bottom: 1px solid var(--rule); vertical-align: top; hyphens: auto; }
+.flow th { font-weight: var(--w-bold); text-align: left; }
+/* Justified 48-character lines open rivers; the pocket edition sets ragged right with hyphenation. */
+.pocket .flow { text-align: left; }
+.flow p.dropcap::first-letter { initial-letter: 2; -webkit-initial-letter: 2; font-family: "IM Fell English", serif; color: var(--rubric);
+  margin-right: 0.08em; font-weight: 400; }
+
+/* Chapter opener: sunk title, rubricated number */
+.opener { padding-top: calc(var(--th) * 0.14); margin-bottom: 1.6em; text-align: left; hyphens: manual; }
+.flow .ch-num { font: 400 0.92em/1 "IM Fell English SC", serif; letter-spacing: 0.1em; color: var(--rubric); text-indent: 0; margin-bottom: 0.7em !important; }
+.ch-title { font: 400 var(--title-fs)/1.12 "IM Fell English", serif; color: var(--head); margin: 0 0 0.5em; text-wrap: balance; letter-spacing: -0.005em; }
+.ch-refs { font-style: italic; font-size: 0.86em; line-height: 1.35; color: var(--muted); text-indent: 0 !important; text-align: left; }
+.ch-meta { font: 400 0.82em/1.3 "IM Fell English SC", serif; letter-spacing: 0.06em; color: var(--muted); margin-top: 0.35em !important; text-indent: 0 !important; }
+
+/* The passages, set as a parallel text */
+.par { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4em; row-gap: 0.9em; margin: 0 0 1.4em;
+  line-height: 1.6; text-align: left; hyphens: auto; }
+.par .side:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 0.7em; margin-left: -0.7em; }
+.par blockquote { border: 0; padding: 0; }
+.par .side { break-inside: avoid; }
+.par .side.long { break-inside: auto; }
+.flow p.it { font-size: max(18px, 1em); }
+.par .lbl { break-after: avoid; font: 400 1.04em/1.3 "IM Fell English SC", serif; letter-spacing: 0.04em; color: var(--rubric); margin: 0 0 0.3em; text-indent: 0; }
+.par .lbl strong { font-weight: 400; }
+.par blockquote { margin: 0; font-size: 1em; }
+.par p { text-indent: 0; }
+.par .ref { font-size: 0.88em; color: var(--muted); margin-top: 0.25em; font-style: normal; }
+.par .ref strong { font-weight: inherit; }
+.par.n1 { grid-template-columns: 1fr; }
+.par.n3 .side:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 0.6em; }
+
+.verdict { text-align: center; margin: 1.6em 0 0.2em; text-indent: 0 !important; color: var(--rubric);
+  font: 400 1.08em/1.3 "IM Fell English SC", serif; letter-spacing: 0.06em; break-inside: avoid; break-before: avoid; }
+.verdict p { text-indent: 0; display: inline; }
+.verdict strong { font-weight: 400; }
+.verdict::before, .verdict::after { content: ""; display: inline-block; width: 1.8em; border-top: 1px solid currentColor; vertical-align: 0.32em; margin: 0 0.6em; opacity: 0.55; }
+.endnote { margin-top: 1.6em !important; font-size: 0.82em; line-height: 1.4; color: var(--muted); text-indent: 0 !important; text-align: left; hyphens: manual; break-inside: avoid; }
+.endnote a { color: inherit; }
+
+/* Front matter */
+.tp { height: var(--th); display: flex; flex-direction: column; align-items: center; text-align: center; hyphens: manual; break-inside: avoid; }
+.tp-title { font: 400 calc(var(--title-fs) * 1.45)/1.02 "IM Fell English", serif; color: var(--head); margin: calc(var(--th) * 0.1) 0 0; letter-spacing: 0.01em; }
+.tp-title span { display: block; }
+.tp-title .mid { font-style: italic; font-size: 0.62em; margin: 0.12em 0; color: var(--rubric); }
+.tp-rule { width: 3.5em; border-top: 1px solid var(--ink); margin: 1.6em auto 1.2em; opacity: 0.7; }
+.tp-by { font: 400 1.15em/1.3 "IM Fell English SC", serif; letter-spacing: 0.08em; text-indent: 0 !important; }
+.device { width: 54px; height: 54px; margin: auto 0 1.2em; color: var(--rubric); }
+.tp-imprint { font-size: 0.86em; line-height: 1.4; text-indent: 0 !important; }
+.tp-imprint .sc { font-size: 1.05em; letter-spacing: 0.06em; display: block; }
+.tp-imprint i { color: var(--muted); }
+
+.imprint { height: var(--th); display: flex; flex-direction: column; justify-content: flex-end; font-size: 0.8em; line-height: 1.45;
+  text-align: left; hyphens: manual; color: var(--ink); break-inside: avoid; }
+.imprint p { text-indent: 0; margin-bottom: 0.8em; }
+.imprint .sc { font-size: 1.05em; }
+
+.epi { height: var(--th); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding-bottom: calc(var(--th) * 0.12); hyphens: manual; break-inside: avoid; }
+.epi svg { width: 46px; height: 46px; color: var(--rubric); margin-bottom: 1.4em; }
+.epi blockquote { border: 0; padding: 0; margin: 0; font-style: italic; font-size: max(18px, 1.12em); color: var(--head); line-height: 1.45; max-width: 19em; text-wrap: balance; text-align: center; }
+.epi blockquote p { text-indent: 0; }
+.epi .lord { font-style: normal; font-family: "IM Fell English SC", serif; letter-spacing: 0.03em; }
+.epi figcaption { margin-top: 0.9em; font: 400 0.9em "IM Fell English SC", serif; letter-spacing: 0.06em; color: var(--muted); }
+
+.part { height: var(--th); display: flex; flex-direction: column; align-items: center; text-align: center; hyphens: manual; break-inside: avoid; }
+.part .pt-num { margin-top: calc(var(--th) * 0.3); font: 400 1em "IM Fell English SC", serif; letter-spacing: 0.14em; color: var(--rubric); text-indent: 0; }
+.part h1 { color: var(--head); font: 400 calc(var(--title-fs) * 1.1)/1.12 "IM Fell English", serif; margin: 0.4em 0 0.5em; text-wrap: balance; }
+.part .pt-sub { font-style: italic; color: var(--muted); text-indent: 0; }
+.part .pt-count { margin-top: 1.4em; font: 400 0.86em "IM Fell English SC", serif; letter-spacing: 0.06em; color: var(--muted); text-indent: 0; }
+
+.fm-head { color: var(--head); font: 400 var(--title-fs)/1.1 "IM Fell English", serif; text-align: left; margin: calc(var(--th) * 0.1) 0 1em; hyphens: manual; }
+.headnote { font-size: 0.86em; font-style: italic; color: var(--muted); text-indent: 0 !important; text-align: left; margin-bottom: 1em !important; hyphens: manual; }
+
+/* Contents and index entries with dot leaders */
+.toc-part { display: block; font: 400 0.95em/1.3 "IM Fell English SC", serif; letter-spacing: 0.06em; color: var(--rubric);
+  margin: 1.1em 0 0.35em; text-align: left; break-after: avoid; text-decoration: none !important; }
+.toc-part .folio { color: var(--rubric); float: right; font-size: 1.05em; }
+.le { --ind: 1.9em; display: block; position: relative; padding: 0.06em 0 0.06em var(--ind);
+  line-height: 1.45; text-align: left; hyphens: manual; text-decoration: none !important; color: var(--ink) !important; break-inside: avoid; }
+/* Leader dots trail the title's last line and are clipped short of the folio column: no masks over the paper. */
+.le .tw { display: block; overflow: hidden; margin-right: 2.6em; }
+.le .l { display: inline-block; width: 0; white-space: nowrap; color: var(--muted); letter-spacing: 0.12em; }
+.le .l::before { content: "\00a0 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; }
+.le .n { position: absolute; left: 0; top: 0.06em; font: 400 0.92em/1.58 "IM Fell English", serif; color: var(--muted); }
+.le .f { position: absolute; right: 0; bottom: 0.06em; min-width: 2.4em; text-align: right; font: 400 1.02em/1.42 "IM Fell English", serif; }
+.le.ix-sub { --ind: 1em; }
+@media (hover: hover) and (pointer: fine) { a.le:hover .t { text-decoration: underline; text-decoration-color: var(--rubric); text-underline-offset: 0.16em; } }
+.flow .ix-tm { text-indent: 0; font: 400 1.05em "IM Fell English SC", serif; letter-spacing: 0.08em; color: var(--rubric); margin: 0.6em 0 0.4em; text-align: left; break-after: avoid; }
+.ix-book { display: flex; align-items: baseline; gap: 0.5em; margin: 0.8em 0 0.1em; text-align: left; break-after: avoid; }
+.ix-book .nm { font: 400 1.06em "IM Fell English SC", serif; letter-spacing: 0.04em; }
+.ix-book .ct { font-size: 0.82em; font-style: italic; color: var(--muted); }
+.ix-book.zero .nm { color: var(--muted); }
+.ix-run { text-align: left !important; hyphens: manual; padding-left: 1.1em; text-indent: -1.1em !important; margin: 0 0 0.35em; line-height: 1.5; }
+.ix-run .nm { font: 400 1.06em "IM Fell English SC", serif; letter-spacing: 0.04em; margin-right: 0.3em; }
+.ix-run a { text-decoration: none; font-family: "IM Fell English", serif; color: var(--ink); }
+.ix-run .v { color: var(--muted); }
+.colophon { height: var(--th); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; hyphens: manual; break-inside: avoid; font-size: 0.9em; }
+.colophon p { text-indent: 0; max-width: 20em; margin-bottom: 0.7em; }
+.colophon .device { margin: 0 0 1.2em; }
+
+/* Thumb index cut into the fore-edge */
+.tabs { position: absolute; top: 34px; bottom: 34px; left: 100%; width: 30px; z-index: -1; display: flex; flex-direction: column; gap: 3px; margin-left: var(--edge-r, 4px); }
+.single .tabs, .pocket .tabs { display: none; }
+.tab {
+  flex: 1; appearance: none; border: 0; cursor: pointer; padding: 0; width: 30px; position: relative;
+  transform: translateX(-4px); user-select: none; touch-action: manipulation;
+  background: var(--paper-edge); color: var(--muted); border-radius: 0 4px 4px 0;
+  box-shadow: inset 1px 0 0 var(--paper-edge-line);
+  writing-mode: vertical-rl; font: 400 12.5px/1 "IM Fell English SC", serif; letter-spacing: 0.06em;
+  transition: transform 150ms ease-out, color 150ms ease-out;
+}
+.tab::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; right: -14px; }
+.tab:active { transform: translateX(-2px) scale(0.97); }
+.tab[aria-current="true"] { color: var(--paper); background: var(--rubric); transform: none; box-shadow: none; }
+:root[data-theme="dark"] .tab { background: #1A1A1A; box-shadow: inset 1px 0 0 #2E2E2E; }
+:root[data-theme="dark"] .tab[aria-current="true"] { background: #292929; color: #FF6166; box-shadow: inset 1px 0 0 #454545; }
+@media (hover: hover) and (pointer: fine) { .tab:hover { transform: none; color: var(--ink); } }
+
+/* Bottom bar */
+.foot {
+  background: var(--bar);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 6px 20px 4px;
+  border-top: 1px solid var(--desk-line);
+}
+.foot .prev { justify-self: start; }
+.foot .next { justify-self: end; }
+.turn { font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
+.turn svg { width: 16px; height: 16px; }
+.turn:disabled { color: var(--desk-muted); cursor: default; opacity: 0.6; }
+.goto { display: flex; align-items: baseline; gap: 8px; position: relative; font-size: 16px; }
+.goto label { font-family: "IM Fell English SC", serif; letter-spacing: 0.04em; color: var(--desk-muted); }
+.goto input {
+  touch-action: manipulation;
+  width: 5.5em; min-height: 38px; padding: 4px 8px; text-align: center; border: 1px solid var(--field-line); border-radius: 3px;
+  background: var(--field); font-family: "IM Fell English", serif; font-size: 18px;
+  transition: border-color 150ms ease-out;
+}
+.goto input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.goto input[aria-invalid="true"] { border-color: var(--rubric); }
+.goto .of { color: var(--desk-muted); white-space: nowrap; font-family: "IM Fell English", serif; font-size: 17px; }
+.goto-msg { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  background: var(--desk-ink); color: var(--desk); padding: 5px 10px; border-radius: 3px; font-size: 15px; line-height: 1.3; z-index: 5; }
+.goto-msg[hidden] { display: none; }
+.goto-msg::before { content: ""; width: 0.9em; height: 0.9em; display: inline-block; margin-right: 6px; vertical-align: -0.1em;
+  border: 1.5px solid currentColor; border-radius: 50%; background: radial-gradient(circle, currentColor 0 1.5px, transparent 2px) 50% 70% / 100% 100% no-repeat; }
+.credit { grid-column: 1 / -1; text-align: center; margin: 0; font-size: 13.5px; color: var(--desk-muted); line-height: 1.3; padding-bottom: max(2px, env(safe-area-inset-bottom)); }
+.credit a { color: inherit; }
+.resume { font-size: 15px; }
+
+/* Pocket edition (phones) */
+@media (max-width: 959px) { .brand { display: none; } .nav { margin-right: auto; } }
+@media (max-width: 599px) {
+  .top { padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); gap: 0; min-height: 48px; }
+  .brand { display: none; }
+  .nav { margin-right: auto; }
+  .btn { padding: 0 10px; min-height: 44px; font-size: 16px; }
+  .theme { display: none; }
+  .theme-cycle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0; }
+  .theme-cycle svg { width: 20px; height: 20px; }
+  .foot { padding: 4px 8px 2px; grid-template-columns: auto 1fr auto; }
+  .turn span { display: none; }
+  .turn { min-width: 44px; min-height: 44px; justify-content: center; padding: 0; }
+  .turn svg { width: 20px; height: 20px; }
+  .goto { justify-self: center; }
+  .goto input { font-size: 18px; width: 5em; min-height: 40px; }
+  .credit { font-size: 12.5px; }
+  .credit .long { display: none; }
+  .resume { display: none; }
+}
+.no-tr, .no-tr * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .spread.swipe-in { animation: none; }
+  * { transition-duration: 0ms !important; }
+}
+.binding .turn, .binding .goto input { pointer-events: none; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/p/i" data-go="title">Contradicting Bible Contradictions <span class="by">· Van Noort</span></a>
+  <nav class="nav" aria-label="Book">
+    <button class="btn" type="button" data-go="contents">Contents</button>
+    <button class="btn" type="button" data-go="books">Books</button>
+    <button class="btn" type="button" data-go="scripture">Scripture</button>
+    <button class="btn resume" type="button" id="resume" hidden></button>
+  </nav>
+  <div class="theme" role="group" aria-label="Theme">
+    <button class="btn" type="button" data-theme-set="system">System</button>
+    <button class="btn" type="button" data-theme-set="light">Light</button>
+    <button class="btn" type="button" data-theme-set="dark">Dark</button>
+  </div>
+  <button class="btn theme-cycle" type="button" id="themeCycle"></button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="book" id="book">
+    <div class="spread" id="spread">
+      <span class="edge l" aria-hidden="true"></span>
+      <section class="page" id="pA" aria-roledescription="page"></section>
+      <section class="page" id="pB" aria-roledescription="page"></section>
+      <span class="edge r" aria-hidden="true"></span>
+      <nav class="tabs" id="tabs" aria-label="Thumb index"></nav>
+    </div>
+  </div>
+  <div class="flow measure" id="measure" aria-hidden="true"></div>
+  <noscript><p style="padding:24px">This book sets its pages with JavaScript. Turn it on to read.</p></noscript>
+</main>
+
+<footer class="foot">
+  <button class="btn turn prev" type="button" id="prev" aria-label="Previous page" aria-keyshortcuts="ArrowLeft">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Previous</span></button>
+  <form class="goto" id="goto" novalidate>
+    <label for="gotoIn">Page</label>
+    <input id="gotoIn" name="page" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="gotoHint gotoMsg">
+    <span class="of" id="of"></span>
+    <span class="vh" id="gotoHint">A page number, a roman numeral for the front matter, or a Bible book.</span>
+    <span class="goto-msg" id="gotoMsg" role="alert" hidden></span>
+  </form>
+  <button class="btn turn next" type="button" id="next" aria-label="Next page" aria-keyshortcuts="ArrowRight">
+    <span>Next</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  <p class="credit">B.J.E. (Ben) Van Noort · <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener" target="_blank">contradictingbiblecontradictions.com</a><span class="long"> · Free copying permitted, announcing source prescribed.</span></p>
+</footer>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+"use strict";
+var D = JSON.parse(document.getElementById("data").textContent);
+var VERSION = "__VERSION__";
+var BOOK_TITLE = "Contradicting Bible Contradictions";
+
+/* Two editions, each a fixed trim so pagination never depends on the window. */
+/* Two editions. Each page is a whole number of lines and is shown at true size (scale 1 or more), so
+   type never drops under 17px. Library: 456px of text, about 65 characters a line of Crimson Pro at 17.5px. Pocket: the phone's width. */
+var EDITIONS = {
+  library: { pw: 580, top: 70, bottom: 74, inner: 60, outer: 64, fs: 17.5, lh: 28, maxLines: 22, titleFs: 34, rhTop: 36, dropBottom: 34 },
+  pocket:  { top: 52, bottom: 56, inner: 20, outer: 20, fs: 17, lh: 27.2, maxLines: 24, titleFs: 28, rhTop: 24, dropBottom: 22 }
+};
+var PAD_X = 12, TABS_W = 36;
+var CG = 48;
+
+var $ = function (id) { return document.getElementById(id); };
+var stage = $("stage"), bookEl = $("book"), spreadEl = $("spread"), pA = $("pA"), pB = $("pB"), measureEl = $("measure");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function roman(n) {
+  var out = "", map = [[1000, "m"], [900, "cm"], [500, "d"], [400, "cd"], [100, "c"], [90, "xc"], [50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]];
+  map.forEach(function (p) { while (n >= p[0]) { out += p[1]; n -= p[0]; } });
+  return out;
+}
+function unroman(s) {
+  var v = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 }, t = 0;
+  s = s.toLowerCase();
+  for (var i = 0; i < s.length; i++) { var a = v[s[i]], b = v[s[i + 1]] || 0; if (!a) return 0; t += a < b ? -a : a; }
+  return roman(t) === s ? t : 0;
+}
+var WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+function dashes(s) { return String(s).replace(/(\d)-(\d)/g, "$1–$2"); }
+
+/* ——— Sections: the book's anatomy ——— */
+function chapterHtml(slug, num) {
+  var d = D.docs[slug];
+  var refs = d.r.map(dashes);
+  var refLine = refs.length > 6 ? refs.slice(0, 5).join(" · ") + " · and " + (refs.length - 5) + " more passages" : refs.join(" · ");
+  var meta = [];
+  if (d.k === "a") meta.push(esc(d.dd));
+  if (d.n && d.body.indexOf("sab-line") < 0) meta.push("SAB contradiction " + esc(d.n));
+  var h = '<header class="opener">' +
+    '<p class="ch-num">' + (num ? "Chapter " + num : (slug === "about-me" ? "Introduction" : "")) + "</p>" +
+    '<h1 class="ch-title">' + esc(d.t) + "</h1>" +
+    (refLine ? '<p class="ch-refs">' + esc(refLine) + "</p>" : "") +
+    (meta.length ? '<p class="ch-meta">' + meta.join(" · ") + "</p>" : "") +
+    "</header>";
+  if (d.sides.length) {
+    h += '<div class="par n' + d.sides.length + '" role="group" aria-label="The passages side by side">' + d.sides.map(function (s) {
+      var len = s.h.replace(/<[^>]+>/g, "").length;
+      return '<div class="side' + (len > 360 ? " long" : "") + '">' + (s.l ? '<p class="lbl">' + s.l + "</p>" : "") + s.h + "</div>";
+    }).join("") + "</div>";
+  }
+  var body = document.createElement("template");
+  body.innerHTML = d.body;
+  var first = Array.prototype.find.call(body.content.children, function (el) {
+    return el.tagName === "P" && !el.className && /^[A-Za-z]/.test(el.textContent.trim());
+  });
+  if (first && first === firstTextBlock(body.content)) first.classList.add("dropcap");
+  // Whole paragraphs set in italic get 18px: long italic below that strains the eye.
+  Array.prototype.forEach.call(body.content.querySelectorAll(":scope > p, :scope > ul > li"), function (p) {
+    var t = p.textContent.replace(/\s+/g, ""), it = Array.prototype.map.call(p.querySelectorAll("em, i"), function (e) { return e.textContent; }).join("").replace(/\s+/g, "");
+    if (t.length > 80 && it.length / t.length > 0.8) p.classList.add("it");
+  });
+  h += body.innerHTML;
+  if (d.v) h += '<div class="verdict">' + d.v + "</div>";
+  var src = D.wayback + d.src;
+  h += '<p class="endnote">' + (d.k === "a" ? "First published " + esc(d.dd) + " at " : "From ") +
+    '<a href="' + esc(src) + '" rel="noopener" target="_blank">contradictingbiblecontradictions.com</a>' +
+    ' by B.J.E. (Ben) Van Noort. ' + esc(D.notice) + "</p>";
+  return h;
+}
+function firstTextBlock(frag) {
+  return Array.prototype.find.call(frag.children, function (el) { return el.tagName === "P" && !el.classList.contains("sab-line"); });
+}
+
+function titlePage() {
+  return '<div class="tp"><h1 class="tp-title"><span>Contradicting</span><span class="mid">Bible</span><span>Contradictions</span></h1>' +
+    '<div class="tp-rule"></div><p class="tp-by">B. J. E. (Ben) Van Noort</p>' +
+    '<svg class="device" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + D.device + "</svg>" +
+    '<p class="tp-imprint"><span class="sc">contradictingbiblecontradictions.com</span><i>' + esc(D.notice) + "</i></p></div>";
+}
+function imprintPage() {
+  var s = D.site;
+  return '<div class="imprint">' +
+    '<p><span class="sc">Contradicting Bible Contradictions</span><br>by B.J.E. (Ben) Van Noort</p>' +
+    "<p>" + esc(s.recovery_note) + "</p>" +
+    "<p>" + esc(D.notice) + "<br>Original site: " + esc(s.original_url.replace(/^https?:\/\//, "").replace(/\/$/, "")) + "</p>" +
+    "<p>Set in Crimson Pro, with the IM Fell types for titles, running heads and folios.</p></div>";
+}
+function epigraphPage() {
+  var v = D.verses[Math.floor(Math.random() * D.verses.length)];
+  return '<figure class="epi"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    v.svg + "</svg><blockquote><p>" + v.text + "</p></blockquote><figcaption>" + esc(v.ref) + " · KJV</figcaption></figure>";
+}
+function partPage(p) {
+  return '<div class="part"><p class="pt-num">Part ' + p.num + "</p><h1>" + esc(p.title) + "</h1>" +
+    (p.sub ? '<p class="pt-sub">' + esc(p.sub) + "</p>" : "") +
+    '<p class="pt-count">' + p.ch.length + " chapters</p></div>";
+}
+function colophonPage() {
+  return '<div class="colophon"><svg class="device" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + D.device + "</svg>" +
+    "<p>" + esc(D.site.license_notice) + "</p><p><i>" + esc(D.notice) + "</i></p></div>";
+}
+function leader(n, t, f, href, cls) {
+  return '<a class="le' + (cls ? " " + cls : "") + '" href="' + href + '">' + (n !== null ? '<span class="n">' + n + "</span>" : "") +
+    '<span class="tw"><span class="t">' + t + '</span><span class="l" aria-hidden="true"></span></span><span class="f">' + f + "</span></a>";
+}
+
+/* ——— Pagination plan ——— */
+var plan = null, ed = null, edName = null, mode = null;
+
+function baseSections() {
+  var secs = [], num = 0;
+  secs.push({ id: "title", kind: "title", fixed: true, html: titlePage });
+  secs.push({ id: "imprint", kind: "imprint", fixed: true, html: imprintPage });
+  var epi = epigraphPage();
+  secs.push({ id: "epigraph", kind: "epigraph", fixed: true, html: function () { return epi; } });
+  secs.push({ id: "blank-fm", kind: "blank", fixed: true });
+  secs.push({ id: "contents", kind: "contents", rt: "Contents", html: null, recto: true, front: true });
+  D.parts.forEach(function (p) {
+    if (p.num) {
+      secs.push({ id: "part-" + p.k, kind: "part", part: p.k, fixed: true, recto: true, html: partPage.bind(null, p) });
+      secs.push({ id: "blank-" + p.k, kind: "blank", part: p.k, fixed: true });
+    }
+    p.ch.forEach(function (slug, i) {
+      var n = p.num ? ++num : 0;
+      secs.push({ id: "ch-" + slug, kind: "chapter", slug: slug, num: n, part: p.k, rt: D.docs[slug].t,
+        recto: !p.num && i === 0, html: chapterHtml.bind(null, slug, n) });
+    });
+  });
+  secs.push({ id: "ix-books", kind: "index", part: "index", rt: "Index of Bible books", recto: true, html: null });
+  secs.push({ id: "ix-refs", kind: "index", part: "index", rt: "Index of Scripture references", html: null });
+  D.back.forEach(function (slug) {
+    secs.push({ id: "ch-" + slug, kind: "chapter", slug: slug, num: 0, part: "index", rt: D.docs[slug].t, recto: true, html: chapterHtml.bind(null, slug, 0) });
+  });
+  secs.push({ id: "colophon", kind: "colophon", part: "index", fixed: true, recto: true, html: colophonPage });
+  return secs;
+}
+
+function applyEditionVars() {
+  var r = document.documentElement.style;
+  r.setProperty("--pw", ed.pw + "px"); r.setProperty("--ph", ed.ph + "px");
+  r.setProperty("--tw", (ed.pw - ed.inner - ed.outer) + "px"); r.setProperty("--th", (ed.ph - ed.top - ed.bottom) + "px");
+  r.setProperty("--m-t", ed.top + "px"); r.setProperty("--m-inner", ed.inner + "px"); r.setProperty("--m-outer", ed.outer + "px");
+  r.setProperty("--fs", ed.fs + "px"); r.setProperty("--title-fs", ed.titleFs + "px"); r.setProperty("--cg", CG + "px");
+  r.setProperty("--rh-top", ed.rhTop + "px"); r.setProperty("--drop-bottom", ed.dropBottom + "px");
+}
+
+function countPages(html) {
+  measureEl.innerHTML = html;
+  var tw = ed.pw - ed.inner - ed.outer;
+  return Math.max(1, Math.round((measureEl.scrollWidth + CG) / (tw + CG)));
+}
+function columnOf(el) {
+  var tw = ed.pw - ed.inner - ed.outer;
+  return Math.max(0, Math.floor((el.getBoundingClientRect().left - measureEl.getBoundingClientRect().left + 1) / (tw + CG)));
+}
+
+function fontsKey() {
+  return ["Crimson Pro", "IM Fell English", "IM Fell English SC"].map(function (f) { return document.fonts.check('16px "' + f + '"') ? 1 : 0; }).join("");
+}
+
+function bind(done) {
+  var secs = baseSections();
+  var key = "cbc06:" + VERSION + ":" + trimKey(ed) + ":" + fontsKey();
+  var cache = null;
+  try { cache = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+  var counts = (cache && cache.counts) || {};
+  var todo = secs.filter(function (s) { return s.kind === "chapter" && !counts[s.id]; });
+  var total = todo.length, i = 0;
+  document.body.classList.add("binding");
+  function step() {
+    var t0 = performance.now();
+    while (i < todo.length && performance.now() - t0 < 40) { var s = todo[i++]; counts[s.id] = countPages(s.html()); }
+    if (i < todo.length) { $("of").textContent = "setting pages " + Math.round(100 * i / total) + "%"; requestAnimationFrame(step); return; }
+    finish();
+  }
+  function finish() {
+    secs.forEach(function (s) { if (s.fixed) s.pages = 1; else if (s.kind === "chapter") s.pages = counts[s.id]; });
+    // Body folios first: they do not depend on the length of the front matter.
+    var bodyIdx = secs.findIndex(function (s) { return s.id === "contents"; }) + 1;
+    var rel = 0;
+    function placeFrom(from, to) {
+      for (var k = from; k < to; k++) {
+        var s = secs[k];
+        if (s.recto && rel % 2 === 1) { s.padBefore = 1; rel++; } else s.padBefore = 0;
+        s.rel = rel; rel += s.pages;
+      }
+    }
+    var ixIdx = secs.findIndex(function (s) { return s.id === "ix-books"; });
+    placeFrom(bodyIdx, ixIdx);
+    var folio = function (slug) { return secs.find(function (s) { return s.slug === slug; }).rel + 1; };
+    // Contents
+    var toc = '<h1 class="fm-head">Contents</h1>';
+    D.parts.forEach(function (p) {
+      if (p.num) {
+        var ps = secs.find(function (s) { return s.id === "part-" + p.k; });
+        toc += '<a class="toc-part" href="#/p/' + (ps.rel + 1) + '">Part ' + p.num + " · " + esc(p.title) + "</a>";
+      }
+      p.ch.forEach(function (slug) {
+        var s = secs.find(function (x) { return x.slug === slug; });
+        toc += leader(s.num ? s.num : (p.num ? "" : ""), esc(D.docs[slug].t), folio(slug), "#/a/" + slug, p.num ? "" : "intro");
+      });
+    });
+    toc += '<a class="toc-part" href="#/books">Index of Bible books</a><a class="toc-part" href="#/scripture">Index of Scripture references</a>';
+    secs[bodyIdx - 1].html = function () { return toc; };
+    // Indexes
+    var booksHtml = '<h1 class="fm-head">Index of Bible books</h1><p class="headnote">Each chapter is listed under every book it discusses, with the page on which the chapter begins. Books with no chapter carry a dash.</p>';
+    var lastT = "";
+    D.books.forEach(function (b) {
+      if (b.t !== lastT) { booksHtml += '<p class="ix-tm">' + esc(b.t) + "</p>"; lastT = b.t; }
+      var entries = b.a.map(function (slug) { return { slug: slug, f: folio(slug) }; }).sort(function (x, y) { return x.f - y.f; });
+      booksHtml += '<div class="ix-book' + (entries.length ? "" : " zero") + '" data-book="' + esc(b.n) + '"><span class="nm">' + esc(b.n) + "</span>" +
+        '<span class="ct">' + (entries.length ? entries.length + (entries.length === 1 ? " chapter" : " chapters") : "—") + "</span></div>";
+      entries.forEach(function (e) { booksHtml += leader(null, esc(D.docs[e.slug].t), e.f, "#/a/" + e.slug, "ix-sub"); });
+    });
+    var refsByBook = {};
+    Object.keys(D.docs).forEach(function (slug) {
+      var d = D.docs[slug];
+      if (!secs.some(function (s) { return s.slug === slug && s.rel !== undefined; })) return;
+      d.r.forEach(function (r, i) {
+        var b = d.rb[i]; if (!b) return;
+        var v = r.slice(b.length).trim() || "(whole book)";
+        var m = (refsByBook[b] = refsByBook[b] || {});
+        (m[v] = m[v] || {})[slug] = folio(slug);
+      });
+    });
+    var refsHtml = '<h1 class="fm-head">Index of Scripture references</h1><p class="headnote">Passages as cited at the head of each chapter; the page is where the chapter begins.</p>';
+    D.books.forEach(function (b) {
+      var m = refsByBook[b.n]; if (!m) return;
+      var keys = Object.keys(m).sort(function (x, y) {
+        var a = x.match(/\d+/g) || [0], c = y.match(/\d+/g) || [0];
+        for (var k = 0; k < Math.max(a.length, c.length); k++) { var dd = (+a[k] || 0) - (+c[k] || 0); if (dd) return dd; }
+        return x < y ? -1 : 1;
+      });
+      refsHtml += '<p class="ix-run"><span class="nm">' + esc(b.n) + "</span> " + keys.map(function (k) {
+        var fs = Object.keys(m[k]).map(function (slug) { return [m[k][slug], slug]; }).sort(function (x, y) { return x[0] - y[0]; });
+        var seen = {};
+        fs = fs.filter(function (p) { if (seen[p[0]]) return false; seen[p[0]] = 1; return true; });
+        return '<span class="v">' + esc(dashes(k)) + "</span> " + fs.map(function (p) { return '<a href="#/a/' + p[1] + '">' + p[0] + "</a>"; }).join(", ");
+      }).join("; ") + "</p>";
+    });
+    var ixB = secs[ixIdx], ixR = secs[ixIdx + 1];
+    ixB.html = function () { return booksHtml; }; ixR.html = function () { return refsHtml; };
+    var bookPos = (cache && cache.bookPos) || null;
+    if (cache && cache.ix) { ixB.pages = cache.ix[0]; ixR.pages = cache.ix[1]; secs[bodyIdx - 1].pages = cache.toc; }
+    else {
+      ixB.pages = countPages(booksHtml);
+      bookPos = {};
+      measureEl.querySelectorAll("[data-book]").forEach(function (el) { bookPos[el.dataset.book] = columnOf(el); });
+      ixR.pages = countPages(refsHtml);
+      secs[bodyIdx - 1].pages = countPages(toc);
+    }
+    placeFrom(ixIdx, secs.length);
+    if (rel % 2 === 1) rel++;
+    var bodyLen = rel;
+    // Front matter, then the body begins on a recto.
+    var seq = 0;
+    for (var k = 0; k < bodyIdx; k++) { secs[k].start = seq; secs[k].padBefore = 0; seq += secs[k].pages; }
+    if (seq % 2 === 1) seq++;
+    var bodyStart = seq;
+    for (k = bodyIdx; k < secs.length; k++) secs[k].start = bodyStart + secs[k].rel;
+    measureEl.innerHTML = "";
+    try { localStorage.setItem(key, JSON.stringify({ counts: counts, ix: [ixB.pages, ixR.pages], toc: secs[bodyIdx - 1].pages, bookPos: bookPos })); } catch (e) {}
+    plan = { secs: secs, total: bodyStart + bodyLen, bodyStart: bodyStart, bookPos: bookPos, frontEnd: secs[bodyIdx - 1].start + secs[bodyIdx - 1].pages };
+    document.body.classList.remove("binding");
+    done();
+  }
+  step();
+}
+
+function sectionAt(seq) {
+  var lo = 0, hi = plan.secs.length - 1, s = plan.secs;
+  while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (s[mid].start <= seq) lo = mid; else hi = mid - 1; }
+  var sec = s[lo];
+  return seq < sec.start + sec.pages ? sec : null; // null: a blank pad page
+}
+function folioLabel(seq) {
+  if (seq < plan.bodyStart) return roman(seq + 1);
+  return String(seq - plan.bodyStart + 1);
+}
+function seqOfLabel(label) {
+  label = String(label).trim();
+  if (/^\d+$/.test(label)) { var n = +label; return n >= 1 && n <= plan.total - plan.bodyStart ? plan.bodyStart + n - 1 : -1; }
+  var r = unroman(label);
+  return r && r <= plan.bodyStart ? r - 1 : -1;
+}
+function partAt(seq) {
+  if (seq < plan.bodyStart) return "front";
+  var s = sectionAt(seq);
+  if (s && s.part) return s.part;
+  for (var k = plan.secs.length - 1; k >= 0; k--) if (plan.secs[k].start <= seq && plan.secs[k].part) return plan.secs[k].part;
+  return "front";
+}
+
+/* ——— Layout of the book on the desk ——— */
+var cur = 0;
+function chooseTrim() {
+  var vw = stage.clientWidth, vh = stage.clientHeight, L = EDITIONS.library, P = EDITIONS.pocket;
+  var lines = Math.min(L.maxLines, Math.floor((vh - 16 - L.top - L.bottom) / L.lh));
+  if (vw >= L.pw + PAD_X * 2 + TABS_W && lines >= 14) return Object.assign({ name: "library" }, L, { ph: L.top + L.bottom + lines * L.lh });
+  var pw = Math.max(320, Math.min(480, vw));
+  lines = Math.max(12, Math.min(P.maxLines, Math.floor((vh - 8 - P.top - P.bottom) / P.lh)));
+  return Object.assign({ name: "pocket" }, P, { pw: pw, ph: Math.round(P.top + P.bottom + lines * P.lh) });
+}
+function trimKey(t) { return t.name + ":" + t.pw + "x" + t.ph; }
+function layout() {
+  var vw = stage.clientWidth, vh = stage.clientHeight, e = ed;
+  var spreadScale = Math.min((vh - 16) / e.ph, (vw - PAD_X * 2 - TABS_W * 2) / (e.pw * 2));
+  mode = edName === "library" && spreadScale >= 0.98 ? "spread" : "single";
+  var w = mode === "spread" ? e.pw * 2 : e.pw;
+  var scale = edName === "pocket" ? 1 : mode === "spread" ? Math.min(spreadScale, 1.25)
+    : Math.max(1, Math.min((vh - 16) / e.ph, (vw - PAD_X * 2 - TABS_W) / e.pw, 1.25));
+  bookEl.style.width = w + "px"; bookEl.style.height = e.ph + "px";
+  var left = Math.round((vw - w * scale) / 2), top = Math.round((vh - e.ph * scale) / 2);
+  bookEl.style.transform = "translate(" + left + "px," + top + "px) scale(" + scale + ")";
+  spreadEl.classList.toggle("single", mode === "single");
+  document.body.classList.toggle("pocket", edName === "pocket");
+  pB.hidden = mode === "single";
+}
+
+function spreadSeqs(seq) {
+  if (mode === "single") return [seq];
+  if (seq === 0) return [-1, 0];
+  var left = seq % 2 === 1 ? seq : seq - 1;
+  return [left, left + 1 < plan.total ? left + 1 : -1];
+}
+
+function renderPage(el, seq) {
+  el.className = "page";
+  if (seq < 0) { if (el._io) el._io.disconnect(); el.classList.add("empty"); el.innerHTML = ""; el.removeAttribute("aria-label"); el.dataset.sec = ""; return; }
+  var side = seq % 2 === 0 ? "recto" : "verso";
+  el.classList.add(side);
+  var sec = sectionAt(seq);
+  var label = folioLabel(seq);
+  el.setAttribute("aria-label", "Page " + label);
+  if (!sec || sec.kind === "blank") { if (el._io) el._io.disconnect(); el.innerHTML = ""; el.dataset.sec = ""; return; }
+  var k = seq - sec.start;
+  var running = (sec.kind === "chapter" || sec.kind === "contents" || sec.kind === "index") && k > 0;
+  var dropF = (sec.kind === "chapter" || sec.kind === "contents" || sec.kind === "index") && k === 0;
+  if (el.dataset.sec !== sec.id) {
+    el.innerHTML = '<div class="rh"></div><div class="win"><div class="flow"></div></div><div class="drop folio"></div>';
+    el.querySelector(".flow").innerHTML = sec.html();
+    el.dataset.sec = sec.id;
+    watchLive(el);
+  }
+  var rh = el.querySelector(".rh"), drop = el.querySelector(".drop");
+  rh.innerHTML = running ? '<span class="folio">' + label + '</span><span class="rt">' + esc(side === "verso" ? BOOK_TITLE : sec.rt) + "</span>" : "";
+  if (running && side === "recto") rh.querySelector(".rt").title = sec.rt;
+  drop.textContent = dropF ? label : "";
+  var tw = ed.pw - ed.inner - ed.outer;
+  var flow = el.querySelector(".flow");
+  flow.style.transform = "translateX(" + (-k * (tw + CG)) + "px)";
+  el._k = k;
+}
+
+/* Only the blocks on the visible page stay focusable and readable by assistive tech. The browser reports
+   which blocks intersect the page window, so a turn costs nothing extra. */
+function watchLive(el) {
+  if (el._io) { el._io.disconnect(); el._io = null; }
+  var win = el.querySelector(".win"); if (!win) return;
+  el._io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.inert = !e.isIntersecting; });
+  }, { root: win });
+  Array.prototype.forEach.call(el.querySelector(".flow").children, function (k) { el._io.observe(k); });
+}
+
+var TABS = [
+  { k: "front", label: "Contents", go: function () { return secById("contents").start; } },
+  { k: "intro", label: "Introduction", go: function () { return secById("ch-about-me").start; } },
+  { k: "ot", label: "Old Testament", go: function () { return secById("part-ot").start; } },
+  { k: "nt", label: "Gospels", go: function () { return secById("part-nt").start; } },
+  { k: "moral", label: "Moral", go: function () { return secById("part-moral").start; } },
+  { k: "series", label: "Series", go: function () { return secById("part-series").start; } },
+  { k: "background", label: "Stenographers", go: function () { return secById("part-background").start; } },
+  { k: "index", label: "Index", go: function () { return secById("ix-books").start; } }
+];
+function secById(id) { return plan.secs.find(function (s) { return s.id === id; }); }
+$("tabs").innerHTML = TABS.map(function (t, i) { return '<button class="tab" type="button" data-tab="' + i + '">' + t.label + "</button>"; }).join("");
+
+var liveTimer = 0;
+function show(seq, opts) {
+  opts = opts || {};
+  seq = Math.max(0, Math.min(plan.total - 1, seq));
+  cur = seq;
+  var seqs = spreadSeqs(seq);
+  if (mode === "single") { renderPage(pA, seqs[0]); }
+  else { renderPage(pA, seqs[0]); renderPage(pB, seqs[1]); }
+  var shown = seqs.filter(function (s) { return s >= 0; });
+  // Page-block thickness tracks progress through the book.
+  var prog = seq / Math.max(1, plan.total - 1);
+  spreadEl.querySelector(".edge.l").style.setProperty("--w", (1.5 + 11 * prog) + "px");
+  spreadEl.querySelector(".edge.r").style.setProperty("--w", (1.5 + 11 * (1 - prog)) + "px");
+  spreadEl.style.setProperty("--edge-r", (1.5 + 11 * (1 - prog)) + "px");
+  spreadEl.classList.toggle("only-recto", mode === "spread" && seqs[0] < 0);
+  spreadEl.style.setProperty("--edge-l", seq === 0 && mode === "single" ? "none" : "block");
+  var part = partAt(shown[shown.length - 1]);
+  document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-current", TABS[+b.dataset.tab].k === part ? "true" : "false"); });
+  var navKey = { front: "contents", index: "books" }[part];
+  var s0 = sectionAt(shown[0]);
+  document.querySelectorAll(".nav [data-go]").forEach(function (b) {
+    var g = b.dataset.go;
+    var on = (g === "contents" && s0 && s0.id === "contents") || (g === "books" && s0 && s0.id === "ix-books") || (g === "scripture" && s0 && s0.id === "ix-refs");
+    b.setAttribute("aria-current", on ? "true" : "false");
+  });
+  var labels = shown.map(folioLabel);
+  if (document.activeElement !== $("gotoIn")) $("gotoIn").value = labels[labels.length - 1] === "i" ? "i" : labels.join("–");
+  $("of").textContent = "of " + (plan.total - plan.bodyStart);
+  $("prev").disabled = shown[0] <= 0;
+  $("next").disabled = shown[shown.length - 1] >= plan.total - 1;
+  var hash = "#/p/" + labels[0];
+  if (opts.push) history.pushState(null, "", hash); else history.replaceState(null, "", hash);
+  var sec = sectionAt(shown[shown.length - 1]);
+  try { if (seq > 3) localStorage.setItem("cbc06-place", JSON.stringify({ id: sec ? sec.id : null, seq: seq, frac: sec ? (seq - sec.start) / sec.pages : 0 })); } catch (e) {}
+  updateResume();
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(function () {
+    $("live").textContent = (shown.length > 1 ? "Pages " : "Page ") + labels.join(" and ") + (sec && sec.rt ? ", " + sec.rt : "");
+  }, 250);
+  if (opts.swipe && !reduced.matches) {
+    spreadEl.classList.remove("swipe-in");
+    spreadEl.style.setProperty("--from", (opts.swipe > 0 ? 36 : -36) + "px");
+    void spreadEl.offsetWidth;
+    spreadEl.classList.add("swipe-in");
+  }
+}
+function step(dir, opts) {
+  if (!plan) return;
+  var seqs = spreadSeqs(cur).filter(function (s) { return s >= 0; });
+  var target = dir > 0 ? seqs[seqs.length - 1] + 1 : seqs[0] - 1;
+  if (target < 0 || target >= plan.total) return;
+  show(target, opts);
+}
+
+/* ——— Routes ——— */
+function route(hash, push) {
+  if (!plan) return;
+  var m;
+  hash = decodeURIComponent(hash || "");
+  if ((m = hash.match(/^#\/p\/(.+)$/))) { var s = seqOfLabel(m[1]); show(s >= 0 ? s : 0, { push: push }); }
+  else if ((m = hash.match(/^#\/a\/(.+)$/))) { var sec = secById("ch-" + m[1]); if (sec) show(sec.start, { push: push }); }
+  else if (hash === "#/contents") show(secById("contents").start, { push: push });
+  else if (hash === "#/books") show(secById("ix-books").start, { push: push });
+  else if (hash === "#/scripture") show(secById("ix-refs").start, { push: push });
+  else if ((m = hash.match(/^#\/b\/(.+)$/))) gotoBook(m[1], push);
+  else show(0, { push: push });
+}
+function gotoBook(name, push) {
+  var ix = secById("ix-books");
+  show(ix.start + ((plan.bookPos && plan.bookPos[name]) || 0), { push: push });
+}
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("a[href^='#/']");
+  if (a) { e.preventDefault(); route(a.getAttribute("href"), true); return; }
+  var g = e.target.closest("[data-go]");
+  if (g) { e.preventDefault(); route({ title: "#/p/i", contents: "#/contents", books: "#/books", scripture: "#/scripture" }[g.dataset.go], true); return; }
+  var t = e.target.closest("[data-tab]");
+  if (t && plan) { show(TABS[+t.dataset.tab].go(), { push: true }); }
+});
+window.addEventListener("popstate", function () { route(location.hash, false); });
+
+/* ——— Turning: keys, clicks, swipes ——— */
+document.addEventListener("keydown", function (e) {
+  if (!plan || e.altKey || e.ctrlKey || e.metaKey) return;
+  var tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea") return;
+  var k = e.key;
+  if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) { e.preventDefault(); step(1); }
+  else if (k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) { e.preventDefault(); step(-1); }
+  else if (k === "Home") { e.preventDefault(); show(0, { push: true }); }
+  else if (k === "End") { e.preventDefault(); show(plan.total - 1, { push: true }); }
+});
+$("prev").addEventListener("click", function () { step(-1); });
+$("next").addEventListener("click", function () { step(1); });
+
+var drag = null;
+stage.addEventListener("pointerdown", function (e) {
+  if (!plan || e.button !== 0) return;
+  drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false, horiz: false, id: e.pointerId, type: e.pointerType };
+});
+stage.addEventListener("pointermove", function (e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) > 8) { drag.moved = true; drag.horiz = drag.type !== "mouse" && Math.abs(dx) > Math.abs(dy); }
+  if (drag.horiz && !reduced.matches) spreadEl.style.transform = "translateX(" + dx * 0.35 + "px)";
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  var d = drag; drag = null;
+  var dx = e.clientX - d.x, dt = Math.max(1, performance.now() - d.t);
+  spreadEl.style.transform = "";
+  if (d.horiz) {
+    if (dx < -50 || dx / dt < -0.45) step(1, { swipe: 1 });
+    else if (dx > 50 || dx / dt > 0.45) step(-1, { swipe: -1 });
+    return;
+  }
+  if (d.moved || e.type === "pointercancel") return;
+  if (e.target.closest("a, button, input, label, summary, [tabindex], .tabs")) return;
+  var sel = window.getSelection(); if (sel && String(sel).length) return;
+  var page = e.target.closest(".page");
+  if (!page || page.classList.contains("empty")) return;
+  if (mode === "spread") { step(page.classList.contains("verso") ? -1 : 1); return; }
+  var r = page.getBoundingClientRect();
+  step(e.clientX - r.left < r.width * 0.3 ? -1 : 1);
+}
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+
+/* ——— Turn to a page ——— */
+var gotoIn = $("gotoIn"), gotoMsg = $("gotoMsg");
+function say(msg) {
+  gotoMsg.textContent = msg; gotoMsg.hidden = !msg;
+  gotoIn.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+gotoIn.addEventListener("focus", function () { gotoIn.select(); });
+gotoIn.addEventListener("keydown", function (e) { if (e.key === "Escape") { say(""); gotoIn.blur(); } });
+gotoIn.addEventListener("input", function () { if (!gotoMsg.hidden) say(""); });
+gotoIn.addEventListener("blur", function () { setTimeout(function () { say(""); if (plan) show(cur); }, 150); });
+$("goto").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!plan) return;
+  var q = gotoIn.value.trim();
+  if (!q) return;
+  var s = seqOfLabel(q.replace(/^p(age)?\.?\s*/i, ""));
+  if (s >= 0) { say(""); show(s, { push: true }); gotoIn.blur(); return; }
+  if (/^\d+$/.test(q)) { say("The book runs to page " + (plan.total - plan.bodyStart) + "."); return; }
+  var ql = q.toLowerCase().replace(/^(\d)\s*/, "$1 ");
+  var book = D.books.find(function (b) { return b.n.toLowerCase() === ql; }) ||
+    D.books.find(function (b) { return b.n.toLowerCase().indexOf(ql) === 0; });
+  if (book) { say(""); gotoBook(book.n, true); gotoIn.blur(); return; }
+  say("No page or book called “" + q + "”.");
+});
+
+/* ——— Theme ——— */
+var THEME_LABEL = { system: "System", light: "Light", dark: "Dark" };
+var ICONS = {
+  system: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" fill="currentColor"/></svg>',
+  light: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></svg>',
+  dark: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z"/></svg>'
+};
+function swapTheme(p) {
+  var d = document.documentElement;
+  d.classList.add("no-tr"); window.__setTheme(p); syncTheme();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove("no-tr"); }); });
+}
+function syncTheme() {
+  var p = document.documentElement.dataset.pref;
+  document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.themeSet === p ? "true" : "false"); });
+  var tc = $("themeCycle");
+  tc.innerHTML = ICONS[p];
+  tc.setAttribute("aria-label", "Theme: " + THEME_LABEL[p] + ". Change theme");
+}
+document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.addEventListener("click", function () { swapTheme(b.dataset.themeSet); }); });
+$("themeCycle").addEventListener("click", function () {
+  var order = ["system", "light", "dark"], p = document.documentElement.dataset.pref;
+  swapTheme(order[(order.indexOf(p) + 1) % 3]);
+});
+syncTheme();
+
+/* ——— Resume where the reader left off ——— */
+function savedPlace() { try { return JSON.parse(localStorage.getItem("cbc06-place") || "null"); } catch (e) { return null; } }
+function placeSeq(p) {
+  if (!p) return -1;
+  var s = p.id && secById(p.id);
+  return s ? s.start + Math.min(s.pages - 1, Math.round(p.frac * s.pages)) : -1;
+}
+function updateResume() {
+  var b = $("resume"), p = savedPlace(), s = placeSeq(p);
+  var show_ = s > 3 && cur <= 3;
+  b.hidden = !show_;
+  if (show_) { b.textContent = "Resume at p. " + folioLabel(s); b.onclick = function () { show(s, { push: true }); }; }
+}
+
+/* ——— Start ——— */
+function start(keepPlace) {
+  ed = chooseTrim(); edName = ed.name;
+  applyEditionVars();
+  layout();
+  bind(function () {
+    if (keepPlace) { var s = placeSeq(keepPlace); show(s >= 0 ? s : 0); }
+    else if (location.hash) route(location.hash, false);
+    else show(0);
+  });
+}
+var rz = 0;
+window.addEventListener("resize", function () {
+  clearTimeout(rz);
+  rz = setTimeout(function () {
+    if (!plan) return;
+    if (trimKey(chooseTrim()) !== trimKey(ed)) {
+      var sec = sectionAt(cur);
+      var keep = sec ? { id: sec.id, frac: (cur - sec.start) / sec.pages } : null;
+      plan = null; [pA, pB].forEach(function (p) { p.dataset.sec = ""; });
+      start(keep);
+    } else { layout(); show(cur); }
+  }, 120);
+});
+
+var fontLoads = ["400 17px 'Crimson Pro'", "italic 400 17px 'Crimson Pro'", "600 17px 'Crimson Pro'", "500 17px 'Crimson Pro'",
+  "17px 'IM Fell English'", "italic 17px 'IM Fell English'", "17px 'IM Fell English SC'"].map(function (f) { return document.fonts.load(f).catch(function () {}); });
+var timeout = new Promise(function (r) { setTimeout(r, 4000); });
+// Show the title page at once; set the rest once the type has arrived.
+ed = chooseTrim(); edName = ed.name; applyEditionVars(); layout();
+(function prePaint() {
+  plan = { secs: [{ id: "title", kind: "title", start: 0, pages: 1, html: titlePage }], total: 1, bodyStart: 1 };
+  if (mode === "single") renderPage(pA, 0); else { renderPage(pA, -1); renderPage(pB, 0); spreadEl.classList.add("only-recto"); }
+  plan = null;
+})();
+Promise.race([Promise.all(fontLoads).then(function () { return document.fonts.ready; }), timeout]).then(function () { start(null); });
+})();
+</script>
+</body>
+</html>
