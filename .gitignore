@@ -8,3 +8,5 @@ mockups-v3/screenshots/*
 !mockups-v3/screenshots/fonts-*
 !mockups-v3/screenshots/*-home-*
 !mockups-v3/screenshots/*-article-josiah-*
+!mockups-v3/screenshots/*-article-light-*
+!mockups-v3/screenshots/*-article-dark-*

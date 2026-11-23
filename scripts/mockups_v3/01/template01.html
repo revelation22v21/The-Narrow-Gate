@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concordance · Contradicting Bible Contradictions</title>
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Contradicting Bible Contradictions by B.J.E. (Ben) Van Noort, set as a concordance: {{N_ART}} articles indexed by every passage they cite.">
+<script>
+(function(){var t='system';try{t=localStorage.getItem('cbc01-theme')||'system'}catch(e){}
+if(t!=='light'&&t!=='dark')t='system';document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:oklch(0.955 0.014 84);
+  --leaf:oklch(0.978 0.009 86);
+  --ink:oklch(0.235 0.018 55);
+  --muted:oklch(0.47 0.028 62);
+  --faint:oklch(0.62 0.02 70);
+  --rubric:oklch(0.475 0.155 31);
+  --hl:oklch(0.9 0.06 88);
+  --rule:oklch(0.235 0.018 55 / 0.2);
+  --rule-s:oklch(0.235 0.018 55 / 0.55);
+  --tab:oklch(0.925 0.016 82);
+  --slip-shadow:0 0 0 1px oklch(0.235 0.018 55 / 0.14),0 2px 4px oklch(0.235 0.018 55 / 0.08),0 8px 20px -6px oklch(0.235 0.018 55 / 0.18);
+  --lamp:none;
+  --w-body:400;--w-sc:500;
+  --mh:52px;
+  --serif:"Alegreya","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sc:"Alegreya SC","Alegreya","Palatino Linotype",Georgia,serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:oklch(0.2 0.009 62);--leaf:oklch(0.24 0.012 64);--ink:oklch(0.905 0.022 82);--muted:oklch(0.735 0.028 76);
+  --faint:oklch(0.56 0.02 72);--rubric:oklch(0.74 0.115 44);--hl:oklch(0.33 0.05 75);
+  --rule:oklch(0.34 0.014 64);--rule-s:oklch(0.52 0.02 70);--tab:oklch(0.235 0.012 64);
+  --slip-shadow:0 0 0 1px oklch(0.42 0.018 66);
+  --lamp:radial-gradient(ellipse 60% 70% at 50% -12%,oklch(0.3 0.04 72 / 0.55) 0%,oklch(0.27 0.03 70 / 0.34) 30%,oklch(0.24 0.02 66 / 0.14) 58%,transparent 80%);
+  --w-body:440;--w-sc:500;color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:oklch(0.2 0.009 62);--leaf:oklch(0.24 0.012 64);--ink:oklch(0.905 0.022 82);--muted:oklch(0.735 0.028 76);
+    --faint:oklch(0.56 0.02 72);--rubric:oklch(0.74 0.115 44);--hl:oklch(0.33 0.05 75);
+    --rule:oklch(0.34 0.014 64);--rule-s:oklch(0.52 0.02 70);--tab:oklch(0.235 0.012 64);
+    --slip-shadow:0 0 0 1px oklch(0.42 0.018 66);
+    --lamp:radial-gradient(ellipse 60% 70% at 50% -12%,oklch(0.3 0.04 72 / 0.55) 0%,oklch(0.27 0.03 70 / 0.34) 30%,oklch(0.24 0.02 66 / 0.14) 58%,transparent 80%);
+    --w-body:440;--w-sc:500;color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--mh) + 24px)}
+body{margin:0;background:var(--lamp) fixed,var(--bg);color:var(--ink);font-family:var(--serif);font-weight:var(--w-body);
+  font-size:19px;line-height:1.6;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+a,button,input,label,summary{touch-action:manipulation}
+
+:focus-visible{outline:2px solid var(--rubric);outline-offset:2px;border-radius:1px}
+[tabindex="-1"]:focus{outline:none}
+::selection{background:var(--hl);color:var(--ink)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sc,.smallcaps{font-family:var(--sc);font-weight:var(--w-sc);letter-spacing:.04em}
+.sc{text-transform:lowercase}
+.ss{color:var(--rubric);font-style:normal;margin-right:.08em}
+[hidden]{display:none!important}
+.no-tx *,.no-tx *::before,.no-tx *::after{transition:none!important}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:50;font-family:var(--sc)}
+.skip:focus{top:8px}
+
+/* — Masthead: the running head — */
+.mast{position:sticky;top:0;z-index:20;background:var(--bg);height:var(--mh);display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:28px;padding:0 32px;
+  border-bottom:1px solid var(--ink)}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:5px;background:var(--bg);border-bottom:2px solid var(--ink)}
+.brand{font-family:var(--sc);font-weight:var(--w-sc);font-size:18px;letter-spacing:.06em;white-space:nowrap}
+.brand i{font-family:var(--serif);font-weight:var(--w-body);letter-spacing:0;color:var(--muted);margin-left:.35em;font-size:17px}
+.rh{font-family:var(--sc);font-size:15px;letter-spacing:.05em;color:var(--muted);text-align:center;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rh b{font-weight:var(--w-sc);color:var(--ink)}
+.nav{display:flex;gap:22px;font-family:var(--sc);font-weight:var(--w-sc);font-size:16px;letter-spacing:.05em}
+.nav a{padding:6px 0;border-bottom:1px solid transparent}
+.nav .short{display:none}
+.nav a[aria-current="page"]{border-bottom-color:var(--rubric);color:var(--ink)}
+.theme{display:flex;border:0;margin:0;padding:0;gap:2px;font-family:var(--sc);font-size:14px;letter-spacing:.04em}
+.theme legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.theme input{position:absolute;opacity:0;width:1px;height:1px}
+.theme label{padding:4px 7px;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;user-select:none}
+.theme input:checked+label{color:var(--ink);border-bottom-color:var(--ink)}
+.theme input:focus-visible+label{outline:2px solid var(--rubric);outline-offset:1px}
+
+
+main{display:block;padding:44px 32px 0}
+.view{max-width:1240px;margin:0 auto}
+.view:focus{outline:none}
+.dr{border:0;height:5px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:0}
+.hr{border:0;border-top:1px solid var(--rule);margin:0}
+.label{font-family:var(--sc);font-weight:var(--w-sc);font-size:15px;letter-spacing:.08em;color:var(--muted);margin:0}
+.lede{font-style:italic;color:var(--muted);max-width:60ch;margin:6px 0 0}
+
+/* — Home: title page and front matter — */
+.home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+.tp{position:sticky;top:calc(var(--mh) + 44px);text-align:center;padding:34px 28px 30px;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tp::before,.tp::after{content:"";position:absolute;left:0;right:0;border-top:1px solid var(--ink)}
+.tp::before{top:3px}.tp::after{bottom:3px}
+.tp-pre{font-family:var(--sc);font-size:18px;letter-spacing:.14em;margin:0}
+.tp h1{font-style:italic;font-weight:var(--w-body);font-size:38px;line-height:1.12;margin:10px auto 18px;max-width:12em;text-wrap:balance}
+.tp-sub{font-size:18px;line-height:1.5;margin:0 auto;max-width:24em;text-wrap:balance}
+.tp-by{font-family:var(--sc);font-size:17px;letter-spacing:.06em;margin:18px 0 0}
+.tp-by span{font-family:var(--serif);font-style:italic;letter-spacing:0;color:var(--muted)}
+.device{margin:28px auto 0;max-width:24em}
+.device svg{width:52px;height:52px;color:var(--rubric);display:block;margin:0 auto 12px}
+.device blockquote{margin:0;font-style:italic;font-size:17px;line-height:1.5;text-wrap:balance}
+.device blockquote p{margin:0}
+.device figcaption{font-family:var(--sc);font-size:15px;letter-spacing:.06em;color:var(--muted);margin-top:6px}
+.lord{font-family:var(--sc);font-style:normal;text-transform:lowercase}
+.lord::first-letter{text-transform:uppercase}
+.imprint{font-size:14.5px;line-height:1.5;color:var(--muted);margin:30px auto 0;max-width:30em;border-top:1px solid var(--rule);padding-top:14px}
+.imprint em{color:var(--ink)}
+.front{display:grid;gap:44px}
+.front h2{font-family:var(--sc);font-weight:var(--w-sc);font-size:17px;letter-spacing:.12em;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.toc{list-style:none;margin:0;padding:0}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.toc .tn{font-family:var(--sc);color:var(--rubric);width:2.2em;flex:none;text-transform:lowercase;letter-spacing:.06em}
+.toc .tt{flex:0 1 auto;min-width:0}
+.toc .tt i{color:var(--muted)}
+.toc .dots{flex:1;border-bottom:1px dotted var(--faint);transform:translateY(-5px);min-width:16px}
+.toc .tp-n{flex:none;font-variant-numeric:oldstyle-nums tabular-nums}
+.toc .apx{display:block;padding:9px 0}
+.toc .apx ul{list-style:none;padding:0;margin:2px 0 0 calc(2.2em + 10px);display:flex;flex-wrap:wrap;gap:2px 22px;font-size:17px}
+.toc .apx ul a{display:inline;padding:0;font-style:italic}
+.canon{display:grid;grid-template-columns:3fr 2fr;gap:36px}
+.canon h3{font-family:var(--serif);font-style:italic;font-weight:var(--w-body);font-size:17px;color:var(--muted);margin:10px 0 6px}
+.clist{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.5}
+.clist.ot{columns:2;column-gap:28px}
+.clist li{break-inside:avoid}
+.clist a,.clist li.nil{display:flex;align-items:baseline;gap:6px;padding:1px 0}
+.clist .dots{flex:1;border-bottom:1px dotted var(--faint);transform:translateY(-4px);min-width:10px}
+.clist .cc{font-variant-numeric:oldstyle-nums tabular-nums;min-width:1.4em;text-align:right}
+.clist li.nil{color:var(--muted);font-style:italic}
+.abbr{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:8px 0 0;font-size:16.5px}
+.abbr dt{font-family:var(--sc);letter-spacing:.05em}
+.abbr dd{margin:0;color:var(--muted)}
+.key{list-style:none;margin:0;padding:0}
+.key li{break-inside:avoid}
+.key a{display:grid;grid-template-columns:2.4em 1fr;gap:0 4px;padding:3px 0;line-height:1.38}
+.key .kn{color:var(--rubric);text-align:right;padding-right:.5em;font-variant-numeric:oldstyle-nums tabular-nums}
+.key .kn::before{content:"§";margin-right:.1em;font-size:.9em}
+.begin li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule)}
+.begin a{padding:7px 0}
+.begin .fl{font-size:15px;color:var(--muted);white-space:nowrap}
+
+/* — Section heads shared by register, index, subjects — */
+.vhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:26px}
+.vhead h1{font-family:var(--sc);font-weight:var(--w-sc);font-size:26px;letter-spacing:.08em;margin:0;line-height:1.2}
+.vhead h1 .pn{color:var(--rubric);margin-right:.4em}
+.vhead .lede{grid-column:1}
+.field{display:grid;gap:4px;justify-items:start}
+.field label{font-family:var(--sc);font-size:15px;letter-spacing:.06em;color:var(--muted)}
+.field .row{display:flex;gap:0}
+.field input{font:inherit;font-size:17px;color:var(--ink);background:var(--leaf);border:1px solid var(--rule-s);border-right:0;
+  padding:7px 10px;width:15em;border-radius:0;-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:var(--faint);font-style:italic}
+
+.field input:focus-visible{outline:2px solid var(--rubric);outline-offset:0;border-color:var(--ink)}
+.field input::-webkit-search-cancel-button{-webkit-appearance:none}
+.field button{font-family:var(--sc);font-weight:var(--w-sc);font-size:15px;letter-spacing:.06em;color:var(--bg);background:var(--ink);
+  border:1px solid var(--ink);padding:0 14px;cursor:pointer;border-radius:0}
+
+.field button{transition:transform 120ms ease-out,background-color 150ms ease}
+.field button:active{transform:scale(.97)}
+.msg{font-size:15.5px;font-style:italic;color:var(--muted);min-height:1.5em;margin:2px 0 0}
+
+/* — Register — */
+.reg{list-style:none;margin:0;padding:0;columns:2;column-gap:56px;column-rule:1px solid var(--rule)}
+.reg li{break-inside:avoid}
+.reg .yr{font-family:var(--sc);font-weight:var(--w-sc);font-size:16px;letter-spacing:.1em;color:var(--rubric);
+  padding:16px 0 4px;border-bottom:1px solid var(--ink);break-after:avoid;font-variant-numeric:lining-nums}
+.reg .yr:first-child{padding-top:0}
+.rg{display:grid;grid-template-columns:2.6em 1fr;border-bottom:1px solid var(--rule);padding:5px 0}
+.rg a{display:contents}
+.rg-n{color:var(--rubric);text-align:right;padding-right:.65em;font-size:16px;font-variant-numeric:oldstyle-nums tabular-nums;line-height:1.55}
+.rg-n::before{content:"§";font-size:.9em;margin-right:.1em}
+.rg-t{line-height:1.38;font-size:18px}
+
+.rg-m{grid-column:2;font-size:14.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.rg-m .more{color:var(--faint)}
+.empty-note{font-style:italic;color:var(--muted);padding:20px 0;border-top:1px solid var(--rule)}
+
+/* — Scripture index — */
+.ix{padding-right:84px}
+.ix-head{position:relative}
+.bk{margin:0 0 46px;content-visibility:auto;contain-intrinsic-size:auto 600px}
+.bk-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;border-top:2px solid var(--ink);
+  padding-top:8px;margin-bottom:14px;position:relative}
+.bk-head::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--ink)}
+.bk-name{font-family:var(--sc);font-weight:var(--w-sc);font-size:22px;letter-spacing:.09em;margin:0;line-height:1.3;scroll-margin-top:calc(var(--mh) + 30px)}
+.bk-count{margin:0;font-style:italic;color:var(--muted);font-size:16px}
+.bk-count span{font-style:normal;color:var(--ink)}
+.bk-none{font-style:italic;color:var(--muted);margin:0}
+.bk.empty{margin-bottom:30px}
+.sub{font-family:var(--serif);font-style:italic;font-weight:var(--w-body);font-size:16px;color:var(--muted);margin:0 0 4px}
+.bk-loci{margin-bottom:16px}
+.bk-key{border-top:1px solid var(--rule);padding-top:8px}
+.bk-key .key{columns:4;column-gap:32px;font-size:15px}
+.bk-key .key a{padding:2px 0}
+.loci{list-style:none;margin:0;padding:0;columns:5;column-gap:28px;column-rule:1px solid var(--rule);font-size:15.5px;line-height:1.5}
+.loci li{break-inside:avoid;padding-left:1.2em;text-indent:-1.2em;scroll-margin-top:calc(var(--mh) + 60px)}
+.loci li.cs{margin-top:.45em}
+.loci li.cs:first-child{margin-top:0}
+.loc{font-variant-numeric:oldstyle-nums tabular-nums;margin-right:.3em}
+.sx{color:var(--rubric);font-variant-numeric:oldstyle-nums;padding:2px 1px}
+
+.flash{background:var(--hl);transition:background-color 1.6s cubic-bezier(.4,0,.2,1)}
+.flash.fade{background:transparent}
+.thumbs{position:fixed;right:0;top:calc(var(--mh) + 5px);bottom:0;width:62px;display:grid;grid-template-rows:repeat(66,minmax(0,1fr));
+  z-index:15;background:var(--bg);border-left:1px solid var(--ink)}
+.tab{display:flex;align-items:center;justify-content:flex-end;padding:0 8px 0 4px;font-family:var(--sc);font-size:11.5px;
+  letter-spacing:.03em;line-height:1;color:var(--ink);border-top:1px solid var(--rule);background:var(--tab);overflow:hidden;white-space:nowrap}
+.tab.nt:nth-child(40){border-top:2px solid var(--ink)}
+
+.tab[aria-current="true"]{background:var(--ink);color:var(--bg);margin-left:-8px;padding-right:10px}
+.tab.nil{color:var(--muted);font-style:italic;background:transparent}
+.jump{display:none}
+
+/* — Subjects — */
+.subjects{columns:3;column-gap:44px;column-rule:1px solid var(--rule)}
+.subj{break-inside:avoid;margin-bottom:26px}
+.subj-h{font-family:var(--sc);font-weight:var(--w-sc);font-size:17px;letter-spacing:.06em;margin:0 0 4px;padding-bottom:3px;border-bottom:1px solid var(--ink);
+  display:flex;justify-content:space-between;gap:12px;scroll-margin-top:calc(var(--mh) + 30px)}
+.subj-c{font-family:var(--serif);font-weight:var(--w-body);font-style:italic;color:var(--muted);letter-spacing:0}
+.subj .key{font-size:16px}
+.subj.flash-box{background:var(--hl)}
+
+/* — Article: critical edition — */
+.art{display:grid;grid-template-columns:184px minmax(0,600px) 250px;column-gap:44px;justify-content:center}
+.art>*{grid-column:2/4}
+.art-side{grid-column:1;grid-row:1/span 20;align-self:start;position:sticky;top:calc(var(--mh) + 36px);
+  max-height:calc(100vh - var(--mh) - 60px);overflow:auto;font-size:15px;line-height:1.45;padding-right:4px;scrollbar-width:thin}
+.art-n{font-family:var(--sc);font-weight:var(--w-sc);font-size:21px;letter-spacing:.04em;color:var(--rubric);margin:0;line-height:1.2}
+.art-n .ss{color:inherit}
+.meta{margin:8px 0 0;display:grid;gap:2px;color:var(--muted)}
+.meta dt{font-family:var(--sc);font-size:13.5px;letter-spacing:.08em;margin-top:10px;color:var(--muted)}
+.meta dd{margin:0;color:var(--ink)}
+.meta dd a{border-bottom:1px solid var(--rule)}
+.outline{margin-top:22px;border-top:1px solid var(--ink);padding-top:8px}
+.outline ol{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:5px}
+.outline a{display:block;color:var(--muted)}
+.outline a[aria-current="true"]{color:var(--ink)}
+.outline a[aria-current="true"]{box-shadow:inset 2px 0 var(--rubric);padding-left:8px}
+.art-head{margin-bottom:22px}
+.art-head .label{margin-bottom:6px}
+.art-head h1{font-weight:var(--w-body);font-style:italic;font-size:31px;line-height:1.18;margin:0;text-wrap:balance;max-width:24em;overflow-wrap:break-word}
+.art-by{margin:8px 0 0;font-family:var(--sc);font-size:16px;letter-spacing:.05em;color:var(--muted)}
+.par{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+  position:relative;margin-top:6px}
+.par::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--ink)}
+.par .side-q{padding:14px 20px 14px;border-left:1px solid var(--rule);min-width:0}
+.par .side-q:first-child{border-left:0;padding-left:0}
+.par .side-q:last-child{padding-right:0}
+.sig{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.sig b{font-family:var(--sc);font-weight:var(--w-sc);font-size:17px;color:var(--rubric);text-transform:lowercase;letter-spacing:.05em}
+.side-q .lbl{margin:0;font-family:var(--sc);font-size:17px;letter-spacing:.04em;line-height:1.3;overflow-wrap:break-word}
+.side-q .lbl strong{font-weight:var(--w-sc)}
+.side-q blockquote{margin:0;font-size:17.5px;line-height:1.52;overflow-wrap:break-word;hyphens:auto}
+.side-q blockquote p{margin:0 0 .4em}
+.side-q .ref{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.side-q .ref strong{font-weight:var(--w-body)}
+.app{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:9px 0 10px;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.5;margin-bottom:30px}
+.app .label{font-size:14px}
+.app ul{display:contents;list-style:none}
+.app li{white-space:nowrap}
+.app .lc{border-bottom:1px solid var(--rule)}
+.app .lc-x{color:var(--muted);font-style:italic}
+.app .lc-x .sx{font-style:normal}
+.app-sab{white-space:nowrap}
+.app-sab a{border-bottom:1px solid var(--rule)}
+.prose{grid-column:2;position:relative;font-size:19px;line-height:1.62;hyphens:auto;overflow-wrap:break-word}
+.prose>p{margin:0;text-indent:1.4em}
+.prose>p:first-child,.prose>:is(h2,h3,h4,blockquote,ul,ol,.table-wrap)+p,.prose>:is(h2,h3,h4,blockquote,ul,ol,.table-wrap)+aside+p,
+.prose>.runin,.prose>.longlead,.prose>aside.sab+p,.prose>p:first-of-type{text-indent:0}
+.prose>.runin,.prose>.longlead{margin-top:.75em}
+.prose .runin .lead{font-family:var(--sc);font-weight:var(--w-sc);letter-spacing:.04em;margin-right:.5em}
+.prose .runin .lead-br{display:none}
+.prose .longlead .lead{font-style:italic;font-weight:var(--w-body);display:inline}
+.prose strong{font-weight:600}
+.prose em strong,.prose strong em{font-weight:600}
+.prose h2{font-family:var(--sc);font-weight:var(--w-sc);font-size:18px;letter-spacing:.08em;margin:1.5em 0 .35em;line-height:1.35;text-wrap:balance}
+.prose h3,.prose h4{font-style:italic;font-weight:var(--w-body);font-size:19px;margin:1.2em 0 .2em}
+.prose blockquote{margin:.6em 0 .7em 1.4em;font-size:17.5px;line-height:1.55}
+.prose blockquote p{margin:0 0 .4em}
+.prose ul,.prose ol{margin:.5em 0 .7em;padding-left:1.4em}
+.prose li{margin:.15em 0}
+.prose a:not(.xr):not(.sx):not(.sn-ref){color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-s);text-decoration-thickness:1px;text-underline-offset:3px}
+
+.xr{border-bottom:1px dotted var(--rule-s);white-space:nowrap}
+.xr.on{color:var(--rubric);border-bottom-color:currentColor}
+.prose img{max-width:100%;height:auto;outline:1px solid rgb(0 0 0 / .1);outline-offset:-1px}
+.table-wrap{overflow-x:auto;margin:1em 0;max-width:100%}
+.table-wrap table{border-collapse:collapse;font-size:16px;line-height:1.4;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);min-width:100%}
+.table-wrap th{font-family:var(--sc);font-weight:var(--w-sc);letter-spacing:.04em;text-align:left;border-bottom:1px solid var(--ink)}
+.table-wrap th,.table-wrap td{padding:5px 12px 5px 0;vertical-align:top;font-variant-numeric:oldstyle-nums tabular-nums}
+.table-wrap tr+tr td{border-top:1px solid var(--rule)}
+.sn{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);text-indent:0}
+.sn-l{display:block;margin-bottom:3px}
+.sn-ref{color:var(--ink);border-bottom:1px solid var(--rule)}
+.sn-also{font-style:italic}
+.sn-more{color:var(--faint)}
+.sn.sab p,.sn.sab{font-family:var(--sc);letter-spacing:.04em;color:var(--ink)}
+.sn.sab strong{font-weight:var(--w-sc)}
+.sn.sab a{border-bottom:1px solid var(--rule)}
+.sn.on .sn-l{color:var(--ink)}
+.wide .prose>.sn{position:absolute;left:calc(100% + 44px);width:250px;top:0}
+.wide .prose>.sn.sab{font-size:15px}
+.verdict{grid-column:2;text-align:center;margin:34px 0 0;padding:14px 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);position:relative}
+.verdict::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--ink)}
+.verdict .label{font-family:var(--serif);font-style:italic;font-weight:var(--w-body);letter-spacing:0;font-size:15px}
+.verdict p{margin:2px 0 0;font-family:var(--sc);font-weight:var(--w-sc);font-size:20px;letter-spacing:.08em}
+.verdict p strong{font-weight:var(--w-sc)}
+.art-foot{margin-top:40px;border-top:1px solid var(--rule);padding-top:14px;font-size:15.5px;color:var(--muted);line-height:1.5}
+.art-foot p{margin:0 0 6px;max-width:70ch}
+.art-foot a{color:var(--ink);border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px;border-top:1px solid var(--ink);padding-top:10px}
+.pager a{display:grid;gap:2px;border:0;color:var(--ink)}
+.pager a+a,.pager span+a{text-align:right}
+.pager .label{font-size:14px}
+.pager .pt{font-style:italic;font-size:17px;line-height:1.35}
+
+
+/* — Slip (title of a § on hover or focus) — */
+.slip{position:fixed;z-index:40;max-width:340px;background:var(--leaf);color:var(--ink);box-shadow:var(--slip-shadow);padding:7px 11px 8px;
+  font-size:15.5px;line-height:1.35;pointer-events:none;font-style:italic}
+.slip b{font-style:normal;font-weight:var(--w-body);color:var(--rubric);margin-right:.3em}
+
+/* — Colophon — */
+.colo{max-width:1240px;margin:72px auto 0;padding:14px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--ink);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;font-size:14.5px;color:var(--muted);line-height:1.5}
+.colo p{margin:0;max-width:72ch}
+.colo a{color:var(--ink);border-bottom:1px solid var(--rule)}
+.colo .theme{display:none}
+
+/* — Narrower screens — */
+@media (max-width:1180px){
+  .loci{columns:4}
+  .bk-key .key{columns:3}
+  .art{grid-template-columns:minmax(0,640px);}
+  .art>*,.art .prose,.art .verdict{grid-column:1}
+  .art-side{grid-column:1;grid-row:auto;position:static;max-height:none;overflow:visible;order:-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:6px}
+  .art-side .meta{display:flex;flex-wrap:wrap;gap:0 16px;margin:0}
+  .art-side .meta dt{display:none}
+  .art-side .outline{display:none}
+  .prose>.sn{margin:-.1em 0 .8em 1.4em;padding-left:.75em;border-left:1px solid var(--rule)}
+  .prose>.sn.sab{margin-top:0}
+}
+@media (max-width:980px){
+  .home{grid-template-columns:1fr;gap:44px}
+  .tp{position:static}
+  .subjects{columns:2}
+  .ix{padding-right:0}
+  .thumbs{display:none}
+  .jump{display:block;position:sticky;top:calc(var(--mh) + 5px);z-index:12;background:var(--bg);margin:0 0 18px;border-bottom:1px solid var(--rule)}
+  .jump summary{font-family:var(--sc);font-weight:var(--w-sc);font-size:16px;letter-spacing:.06em;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .jump summary::-webkit-details-marker{display:none}
+  .jump summary::after{content:"+";font-family:var(--serif);font-size:20px;color:var(--rubric)}
+  .jump[open] summary::after{content:"−"}
+  .jump summary .cur{font-family:var(--serif);font-style:italic;font-weight:var(--w-body);letter-spacing:0;color:var(--muted);margin-left:auto;margin-right:12px;font-size:15.5px}
+  .jump-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:12px}
+  .jump-grid .tab{justify-content:center;padding:0;min-height:44px;font-size:14px;border:0;background:var(--bg)}
+  .jump-grid .tab.nil{background:var(--bg)}
+  .jump-grid .tab.nt:nth-child(40){border:0}
+}
+@media (max-width:720px){
+  :root{--mh:auto}
+  body{font-size:18px}
+  .mast{height:auto;grid-template-columns:auto 1fr;grid-template-areas:"brand nav" "rh rh";gap:0 12px;padding:9px 16px 7px;top:0}
+  .brand{grid-area:brand;font-size:17px}
+  .brand i{display:none}
+  .nav{grid-area:nav;justify-content:flex-end;gap:14px;font-size:15.5px}
+  .nav .long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nav .short{display:inline}
+  .nav a{padding:6px 0}
+  .rh{grid-area:rh;text-align:left;font-size:14px;padding-top:2px}
+  .rh:empty{display:none}
+  .mast .theme{display:none}
+  .colo .theme{display:flex;grid-column:1}
+  .colo .theme label{padding:10px 10px 10px 0;margin-right:6px}
+  main{padding:28px 16px 0}
+  html{scroll-padding-top:calc(var(--mast-h,100px) + 60px)}
+  .loci li,.bk-name,.subj-h{scroll-margin-top:calc(var(--mast-h,100px) + 64px)}
+  .colo{grid-template-columns:1fr;margin-top:56px}
+  .tp{padding:26px 6px 24px}
+  .tp h1{font-size:32px}
+  .canon{grid-template-columns:1fr;gap:12px}
+  .clist.ot{columns:2;column-gap:20px}
+  .clist.nt{columns:2;column-gap:20px}
+  .clist{font-size:15.5px}
+  .clist a,.clist li.nil{padding:4px 0}
+  .begin li{grid-template-columns:1fr}
+  .begin .fl{padding-bottom:6px;margin-top:-4px;padding-left:calc(2.4em + 4px)}
+  .vhead{grid-template-columns:1fr;gap:16px}
+  .vhead h1{font-size:22px}
+  .field input{font-size:16px;width:auto;flex:1;min-width:0;padding:10px}
+  .field,.field .row{width:100%}
+  .field button{min-height:44px}
+  .reg{columns:1}
+  .rg{padding:8px 0}
+  .loci{columns:2;column-gap:18px;font-size:15.5px}
+  .bk-key .key{columns:1}
+  .key a{padding:6px 0}
+  .sx{display:inline-block;padding:7px 2px;margin:-7px -2px;text-indent:0}
+  .subjects{columns:1}
+  .bk-name{font-size:20px}
+  .bk-head{flex-wrap:wrap;gap:2px 12px}
+  .jump{top:calc(var(--mast-h,100px) + 5px);box-shadow:0 -6px 0 var(--bg)}
+  .art-head h1{font-size:26px}
+  .par{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  .par .side-q{padding:12px 10px}
+  .par[style*="--n:2"] .side-q blockquote{font-size:16px;line-height:1.48}
+  .par[style*="--n:3"],.par[style*="--n:4"]{grid-template-columns:1fr}
+  .par[style*="--n:3"] .side-q,.par[style*="--n:4"] .side-q{border-left:0;border-top:1px solid var(--rule);padding:12px 0}
+  .par[style*="--n:3"] .side-q:first-child,.par[style*="--n:4"] .side-q:first-child{border-top:0}
+  .prose{font-size:18px;line-height:1.6}
+  .prose>.sn{margin-left:.6em}
+  .pager{grid-template-columns:1fr;gap:12px}
+  .pager a+a,.pager span+a{text-align:left}
+  .app li{white-space:normal}
+}
+@media (hover:none){.nav a,.toc a,.theme label{min-height:44px;display:inline-flex;align-items:center}}
+@media (prefers-reduced-motion:reduce){.flash{transition:none}}
+@media print{.mast,.thumbs,.jump,.colo .theme{display:none}}
+
+@media (hover:hover) and (pointer:fine){
+a:hover{color:var(--rubric)}
+.theme label:hover{color:var(--ink)}
+.field input:hover{border-color:var(--ink)}
+.field button:hover{background:var(--rubric);border-color:var(--rubric)}
+.rg a:hover .rg-t{color:var(--rubric)}
+.sx:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tab:hover{background:var(--ink);color:var(--bg)}
+.outline a:hover{color:var(--ink)}
+.prose a:not(.xr):not(.sx):not(.sn-ref):hover{color:var(--rubric);text-decoration-color:currentColor}
+.xr:hover{color:var(--rubric);border-bottom-color:currentColor}
+.pager a:hover .pt{color:var(--rubric)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="mast" id="mast">
+  <a class="brand" href="#/">Concordance<i>to Contradicting Bible Contradictions</i></a>
+  <p class="rh" id="rh" aria-live="off"></p>
+  <nav class="nav" aria-label="Indexes">
+    <a href="#/register" data-nav="register">Register</a>
+    <a href="#/index" data-nav="index"><span class="long">Scripture</span><span class="short" aria-hidden="true">Index</span></a>
+    <a href="#/subjects" data-nav="subjects">Subjects</a>
+  </nav>
+  <fieldset class="theme" data-theme-control>
+    <legend>Theme</legend>
+    <input type="radio" name="theme-a" id="ta-system" value="system"><label for="ta-system">System</label>
+    <input type="radio" name="theme-a" id="ta-light" value="light"><label for="ta-light">Light</label>
+    <input type="radio" name="theme-a" id="ta-dark" value="dark"><label for="ta-dark">Dark</label>
+  </fieldset>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="view" data-view="home" aria-labelledby="home-title">
+  <div class="home">
+    <div class="tp">
+      <p class="tp-pre">A concordance to</p>
+      <h1 id="home-title" tabindex="-1">Contradicting Bible Contradictions</h1>
+      <p class="tp-sub">{{N_ART}} answers to alleged contradictions in the Bible, indexed by every passage they cite</p>
+      <p class="tp-by"><span>by</span> B.J.E. (Ben) Van Noort</p>
+      <figure class="device" id="device">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        <blockquote><p></p></blockquote>
+        <figcaption></figcaption>
+      </figure>
+      <p class="imprint">Recovered from the Internet Archive after <em>contradictingbiblecontradictions.com</em> lapsed in 2026. The author’s wording is unchanged. Free copying permitted, announcing source prescribed.</p>
+    </div>
+    <div class="front">
+      <section aria-labelledby="toc-h">
+        <h2 id="toc-h">Contents</h2>
+        <ol class="toc">
+          <li><a href="#/register"><span class="tn">i</span><span class="tt">Register of articles <i>by number</i></span><span class="dots"></span><span class="tp-n"><span class="ss">§§</span>1–{{N_ART}}</span></a></li>
+          <li><a href="#/index"><span class="tn">ii</span><span class="tt">Index of Scripture <i>by book, chapter and verse</i></span><span class="dots"></span><span class="tp-n">{{N_LOCI}} passages</span></a></li>
+          <li><a href="#/subjects"><span class="tn">iii</span><span class="tt">Index of subjects</span><span class="dots"></span><span class="tp-n">{{N_CAT}} heads</span></a></li>
+          <li class="apx"><span class="tt" style="display:flex;gap:10px"><span class="tn" style="font-family:var(--sc);color:var(--rubric);width:2.2em">iv</span>Front matter of the original site</span><ul>{{PAGES}}</ul></li>
+        </ol>
+      </section>
+      <section aria-labelledby="canon-h">
+        <h2 id="canon-h">Conspectus of the canon</h2>
+        <p class="lede" style="font-size:16px;margin:8px 0 0">Articles per book. {{N_BOOKS_CITED}} of the 66 books are discussed; a dash marks a book the archive never takes up.</p>
+        <div class="canon">
+          <div><h3>Old Testament</h3><ol class="clist ot">{{OT}}</ol></div>
+          <div><h3>New Testament</h3><ol class="clist nt">{{NT}}</ol></div>
+        </div>
+      </section>
+      <section aria-labelledby="begin-h">
+        <h2 id="begin-h">Where to begin</h2>
+        <ol class="key begin">{{FEATURED}}</ol>
+      </section>
+      <section aria-labelledby="abbr-h">
+        <h2 id="abbr-h">Abbreviations</h2>
+        <dl class="abbr">
+          <dt>§</dt><dd>article number in this concordance, oldest first</dd>
+          <dt><span class="sc">SAB</span></dt><dd><i>The Skeptic’s Annotated Bible</i>, whose numbered list of contradictions Ben answers</dd>
+          <dt><span class="sc">NASBu</span></dt><dd>New American Standard Bible, updated edition</dd>
+          <dt><span class="sc">KJV</span></dt><dd>King James Version</dd>
+          <dt>cf.</dt><dd>other articles that cite the same passage</dd>
+          <dt>Gen, Matt …</dt><dd>books of the Bible, abbreviated as in the <span class="sc">SBL</span> Handbook of Style</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="register" aria-labelledby="reg-title" hidden>
+  <div class="vhead">
+    <div>
+      <h1 id="reg-title" tabindex="-1"><span class="pn">i</span>Register of articles</h1>
+      <p class="lede">All {{N_ART}} articles in the order Ben published them, 2010 onward. Its number is its § in every index. Enter opens the first match.</p>
+    </div>
+    <form class="field" role="search">
+      <label for="rq">Filter by title or passage</label>
+      <div class="row"><input id="rq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Josiah, or 2 Kings 22"></div>
+      <p class="msg" id="rmsg" aria-live="polite">{{N_ART}} articles</p>
+    </form>
+  </div>
+  <ol class="reg" id="reg">{{REGISTER}}</ol>
+  <p class="empty-note" id="rempty" hidden></p>
+</section>
+
+<section class="view ix" data-view="index" aria-labelledby="ix-title" hidden>
+  <div class="vhead ix-head">
+    <div>
+      <h1 id="ix-title" tabindex="-1"><span class="pn">ii</span>Index of Scripture</h1>
+      <p class="lede">Every passage cited in the archive, in canonical order. Each number after a passage is an article that cites it.</p>
+    </div>
+    <form class="field" role="search" id="lookup">
+      <label for="lq">Find a passage</label>
+      <div class="row"><input id="lq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Matt 27:5"><button type="submit">Turn to</button></div>
+      <p class="msg" id="lmsg" aria-live="polite"></p>
+    </form>
+  </div>
+  <details class="jump" id="jump"><summary>Books <span class="cur" id="jcur"></span></summary><nav class="jump-grid" aria-label="Books of the Bible">{{THUMBS}}</nav></details>
+  <nav class="thumbs" id="thumbs" aria-label="Books of the Bible">{{THUMBS}}</nav>
+  <div id="ixbody">{{INDEX}}</div>
+</section>
+
+<section class="view" data-view="subjects" aria-labelledby="sj-title" hidden>
+  <div class="vhead">
+    <div>
+      <h1 id="sj-title" tabindex="-1"><span class="pn">iii</span>Index of subjects</h1>
+      <p class="lede">The original site’s {{N_CAT}} categories. Only {{N_CATEGORISED}} of the {{N_ART}} articles carry one, so look up a passage in the <a href="#/index" style="border-bottom:1px solid var(--rule-s)">Index of Scripture</a> for the rest.</p>
+    </div>
+  </div>
+  <div class="subjects">{{SUBJECTS}}</div>
+</section>
+
+<section class="view" data-view="article" aria-labelledby="art-title" hidden><article class="art" id="art"></article></section>
+<section class="view" data-view="page" aria-labelledby="art-title" hidden><article class="art" id="pg"></article></section>
+</main>
+
+<footer class="colo">
+  <p>Text by B.J.E. (Ben) Van Noort, first published at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a>. Free copying permitted, announcing source prescribed. Scripture on the title page is from the <span class="sc">KJV</span>.</p>
+  <fieldset class="theme" data-theme-control>
+    <legend>Theme</legend>
+    <input type="radio" name="theme-b" id="tb-system" value="system"><label for="tb-system">System</label>
+    <input type="radio" name="theme-b" id="tb-light" value="light"><label for="tb-light">Light</label>
+    <input type="radio" name="theme-b" id="tb-dark" value="dark"><label for="tb-dark">Dark</label>
+  </fieldset>
+</footer>
+<div class="slip" id="slip" role="tooltip" hidden></div>
+
+<script type="application/json" id="data">{{DATA}}</script>
+<script type="application/json" id="verses">{{VERSES}}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('data').textContent);
+var VERSES=JSON.parse(document.getElementById('verses').textContent);
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+var rh=$('#rh');
+var wideMQ=window.matchMedia('(min-width: 1181px)');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+var BYN={};D.chrono.forEach(function(s){BYN[D.articles[s].n]=s});
+function fixLinks(el){$$('a.sx',el).forEach(function(a){var n=a.textContent.trim();if(BYN[n]){a.href='#/a/'+BYN[n];a.setAttribute('data-n',n)}})}
+var mast=$('#mast');function setMastH(){root.style.setProperty('--mast-h',mast.offsetHeight+'px')}
+setMastH();if(window.ResizeObserver)new ResizeObserver(setMastH).observe(mast);else window.addEventListener('resize',setMastH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setMastH);
+var BOOK={};D.books.forEach(function(b){BOOK[b.slug]=b});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* Theme */
+function setTheme(t,save){root.classList.add('no-tx');root.setAttribute('data-theme',t);requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove('no-tx')})});$$('[data-theme-control] input').forEach(function(i){i.checked=i.value===t});
+  if(save){try{localStorage.setItem('cbc01-theme',t)}catch(e){}}}
+setTheme(root.getAttribute('data-theme')||'system',false);
+$$('[data-theme-control] input').forEach(function(i){i.addEventListener('change',function(){setTheme(i.value,true)})});
+
+/* Views */
+var current='';
+function show(view){
+  $$('.view').forEach(function(v){v.hidden=v.getAttribute('data-view')!==view});
+  $$('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  current=view;
+}
+function focusHeading(sel){var h=$(sel);if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+
+/* Home */
+function renderHome(){
+  var v=VERSES[Math.floor(Math.random()*VERSES.length)];
+  var dev=$('#device');
+  dev.querySelector('svg').innerHTML=v[2];
+  dev.querySelector('blockquote p').innerHTML=v[1];
+  dev.querySelector('figcaption').innerHTML=esc(v[0])+' <span class="sc">kjv</span>';
+}
+
+/* Register filter */
+var rq=$('#rq'),regItems=$$('#reg .rg'),regYears=$$('#reg .yr');
+function filterReg(){
+  var q=rq.value.trim().toLowerCase().replace(/\s+/g,' ');
+  var shown=0;
+  regItems.forEach(function(li){var ok=!q||li.getAttribute('data-q').indexOf(q)>-1;li.hidden=!ok;if(ok)shown++});
+  regYears.forEach(function(y){var n=y.nextElementSibling,any=false;while(n&&!n.classList.contains('yr')){if(!n.hidden){any=true;break}n=n.nextElementSibling}y.hidden=!any});
+  $('#rmsg').textContent=q?(shown+' of '+regItems.length+' articles'):(regItems.length+' articles');
+  var em=$('#rempty');
+  if(!shown){em.hidden=false;em.innerHTML='No title or passage matches “'+esc(rq.value.trim())+'”. Try a book name alone, or turn to the <a href="#/index" style="border-bottom:1px solid var(--rule-s)">Index of Scripture</a>.'}
+  else em.hidden=true;
+}
+rq.addEventListener('input',filterReg);
+rq.form.addEventListener('submit',function(ev){ev.preventDefault();var f=regItems.filter(function(li){return !li.hidden})[0];if(f&&rq.value.trim())location.hash=f.querySelector('a').getAttribute('href')});
+
+/* Scripture index */
+fixLinks($('#ixbody'));
+var thumbsAll=$$('.tab[data-book]');
+var entries=$$('#ixbody li[data-r]');
+entries.forEach(function(li,i){li._i=i});
+var visible=new Set(),rhPending=false;
+var io=new IntersectionObserver(function(list){
+  list.forEach(function(en){if(en.isIntersecting)visible.add(en.target);else visible.delete(en.target)});
+  if(!rhPending){rhPending=true;requestAnimationFrame(updateIndexRH)}
+},{rootMargin:'-90px 0px -40px 0px'});
+entries.forEach(function(li){io.observe(li)});
+var lastBook='';
+function updateIndexRH(){
+  rhPending=false;
+  if(current!=='index')return;
+  var first=null,last=null;
+  visible.forEach(function(li){if(!first||li._i<first._i)first=li;if(!last||li._i>last._i)last=li});
+  if(!first){rh.innerHTML='Index of Scripture';return}
+  rh.innerHTML='Index of Scripture · <b>'+esc(first.getAttribute('data-r'))+'</b> – <b>'+esc(last.getAttribute('data-r'))+'</b>';
+  var book=first.closest('.bk').getAttribute('data-book');
+  if(book!==lastBook){
+    lastBook=book;
+    thumbsAll.forEach(function(t){if(t.getAttribute('data-book')===book)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+    $('#jcur').textContent=BOOK[book]?BOOK[book].name:'';
+  }
+}
+function parseLoc(t){var m=/^(\d+)(?::(\d+))?/.exec(t);return m?[+m[1],m[2]?+m[2]:0]:[0,0]}
+function findEntry(book,ch,v){
+  var sec=$('.bk[data-book="'+book+'"]');if(!sec)return null;
+  var items=$$('li[data-r]',sec);
+  if(!items.length)return {el:sec,exact:false,none:true};
+  if(!ch)return {el:sec,exact:true};
+  for(var i=0;i<items.length;i++){
+    var p=parseLoc(items[i].querySelector('.loc').textContent);
+    if(p[0]>ch||(p[0]===ch&&(!v||p[1]>=v))){
+      var exact=p[0]===ch&&(!v||p[1]===v);
+      return {el:items[i],exact:exact};
+    }
+  }
+  return {el:items[items.length-1],exact:false};
+}
+function flash(el){
+  el.classList.remove('flash','fade');void el.offsetWidth;el.classList.add('flash');
+  setTimeout(function(){el.classList.add('fade')},reduce.matches?1600:500);
+  setTimeout(function(){el.classList.remove('flash','fade')},reduce.matches?1700:2300);
+}
+function turnTo(book,ch,v,announce){
+  var r=findEntry(book,ch,v);if(!r)return false;
+  var b=BOOK[book];
+  var target=r.el.classList.contains('bk')?r.el.querySelector('.bk-name'):r.el;
+  target.scrollIntoView({block:r.el.classList.contains('bk')?'start':'center',behavior:'auto'});
+  if(!r.el.classList.contains('bk'))flash(r.el);
+  var msg='';
+  if(r.none)msg=b.name+' is not cited in the archive.';
+  else if(ch&&!r.exact)msg='No entry for '+b.abbr+' '+ch+(v?':'+v:'')+'. Nearest: '+r.el.getAttribute('data-r')+'.';
+  else if(announce)msg=ch?'Turned to '+r.el.getAttribute('data-r')+'.':'Turned to '+b.name+'.';
+  $('#lmsg').textContent=msg;
+  return true;
+}
+var ALIAS={};
+D.books.forEach(function(b){
+  ALIAS[b.name.toLowerCase().replace(/\s+/g,'')]=b.slug;ALIAS[b.abbr.toLowerCase().replace(/\s+/g,'')]=b.slug;
+});
+var EXTRA={psalm:'Psalms',ps:'Psalms',psa:'Psalms',mt:'Matthew',mk:'Mark',lk:'Luke',jn:'John',jhn:'John',gn:'Genesis',ex:'Exodus',dt:'Deuteronomy',
+  jdg:'Judges',songofsongs:'Song of Solomon',rv:'Revelation',revelations:'Revelation',ac:'Acts',ro:'Romans'};
+Object.keys(EXTRA).forEach(function(k){var b=D.books.filter(function(x){return x.name===EXTRA[k]})[0];if(b)ALIAS[k]=b.slug});
+function parseQuery(q){
+  q=q.toLowerCase().replace(/\./g,' ').replace(/^(i{1,3})\s+/,function(m,r){return r.length+' '}).replace(/\s+/g,' ').trim();
+  var m=/^([123]?\s?[a-z][a-z ]*?)\s*(\d+)?(?:\s*[:.,]\s*(\d+))?$/.exec(q);
+  if(!m)return null;
+  var key=m[1].replace(/\s+/g,'');
+  var slug=ALIAS[key];
+  if(!slug&&key.replace(/^\d/,'').length>=3){
+    var hit=D.books.filter(function(b){return b.name.toLowerCase().replace(/\s+/g,'').indexOf(key)===0});
+    if(hit.length===1)slug=hit[0].slug;
+  }
+  if(!slug)return null;
+  return {book:slug,ch:m[2]?+m[2]:0,v:m[3]?+m[3]:0};
+}
+$('#lookup').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var q=$('#lq').value.trim();
+  if(!q){$('#lmsg').textContent='Type a book, or a book with chapter and verse.';return}
+  var p=parseQuery(q);
+  if(!p){$('#lmsg').textContent='“'+q+'” is not a book name. Try Gen, Matt or 1 Kgs.';return}
+  var h='#/index/'+p.book+(p.ch?'/'+p.ch:'')+(p.v?'/'+p.v:'');
+  if(location.hash===h)turnTo(p.book,p.ch,p.v,true);else{pendingAnnounce=true;location.hash=h}
+});
+var pendingAnnounce=false;
+$('#jump').addEventListener('click',function(ev){if(ev.target.closest('.tab[data-book]'))this.open=false});
+
+/* Slip: the title behind a § number */
+var slip=$('#slip'),slipFor=null;
+function showSlip(a){
+  var n=a.getAttribute('data-n');if(!n||!BYN[n])return;var t=D.articles[BYN[n]].t;
+  slip.innerHTML='<b>§'+esc(a.textContent)+'</b>'+esc(t);slip.hidden=false;slipFor=a;a.setAttribute('aria-describedby','slip');
+  var r=a.getBoundingClientRect(),w=slip.offsetWidth,h=slip.offsetHeight;
+  var x=Math.min(Math.max(8,r.left+r.width/2-w/2),window.innerWidth-w-8);
+  var y=r.top-h-8;if(y<70)y=r.bottom+8;
+  slip.style.left=x+'px';slip.style.top=y+'px';
+}
+function hideSlip(){if(slipFor)slipFor.removeAttribute('aria-describedby');slip.hidden=true;slipFor=null}
+var fine=window.matchMedia('(hover: hover)');
+var slipTimer=0,warmUntil=0;
+document.addEventListener('pointerover',function(e){if(!fine.matches)return;var a=e.target.closest&&e.target.closest('a[data-n]');clearTimeout(slipTimer);if(a){if(Date.now()<warmUntil)showSlip(a);else slipTimer=setTimeout(function(){showSlip(a)},250)}else if(slipFor){warmUntil=Date.now()+400;hideSlip()}});
+document.addEventListener('focusin',function(e){var a=e.target.closest&&e.target.closest('a[data-n]');if(a)showSlip(a);else hideSlip()});
+document.addEventListener('scroll',hideSlip,{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideSlip()});
+
+/* Article */
+function sigla(i){return 'abcd'[i]}
+function renderArticle(slug){
+  var a=D.articles[slug];if(!a)return false;
+  var i=D.chrono.indexOf(slug),prev=D.chrono[i-1],next=D.chrono[i+1];
+  var booksHtml=a.b.map(function(n){var b=D.books.filter(function(x){return x.name===n})[0];return '<a href="#/index/'+b.slug+'">'+esc(n)+'</a>'}).join(', ');
+  var outline=a.o.length>1?'<nav class="outline" aria-label="Sections of this article"><p class="label">Sections</p><ol>'+a.o.map(function(o){return '<li><a href="#h" data-to="'+o[0]+'">'+esc(o[1])+'</a></li>'}).join('')+'</ol></nav>':'';
+  var side='<aside class="art-side" aria-label="About this article"><p class="art-n"><span class="ss">§</span>'+a.n+'</p><dl class="meta">'+
+    '<dt>Published</dt><dd>'+esc(a.d)+'</dd>'+(a.b.length?'<dt>Books</dt><dd>'+booksHtml+'</dd>':'')+
+    (a.sab?'<dt>Answers</dt><dd><span class="sc">sab</span> contradiction '+esc(a.sab)+'</dd>':'')+
+    '<dt>Length</dt><dd>'+a.w.toLocaleString('en')+' words</dd></dl>'+outline+'</aside>';
+  var card='';
+  if(a.card){
+    var tmp=document.createElement('div');tmp.innerHTML=a.card;
+    var sides=$$('.side-q',tmp);
+    sides.forEach(function(s,k){var lbl=s.querySelector('.lbl');var sig=document.createElement('div');sig.className='sig';
+      sig.innerHTML='<b aria-hidden="true">'+sigla(k).toUpperCase()+'</b>';
+      if(lbl){sig.appendChild(lbl)}s.insertBefore(sig,s.firstChild)});
+    card='<section class="par" style="--n:'+sides.length+'" aria-label="The passages side by side">'+sides.map(function(s){return s.outerHTML}).join('')+'</section>';
+  }
+  var app='';
+  if(a.loci||a.sab){
+    app='<div class="app"><p class="label">Loci</p><ul>'+a.loci+'</ul>'+
+      (a.sab?'<span class="app-sab"><span class="sc">sab</span> '+(a.su?'<a href="'+esc(a.su)+'" rel="noopener">'+esc(a.sab)+'</a>':esc(a.sab))+'</span>':'')+'</div>';
+  }
+  var verdict=a.v?'<div class="verdict" role="note" aria-label="Verdict"><p class="label">Verdict</p>'+a.v+'</div>':'';
+  var pager='<nav class="pager" aria-label="Neighbouring articles">'+
+    (prev?'<a href="#/a/'+prev+'"><span class="label">← <span class="ss" style="color:inherit">§</span>'+D.articles[prev].n+'</span><span class="pt">'+esc(D.articles[prev].t)+'</span></a>':'<span></span>')+
+    (next?'<a href="#/a/'+next+'"><span class="label"><span class="ss" style="color:inherit">§</span>'+D.articles[next].n+' →</span><span class="pt">'+esc(D.articles[next].t)+'</span></a>':'<span></span>')+'</nav>';
+  var foot='<footer class="art-foot"><p>By B.J.E. (Ben) Van Noort. First published '+esc(a.d)+' at <a href="https://web.archive.org/web/2026/'+esc(a.src)+'" rel="noopener">contradictingbiblecontradictions.com/'+esc(slug)+'/</a>, recovered from the Internet Archive. The author’s wording is unchanged. Free copying permitted, announcing source prescribed.</p></footer>';
+  var el=$('#art');
+  el.innerHTML=side+'<header class="art-head"><p class="label">Article <span class="ss" style="color:inherit">§</span>'+a.n+' of '+D.chrono.length+'</p><h1 id="art-title" tabindex="-1">'+esc(a.t)+'</h1><p class="art-by">B.J.E. (Ben) Van Noort · <i style="font-family:var(--serif);letter-spacing:0">'+esc(a.d)+'</i></p></header>'+
+    card+app+'<div class="prose">'+a.body+'</div>'+verdict+foot+pager;
+  rh.innerHTML='<b>§'+a.n+'</b> · '+esc(a.t);
+  document.title=a.t+' · §'+a.n+' · Concordance';
+  wire(el);
+  return true;
+}
+function renderPage(slug){
+  var p=D.pages[slug];if(!p)return false;
+  var el=$('#pg');
+  el.innerHTML='<aside class="art-side" aria-label="About this page"><p class="art-n" style="font-style:italic;font-family:var(--serif)">Front matter</p></aside>'+
+    '<header class="art-head"><p class="label">From the original site</p><h1 id="art-title" tabindex="-1">'+esc(p.t)+'</h1><p class="art-by">B.J.E. (Ben) Van Noort</p></header>'+
+    '<div class="prose">'+p.body+'</div><footer class="art-foot"><p>First published at <a href="https://web.archive.org/web/2026/'+esc(p.src)+'" rel="noopener">contradictingbiblecontradictions.com</a>, recovered from the Internet Archive. Free copying permitted, announcing source prescribed.</p></footer>';
+  rh.innerHTML='Front matter · '+esc(p.t);
+  document.title=p.t+' · Concordance';
+  wire(el);
+  return true;
+}
+var activeProse=null,outlineObs=null;
+function wire(el){
+  fixLinks(el);
+  activeProse=$('.prose',el);
+  layoutNotes();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutNotes);
+  $$('.outline a',el).forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var t=document.getElementById(a.getAttribute('data-to'));if(t){t.scrollIntoView({block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}})});
+  if(outlineObs)outlineObs.disconnect();
+  var links=$$('.outline a',el);
+  if(links.length){
+    outlineObs=new IntersectionObserver(function(list){list.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){if(l.getAttribute('data-to')===en.target.id)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})}})},{rootMargin:'-80px 0px -70% 0px'});
+    links.forEach(function(l){var t=document.getElementById(l.getAttribute('data-to'));if(t)outlineObs.observe(t)});
+  }
+  /* A reference and its marginal note light up together. */
+  $$('.xr',el).forEach(function(x){x.addEventListener('pointerenter',function(){var n=noteFor(x);if(n)n.classList.add('on')});x.addEventListener('pointerleave',function(){var n=noteFor(x);if(n)n.classList.remove('on')})});
+}
+function noteFor(x){var top=x;while(top.parentElement&&top.parentElement!==activeProse)top=top.parentElement;var n=top.nextElementSibling;return n&&n.classList.contains('sn')?n:null}
+function layoutNotes(){
+  if(!activeProse)return;
+  var art=activeProse.closest('.art');
+  var notes=$$(':scope > aside.sn',activeProse);
+  if(!wideMQ.matches){art.classList.remove('wide');notes.forEach(function(n){n.style.top=''});activeProse.style.minHeight='';return}
+  art.classList.add('wide');
+  var last=0;
+  notes.forEach(function(n){
+    var anchor=n.previousElementSibling;while(anchor&&anchor.tagName==='ASIDE')anchor=anchor.previousElementSibling;
+    var top=anchor?anchor.offsetTop:0;
+    if(n.classList.contains('sab')&&!anchor)top=0;
+    top=Math.max(top,last);
+    n.style.top=top+'px';
+    last=top+n.offsetHeight+14;
+  });
+  activeProse.style.minHeight=last+'px';
+}
+var rz=0;window.addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(layoutNotes)});
+
+/* Router */
+function route(){
+  hideSlip();
+  var parts=(location.hash.replace(/^#\/?/,'')||'').split('/').filter(Boolean).map(decodeURIComponent);
+  var v=parts[0]||'';
+  var prev=current;
+  if(v==='n'&&BYN[parts[1]]){location.replace('#/a/'+BYN[parts[1]]);return}
+  if(v==='a'&&renderArticle(parts[1])){show('article');window.scrollTo(0,0);focusHeading('#art-title');return}
+  if(v==='p'&&renderPage(parts[1])){show('page');window.scrollTo(0,0);focusHeading('#art-title');return}
+  activeProse=null;
+  if(v==='register'){show('register');document.title='Register of articles · Concordance';rh.innerHTML='Register of articles · <b>§§1–'+D.chrono.length+'</b>';window.scrollTo(0,0);focusHeading('#reg-title');return}
+  if(v==='subjects'){show('subjects');document.title='Index of subjects · Concordance';rh.innerHTML='Index of subjects';
+    if(parts[1]){var s=document.getElementById('s-'+parts[1]);if(s){s.scrollIntoView({block:'start'});var h=s.querySelector('h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});return}}
+    window.scrollTo(0,0);focusHeading('#sj-title');return}
+  if(v==='index'){
+    show('index');document.title='Index of Scripture · Concordance';
+    if(parts[1]&&BOOK[parts[1]]){
+      var ann=pendingAnnounce;pendingAnnounce=false;
+      requestAnimationFrame(function(){turnTo(parts[1],+(parts[2]||0),+(parts[3]||0),ann)});
+    } else {if(prev!=='index')window.scrollTo(0,0);$('#lmsg').textContent='';focusHeading('#ix-title')}
+    requestAnimationFrame(updateIndexRH);
+    return;
+  }
+  show('home');renderHome();document.title='Concordance · Contradicting Bible Contradictions';rh.innerHTML='';window.scrollTo(0,0);
+  if(prev)focusHeading('#home-title');
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
