@@ -36,8 +36,8 @@ AUTHOR = "B.J.E. (Ben) Van Noort"
 COPY_NOTICE = "Free copying permitted, announcing source prescribed. (Name of the site or the author)"
 FONTS_URL = (
     "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700"
-    "&family=Inter:wght@400;500;600"
-    "&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap"
+    "&family=EB+Garamond:ital,wght@0,400..700;1,400..700"
+    "&family=Inter:wght@400;500;600&display=swap"
 )
 
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
@@ -67,7 +67,7 @@ FEATURED = [
     "7000-or-1700-horsemen",
     "did-jesus-preach-his-first-sermon-on-a-mountain-or-a-plain",
 ]
-THEMES = [("paper", "Paper"), ("sepia", "Sepia"), ("sage", "Sage"), ("dusk", "Dusk"), ("midnight", "Midnight")]
+THEMES = [("parchment", "Parchment"), ("candlelight", "Candlelight")]
 SAB_ROUNDUP = re.compile(r"^sab-contradictions-(\d+)-(\d+)-fully-rejected$")
 
 
@@ -399,8 +399,8 @@ def read_minutes(words: int) -> int:
 HEAD_SCRIPT = (
     "(function(){var d=document.documentElement,p={};"
     "try{p=JSON.parse(localStorage.getItem('cbc-reader')||'{}')||{}}catch(e){}"
-    "var T=['paper','sepia','sage','dusk','midnight'],F=['serif','sans','hyperlegible'],W=['comfortable','generous'];"
-    "var t=T.indexOf(p.theme)>-1?p.theme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dusk':'paper');"
+    "var T=['parchment','candlelight'],F=['serif','sans','hyperlegible'],W=['comfortable','generous'];"
+    "var t=T.indexOf(p.theme)>-1?p.theme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'candlelight':'parchment');"
     "var s=(p.size>=0&&p.size<=4)?p.size:2;"
     "d.setAttribute('data-theme',t);d.setAttribute('data-font',F.indexOf(p.font)>-1?p.font:'serif');"
     "d.setAttribute('data-size',String(s));d.setAttribute('data-width',W.indexOf(p.width)>-1?p.width:'comfortable');"
@@ -497,7 +497,7 @@ def layout(*, title: str, description: str, prefix: str, path: str, body: str, a
     full_title = title if title == "Contradicting Bible Contradictions" else f"{title} · Contradicting Bible Contradictions"
     progress = '<div class="progress" id="progress" aria-hidden="true"></div>' if view == "article" else ""
     return f"""<!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="parchment">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -511,6 +511,8 @@ def layout(*, title: str, description: str, prefix: str, path: str, body: str, a
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:site_name" content="Contradicting Bible Contradictions">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFE3C8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1813" media="(prefers-color-scheme: dark)">
 <script>{HEAD_SCRIPT}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

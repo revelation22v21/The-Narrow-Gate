@@ -33,10 +33,9 @@ PAGES = {
     "about": "pages/about-me/index.html",
     "contact": "pages/contact/index.html",
 }
-THEME_BG = {"paper": "rgb(252, 252, 250)", "sepia": "rgb(245, 239, 228)", "sage": "rgb(238, 243, 238)",
-            "dusk": "rgb(28, 33, 40)", "midnight": "rgb(14, 17, 22)"}
-FONT_KEY = {"serif": "Literata", "sans": "Inter", "hyperlegible": "Atkinson"}
-SIZES = ["16px", "17.5px", "19px", "21px", "23px"]
+THEME_BG = {"parchment": "rgb(239, 227, 200)", "candlelight": "rgb(29, 24, 19)"}
+FONT_KEY = {"serif": "EB Garamond", "sans": "Inter", "hyperlegible": "Atkinson"}
+SIZES = ["17px", "18.5px", "20px", "22px", "24px"]
 
 
 def chrome_path() -> str | None:
@@ -106,8 +105,8 @@ def main() -> int:
             if shots:
                 page.screenshot(path=str(shots / f"theme-{theme}.png"))
         # quick dots
-        page.click('.dots [data-set-theme="sepia"]')
-        if page.evaluate("document.documentElement.dataset.theme") != "sepia":
+        page.click('.dots [data-set-theme="parchment"]')
+        if page.evaluate("document.documentElement.dataset.theme") != "parchment":
             fail("quick theme dot did not switch theme")
         page.click("#aaBtn")
         for font, key in FONT_KEY.items():
@@ -131,13 +130,13 @@ def main() -> int:
         if seen != SIZES:
             fail(f"size steps {seen}, expected {SIZES}")
         page.click('[data-set-width="generous"]')
-        page.click('#comfort [data-set-theme="midnight"]')
+        page.click('#comfort [data-set-theme="candlelight"]')
         page.click('[data-set-font="hyperlegible"]')
         page.keyboard.press("Escape")
         # Persistence on another page
         page.goto((SITE / PAGES["book"]).as_uri())
         state = page.evaluate("Object.assign({}, document.documentElement.dataset)")
-        want = {"theme": "midnight", "font": "hyperlegible", "size": "4", "width": "generous"}
+        want = {"theme": "candlelight", "font": "hyperlegible", "size": "4", "width": "generous"}
         if any(state.get(k) != v for k, v in want.items()):
             fail(f"persistence: {state}")
         page.click("#aaBtn")
