@@ -123,20 +123,20 @@
   --bg: #141414;
   --leaf: #1E1E1E;
   --leaf-alt: #191919;
-  --ink: #DEDEDE;
-  --read-ink: #CFCFCF;
-  --muted: #9E9E9E;
-  --link: #8FA2B5;
-  --rule: #2A2A2A;
-  --rule-strong: #424242;
-  --band-1: #232323;
-  --band-2: #2D2D2D;
+  --ink: #E6E6E6;
+  --read-ink: #DCDCDC;
+  --muted: #B8B8B8;
+  --link: #A7B9CB;
+  --rule: #333333;
+  --rule-strong: #555555;
+  --band-1: #2A2A2A;
+  --band-2: #383838;
   --band-on: #DEDEDE;
-  --arc-rest: rgb(164 164 164 / 0.44);
-  --arc-bundle: rgb(164 164 164 / 0.28);
-  --near: #A3B59E;
-  --across: #8FA2B5;
-  --span: #ADA3C4;
+  --arc-rest: rgb(190 190 190 / 0.62);
+  --arc-bundle: rgb(190 190 190 / 0.42);
+  --near: #B4C6AE;
+  --across: #A7B9CB;
+  --span: #BFB5D6;
   --focus: #DEDEDE;
   --sel: rgb(143 162 181 / 0.24);
   --wash: rgb(255 255 255 / 0.05);
@@ -416,11 +416,11 @@ svg.viz .mono-t { font-family: var(--mono); font-variant-numeric: tabular-nums; 
 svg.viz .bk-r { fill: var(--band-1); transition: fill 120ms ease-out; }
 svg.viz .bk-r.alt { fill: var(--band-2); }
 svg.viz .bk-r.on { fill: var(--band-on); }
-svg.viz .bk-l { font-size: 11px; font-weight: 500; fill: var(--muted); }
+svg.viz .bk-l { font-size: 12px; font-weight: 500; fill: var(--muted); }
 svg.viz .bk-l.on { fill: var(--ink); }
 svg.viz .bk-l.zero { opacity: 0.45; }
 svg.viz .grp-l {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
   text-transform: uppercase; fill: var(--ink);
 }
 svg.viz .grp-r { stroke: var(--rule-strong); stroke-width: 1; fill: none; }
@@ -475,7 +475,7 @@ svg.viz .mcell.c4 text { fill: var(--cell-4-text); }
 svg.viz.filtering .mcell:not(.match) { opacity: 0.16; }
 svg.viz.filtering .mcell.match rect { stroke: var(--ink); stroke-width: 1.5; }
 svg.viz .mcell.on rect, svg.viz .mcell:focus-visible rect { stroke: var(--ink); stroke-width: 2; }
-svg.viz .mlbl { font-size: 11px; font-weight: 500; fill: var(--muted); }
+svg.viz .mlbl { font-size: 12px; font-weight: 500; fill: var(--muted); }
 svg.viz .mlbl.on { fill: var(--ink); }
 
 /* ── Preview strip under the visualization ────────────────────────── */
@@ -1736,13 +1736,13 @@ function renderParallelAxes(box) {
     otBooks.forEach(b => {
       const a = fOT(b.start), z = fOT(b.start + b.ch), h = z - a, mid = (a + z) / 2;
       rects += `<rect class="bk-r${b.i % 2 ? ' alt' : ''}" data-b="${b.i}" x="${xOT}" y="${a.toFixed(1)}" width="${bandW}" height="${Math.max(h, 0.8).toFixed(1)}"/>`;
-      if (h >= 12) labels += `<text class="bk-l" data-bl="${b.i}" x="${xOT + bandW + 5}" y="${(mid + 3.5).toFixed(1)}" text-anchor="start" style="font-size:10px">${SHORT[b.i]}</text>`;
+      if (h >= 12) labels += `<text class="bk-l" data-bl="${b.i}" x="${xOT + bandW + 5}" y="${(mid + 3.5).toFixed(1)}" text-anchor="start" style="font-size:11.5px">${SHORT[b.i]}</text>`;
       hits += `<g class="bk" data-b="${b.i}" tabindex="-1" role="button" aria-label="${esc(b.name)}"><rect class="bk-hit" x="${xOT - 4}" y="${a.toFixed(1)}" width="32" height="${Math.max(h, 3).toFixed(1)}"/></g>`;
     });
     ntBooks.forEach(b => {
       const a = fNT(b.start), z = fNT(b.start + b.ch), h = z - a, mid = (a + z) / 2;
       rects += `<rect class="bk-r${b.i % 2 ? ' alt' : ''}" data-b="${b.i}" x="${xNT}" y="${a.toFixed(1)}" width="${bandW}" height="${Math.max(h, 0.8).toFixed(1)}"/>`;
-      if (h >= 12) labels += `<text class="bk-l" data-bl="${b.i}" x="${xNT - 5}" y="${(mid + 3.5).toFixed(1)}" text-anchor="end" style="font-size:10px">${SHORT[b.i]}</text>`;
+      if (h >= 12) labels += `<text class="bk-l" data-bl="${b.i}" x="${xNT - 5}" y="${(mid + 3.5).toFixed(1)}" text-anchor="end" style="font-size:11.5px">${SHORT[b.i]}</text>`;
       hits += `<g class="bk" data-b="${b.i}" tabindex="-1" role="button" aria-label="${esc(b.name)}"><rect class="bk-hit" x="${xNT - 20}" y="${a.toFixed(1)}" width="32" height="${Math.max(h, 3).toFixed(1)}"/></g>`;
     });
 
@@ -1878,12 +1878,12 @@ function renderEdgeBundle(box) {
       const [lx, ly] = polar(cx, cy, lr, info.mid);
       const anchor = Math.cos(info.mid) > 0.2 ? 'start' : (Math.cos(info.mid) < -0.2 ? 'end' : 'middle');
       const shortTxt = (info.a1 - info.a0 < 0.25) ? s.short.slice(0, 4) : s.short;
-      secHtml += `<text class="grp-l" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" style="font-size:9.5px">${shortTxt}</text>`;
+      secHtml += `<text class="grp-l" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" style="font-size:11px">${shortTxt}</text>`;
     } else if (info.a1 - info.a0 >= 0.14) {
       const lr = rLbl + 44;
       const [lx, ly] = polar(cx, cy, lr, info.mid);
       const anchor = Math.cos(info.mid) > 0.25 ? 'start' : (Math.cos(info.mid) < -0.25 ? 'end' : 'middle');
-      secHtml += `<text class="grp-l" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" style="font-size:10px">${s.short}</text>`;
+      secHtml += `<text class="grp-l" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" style="font-size:11.5px">${s.short}</text>`;
     }
   });
 
@@ -1905,7 +1905,7 @@ function renderEdgeBundle(box) {
       const deg = (ang * 180) / Math.PI;
       const flip = deg > 90 && deg < 270;
       const rot = flip ? deg + 180 : deg;
-      bookHtml += `<text class="bk-l${count === 0 ? ' zero' : ''}" data-bl="${i}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${flip ? 'end' : 'start'}" dominant-baseline="central" transform="rotate(${rot.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" style="font-size:9.5px">${b.abbr}</text>`;
+      bookHtml += `<text class="bk-l${count === 0 ? ' zero' : ''}" data-bl="${i}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${flip ? 'end' : 'start'}" dominant-baseline="central" transform="rotate(${rot.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" style="font-size:11px">${b.abbr}</text>`;
     }
 
     const hitPath = ringSlicePath(cx, cy, rIn - 4, rLbl + (phone ? 12 : 34), ang - slot / 2, ang + slot / 2);

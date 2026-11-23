@@ -64,6 +64,16 @@ Dark accents for every variation come from the quiet set: steel `#8FA2B5`, sage 
 Each variation shows its font set: a quiet "Set in … · … · …" line in the footer, and a small type card on the About page
 (face names with a one-line sample in each). The gallery lists them too.
 
+## Dark legibility (owner, after v4 map review: "dark is hard to read")
+
+The quiet dark went too dim. In every variation's dark mode:
+- Body text `#DADADA` to `#E0E0E0` (about 12.5:1 to 14:1 on a `#121212` to `#161616` page); headings `#E8E8E8`.
+- Secondary text and labels at least `#B5B5B5` (8:1 or more); no grey text below 7:1 anywhere.
+- No text under 12px; map and chart labels at least 12px and at least `#B5B5B5`.
+- Lines, rules and chart strokes visible: rules `#333`, strong rules `#555`, resting arcs about `rgb(190 190 190 / 0.6)`.
+- Quiet accents brightened one step for text: steel `#A7B9CB`, sage `#B4C6AE`, lavender `#BFB5D6`.
+- Body weight one step heavier than light (e.g. 450 to 500). Recipes' dark body colours in the table above are floors to raise.
+
 ## Rules (carry over from v3)
 
 - Eye-strain protocol in both themes: reading measure 60 to 70ch, body line-height 1.6 or more, body at least 17px, no long
