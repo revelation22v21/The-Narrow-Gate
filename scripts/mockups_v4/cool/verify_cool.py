@@ -216,6 +216,7 @@ def run(pw, theme, width):
                 problems.append(f"{tag} people-tree: horizontal overflow {ta['over']}px")
             if ta["small"]:
                 problems.append(f"{tag} people-tree: text under 12px {ta['small']}")
+            page.evaluate("window.scrollTo(0, 0)")
             page.screenshot(path=str(PHONE_SHOTS / f"cool-people-tree-{theme}-{width}.png"), full_page=True)
             before_tree = page.text_content(".cool-select h3") or ""
             rel_node = page.locator(".pp-tree-svg .node:not(.is-focus)").first
