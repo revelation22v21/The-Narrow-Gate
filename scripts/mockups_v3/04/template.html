@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E8D6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
-<title>Pair Diff · Contradicting Bible Contradictions</title>
-<meta name="description" content="Direction 04: every article as a pair of passages, set side by side like a careful diff, with Ben Van Noort’s answer spanning both.">
+<title>Contradicting Bible Contradictions</title>
+<meta name="description" content="Contradicting Bible Contradictions by B.J.E. (Ben) Van Noort, with disputed passages set side by side above each answer.">
 <script>
 (function () {
   var t = 'system';
@@ -582,7 +582,7 @@ dialog.cmd::backdrop { background: rgb(26 18 10 / 0.35); }
       <a href="#/about" data-nav="about">About</a>
     </nav>
     <div class="head-tools">
-      <button class="search-btn" type="button" id="openCmd" aria-label="Search pairs and books" aria-haspopup="dialog">
+      <button class="search-btn" type="button" id="openCmd" aria-label="Search articles and books" aria-haspopup="dialog">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.75 3.75"/></svg>
         <span class="lbl">Search 199 articles</span><kbd class="modk">Ctrl K</kbd>
       </button>
@@ -594,21 +594,21 @@ dialog.cmd::backdrop { background: rgb(26 18 10 / 0.35); }
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <p>Every article is by <strong>B.J.E. (Ben) Van Noort</strong> and first appeared at <strong>contradictingbiblecontradictions.com</strong> (2010 to 2016). Recovered from the Internet Archive after the domain lapsed; his wording is unchanged.</p>
+      <p>Articles by <strong>B.J.E. (Ben) Van Noort</strong>, originally published at <strong>contradictingbiblecontradictions.com</strong> (2010–2016) and recovered unchanged from the Internet Archive after the domain lapsed.</p>
       <p class="notice">Free copying permitted, announcing source prescribed.</p>
-      <p>The tension groups, the book matrix and the highlighted phrases belong to this edition, not to Ben.</p>
+      <p>We added the topic groups, book matrix, and passage highlights; Ben wrote the articles and side labels.</p>
     </div>
     <div class="foot-tools">
       <div class="seg" role="group" aria-label="Theme" data-theme-seg></div>
-      <div class="keys"><span><kbd class="modk">Ctrl K</kbd> search</span><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>M</kbd> marks</span></div>
+      <div class="keys"><span><kbd class="modk">Ctrl K</kbd> search</span><span><kbd>J</kbd><kbd>K</kbd> next, previous</span><span><kbd>M</kbd> highlights</span></div>
     </div>
   </div>
 </footer>
 
 <dialog class="cmd" id="cmd" aria-label="Search" tabindex="-1">
   <form method="dialog" role="search" id="cmdForm">
-    <label for="cmdInput"><span class="sr-only">Search pairs, books and commands</span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.75 3.75"/></svg></label>
-    <input id="cmdInput" type="search" placeholder="A question, a label, a reference, a book" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true"
+    <label for="cmdInput"><span class="sr-only">Search articles, books, or commands</span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.75 3.75"/></svg></label>
+    <input id="cmdInput" type="search" placeholder="Search titles, references, or books" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true"
       role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list">
     <kbd>esc</kbd>
   </form>
@@ -633,15 +633,15 @@ const DATA = /*__DATA__*/null;
     'Psalms': 'Ps', 'Isaiah': 'Isa', 'Jeremiah': 'Jer', 'Matthew': 'Matt', 'Mark': 'Mark', 'Luke': 'Luke', 'John': 'John', 'Acts': 'Acts',
     'Romans': 'Rom', '1 Corinthians': '1 Cor', 'Hebrews': 'Heb', '1 John': '1 John' };
   const KIND_RULE = {
-    numbers: 'Titles asking how many, how old, how long or how large, and pairs whose labels are figures.',
-    time: 'Titles asking when, or turning on an hour, a day, before or after.',
-    people: 'Titles asking who or whom, or about a father, a son, children or a name.',
-    places: 'Titles asking where, or about a place someone stood or lived.',
-    wording: 'Titles about what was said, written, called or given.',
-    morality: 'Yes-or-no questions about God, sin, judgment and right conduct.',
-    events: 'Everything else: did it happen, and how.',
-    roundup: 'Series that answer 10 to 25 claims at once (SAB, Islamic, Ehrman, Shabir).',
-    background: 'Essays on stenography, documentation formulas, language and text.'
+    numbers: 'Titles asking how many, how old, how long, or how large, plus pairs with numbers in the title or side labels.',
+    time: 'Titles asking when something happened, or mentioning an hour, day, or order of events.',
+    people: 'Titles asking who or whom, or about a name, parent, child, or successor.',
+    places: 'Titles asking where something happened, or where someone lived or stood.',
+    wording: 'Titles about what was said, written, called, or given.',
+    morality: 'Yes-or-no questions and articles about God, sin, judgment, or moral teaching.',
+    events: 'All remaining pairs, mostly whether and how an event happened.',
+    roundup: 'Multi-question series covering SAB, Islamic, Ehrman, and Shabir lists.',
+    background: 'Standalone essays on ancient writing, manuscripts, language, and method.'
   };
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   document.querySelectorAll('.modk').forEach(k => { k.textContent = isMac ? '⌘K' : 'Ctrl K'; });
@@ -658,7 +658,7 @@ const DATA = /*__DATA__*/null;
   const kindCount = k => A.filter(a => a.k === k).length;
 
   /* ---------- theme ---------- */
-  const THEMES = [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
+  const THEMES = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
   function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'system'; }
   function renderThemeSegs() {
     const t = currentTheme();
@@ -698,7 +698,7 @@ const DATA = /*__DATA__*/null;
     </article>`;
   }
   function row(a) {
-    const what = a.k === 'roundup' ? 'Series roundup' : a.k === 'background' ? 'Background essay' : KINDS[a.k];
+    const what = a.k === 'roundup' ? 'Roundup' : a.k === 'background' ? 'Essay' : KINDS[a.k];
     return `<li class="row"><a href="#/a/${a.s}"><span class="t">${esc(a.t)}</span><span class="k">${esc(what)}</span><span class="d">${esc(a.dd)}</span></a></li>`;
   }
 
@@ -720,7 +720,7 @@ const DATA = /*__DATA__*/null;
         <p class="hero-ref">${esc(s.ref.replace(/^\(|\)$/g, ''))}</p>
       </div>`).join('');
     return `<section class="hero" aria-labelledby="heroQ">
-      <div class="hero-meta"><p class="eyebrow">A pair at random</p><span class="mono">${esc(KINDS[a.k])}${a.sab ? ' · SAB ' + esc(a.sab) : ''} · ${esc(a.dd)}</span></div>
+      <div class="hero-meta"><p class="eyebrow">Random pair</p><span class="mono">${esc(KINDS[a.k])}${a.sab ? ' · SAB ' + esc(a.sab) : ''} · ${esc(a.dd)}</span></div>
       <div class="hero-split" style="--n:${a.sides.length}">${sides}</div>
       <div class="hero-foot">
         <h2 class="hero-q" id="heroQ"><a href="#/a/${a.s}">${esc(a.t)}</a></h2>
@@ -739,29 +739,29 @@ const DATA = /*__DATA__*/null;
     const chips = [['all', 'All', A.length], ...PAIR_KINDS.map(x => [x, KINDS[x], kindCount(x)]), ['roundup', KINDS.roundup, kindCount('roundup')], ['background', KINDS.background, kindCount('background')]]
       .map(([v, l, n]) => `<button type="button" class="chip" data-kind="${v}" aria-pressed="${v === k}">${esc(l)} <span class="n">${n}</span></button>`).join('');
     const howRows = [...PAIR_KINDS, 'roundup', 'background'].map(x => `<dt>${esc(KINDS[x])}</dt><dd>${esc(KIND_RULE[x])}</dd>`).join('');
-    const emptyPairs = pairs.length ? '' : `<p class="empty"><strong>No opening pairs in ${esc(KINDS[k])}.</strong>These articles argue from many passages at once, so they are listed below instead.</p>`;
+    const emptyPairs = pairs.length ? '' : `<p class="empty"><strong>No side-by-side pairs in ${esc(KINDS[k])}.</strong> These articles do not open with compared passages, so they appear in the list below.</p>`;
     main.innerHTML = `
       <div class="wrap">
         ${heroHtml()}
         <div class="intro">
           <div>
-            <h1 id="viewTitle" tabindex="-1">${plural(PAIRS.length, 'pair', 'pairs')} of passages that seem to disagree</h1>
-            <p>Ben Van Noort answered ${A.length} claimed Bible contradictions between 2010 and 2016. ${PAIRS.length} of his articles open by setting the passages against each other, so each one is shown here as a pair. Pick one to read the passages side by side, then his answer.</p>
+            <h1 id="viewTitle" tabindex="-1">${plural(PAIRS.length, 'pair', 'pairs')} of passages compared</h1>
+            <p>Ben Van Noort wrote ${A.length} articles on alleged Bible contradictions from 2010 to 2016. ${PAIRS.length} open with the disputed passages side by side; pick one to read both passages and his answer.</p>
           </div>
         </div>
-        <div class="filters" role="group" aria-label="Filter by kind of tension">${chips}
+        <div class="filters" role="group" aria-label="Filter by topic">${chips}
           <div class="seg sort" role="group" aria-label="Sort">
             <button type="button" data-sort="canon" aria-pressed="${prefs.sort !== 'newest'}">Bible order</button>
             <button type="button" data-sort="newest" aria-pressed="${prefs.sort === 'newest'}">Newest</button>
           </div>
         </div>
-        <details class="how"><summary>How these groups were made</summary>
-          <p>Ben filed most articles under no category, so this edition sorts them by reading each title and its side labels, first matching rule wins. It is an editorial grouping and can be wrong for an individual article.</p>
+        <details class="how"><summary>How these groups work</summary>
+          <p>Most of Ben’s original posts had no category. We grouped them by title and side label, with six manual overrides. The first matching rule wins, so an article can fit more than one group.</p>
           <dl>${howRows}</dl>
         </details>
         <section aria-label="Pairs"><div class="field">${pairs.map(tile).join('')}</div>${emptyPairs}</section>
         ${rest.length ? `<section aria-labelledby="restH">
-          <div class="list-head"><h2 id="restH">Without an opening pair</h2><p class="mono">${plural(rest.length, 'article', 'articles')}</p></div>
+          <div class="list-head"><h2 id="restH">Articles without opening pairs</h2><p class="mono">${plural(rest.length, 'article', 'articles')}</p></div>
           <ul class="rows">${rest.map(row).join('')}</ul></section>` : ''}
       </div>`;
     document.title = 'Pairs · Contradicting Bible Contradictions';
@@ -795,16 +795,16 @@ const DATA = /*__DATA__*/null;
       const ticks = a.sides.map((_, i) => `<i style="left:calc(${(i + 0.5) / n * 100}% )"></i>`).join('');
       diff = `
         <div class="side-tabs" role="tablist" aria-label="Sides">${tabs}</div>
-        <section class="diff n${n}${prefs.marks ? '' : ' marks-off'}" style="--n:${n}" aria-label="The passages side by side" id="diff">
+        <section class="diff n${n}${prefs.marks ? '' : ' marks-off'}" style="--n:${n}" aria-label="Compared passages" id="diff">
           <div class="diff-cols">${cols}</div>
-          <div class="diff-foot">${marked ? `<span><span class="swatch" aria-hidden="true"></span>Highlighted: the words in tension. Marked by this edition, not by Ben.</span>
-            <button type="button" class="tog" id="togMarks" aria-pressed="${prefs.marks}">${prefs.marks ? 'Hide' : 'Show'} marks <kbd>M</kbd></button>`
-            : `<span>No phrases marked for this pair. The labels carry the tension.</span>`}</div>
+          <div class="diff-foot">${marked ? `<span><span class="swatch" aria-hidden="true"></span>${a.cur ? 'Hand-picked highlights on the differing phrases.' : 'Automatic highlights from the side labels or differing numbers.'}</span>
+            <button type="button" class="tog" id="togMarks" aria-pressed="${prefs.marks}">${prefs.marks ? 'Hide' : 'Show'} highlights <kbd>M</kbd></button>`
+            : `<span>No highlights for this pair.</span>`}</div>
         </section>
         <div class="merge${n === 4 ? ' n4' : ''}" style="--n:${n}" aria-hidden="true">${ticks}</div>`;
     } else {
-      const what = a.k === 'roundup' ? 'a series roundup that answers many claims in turn' : a.k === 'background' ? 'a background essay' : 'an answer that weighs several passages in its own text';
-      diff = `<p class="lone"><b>No opening pair.</b> This article is ${what}, so it starts straight with Ben’s text.</p>`;
+      const what = a.k === 'roundup' ? 'a roundup covering several claims' : a.k === 'background' ? 'an essay' : 'an article that quotes passages inline';
+      diff = `<p class="lone"><b>No opening pair.</b> This is ${what}, so it goes straight to Ben’s text.</p>`;
     }
     const verdict = a.v ? `<div class="verdict"><p class="eyebrow">Verdict</p><p class="verdict-t" style="margin:0">${verdictIcon()}${esc(a.v)}</p><span class="by">B.J.E. (Ben) Van Noort</span></div>` : '';
     const cited = a.r.length ? `<h3>Passages cited</h3><ul>${a.r.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '';
@@ -812,15 +812,15 @@ const DATA = /*__DATA__*/null;
       <div class="wrap">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/">Pairs</a></li><li><a href="${kindHref}">${esc(KINDS[a.k])}</a></li></ol>
         <h1 class="art-title" id="viewTitle" tabindex="-1">${esc(a.t)}</h1>
-        <p class="art-meta"><time datetime="${a.d}">${esc(a.dd)}</time>${a.sab ? `<span>SAB ${esc(a.sab)}</span>` : ''}<span>${bookLinks || 'No book'}</span><span>${plural(a.w, 'word', 'words')}</span>${n ? `<span>${n} sides</span>` : ''}</p>
+        <p class="art-meta"><time datetime="${a.d}">${esc(a.dd)}</time>${a.sab ? `<span>SAB ${esc(a.sab)}</span>` : ''}${bookLinks ? `<span>${bookLinks}</span>` : ''}<span>${plural(a.w, 'word', 'words')}</span>${n ? `<span>${n} sides</span>` : ''}</p>
         ${diff}
         <section class="band" aria-labelledby="ansH">
-          <div class="band-head"><b id="ansH">${!a.sides ? 'The article' : n === 2 ? 'The answer, across both sides' : `The answer, across all ${n} sides`}</b><span>B.J.E. (Ben) Van Noort</span><span>${esc(a.dd)}</span></div>
+          <div class="band-head"><b id="ansH">${a.sides ? 'Answer' : 'Article'}</b><span>B.J.E. (Ben) Van Noort</span><span>${esc(a.dd)}</span></div>
           <div class="band-body">
             <div class="prose">${a.body}</div>
             <aside class="band-aside" aria-label="About this article">
               <div>${cited}</div>
-              <div><h3>Filed here under</h3><ul><li><a href="${kindHref}">${esc(KINDS[a.k])}</a></li></ul></div>
+              <div><h3>Group</h3><ul><li><a href="${kindHref}">${esc(KINDS[a.k])}</a></li></ul></div>
               <div><h3>Original</h3><ul><li><a href="https://web.archive.org/web/2026/${esc(a.src)}" rel="noopener">Archived copy</a></li></ul></div>
             </aside>
           </div>
@@ -907,8 +907,8 @@ const DATA = /*__DATA__*/null;
       if (j > i) return '<td></td>';
       if (j === i) return '<td class="self" aria-hidden="true"></td>';
       const v = pc(r, c);
-      if (!v) return `<td class="z" title="${esc(r)} and ${esc(c)}: none">·</td>`;
-      return `<td><button type="button" style="${cellStyle(v, max)}"${cellP(v, max) >= 70 ? ' data-hot' : ''} data-pair="${bookByName.get(r).s}|${bookByName.get(c).s}" aria-label="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}" title="${esc(r)} with ${esc(c)}: ${plural(v, 'article', 'articles')}">${v}</button></td>`;
+      if (!v) return `<td class="z" title="${esc(r)} and ${esc(c)}, 0 articles">·</td>`;
+      return `<td><button type="button" style="${cellStyle(v, max)}"${cellP(v, max) >= 70 ? ' data-hot' : ''} data-pair="${bookByName.get(r).s}|${bookByName.get(c).s}" aria-label="${esc(r)} and ${esc(c)}, ${plural(v, 'article', 'articles')}" title="${esc(r)} and ${esc(c)}, ${plural(v, 'article', 'articles')}">${v}</button></td>`;
     }).join('')}</tr>`).join('');
     const ranked = [...PC.entries()].sort((x, y) => y[1] - x[1] || canon.get(x[0].split('|')[0]) - canon.get(y[0].split('|')[0])).slice(0, 12);
     const tmax = ranked[0][1];
@@ -927,20 +927,20 @@ const DATA = /*__DATA__*/null;
     main.innerHTML = `
       <div class="wrap">
         <div class="page-head">
-          <h1 id="viewTitle" tabindex="-1">Which books Ben sets against each other</h1>
-          <p>Each cell counts the articles that cite both books. Kings meets Chronicles where the histories retell the same reign, and the four Gospels meet each other more than any other books.</p>
+          <h1 id="viewTitle" tabindex="-1">Books paired together</h1>
+          <p>Each cell counts articles citing both books. Most overlaps fall between the four Gospels or between Kings and Chronicles.</p>
         </div>
         <div class="mx-grid">
           <div>
-            <div class="mx-scroll" role="region" aria-label="Book pairing matrix, scrolls sideways" tabindex="0">
+            <div class="mx-scroll" role="region" aria-label="Book pairing matrix" tabindex="0">
               <table class="mx"><caption class="sr-only">Articles citing both books, for the ${top.length} most-cited books</caption><thead>${head}</thead><tbody>${body}</tbody></table>
             </div>
-            <p class="mx-note">The ${top.length} most-cited books, in Bible order. ${kindCount('roundup')} series roundups are left out, because each cites up to 43 books and would fill every cell.</p>
+            <p class="mx-note">Top ${top.length} books in Bible order. Excludes ${kindCount('roundup')} roundups, each citing up to 43 books.</p>
           </div>
-          <section class="top-pairs" aria-labelledby="tpH"><h2 id="tpH">Most often paired</h2><ol class="tp">${tp}</ol></section>
+          <section class="top-pairs" aria-labelledby="tpH"><h2 id="tpH">Most paired</h2><ol class="tp">${tp}</ol></section>
         </div>
         <section class="canon" aria-labelledby="canonH">
-          <div class="list-head" style="padding-top:0;margin-bottom:var(--s6)"><h2 id="canonH">All 66 books</h2><p class="mono">articles citing each book, roundups included · ${zero.length} with none</p></div>
+          <div class="list-head" style="padding-top:0;margin-bottom:var(--s6)"><h2 id="canonH">All 66 books</h2><p class="mono">Articles per book, including roundups · ${zero.length} uncited</p></div>
           <div class="canon-cols"><div>${groups('OT')}</div><div>${groups('NT')}</div></div>
         </section>
       </div>`;
@@ -958,22 +958,22 @@ const DATA = /*__DATA__*/null;
     const pl = [...partners.entries()].sort((x, y) => y[1] - x[1] || canon.get(x[0]) - canon.get(y[0]));
     const shown = all.filter(a => !w || a.b.includes(w.n)).sort(byCanon);
     const pairs = shown.filter(a => a.sides), rest = shown.filter(a => !a.sides);
-    const chips = pl.length ? `<div class="partners" role="group" aria-label="Set against"><p class="eyebrow">Set against</p>
+    const chips = pl.length ? `<div class="partners" role="group" aria-label="Paired with"><p class="eyebrow">Paired with</p>
       <a class="chip" href="#/b/${b.s}" aria-pressed="${!w}" role="button">Any book <span class="n">${all.length}</span></a>
       ${pl.slice(0, 16).map(([x, v]) => `<a class="chip" role="button" href="#/b/${b.s}?with=${bookByName.get(x).s}" aria-pressed="${w && w.n === x}">${esc(x)} <span class="n">${v}</span></a>`).join('')}</div>` : '';
     const bi = BOOKS.indexOf(b);
     const near = BOOKS.filter(x => x.g === b.g && x.c).map(x => `<a href="#/b/${x.s}">${esc(x.n)}</a> ${x.c}`).join(', ');
-    const empty = !all.length ? `<div class="empty"><strong>No article in the archive cites ${esc(b.n)}.</strong>${near ? `Elsewhere in ${esc(b.g)}: ${near}.` : ''} <a href="#/books">All books</a></div>` : '';
+    const empty = !all.length ? `<div class="empty"><strong>No articles cite ${esc(b.n)}.</strong> ${near ? `Other books in ${esc(b.g)}: ${near}. ` : ''}<a href="#/books">All books</a></div>` : '';
     main.innerHTML = `
       <div class="wrap">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="#/books">Books</a></li><li>${esc(b.t === 'OT' ? 'Old Testament' : 'New Testament')}</li><li>${esc(b.g)}</li></ol>
         <div class="page-head" style="padding-top:var(--s4)">
           <h1 id="viewTitle" tabindex="-1">${esc(b.n)}${w ? ` <span style="color:var(--muted);font-weight:500">with ${esc(w.n)}</span>` : ''}</h1>
-          <p class="mono" style="font-size:12px">${plural(all.length, 'article cites', 'articles cite')} ${esc(b.n)} · ${plural(all.filter(a => a.sides).length, 'opens', 'open')} with a pair${w ? ` · ${plural(shown.length, 'shared with', 'shared with')} ${esc(w.n)}` : ''}</p>
+          <p class="mono" style="font-size:12px">${plural(all.length, 'article', 'articles')} · ${plural(all.filter(a => a.sides).length, 'opening pair', 'opening pairs')}${w ? ` · ${shown.length} with ${esc(w.n)}` : ''}</p>
         </div>
         ${chips}${empty}
         ${pairs.length ? `<div class="field">${pairs.map(tile).join('')}</div>` : ''}
-        ${rest.length ? `<div class="list-head"><h2>Without an opening pair</h2><p class="mono">${plural(rest.length, 'article', 'articles')}</p></div><ul class="rows">${rest.map(row).join('')}</ul>` : ''}
+        ${rest.length ? `<div class="list-head"><h2>Articles without opening pairs</h2><p class="mono">${plural(rest.length, 'article', 'articles')}</p></div><ul class="rows">${rest.map(row).join('')}</ul>` : ''}
         <nav class="pager" aria-label="Neighbouring books">
           ${BOOKS[bi - 1] ? `<a class="prev" href="#/b/${BOOKS[bi - 1].s}"><span class="eyebrow">Previous book</span><span class="pt">${esc(BOOKS[bi - 1].n)}</span></a>` : '<span></span>'}
           ${BOOKS[bi + 1] ? `<a class="next" href="#/b/${BOOKS[bi + 1].s}"><span class="eyebrow">Next book</span><span class="pt">${esc(BOOKS[bi + 1].n)}</span></a>` : ''}
@@ -999,7 +999,7 @@ const DATA = /*__DATA__*/null;
   }
 
   function viewMissing() {
-    main.innerHTML = `<div class="wrap"><div class="page-head"><h1 id="viewTitle" tabindex="-1">No page at this address</h1><p>The link may point to an article that was not recovered. <a href="#/">Back to the pairs</a> or press <kbd class="modk">${isMac ? '⌘K' : 'Ctrl K'}</kbd> to search.</p></div></div>`;
+    main.innerHTML = `<div class="wrap"><div class="page-head"><h1 id="viewTitle" tabindex="-1">Page not found</h1><p>This link may point to a page not in the archive. <a href="#/">Browse pairs</a> or press <kbd class="modk">${isMac ? '⌘K' : 'Ctrl K'}</kbd> to search.</p></div></div>`;
   }
 
   /* ---------- router ---------- */
@@ -1051,7 +1051,7 @@ const DATA = /*__DATA__*/null;
     prefs.marks = !prefs.marks; savePrefs();
     d.classList.toggle('marks-off', !prefs.marks);
     const b = document.getElementById('togMarks');
-    b.setAttribute('aria-pressed', prefs.marks); b.innerHTML = `${prefs.marks ? 'Hide' : 'Show'} marks <kbd>M</kbd>`;
+    b.setAttribute('aria-pressed', prefs.marks); b.innerHTML = `${prefs.marks ? 'Hide' : 'Show'} highlights <kbd>M</kbd>`;
   }
 
   /* ---------- command menu ---------- */
@@ -1059,13 +1059,13 @@ const DATA = /*__DATA__*/null;
   let opener = null, results = [], sel = 0;
   const INDEX = A.map(a => ({ type: 'a', a, hay: (a.t + ' ' + (a.sides ? a.sides.map(s => s.l + ' ' + s.ref).join(' ') : '') + ' ' + a.r.join(' ') + ' ' + a.b.join(' ') + ' ' + KINDS[a.k] + ' sab ' + (a.sab || '')).toLowerCase() }));
   const COMMANDS = [
-    { t: 'Go to pairs', sub: 'Home', go: () => { location.hash = '#/'; } },
-    { t: 'Browse by book', sub: 'Matrix and all 66 books', go: () => { location.hash = '#/books'; } },
+    { t: 'Pairs', sub: 'Home', go: () => { location.hash = '#/'; } },
+    { t: 'Books', sub: 'Pairing matrix and all 66 books', go: () => { location.hash = '#/books'; } },
     { t: 'About the author', sub: 'B.J.E. (Ben) Van Noort', go: () => { location.hash = '#/about'; } },
-    { t: 'A pair at random', sub: 'Open any pair', go: () => { location.hash = '#/a/' + PAIRS[Math.floor(Math.random() * PAIRS.length)].s; } },
-    { t: 'Theme: Auto', sub: 'Follow the system', go: () => setTheme('system') },
-    { t: 'Theme: Light', sub: 'Warm paper', go: () => setTheme('light') },
-    { t: 'Theme: Dark', sub: 'Neutral black', go: () => setTheme('dark') },
+    { t: 'Random pair', sub: 'Open a random article', go: () => { location.hash = '#/a/' + PAIRS[Math.floor(Math.random() * PAIRS.length)].s; } },
+    { t: 'Theme: System', sub: 'Match OS setting', go: () => setTheme('system') },
+    { t: 'Theme: Light', sub: 'Paper theme', go: () => setTheme('light') },
+    { t: 'Theme: Dark', sub: 'Dark theme', go: () => setTheme('dark') },
   ];
   function search(q) {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1073,7 +1073,7 @@ const DATA = /*__DATA__*/null;
     if (!terms.length) {
       out.push({ group: 'Go to' }, ...COMMANDS.slice(0, 4).map(c => ({ ...c, kind: 'cmd' })));
       out.push({ group: 'Theme' }, ...COMMANDS.slice(4).map(c => ({ ...c, kind: 'cmd' })));
-      out.push({ group: 'Kinds of tension' }, ...PAIR_KINDS.map(k => ({ kind: 'cmd', t: KINDS[k], sub: plural(kindCount(k), 'article', 'articles'), go: () => { location.hash = `#/?k=${k}`; } })));
+      out.push({ group: 'Topics' }, ...PAIR_KINDS.map(k => ({ kind: 'cmd', t: KINDS[k], sub: plural(kindCount(k), 'article', 'articles'), go: () => { location.hash = `#/?k=${k}`; } })));
       return out;
     }
     const hit = h => terms.every(t => h.includes(t));
@@ -1081,7 +1081,7 @@ const DATA = /*__DATA__*/null;
       .sort((x, y) => (y.t.toLowerCase().includes(terms[0]) - x.t.toLowerCase().includes(terms[0])) || byCanon(x, y)).slice(0, 40);
     const bks = BOOKS.filter(b => hit(b.n.toLowerCase())).slice(0, 6);
     const cmds = COMMANDS.filter(c => hit((c.t + ' ' + c.sub).toLowerCase()));
-    if (arts.length) out.push({ group: `Articles · ${arts.length === 40 ? '40+' : arts.length}` }, ...arts.map(a => ({ kind: 'a', t: a.t, sub: a.sides ? a.sides.map((s, i) => LETTERS[i] + ' ' + sideLabel(s)).join('  ·  ') : (a.k === 'roundup' ? 'Series roundup' : KINDS[a.k]), k: a.r[0] || '', go: () => { location.hash = '#/a/' + a.s; } })));
+    if (arts.length) out.push({ group: `Articles · ${arts.length === 40 ? '40+' : arts.length}` }, ...arts.map(a => ({ kind: 'a', t: a.t, sub: a.sides ? a.sides.map((s, i) => LETTERS[i] + ' ' + sideLabel(s)).join('  ·  ') : (a.k === 'roundup' ? 'Roundup' : a.k === 'background' ? 'Essay' : KINDS[a.k]), k: a.r[0] || '', go: () => { location.hash = '#/a/' + a.s; } })));
     if (bks.length) out.push({ group: 'Books' }, ...bks.map(b => ({ kind: 'b', t: b.n, sub: `${plural(b.c, 'article', 'articles')} · ${b.g}`, go: () => { location.hash = '#/b/' + b.s; } })));
     if (cmds.length) out.push({ group: 'Commands' }, ...cmds.map(c => ({ ...c, kind: 'cmd' })));
     return out;
@@ -1095,7 +1095,7 @@ const DATA = /*__DATA__*/null;
       if (r.group) return `<li class="cmd-group" role="presentation">${esc(r.group)}</li>`;
       i++;
       return `<li class="cmd-opt" role="option" id="opt-${i}" data-i="${i}" aria-selected="${i === sel}"><span class="t">${esc(r.t)}</span>${r.k ? `<span class="k">${esc(r.k)}</span>` : ''}<span class="sub">${esc(r.sub || '')}</span></li>`;
-    }).join('') : `<li class="cmd-empty" role="presentation">Nothing matches “${esc(input.value)}”. Try a book name, a reference like 2 Kings 23, or a side label like seven.</li>`;
+    }).join('') : `<li class="cmd-empty" role="presentation">No match for “${esc(input.value)}”. Try a reference like 2 Kings 23 or a title word.</li>`;
     input.setAttribute('aria-activedescendant', opts.length ? `opt-${sel}` : '');
   }
   function moveSel(d) {

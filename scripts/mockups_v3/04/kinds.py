@@ -11,9 +11,9 @@ RULES = [
  ('morality', lambda t, l: re.search(r'^(is|are|does|do|can|should|may|will|has|if)\b|\bgod\b|\bok\b|\bsin\b|\bpunish|\bfree will\b|\bjudge|\bsaved\b|\btreated\b|\btempt|\blie\b|\boaths?\b|\bjust\b|\bmeek\b|\bgood\b', t)),
 ]
 KINDS = {
- 'numbers': 'Numbers', 'time': 'Time and order', 'people': 'Names and people', 'places': 'Places',
- 'wording': 'Wording', 'morality': 'Morality and teaching', 'events': 'What happened',
- 'roundup': 'Series roundups', 'background': 'Background essays'}
+ 'numbers': 'Numbers', 'time': 'Time and order', 'people': 'People', 'places': 'Places',
+ 'wording': 'Wording', 'morality': 'Morality and teaching', 'events': 'Events',
+ 'roundup': 'Roundups', 'background': 'Essays'}
 def kind(a):
     s = a['slug']; t = a['title'].lower(); l = ' '.join(x['l'] for x in (a['sides'] or [])).lower()
     if ROUNDUP.search(s): return 'roundup'
