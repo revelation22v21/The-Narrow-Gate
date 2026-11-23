@@ -392,6 +392,66 @@ def e(s) -> str:
     return html.escape(str(s), quote=True)
 
 
+# Home-page verses (KJV, public domain), one shown at random per visit, each with a line-drawn emblem.
+# Inner SVG markup for a 48x48 viewBox, stroked in currentColor.
+EMBLEMS = {
+    "lamp": '<path d="M7 30q0 6 13 6h8q8 0 14-8h-8q-4-2-10-2-13 0-17 4z"/><path d="M8 29q-5-2-3-6 2-3 5 0"/><path d="M19 36l-2 4h14l-2-4"/>'
+            '<path d="M41 25c-2-3-1-7 1-11 2 4 3 8-1 11z"/>',
+    "candle": '<rect x="19" y="22" width="10" height="19" rx="1"/><path d="M15 41h18M24 22v-3"/>'
+              '<path d="M24 18c-3-3-2-7 0-11 2 4 3 8 0 11z"/><path d="M13 12l3 2M35 12l-3 2"/>',
+    "flower": '<path d="M17 11c0 8 3 13 7 13s7-5 7-13l-3.5 3.5L24 9l-3.5 5.5z"/><path d="M24 24v20"/>'
+              '<path d="M24 37c-6 0-9-4-9-8 5 0 9 3 9 8zM24 33c5 0 8-3 8-7-4 0-8 3-8 7"/><path d="M8 44c2-4 3-8 2-12M13 44c0-3 1-5 2-7M40 44c-2-4-3-8-2-12M35 44c0-3-1-5-2-7"/>',
+    "crook": '<path d="M20 44V17a8 8 0 1 1 16 0v3"/><path d="M14 44h12"/>',
+    "vine": '<path d="M24 4c0 4 3 6 6 6M24 8c-6 0-12 2-14 8 5 1 10-1 14-8z"/>'
+            '<circle cx="20" cy="18" r="3.5"/><circle cx="28" cy="18" r="3.5"/><circle cx="16" cy="25" r="3.5"/><circle cx="24" cy="25" r="3.5"/>'
+            '<circle cx="32" cy="25" r="3.5"/><circle cx="20" cy="32" r="3.5"/><circle cx="28" cy="32" r="3.5"/><circle cx="24" cy="39" r="3.5"/>',
+    "bread": '<path d="M6 32c0-10 9-15 18-15s18 5 18 15v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 23l4 6M23 20l4 7M31 22l4 6"/>',
+    "hills": '<path d="M3 40l13-17 8 10 8-13 13 20z"/><path d="M12 28l4-5 3 4"/><circle cx="38" cy="10" r="4"/>',
+    "shield": '<path d="M24 5l15 5v11c0 11-6 18-15 22-9-4-15-11-15-22V10z"/><path d="M24 14v20M17 21h14"/>',
+    "book": '<path d="M24 13c-6-4-13-4-18-2v27c5-2 12-2 18 2 6-4 13-4 18-2V11c-5-2-12-2-18 2z"/><path d="M24 13v27"/>'
+            '<path d="M10 18c3-1 6-1 9 1M10 24c3-1 6-1 9 1M29 19c3-2 6-2 9-1M29 25c3-2 6-2 9-1"/>',
+    "stars": '<path d="M30 8a12 12 0 1 0 10 18 10 10 0 0 1-10-18z"/><path d="M12 8v6M9 11h6M10 30v4M8 32h4M38 6v4M36 8h4"/>',
+    "sunrise": '<path d="M4 36h40M12 36a12 12 0 0 1 24 0"/><path d="M24 14v4M10 20l3 3M38 20l-3 3M4 28h4M40 28h4M12 42h24"/>',
+    "tower": '<path d="M14 44V18h20v26M10 44h28M14 18v-6h4v3h4v-3h4v3h4v-3h4v6"/><path d="M21 44v-8a3 3 0 0 1 6 0v8M22 25h4"/>',
+    "waves": '<path d="M4 18c5-4 8-4 12 0s8 4 12 0 8-4 12 0 6 3 4 2"/><path d="M4 27c5-4 8-4 12 0s8 4 12 0 8-4 12 0 6 3 4 2"/>'
+             '<path d="M4 36c5-4 8-4 12 0s8 4 12 0 8-4 12 0 6 3 4 2"/>',
+    "hourglass": '<path d="M12 5h24M12 43h24M15 5c0 10 9 13 9 19s-9 9-9 19M33 5c0 10-9 13-9 19s9 9 9 19"/><path d="M19 38c2-3 8-3 10 0z"/>',
+}
+LORD = '<span class="lord">Lord</span>'
+VERSES = [
+    ("Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path.", "lamp"),
+    ("John 1:5", "And the light shineth in darkness; and the darkness comprehended it not.", "candle"),
+    ("Isaiah 40:8", "The grass withereth, the flower fadeth: but the word of our God shall stand for ever.", "flower"),
+    ("Psalm 23:1", f"The {LORD} is my shepherd; I shall not want.", "crook"),
+    ("John 15:5", "I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: "
+                  "for without me ye can do nothing.", "vine"),
+    ("John 6:35", "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; "
+                  "and he that believeth on me shall never thirst.", "bread"),
+    ("Psalm 121:1", "I will lift up mine eyes unto the hills, from whence cometh my help.", "hills"),
+    ("Proverbs 30:5", "Every word of God is pure: he is a shield unto them that put their trust in him.", "shield"),
+    ("Psalm 119:160", "Thy word is true from the beginning: and every one of thy righteous judgments endureth for ever.", "book"),
+    ("Psalm 19:1", "The heavens declare the glory of God; and the firmament sheweth his handywork.", "stars"),
+    ("Lamentations 3:22–23", f"It is of the {LORD}’s mercies that we are not consumed, because his compassions fail not. "
+                              "They are new every morning: great is thy faithfulness.", "sunrise"),
+    ("Psalm 46:1", "God is our refuge and strength, a very present help in trouble.", "tower"),
+    ("Psalm 46:10", "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", "waves"),
+    ("Matthew 24:35", "Heaven and earth shall pass away, but my words shall not pass away.", "hourglass"),
+]
+# Runs inline right after the verses so the chosen one is visible before first paint.
+VERSE_SCRIPT = ("(function(){var v=document.querySelectorAll('#verses .verse'),i=Math.floor(Math.random()*v.length);"
+                "v[0].hidden=true;v[i].hidden=false})();")
+
+
+def verses_html() -> str:
+    figs = "".join(
+        f'<figure class="verse"{"" if i == 0 else " hidden"}>'
+        f'<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
+        f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{EMBLEMS[icon]}</svg>'
+        f'<blockquote><p>{text}</p></blockquote><figcaption>{ref} <span class="tr">KJV</span></figcaption></figure>'
+        for i, (ref, text, icon) in enumerate(VERSES))
+    return f'<div class="verses" id="verses">{figs}</div><script>{VERSE_SCRIPT}</script>'
+
+
 def read_minutes(words: int) -> int:
     return max(1, math.ceil(words / 230))
 
@@ -748,7 +808,8 @@ def build_home(ctx: dict, catalog: dict) -> str:
     body = f"""<div class="col">
   <section class="hero" aria-labelledby="home-title">
     <div class="eyebrow">A preserved archive · {len(arts)} articles · 2010–2016</div>
-    <h1 id="home-title">Let the texts <em>speak for themselves.</em></h1>
+    <h1 class="sr-only" id="home-title">Contradicting Bible Contradictions</h1>
+    {verses_html()}
     <p class="lede">Patient, verse-by-verse answers to the alleged contradictions of the Bible, written by {e(AUTHOR)} and kept here exactly as he wrote them.</p>
     <div class="search" id="searchWrap">
       <label class="sr-only" for="q">Search articles</label>

@@ -322,6 +322,20 @@ main:focus { outline: none; }
   letter-spacing: -0.01em; margin: 18px 0 22px; text-wrap: balance;
 }
 .hero h1 em { font-style: italic; color: var(--accent); }
+.verse { margin: 26px 0 30px; }
+.verse .emblem { display: block; width: 52px; height: 52px; color: var(--accent); margin: 0 0 18px -2px; }
+.verse blockquote { margin: 0; }
+.verse blockquote p {
+  margin: 0; max-width: 24em; font-style: italic; font-weight: 400;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.22; letter-spacing: -0.005em; text-wrap: balance;
+}
+.verse .lord { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+.verse figcaption {
+  margin-top: 16px; font-size: 1.1rem; letter-spacing: 0.06em; color: var(--accent);
+  font-variant-caps: small-caps; font-variant-numeric: oldstyle-nums;
+}
+.verse figcaption::before { content: "— "; letter-spacing: 0; }
+.verse .tr { color: var(--muted); font-size: 0.85em; letter-spacing: 0.1em; margin-left: 6px; }
 .hero .lede { font-size: 1.3rem; line-height: 1.6; color: var(--muted); margin: 0; max-width: 34em; text-wrap: pretty; }
 .search { position: relative; margin-top: 40px; }
 .search svg, .mini-search svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
