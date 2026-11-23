@@ -968,7 +968,93 @@ main.v-bound{max-width:none;padding:0;min-height:0}
 }
 </style>
 <style data-variant-css>
-
+:root[data-variant="05"]{--bar: 56px;
+  --tabs: 0px;
+  --measure: 64ch;}
+html[data-variant="05"] .site-head{border-bottom: 1px solid var(--rule-soft);}
+html[data-variant="05"] .site-bar{max-width: 820px;
+  gap: 12px;}
+html[data-variant="05"] .site-menu{display: inline-flex;
+  gap: 6px;
+  padding: 0 10px;}
+html[data-variant="05"] .site-nav,html[data-variant="05"] .site-tabs{display: none !important;}
+html[data-variant="05"] .site-brand svg{width: 24px;
+  height: 24px;}
+html[data-variant="05"] .site-brand span{font-size: 0.875rem;
+  font-weight: 600;
+  max-width: none;
+  white-space: nowrap;}
+html[data-variant="05"] .refbar{max-width: 270px;
+  margin: 0 0 0 auto;}
+html[data-variant="05"] .refbar form{height: 38px;
+  background: transparent;
+  border-color: var(--rule-soft);}
+html[data-variant="05"] .refbar form:focus-within{background: var(--leaf);
+  border-color: var(--second);}
+html[data-variant="05"] .refbar label{font-size: 0.75rem;
+  padding-left: 10px;}
+html[data-variant="05"] .refbar input{font-size: 0.9375rem;}
+html[data-variant="05"] main.v-read{max-width: 780px;
+  padding: 48px var(--gutter) 84px;}
+html[data-variant="05"] .v-read .open{padding: 12px 0 44px;}
+html[data-variant="05"] .v-read .hot ol{grid-template-columns: repeat(2, minmax(0, 1fr));}
+html[data-variant="05"] .v-read .ahead{max-width: none;}
+html[data-variant="05"] .v-read .study{grid-template-columns: 1fr;
+  gap: 28px;
+  padding-top: 28px;}
+html[data-variant="05"] .v-read .pin{position: static;
+  top: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 24px 26px;}
+html[data-variant="05"] .v-read .reading{max-width: var(--measure);}
+html[data-variant="05"] .v-read .vrow{grid-template-columns: 1fr;
+  gap: 16px;}
+html[data-variant="05"] .v-read .gloss{border-left: 0;
+  padding-left: 0;
+  border-top: 1px dashed var(--rule);
+  padding-top: 12px;}
+html[data-variant="05"] .v-read .toc{grid-template-columns: 1fr;
+  gap: 36px;}
+html[data-variant="05"] .foot{max-width: 780px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 36px;}
+html[data-variant="05"] .foot .themes{grid-column: 1 / -1;
+  justify-self: start;}
+@media (min-width: 821px){
+html[data-variant="05"] .site-menu::after{content: "Menu";
+    font: 500 0.875rem var(--ui);}
+}
+@media (max-width: 820px){
+:root[data-variant="05"]{--bar: 56px;
+    --gutter: 16px;
+    --tabs: 0px;
+    --verse-size: 1.5rem;}
+html[data-variant="05"] .site-bar{gap: 6px;
+    padding: 0 12px;}
+html[data-variant="05"] .site-brand span{display: none;}
+html[data-variant="05"] .refbar{max-width: none;
+    margin: 0;}
+html[data-variant="05"] .refbar form{height: 42px;
+    background: var(--leaf);
+    border-color: var(--rule);}
+html[data-variant="05"] .refbar input{font-size: 1rem;}
+html[data-variant="05"] main.v-read{padding: 24px var(--gutter) 56px;}
+html[data-variant="05"] .v-read .hot ol{grid-template-columns: 1fr;}
+html[data-variant="05"] .v-read .study{padding-top: 0;}
+html[data-variant="05"] .v-read .pin{position: static;
+    margin: 0;
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+    box-shadow: inset 0 0 0 1px var(--rule-soft);}
+html[data-variant="05"] .v-read .pin:not(.cites)[data-open="false"][data-clip="true"] .parts{max-height: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;}
+html[data-variant="05"] .v-read .pin:not(.cites) .pintoggle{display: none !important;}
+html[data-variant="05"] .foot{grid-template-columns: 1fr;
+    padding: 24px var(--gutter) 32px;}
+}
 </style>
 </head>
 <body>
@@ -2785,6 +2871,11 @@ render();
 </script>
 <script data-variant-js>
 CBC.defineVariant("05", function (CBC) {
+return {
+  onLeave() {
+    CBC.closeDrawer(false);
+  },
+};
 
 });
 </script>

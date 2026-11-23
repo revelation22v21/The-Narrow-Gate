@@ -25,6 +25,7 @@ VIEWS = {
     "home": "",
     "article": "#a/how-did-king-josiah-die",
     "book": "#b/matthew",
+    "chapter": "#b/2-kings/22/20",
     "map": "#map",
     "index": "#index",   # then search "josiah" and open it in the reader pane
     "about": "#about",
@@ -252,6 +253,24 @@ def run_site():
                                 red, tinted = dark_pixels(shot, set())
                                 if red:
                                     problems.append(f"{tag} v{nn}: {red} red pixels")
+                # residue check: switch 01 -> 02..07 -> 01 on Home and Article without leaving variant DOM residue
+                for vname, hsh, sel in (("home", "#", ".shelves"), ("article", VIEWS["article"], ".prose")):
+                    page.goto(url + "?v=01" + hsh)
+                    page.wait_for_timeout(200)
+                    snap = lambda: page.evaluate("""(sel) => ({
+                        html: (document.querySelector(sel) || {}).innerHTML || '',
+                        drawerTitle: (document.querySelector('#drawer .drawer-head h2') || {}).textContent || '',
+                        drawerOpen: 'open' in (document.querySelector('#drawer') || {dataset:{}}).dataset,
+                        leftovers: document.querySelectorAll('[data-v03-active],[data-v04],[data-v04-orig],[data-v06],[data-v06-note],[data-v06-wrap],[data-v06-mark]').length,
+                    })""", sel)
+                    baseline = snap()
+                    for nn in ("02", "03", "04", "05", "06", "07", "01"):
+                        page.click(".vs-btn")
+                        page.click(f'.vs-menu [data-v="{nn}"]')
+                        page.wait_for_timeout(150)
+                    after = snap()
+                    if after != baseline:
+                        problems.append(f"{tag} residue on {vname} after 01->07->01: leftovers={after['leftovers']} drawerTitle={after['drawerTitle']!r} drawerOpen={after['drawerOpen']} htmlMatch={after['html'] == baseline['html']}")
                 # one reload keeps the version from ?v=
                 page.goto(url + "?v=05#map")
                 page.wait_for_timeout(200)

@@ -1,0 +1,351 @@
+/* 07 Hyperlegible — Large type default (~21px), generous spacing, bigger tap targets, high-clarity focus style. */
+:root {
+  --body-size: 1.3125rem;
+  --verse-size: 2.375rem;
+  --measure: 60ch;
+  --bar: 72px;
+  --page-max: 1280px;
+  --gutter: 36px;
+}
+
+body {
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+}
+
+/* High-clarity neutral focus ring on every interactive control */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px var(--bg);
+}
+
+.refbar form:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* Bigger tap targets and larger UI text */
+.site-brand,
+.site-nav a,
+.icon-btn,
+.site-menu,
+.vs-btn {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.site-nav {
+  gap: 6px;
+}
+
+.site-nav a {
+  padding: 0 14px;
+  font-size: 1rem;
+}
+
+.site-brand span {
+  font-size: 1rem;
+}
+
+.refbar form {
+  height: 48px;
+}
+
+.refbar label {
+  font-size: 0.9375rem;
+}
+
+.refbar input {
+  font-size: 1.0625rem;
+}
+
+.vs-btn {
+  font-size: 0.9375rem;
+  padding: 0 14px;
+}
+
+.vs-menu button {
+  min-height: 48px;
+}
+
+.themes label {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 1rem;
+}
+
+/* Generous reading spacing across reader views */
+main.v-read {
+  padding: 48px var(--gutter) 88px;
+}
+
+.v-read .eyebrow,
+.v-read .bookhead .meta,
+.v-read .chhead .meta,
+.v-read .ameta,
+.v-read .group-name,
+.v-read .vref,
+.v-read .shelf-note {
+  font-size: 0.9375rem;
+}
+
+.v-read .open {
+  padding: 16px 0 56px;
+}
+
+.v-read .verse {
+  gap: 8px 26px;
+}
+
+.v-read .verse blockquote {
+  max-width: 42ch;
+  line-height: 1.34;
+}
+
+.v-read .verse figcaption {
+  font-size: 1rem;
+  margin-top: 18px;
+}
+
+.v-read .shelves {
+  padding-top: 48px;
+}
+
+.v-read .shelf {
+  gap: 32px;
+  margin-bottom: 52px;
+}
+
+.v-read .spines {
+  gap: 5px;
+}
+
+.v-read .spine {
+  width: 38px;
+  padding: 10px 0 8px;
+}
+
+.v-read .spine .ab {
+  font-size: 0.875rem;
+}
+
+.v-read .spine .ct {
+  font-size: 0.8125rem;
+}
+
+.v-read .hot {
+  padding-top: 40px;
+}
+
+.v-read .hot ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.v-read .hot ol a {
+  padding: 18px 20px;
+  gap: 4px 18px;
+}
+
+.v-read .hot .bk {
+  font-size: 1.125rem;
+}
+
+.v-read .hot .ct {
+  font-size: 0.9375rem;
+}
+
+.v-read .chip,
+.v-read .refs .more {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 0.9375rem;
+}
+
+.v-read .pinbtn {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+
+.v-read .chgrid {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.v-read .chgrid .cc {
+  font-size: 0.875rem;
+}
+
+.v-read .study {
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 40px;
+}
+
+.v-read .pin {
+  padding: 30px 30px 26px;
+}
+
+.v-read .pin .plabel,
+.v-read .pin .vref {
+  font-size: 0.9375rem;
+}
+
+.v-read .pin .scripture {
+  font-size: 1.3125rem;
+  line-height: 1.68;
+}
+
+.v-read .side {
+  padding: 26px 28px;
+}
+
+.v-read .prose p {
+  margin-bottom: 1.3em;
+}
+
+.v-read .prose .sab-line {
+  font-size: 0.9375rem;
+}
+
+.v-read .vrow {
+  padding: 30px 0;
+  gap: 44px;
+}
+
+.v-read .scripture {
+  font-size: 1.3125rem;
+  line-height: 1.7;
+}
+
+.v-read .gloss {
+  gap: 18px;
+}
+
+.v-read .gloss a.q {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.v-read .gloss .qm,
+.v-read .gloss .ru {
+  font-size: 0.875rem;
+}
+
+.v-read .near li a,
+.v-read .toc li a {
+  padding: 14px 0;
+}
+
+.foot {
+  font-size: 1rem;
+  line-height: 1.65;
+  gap: 36px 48px;
+  padding: 40px var(--gutter) 48px;
+}
+
+.foot .stats,
+.foot .setin {
+  font-size: 0.9375rem;
+}
+
+/* Generous sizing on Map & Index */
+.v-map .btn {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 1rem;
+}
+
+.v-map .row {
+  padding: 12px 10px;
+}
+
+.v-map .row .t {
+  font-size: 1.25rem;
+}
+
+.v-index .prose {
+  font-size: 1.25rem;
+  line-height: 1.68;
+}
+
+.v-index .row {
+  padding: 11px 16px 12px;
+}
+
+.v-index .row .ttl {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.v-index .fv,
+.v-index details.bg summary {
+  min-height: 36px;
+}
+
+@media (max-width: 1180px) {
+  .v-read .study {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .v-read .pin {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --bar: 64px;
+    --gutter: 16px;
+    --tabs: 50px;
+    --body-size: 1.25rem;
+    --verse-size: 1.625rem;
+  }
+
+  main.v-read {
+    padding: 28px var(--gutter) 64px;
+  }
+
+  .site-tabs a {
+    min-height: 50px;
+    font-size: 1rem;
+  }
+
+  .v-read .spine {
+    width: 30px;
+  }
+
+  .v-read .hot ol {
+    grid-template-columns: 1fr;
+  }
+
+  .v-read .chgrid {
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  }
+
+  .v-read .study {
+    padding-top: 0;
+  }
+
+  .v-read .pin {
+    position: sticky;
+    top: var(--bar);
+    margin: 0 -16px;
+    border-radius: 0;
+    padding: 16px 16px 12px;
+  }
+
+  .v-read .side {
+    padding: 18px;
+  }
+
+  .foot {
+    padding: 28px var(--gutter) 36px;
+  }
+}
