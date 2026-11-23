@@ -10,3 +10,10 @@ mockups-v3/screenshots/*
 !mockups-v3/screenshots/*-article-josiah-*
 !mockups-v3/screenshots/*-article-light-*
 !mockups-v3/screenshots/*-article-dark-*
+
+# mockups-v4: keep only gallery screenshots in git
+mockups-v4/screenshots/*
+!mockups-v4/screenshots/*-home-*
+!mockups-v4/screenshots/*-article-*
+!mockups-v4/screenshots/map-v*-1440.png
+!mockups-v4/screenshots/map3d-v*-1440.png
