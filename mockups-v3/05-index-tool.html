@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEE1CA">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
-<title>Contradictions Index</title>
+<title>Contradictions index</title>
 <script>
 (function(){var d=document.documentElement,p='system';
 try{p=localStorage.getItem('cbc05-theme')||'system'}catch(e){}
@@ -387,7 +387,7 @@ mark,.hit{background:var(--mark);color:var(--ink);border-radius:2px;padding:0 1p
       <button type="button" role="radio" data-v="system">System</button><button type="button" role="radio" data-v="light">Light</button><button type="button" role="radio" data-v="dark">Dark</button>
     </div>
   </header>
-  <nav class="canon" id="canon" aria-label="Books of the Bible, bar height is matching articles"></nav>
+  <nav class="canon" id="canon" aria-label="Books of the Bible, bar height shows matching articles"></nav>
   <div class="panes">
     <aside class="facets" id="facets" aria-label="Filters">
       <div class="sheet-head"><span class="grab" aria-hidden="true"></span><h2 id="fh">Filters</h2><button type="button" class="btn" id="fdone">Show results</button></div>
@@ -698,7 +698,7 @@ function renderList(){
   }
   var only=S.f.b.length===1&&!VIEW.hasQ&&FACETS.every(function(f){return f.id==='b'||!S.f[f.id].length});
   if(only)h='<li class="intro bookhead" role="presentation">'+bookHTML(bookSlug.indexOf(S.f.b[0]),false)+'</li>'+(rows.length?h:'');
-  else if(!VIEW.hasQ&&!anyFacet()&&rows.length)h='<li class="intro" role="presentation">'+VERSE+'<p>Ben Van Noort answers 199 alleged Bible contradictions. Search a reference, a SAB number, or any phrase.</p></li>'+h;
+  else if(!VIEW.hasQ&&!anyFacet()&&rows.length)h='<li class="intro" role="presentation">'+VERSE+'<p>Ben Van Noort answers 199 alleged Bible contradictions. Search by passage, SAB number, or text.</p></li>'+h;
   list.innerHTML=h;
   list.setAttribute('aria-activedescendant',S.a&&bySlug[S.a]&&rows.indexOf(bySlug[S.a])>-1?'r-'+S.a:'');
   var n=rows.length;
@@ -753,13 +753,13 @@ function verseHTML(){var v=D.verses[Math.floor(Math.random()*D.verses.length)];
 var VERSE=verseHTML();
 function renderHome(){
   var n=VIEW.rows.length,status='';
-  if(VIEW.hasQ||anyFacet())status='<p><b>'+n+' '+plural(n,'article matches','articles match')+'.</b> '+(n?'Press <kbd class="kbdhint">↓</kbd> or pick one from the list to read it here.':'Loosen the search or filters.')+'</p>';
+  if(VIEW.hasQ||anyFacet())status='<p><b>'+n+' '+plural(n,'article matches','articles match')+'.</b> '+(n?'Press <kbd class="kbdhint">↓</kbd> or pick one from the list to read it here.':'Clear a filter or try a shorter search.')+'</p>';
   var sabSingle=ARTS.filter(function(a){return a.sr.length===1&&a.sr[0][0]===a.sr[0][1]}).length;
   reader.innerHTML=rbar('<span class="pos">Index</span>')+'<div class="home">'+VERSE+status+
-    '<h2>Ben Van Noort answers 199 alleged Bible contradictions.</h2><p>Each answer sets the passages side by side, then gives his reading and a verdict. Search a reference, a SAB contradiction number, or any phrase. The list filters as you type.</p>'+
+    '<h2>Ben Van Noort answers 199 alleged Bible contradictions</h2><p>Each article sets the passages side by side, then gives his reading and a verdict. Type a passage, SAB number, or word above to filter the list.</p>'+
     '<ul class="tries">'+['Mark 15','2 Kings 22:20','SAB 264','Josiah','“three days”','Judas'].map(function(t){return '<li><button type="button" data-try="'+esc(t.replace(/[“”]/g,'"'))+'">'+esc(t)+'</button></li>'}).join('')+'</ul>'+
     '<div class="stats"><div><b>199</b><span>articles, 2010–2016</span></div><div><b>63</b><span>of 66 books cited</span></div><div><b>'+sabSingle+'</b><span>single SAB answers</span></div><div><b>20</b><span>SAB roundups</span></div></div>'+
-    '<h2 class="kbdhint">Keyboard</h2><dl class="ktable kbdhint"><dt><kbd>/</kbd></dt><dd>Search</dd><dt><kbd>j</kbd><kbd>k</kbd></dt><dd>Next and previous article, read in this pane</dd><dt><kbd>↵</kbd></dt><dd>Move into the reader to scroll it</dd><dt><kbd>esc</kbd></dt><dd>Back to the list, then clear the search</dd><dt><kbd>n</kbd><kbd>N</kbd></dt><dd>Next and previous search hit in the article</dd><dt><kbd>f</kbd></dt><dd>Filters</dd></dl>'+
+    '<h2 class="kbdhint">Keyboard</h2><dl class="ktable kbdhint"><dt><kbd>/</kbd></dt><dd>Search</dd><dt><kbd>j</kbd><kbd>k</kbd></dt><dd>Next and previous article</dd><dt><kbd>↵</kbd></dt><dd>Focus the reader pane</dd><dt><kbd>esc</kbd></dt><dd>Return to the list, or clear the search</dd><dt><kbd>n</kbd><kbd>N</kbd></dt><dd>Next and previous search hit</dd><dt><kbd>f</kbd></dt><dd>Open filters</dd></dl>'+
     '<h2>About this archive</h2><p>The original site went offline in 2026. This index is rebuilt from the Internet Archive copy, with the author’s wording unchanged. <a href="#p=about-me" data-p="about-me">About Ben Van Noort</a>.</p>'+
     credit(D.site.original_url,null)+'</div>';
 }
@@ -776,8 +776,8 @@ function bookHTML(bi,wide){
   if(!arts.length){
     var near=[bi-1,bi+1].filter(function(i){return i>=0&&i<66&&TOTAL[i]}).map(function(i){return '<button type="button" class="linkish" data-book="'+i+'">'+esc(BOOKS[i].n)+' ('+TOTAL[i]+')</button>'}).join(' or ');
     body='<p>No article in the archive cites '+esc(b.n)+'.'+(near?' Its neighbours do: '+near+'.':'')+'</p>';
-  }else body='<h2>Chapters cited</h2><p class="legend">Darker cells carry more articles. Select a chapter to search it.</p><div class="chmap">'+cells+'</div>';
-  return '<span class="tm">'+(b.t==='OT'?'Old Testament':'New Testament')+' · '+esc(b.g)+' · book '+(bi+1)+' of 66</span><h1>'+esc(b.n)+'</h1>'+(arts.length?'<p>'+arts.length+' '+plural(arts.length,'article cites','articles cite')+' '+esc(b.n)+'.'+(wide?' The list files them by chapter.':'')+'</p>':'')+body;
+  }else body='<h2>Chapters cited</h2><p class="legend">Darker cells have more articles. Pick a chapter to search it.</p><div class="chmap">'+cells+'</div>';
+  return '<span class="tm">'+(b.t==='OT'?'Old Testament':'New Testament')+' · '+esc(b.g)+' · book '+(bi+1)+' of 66</span><h1>'+esc(b.n)+'</h1>'+(arts.length?'<p>'+arts.length+' '+plural(arts.length,'article cites','articles cite')+' '+esc(b.n)+'.'+(wide?' The list sorts them by chapter.':'')+'</p>':'')+body;
 }
 function renderPage(slug){
   var p=D.pages[slug];
