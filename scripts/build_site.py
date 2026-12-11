@@ -487,8 +487,8 @@ def header(prefix: str, active: str) -> str:
       <span class="full">Contradicting Bible Contradictions</span>
       <span class="short" aria-hidden="true">Archive</span>
     </a>
-    <nav class="cbc-nav" aria-label="Bible archive sections">
-      {nav("articles", "index.html#articles", "Articles")}{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
+    <nav class="cbc-nav" aria-label="Bible archive views and sections">
+      <a href="{prefix}index.html" data-archive-view="overview"{' aria-current="page"' if active == 'articles' else ''}>Overview</a><a href="{prefix}index.html#ledger" data-archive-view="ledger">Ledger</a><a href="{prefix}index.html#atlas" data-archive-view="atlas">Atlas</a><a href="{prefix}index.html#desk" data-archive-view="desk">Desk</a><span class="cbc-sep" aria-hidden="true"></span>{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
   </div>
 </div>"""
@@ -773,7 +773,7 @@ def build_home(ctx: dict, catalog: dict) -> str:
     about_paras = [p_ for p_ in about.body.strip().split("\n\n")]
     about_html = ctx["renderer"].fragment("\n\n".join(about_paras[1:4]), p)
 
-    body = f"""<div class="col">
+    body = f"""<div id="view-overview" class="col">
   <section class="cbc-hero" aria-labelledby="home-title">
     <p class="cbc-meta-line">Preserved archive · {len(arts)} articles · 2010–2016</p>
     <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
@@ -812,11 +812,70 @@ def build_home(ctx: dict, catalog: dict) -> str:
     <div class="about-q">{about_html}</div>
     <p class="sig"><a href="{p}pages/about-me/index.html">Read “About me” in full →</a></p>
   </section>
-</div>"""
+</div>
+<section class="cx-view lg" id="ledger" aria-labelledby="lg-title" hidden>
+  <div class="cx-head">
+    <h2 class="cx-title" id="lg-title">Concordance Ledger</h2>
+    <p class="cx-lede">Every study by {e(AUTHOR)}, 2010 to 2016, set like the index at the back of a book. Open a row to read its passages side by side.</p>
+  </div>
+  <div class="cx-strip" role="search">
+    <label class="cx-search">
+      <span class="sr-only">Search the index</span>
+      <input type="search" id="lg-q" placeholder="Search questions, books, references, SAB numbers" autocomplete="off" spellcheck="false">
+      <kbd class="cx-kbd" aria-hidden="true">/</kbd>
+    </label>
+    <div class="cx-segs" role="group" aria-label="Group by">
+      <span class="cx-segs-label">Group by</span>
+      <button type="button" class="cx-seg" data-lg-group="year" aria-pressed="true">Year</button>
+      <button type="button" class="cx-seg" data-lg-group="book" aria-pressed="false">Book</button>
+    </div>
+    <button type="button" class="cx-seg" id="lg-sbs" aria-pressed="false">Side by side only</button>
+    <p class="cx-count" id="lg-count" aria-live="polite"></p>
+  </div>
+  <div class="lg-cols" aria-hidden="true">
+    <span id="lg-col-1">Date</span><span>Question</span><span>Books cited</span><span class="lg-num">SAB</span>
+  </div>
+  <div id="lg-list"></div>
+  <p class="cx-legend"><span class="cx-mark" aria-hidden="true">‖</span> passages set side by side · SAB is the number in the Skeptic’s Annotated Bible list he answers.</p>
+</section>
+<section class="cx-view at" id="atlas" aria-labelledby="at-title" hidden>
+  <div class="cx-head">
+    <h2 class="cx-title" id="at-title">Canon Atlas</h2>
+    <p class="cx-lede">Sixty-six books in canonical order. Each bar is the number of studies that cite the book. Choose a book or a division to list its studies.</p>
+  </div>
+  <figure class="at-strip" id="at-strip">
+    <p class="at-readout" id="at-readout" aria-live="polite"></p>
+    <div class="at-bars" id="at-bars"></div>
+    <div class="at-axis" id="at-axis" aria-hidden="true"></div>
+    <figcaption class="sr-only">Bar chart of studies per book, Genesis to Revelation.</figcaption>
+  </figure>
+  <div class="at-body">
+    <nav class="at-ledger" id="at-ledger" aria-label="Books of the Bible"></nav>
+    <section class="at-results" id="at-results" aria-live="polite"></section>
+  </div>
+</section>
+<section class="cx-view dk" id="desk" aria-label="Study Desk" hidden>
+  <div class="dk-index">
+    <div class="dk-tools">
+      <label class="cx-search">
+        <span class="sr-only">Search questions</span>
+        <input type="search" id="dk-q" placeholder="Search {len(arts)} questions" autocomplete="off" spellcheck="false">
+        <kbd class="cx-kbd" aria-hidden="true">/</kbd>
+      </label>
+      <div class="dk-filters" id="dk-filters" role="group" aria-label="Filter"></div>
+      <p class="cx-count" id="dk-count" aria-live="polite"></p>
+    </div>
+    <ol class="dk-list" id="dk-list" aria-label="Questions"></ol>
+  </div>
+  <article class="dk-preview" id="dk-preview" tabindex="-1" aria-live="polite"></article>
+</section>
+<p class="cx-error" id="cx-error" hidden>Archive index could not be loaded.</p>"""
     return layout(title="Contradicting Bible Contradictions",
                   description=f"{len(arts)} articles by {AUTHOR} on alleged Bible contradictions, kept with his original wording.",
                   prefix=p, path="", body=body, active="articles", view="home",
-                  extra_scripts=f'<script src="{p}assets/search-index.js" defer></script>\n')
+                  extra_scripts=(f'<link rel="stylesheet" href="{p}assets/views.css">\n'
+                                 f'<script src="{p}assets/search-index.js" defer></script>\n'
+                                 f'<script src="{p}assets/views.js" defer></script>\n'))
 
 
 def build_books_index(ctx: dict, catalog: dict) -> str:
@@ -972,7 +1031,7 @@ def main() -> int:
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "assets" / "images").mkdir(parents=True)
-    for name in ("style.css", "app.js", "favicon.svg"):
+    for name in ("style.css", "app.js", "views.css", "views.js", "favicon.svg"):
         shutil.copy2(ASSET_SRC / name, SITE / "assets" / name)
     for img in (CONTENT / "images").iterdir():
         shutil.copy2(img, SITE / "assets" / "images" / img.name)
@@ -1036,6 +1095,37 @@ def main() -> int:
     write(SITE / "assets" / "search-index.js",
           "window.CBC_INDEX=" + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n")
     del cat_name
+
+    # Structured data for interactive Archive views (Concordance Ledger, Canon Atlas, Study Desk)
+    archive_articles = [{
+        "slug": d.slug,
+        "title": d.title,
+        "date": d.entry["date"],
+        "date_display": d.entry["date_display"],
+        "books": d.entry["books"],
+        "categories": d.entry["categories"],
+        "refs": d.entry["bible_references"],
+        "sab": d.entry.get("sab_contradiction") or None,
+        "sab_url": d.sab_url,
+        "words": d.entry["word_count"],
+        "excerpt": d.entry.get("excerpt", ""),
+        "sides": len(d.passages),
+        "card": d.html_card or None,
+        "featured": d.slug in FEATURED,
+        "filters": filters[d.slug],
+    } for d in chrono]
+    archive_data = {
+        "site": {k: catalog["site"][k] for k in ("title", "author", "recovery_note")},
+        "featured": FEATURED,
+        "filters": [{"key": k, "label": v} for k, v in FILTERS],
+        "articles": archive_articles,
+        "books": [{k: b[k] for k in ("name", "slug", "testament", "group", "article_count", "article_slugs")}
+                  for b in catalog["books"]],
+        "categories": [{k: c[k] for k in ("name", "slug", "group", "article_count", "article_slugs")}
+                       for c in catalog["categories"]],
+    }
+    write(SITE / "assets" / "archive-data.json",
+          json.dumps(archive_data, ensure_ascii=False, separators=(",", ":")))
 
     urls = [""] + ["books/", "categories/"] + [f"articles/{d.slug}/" for d in chrono] + \
            [f"pages/{s}/" for s in pages] + [f"books/{b['slug']}/" for b in catalog["books"]] + \

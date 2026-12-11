@@ -7,7 +7,7 @@
 @font-face {
   font-family: "EB Garamond";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
   src: url("/assets/fonts/eb-garamond-400-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
@@ -18,7 +18,7 @@
 @font-face {
   font-family: "EB Garamond";
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
   src: url("/assets/fonts/eb-garamond-400-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
@@ -36,11 +36,54 @@
 }
 
 @font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/inter-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/atkinson-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/atkinson-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
   font-family: "GFS Didot Greek";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/fonts/gfs-didot-greek.ttf") format("truetype");
+  src: url("/assets/fonts/gfs-didot-greek.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+@font-face {
+  font-family: "GFS Didot Greek";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/gfs-didot-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
 }
 
 :root {
@@ -48,74 +91,74 @@
 
   /* ---------- Palette (Obsidian, Warm Cream, Muted Stone, Sole Gold Accent) ---------- */
   --bg-ground: #0a0a0a;
-  --bg-hero: #0a0a0a;
+  --bg-hero: #000000;
   --bg-nav-drawer: #0a0a0a;
   --bg-band: #110f0d;
   --bg-surface: #161310;
   --bg-surface-hover: #1d1915;
   --bg-book-cover: #f1e9da;
-  --bg-cashapp-tile: #00c832;
   --bg-play-chip: rgba(10, 10, 10, 0.8);
   --bg-play-disc: rgba(10, 10, 10, 0.72);
   --bg-play-disc-hover: rgba(199, 164, 117, 0.96);
   --border-play-disc: rgba(243, 237, 228, 0.45);
 
   --ink-primary: #f3ede4;
+  --ink-nav: #dad1c5;
   --ink-secondary: #bdb1a2;
   --ink-muted: #8a8074;
   --ink-faint: rgba(189, 177, 162, 0.56);
   --ink-accent: #c7a475;
   --ink-on-accent: #0a0a0a;
   --ink-hero-primary: #f3ede4;
+  --ink-hero-nav: #e4dcd2;
   --ink-hero-secondary: #bdb1a2;
-  --ink-hero-muted: rgba(243, 237, 228, 0.76);
+  --ink-hero-muted: rgba(243, 237, 228, 0.78);
   --ink-hero-accent: #c7a475;
-  --hairline-hero: rgba(243, 237, 228, 0.22);
-  --hairline-hero-accent: rgba(199, 164, 117, 0.46);
+  --hairline-hero: rgba(243, 237, 228, 0.28);
   --ink-book-cover: #1e1812;
   --ink-book-author: rgba(30, 24, 18, 0.72);
-  --ink-cashapp-mark: #051608;
   --ink-selection-bg: rgba(199, 164, 117, 0.28);
 
   /* ---------- Hairlines & Scrims (8-12% warm white) ---------- */
   --hairline: rgba(243, 237, 228, 0.1);
-  --hairline-strong: rgba(243, 237, 228, 0.2);
-  --hairline-accent: rgba(199, 164, 117, 0.42);
+  --hairline-strong: rgba(243, 237, 228, 0.22);
+  --hairline-accent: rgba(199, 164, 117, 0.44);
   --border-book-cover: rgba(30, 24, 18, 0.18);
 
   --scrim-hero-desktop:
-    radial-gradient(ellipse 64% 72% at 72% 48%, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.45) 68%, rgba(10, 10, 10, 0.88) 100%),
+    radial-gradient(ellipse 56% 68% at 74% 50%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.56) 62%, rgba(0, 0, 0, 0.96) 100%),
     linear-gradient(
       90deg,
-      #0a0a0a 0%,
-      rgba(10, 10, 10, 0.88) 32%,
-      rgba(10, 10, 10, 0.44) 58%,
-      rgba(10, 10, 10, 0.18) 82%,
-      rgba(10, 10, 10, 0.62) 100%
+      #000000 0%,
+      rgba(0, 0, 0, 0.94) 36%,
+      rgba(0, 0, 0, 0.54) 62%,
+      rgba(0, 0, 0, 0.28) 82%,
+      rgba(0, 0, 0, 0.78) 100%
     );
   --scrim-hero-phone: linear-gradient(
     180deg,
-    rgba(10, 10, 10, 0.84) 0%,
-    rgba(10, 10, 10, 0.58) 46%,
-    rgba(10, 10, 10, 0.34) 72%,
-    #0a0a0a 100%
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.64) 46%,
+    rgba(0, 0, 0, 0.42) 72%,
+    #000000 100%
   );
-  --scrim-hero-bottom: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.55) 55%, #0a0a0a 100%);
+  --scrim-hero-bottom: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 52%, #0a0a0a 100%);
 
   --shadow-book: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
 
   /* ---------- Typography Families ---------- */
   --font-display: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
   --font-serif: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-hyper: Verdana, Tahoma, "Segoe UI", sans-serif;
-  --font-greek: "GFS Didot Greek", "GFS Didot", "Cardo", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hyper: "Atkinson Hyperlegible Next", Verdana, Tahoma, sans-serif;
+  --font-greek: "GFS Didot Greek", Georgia, serif;
   --font-cbc-read: var(--font-serif);
   --font-cbc-ui: var(--font-sans);
 
   /* ---------- Type Scale (12 / 16 / 20 / 28 / 44 / 72) ---------- */
   --text-12: 0.75rem;
   --text-14: 0.875rem;
+  --text-15: 0.9375rem;
   --text-16: 1rem;
   --text-20: 1.25rem;
   --text-28: clamp(1.375rem, 2.1vw, 1.75rem);
@@ -153,16 +196,13 @@
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
 
   --measure-narrow: 44rem;
-  --measure-prose: 62ch;
   --measure-reading: 50rem;
   --measure-index: 64rem;
   --measure-wide: 72rem;
   --measure-banner: 80rem;
-  --measure-hero: 100rem;
 
   --border-width: 1px;
   --radius-sm: 2px;
-  --radius-pill: 999px;
   --radius-circle: 50%;
 
   /* ---------- Motion & Layering ---------- */
@@ -172,9 +212,9 @@
   --duration-reveal: 520ms;
   --z-overlay: 10;
   --z-header: 20;
+  --z-bar: 35;
   --z-drawer: 45;
   --z-skip: 50;
-  --z-bar: 35;
   --z-progress: 60;
   --z-popover: 70;
 
@@ -204,6 +244,7 @@
   --cbc-read-size: 20px;
   --cbc-measure: 68ch;
   --cbc-lh: 1.72;
+  --v: 0;
 }
 
 /* Site-wide warm Parchment light mode */
@@ -216,6 +257,7 @@
   --bg-nav-drawer: #efe5d1;
   --bg-book-cover: #faf4e8;
   --ink-primary: #241c13;
+  --ink-nav: #3d3124;
   --ink-secondary: #524434;
   --ink-muted: #6c5b47;
   --ink-faint: rgba(94, 79, 61, 0.78);

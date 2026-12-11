@@ -28,18 +28,4 @@
 
   thumbBtn.addEventListener("click", playVideo);
   if (playBtn) playBtn.addEventListener("click", playVideo);
-
-  fetch("/api/latest", { headers: { Accept: "application/json" } })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!data || !data.youtube || !data.youtube.id) return;
-      videoId = data.youtube.id;
-      if (data.youtube.title && titleEl) {
-        videoTitle = data.youtube.title;
-        titleEl.textContent = data.youtube.title;
-      }
-      thumbBtn.setAttribute("data-id", videoId);
-      if (ytLink) ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
-    })
-    .catch(function () {});
 })();
