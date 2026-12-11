@@ -11,7 +11,8 @@ This document has two jobs:
 If you are an AI agent working on this site, **follow every rule below without exception**. The site is intentionally restrained, editorial, and print-inspired. Do not introduce generic templates or "AI dashboard" styling.
 
 ### Core Visual Identity (Do Not Change)
-- **Dark theme (default):**
+- **Parchment is the default** when a visitor has no saved theme (`data-theme="parchment"` on the document). Dark remains selectable and is remembered in `localStorage`.
+- **Dark theme:**
   - Hero background: pitch black (`--bg-hero: #000000`) with the painting faded gently (`opacity: 0.34`).
   - Page ground: near-black charcoal (`--bg-ground: #0a0a0a`).
   - Primary text: warm cream (`--ink-primary: #f3ede4`).
@@ -41,13 +42,13 @@ If you are an AI agent working on this site, **follow every rule below without e
 3. **Shared Page Chrome:**
    - Every page uses the exact same `.site-header` with:
      - Left: `.brand` (flat-topped gate mark `/assets/mark-flat-transparent.svg` + `The Narrow Gate`).
-     - Right: `.site-nav` links in exact order: `Mission`, `Gospel`, `Bible Archive`, `Sermons`, `<li class="nav-sep" aria-hidden="true"></li>`, `About`, `Contact` (mark the current page with `aria-current="page"`).
+     - Right: `.site-nav` links in exact order: `Mission`, `Gospel`, `Apologetics`, `Sermons`, `<li class="nav-sep" aria-hidden="true"></li>`, `About`, `Contact` (mark the current page with `aria-current="page"`).
      - Tools: `#siteThemeToggle` (Dark/Parchment icon) + `#aaBtn` (`Aa` reading settings popover, managed automatically by `/nav.js`), plus `#navToggle` (`Menu`) for mobile.
    - Include the anti-flash inline `<script>` in `<head>` (copy verbatim from `site/about/index.html`) so theme/font/size preferences apply before first paint.
    - Every external link (scripture references, YouTube, Twitch, X, Cash App, SAB links) MUST open in a new tab with `target="_blank" rel="noopener noreferrer"`.
    - Responsive down to `360px` phone width with zero horizontal overflow.
 4. **Verbatim Content Rules:**
-   - Never alter KJV Scripture text, the Greek New Testament text on `/mission/`, or Ben Van Noort's 203 preserved Bible Archive documents in `content/`.
+   - Never alter KJV Scripture text, the Greek New Testament text on `/mission/`, or Ben Van Noort's 203 preserved Apologetics documents in `content/`.
    - Never hand-edit generated HTML files inside `site/bible/`. Edit `content/` or `scripts/site_assets/` (and `scripts/build_site.py`), then regenerate with `python3 scripts/build_site.py`.
 
 ---
@@ -91,7 +92,7 @@ If you are an AI agent working on this site, **follow every rule below without e
 - Keep all links opening in a new tab (`target="_blank" rel="noopener noreferrer"`).
 - Keep all platform SVG icons styled via `.channel-icon` / `.giving-icon` (which use `var(--ink-accent)`).
 
-### D. Edit or Rebuild the Bible Archive (`/bible/`)
+### D. Edit or Rebuild Apologetics (`/bible/`)
 - Never edit `site/bible/**/*.html` directly — your changes will be overwritten on the next build.
 - Edit `scripts/build_site.py`, `scripts/site_assets/style.css`, `scripts/site_assets/views.css`, `scripts/site_assets/views.js`, or `content/`, then run:
   ```sh

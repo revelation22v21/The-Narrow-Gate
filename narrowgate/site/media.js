@@ -43,7 +43,7 @@
       var twitch = document.querySelector("[data-twitch-link]");
       if (twitch && data.twitch && data.twitch.live) {
         twitch.classList.add("is-live");
-        twitch.setAttribute("aria-label", "Live now on Twitch (riggnaros_gg, opens in a new tab)");
+        twitch.setAttribute("aria-label", "Live now on Twitch (revelation22v21, opens in a new tab)");
       }
     })
     .catch(function () {});

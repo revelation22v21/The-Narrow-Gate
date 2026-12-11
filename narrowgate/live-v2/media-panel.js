@@ -111,9 +111,9 @@
           key: "twitch",
           source: "Live now on Twitch",
           live: true,
-          title: data.twitch.title || "riggnaros_gg is live",
-          url: data.twitch.url || "https://www.twitch.tv/riggnaros_gg",
-          label: "Live now on Twitch: " + (data.twitch.title || "riggnaros_gg") + " (opens in a new tab)",
+          title: data.twitch.title || "revelation22v21 is live",
+          url: data.twitch.url || "https://www.twitch.tv/revelation22v21",
+          label: "Live now on Twitch: " + (data.twitch.title || "revelation22v21") + " (opens in a new tab)",
         });
       }
       if (data.youtube && data.youtube.id) {

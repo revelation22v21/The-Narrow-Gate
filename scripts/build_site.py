@@ -402,7 +402,7 @@ HEAD_SCRIPT = (
     "try{p=JSON.parse(localStorage.getItem('cbc-reader')||'{}')||{}}catch(e){}"
     "var T=['dark','parchment'],F=['serif','sans','hyperlegible'],W=['comfortable','generous'];"
     "var raw=p.theme==='candlelight'?'dark':p.theme;"
-    "var t=T.indexOf(raw)>-1?raw:'dark';"
+    "var t=T.indexOf(raw)>-1?raw:'parchment';"
     "var s=(p.size>=0&&p.size<=4)?p.size:2;"
     "d.setAttribute('data-theme',t);d.setAttribute('data-font',F.indexOf(p.font)>-1?p.font:'serif');"
     "d.setAttribute('data-size',String(s));d.setAttribute('data-width',W.indexOf(p.width)>-1?p.width:'comfortable');"
@@ -463,7 +463,7 @@ def header(prefix: str, active: str) -> str:
         <ul class="site-nav-list">
           <li><a href="/mission/">Mission</a></li>
           <li><a href="/gospel/">Gospel</a></li>
-          <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/bible/" aria-current="page">Apologetics</a></li>
           <li><a href="/sermons/">Sermons</a></li>
           <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
@@ -471,7 +471,7 @@ def header(prefix: str, active: str) -> str:
         </ul>
       </nav>
       <div class="topbar-tools">
-        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="true" aria-label="Switch to dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -483,7 +483,7 @@ def header(prefix: str, active: str) -> str:
 </header>
 <div class="cbc-bar">
   <div class="cbc-bar-inner">
-    <nav class="cbc-nav" aria-label="Bible archive views and sections">
+    <nav class="cbc-nav" aria-label="Apologetics views and sections">
       <a href="{prefix}index.html" data-archive-view="overview"{' aria-current="page"' if active == 'articles' else ''}>Overview</a><a href="{prefix}index.html#ledger" data-archive-view="ledger">Ledger</a><a href="{prefix}index.html#atlas" data-archive-view="atlas">Atlas</a><a href="{prefix}index.html#desk" data-archive-view="desk">Desk</a><span class="cbc-sep" aria-hidden="true"></span>{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
   </div>
@@ -510,11 +510,11 @@ def layout(*, title: str, description: str, prefix: str, path: str, body: str, a
     full_title = (
         "Contradicting Bible Contradictions — The Narrow Gate"
         if title == "Contradicting Bible Contradictions"
-        else f"{title} — Bible Archive — The Narrow Gate"
+        else f"{title} — Apologetics — The Narrow Gate"
     )
     progress = '<div class="progress" id="progress" aria-hidden="true"></div>' if view == "article" else ""
     return f"""<!doctype html>
-<html lang="en" class="cbc-html" data-theme="dark">
+<html lang="en" class="cbc-html" data-theme="parchment">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -532,7 +532,7 @@ def layout(*, title: str, description: str, prefix: str, path: str, body: str, a
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Narrow Gate logo beside a narrow, warmly lit opening in a dark stone wall.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@riggnaros">
+<meta name="twitter:site" content="@revelation22v21">
 <meta name="theme-color" content="#0a0a0a">
 <script>{HEAD_SCRIPT}</script>
 <link rel="stylesheet" href="/tokens.css">

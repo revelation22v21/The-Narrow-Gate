@@ -21,7 +21,7 @@
 
   function applyPrefs(p, freezeTransition) {
     var raw = p.theme === "candlelight" ? "dark" : p.theme;
-    var th = THEMES.indexOf(raw) > -1 ? raw : "dark";
+    var th = THEMES.indexOf(raw) > -1 ? raw : "parchment";
     var f = FONTS.indexOf(p.font) > -1 ? p.font : "serif";
     var s = (p.size >= 0 && p.size <= 4) ? p.size : DEFAULT_SIZE;
     var w = WIDTHS.indexOf(p.width) > -1 ? p.width : "comfortable";
@@ -106,6 +106,11 @@
     if (themeBtn) {
       themeBtn.setAttribute("aria-pressed", String(isLight));
       themeBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+    }
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      var ground = getComputedStyle(root).getPropertyValue("--bg-ground").trim();
+      if (ground) themeMeta.setAttribute("content", ground);
     }
     if (!panel) return;
     panel.querySelectorAll("[data-set-theme]").forEach(function (b) {

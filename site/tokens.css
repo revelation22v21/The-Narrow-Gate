@@ -109,6 +109,10 @@
   --ink-faint: rgba(189, 177, 162, 0.72);
   --ink-accent: #d0ae7d;
   --ink-on-accent: #0a0a0a;
+  --ink-link-hover: #fff6df;
+  --ink-link-active: #f0c56e;
+  --ink-link-hover-hero: #fff6df;
+  --ink-link-active-hero: #f0c56e;
   --ink-hero-primary: #f3ede4;
   --ink-hero-nav: #eae3da;
   --ink-hero-secondary: #c8bdb0;
@@ -221,7 +225,7 @@
   --z-progress: 60;
   --z-popover: 70;
 
-  /* ---------- Bible Archive Reader Tokens (Unified Dark Default) ---------- */
+  /* ---------- Apologetics Reader Tokens (Unified Dark Default) ---------- */
   --cbc-bg: #0a0a0a;
   --cbc-surface: #13110f;
   --cbc-leaf: #110f0d;
@@ -266,6 +270,10 @@
   --ink-faint: rgba(74, 60, 44, 0.9);
   --ink-accent: #6d471c;
   --ink-on-accent: #f4ecdb;
+  --ink-link-hover: #140e09;
+  --ink-link-active: #8a3412;
+  --ink-link-hover-hero: #fff6df;
+  --ink-link-active-hero: #f0c56e;
   --hairline: rgba(33, 25, 16, 0.13);
   --hairline-strong: rgba(33, 25, 16, 0.28);
   --hairline-accent: rgba(109, 71, 28, 0.46);
