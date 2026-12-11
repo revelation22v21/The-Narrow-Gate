@@ -589,7 +589,8 @@ html:has(body.page-home) {
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   overflow: hidden;
   background: var(--bg-hero);
 }
@@ -605,7 +606,7 @@ html:has(body.page-home) {
   height: 100%;
   object-fit: cover;
   object-position: 62% 50%;
-  opacity: 0.34;
+  opacity: 0.86;
 }
 
 .hero-media::before {
@@ -630,7 +631,7 @@ html:has(body.page-home) {
   z-index: var(--z-overlay);
   width: min(100%, var(--measure-wide));
   margin: 0 auto;
-  padding: 7rem var(--gutter) var(--space-12);
+  padding: var(--space-8) var(--gutter) var(--space-12);
 }
 
 .hero-block {
@@ -665,13 +666,17 @@ html:has(body.page-home) {
 }
 
 .hero-verse {
-  max-width: 34rem;
-  margin: var(--space-6) 0 0;
-  padding: 0;
+  position: relative;
+  z-index: var(--z-overlay);
+  width: min(100%, var(--measure-wide));
+  margin: 0 auto;
+  padding: 5.75rem var(--gutter) 0;
+  text-align: center;
 }
 
 .hero-verse p {
-  margin: 0;
+  max-width: 48rem;
+  margin: 0 auto;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: var(--text-28);
@@ -697,7 +702,7 @@ html:has(body.page-home) {
 
 .home-latest {
   max-width: min(44rem, 52vw);
-  margin-top: var(--space-10);
+  margin-top: var(--space-8);
   padding: 0;
 }
 
@@ -760,10 +765,6 @@ html:has(body.page-home) {
 }
 
 @media (max-width: 720px) {
-  .hero {
-    align-items: flex-start;
-  }
-
   .hero-media img {
     object-position: 50% 62%;
   }
@@ -772,8 +773,13 @@ html:has(body.page-home) {
     background: var(--scrim-hero-phone);
   }
 
+  .hero-verse {
+    padding-top: 6rem;
+    text-align: left;
+  }
+
   .hero-content {
-    padding-top: 6.5rem;
+    padding-top: var(--space-6);
   }
 
   .hero-mark {
@@ -783,6 +789,10 @@ html:has(body.page-home) {
   .home-latest {
     max-width: none;
     margin-top: var(--space-8);
+  }
+
+  .home-latest-head {
+    justify-content: flex-start;
   }
 }
 
