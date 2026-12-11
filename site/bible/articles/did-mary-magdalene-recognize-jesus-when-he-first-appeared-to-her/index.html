@@ -66,7 +66,6 @@
 <div class="cbc-bar">
   <div class="cbc-bar-inner">
     <a class="wordmark" href="../../index.html" aria-label="Contradicting Bible Contradictions archive home">
-      <span class="mark" aria-hidden="true">C</span>
       <span class="full">Contradicting Bible Contradictions</span>
       <span class="short" aria-hidden="true">Archive</span>
     </a>
@@ -74,12 +73,12 @@
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
     <div class="reader">
-      <div class="dots" role="group" aria-label="Quick theme"><button type="button" class="dot dot-dark" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"></button><button type="button" class="dot dot-parchment" data-set-theme="parchment" aria-pressed="false" aria-label="Parchment theme" title="Parchment"></button></div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Parchment light reading mode">Parchment</button>
       <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
         <div class="c-sec">
-          <div class="c-lbl">Theme</div>
-          <div class="c-themes" role="group" aria-label="Theme"><button type="button" class="t-opt" data-set-theme="dark" aria-pressed="false"><span class="t-sw t-sw-dark" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-bar"></span></span><span class="t-name">Dark</span></button><button type="button" class="t-opt" data-set-theme="parchment" aria-pressed="false"><span class="t-sw t-sw-parchment" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-bar"></span></span><span class="t-name">Parchment</span></button></div>
+          <div class="c-lbl">Reading mode</div>
+          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
         </div>
         <div class="c-sec">
           <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
@@ -116,7 +115,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Archive</a></li><li><a href="../../books/index.html">Books</a></li><li><a href="../../books/matthew/index.html">Matthew</a></li><li aria-current="page"><span title="Did Mary Magdalene recognize Jesus when he first appeared to her?">Did Mary Magdalene recognize Jesus when he first appeared to her?</span></li></ol></nav>
     <h1 id="art-title">Did Mary Magdalene recognize Jesus when he first appeared to her?</h1>
     <div class="meta"><span>B.J.E. (Ben) Van Noort</span><time datetime="2014-06-29">29 June 2014</time><span class="num">3 min read</span></div>
-    <div class="tags"><a class="pill-tag" href="../../books/matthew/index.html">Matthew</a><a class="pill-tag" href="../../books/luke/index.html">Luke</a><a class="pill-tag" href="../../books/john/index.html">John</a><a class="sab-tag" href="http://skepticsannotatedbible.com/contra/recognize.html" rel="noopener">SAB Contradiction 363 <span aria-hidden="true">↗</span></a></div>
+    <p class="art-links"><a href="../../books/matthew/index.html">Matthew</a><span class="sep" aria-hidden="true">·</span><a href="../../books/luke/index.html">Luke</a><span class="sep" aria-hidden="true">·</span><a href="../../books/john/index.html">John</a></p>
   </header>
   <section class="compare" aria-label="The passages side by side">
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>Yes, she recognized him.</strong></p><blockquote><p><em>And behold, Jesus met them and greeted them. And they came up and took hold of His feet and worshiped Him.</em></p></blockquote><p class="ref"><strong>Matthew 28:9 NASB</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>No, she didn’t recognize him.</strong></p><blockquote><p><em>When she had said this, she turned around and saw Jesus standing there, and did not know that it was Jesus.</em></p></blockquote><p class="ref"><strong>John 20:14 NASB</strong></p></div></div>
@@ -147,16 +146,16 @@ Two men on the road to Emmaus. A well known story. Why didn’t these men speak 
 These points make it very clear that the two men on the road to Emmaus didnt even dare to take on their lips the words about Jesus’ resurrection. And so they only referred to angels that the women said they had seen. That was the limit.</p>
 
   </div>
-  <div class="verdict" role="note" aria-label="Verdict">
-  <div class="verdict-box"><svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8.2 12.3 2.6 2.6 5-5.6"/></svg><div class="eyebrow">Verdict</div><div data-verbatim><p class="verdict-text"><strong>No Bible Contradiction at all</strong></p>
+  <div class="verdict" role="note" aria-label="Conclusion">
+  <div class="verdict-box"><div data-verbatim><p class="verdict-text"><strong>No Bible Contradiction at all</strong></p>
 </div></div>
 </div>
   <footer class="art-foot">
-    <h2 class="eyebrow" id="cited">Passages cited</h2><div class="chips"><a class="chip" href="../../books/matthew/index.html">Matthew 28:9</a><a class="chip" href="../../books/luke/index.html">Luke 24:23</a><a class="chip" href="../../books/john/index.html">John 20:14</a><a class="chip" href="../../books/john/index.html">John 20:14-17</a></div>
+    <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/matthew/index.html">Matthew 28:9</a>, <a href="../../books/luke/index.html">Luke 24:23</a>, <a href="../../books/john/index.html">John 20:14</a>, <a href="../../books/john/index.html">John 20:14-17</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-351-375-fully-rejected/index.html">SAB Contradictions 351 – 375 fully rejected</a>.</p>
     <p class="source-note">Originally published 29 June 2014 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-mary-magdalene-recognize-jesus-when-he-first-appeared-to-her/" rel="noopener">contradictingbiblecontradictions.com/did-mary-magdalene-recognize-jesus-when-he-first-appeared-to-her/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
-  <section class="continue" aria-labelledby="cont-title"><h2 class="eyebrow" id="cont-title">Related studies · Matthew &amp; Luke</h2><ul class="alist"><li><a class="arow" href="../../articles/when-was-jesus-crucified/index.html"><span class="t">When was Jesus crucified?</span><span class="meta"><time datetime="2015-01-02">02 January 2015</time><span class="bk">Exodus, Matthew, Mark, Luke +1</span></span><span class="side"><span class="sab">SAB 341</span></span></a></li><li><a class="arow" href="../../articles/were-the-men-or-angels-inside-the-tomb-sitting-or-standing/index.html"><span class="t">Were the men or angels inside the tomb sitting or standing?</span><span class="meta"><time datetime="2015-03-16">16 March 2015</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 414</span></span></a></li><li><a class="arow" href="../../articles/what-did-the-soldiers-give-jesus-to-drink/index.html"><span class="t">What did the soldiers give Jesus to drink?</span><span class="meta"><time datetime="2015-03-30">30 March 2015</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 466</span></span></a></li><li><a class="arow" href="../../articles/how-many-women-came-to-the-sepulcher/index.html"><span class="t">How many women came to the sepulcher?</span><span class="meta"><time datetime="2015-04-14">14 April 2015</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 483</span></span></a></li></ul></section>
+  <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Matthew &amp; Luke</h2><ul class="alist"><li><a class="arow" href="../../articles/when-was-jesus-crucified/index.html"><span class="t">When was Jesus crucified?</span><span class="meta"><time datetime="2015-01-02">02 January 2015</time><span class="bk">Exodus, Matthew, Mark, Luke +1</span></span><span class="side"><span class="sab">SAB 341</span></span></a></li><li><a class="arow" href="../../articles/were-the-men-or-angels-inside-the-tomb-sitting-or-standing/index.html"><span class="t">Were the men or angels inside the tomb sitting or standing?</span><span class="meta"><time datetime="2015-03-16">16 March 2015</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 414</span></span></a></li><li><a class="arow" href="../../articles/what-did-the-soldiers-give-jesus-to-drink/index.html"><span class="t">What did the soldiers give Jesus to drink?</span><span class="meta"><time datetime="2015-03-30">30 March 2015</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 466</span></span></a></li><li><a class="arow" href="../../articles/how-many-women-came-to-the-sepulcher/index.html"><span class="t">How many women came to the sepulcher?</span><span class="meta"><time datetime="2015-04-14">14 April 2015</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 483</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/sab-contradictions-326-350-fully-rejected/index.html"><span class="eyebrow">← Older</span><span class="pg-t">SAB Contradictions 326 – 350 fully rejected</span></a><a class="pg next" href="../../articles/sab-contradictions-351-375-fully-rejected/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">SAB Contradictions 351 – 375 fully rejected</span></a></nav>
 </article>
 </main>
@@ -165,7 +164,7 @@ These points make it very clear that the two men on the road to Emmaus didnt eve
   <div class="foot-inner">
     <div>
       <p class="cbc-brand">Contradicting Bible Contradictions</p>
-      <p>Every article here was written by <strong>B.J.E. (Ben) Van Noort</strong> and first published at <strong>contradictingbiblecontradictions.com</strong>. The Narrow Gate preserves them with the author’s wording unchanged.</p>
+      <p>Every article in this archive was written by B.J.E. (Ben) Van Noort for contradictingbiblecontradictions.com. The Narrow Gate keeps his text unchanged.</p>
     </div>
     <div>
       <p>From the original site:</p>

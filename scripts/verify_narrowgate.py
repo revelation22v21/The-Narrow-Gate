@@ -259,14 +259,16 @@ def check_browser(fail, shots: Path | None) -> None:
                 # Verify Parchment light reader toggle on a Bible article at desktop width
                 if tag == "desktop":
                     page.goto(f"http://127.0.0.1:{port}/bible/articles/how-did-king-josiah-die/", wait_until="networkidle")
-                    page.click('[data-set-theme="parchment"]')
-                    page.wait_for_timeout(200)
+                    page.click("#themeToggle")
+                    page.wait_for_timeout(150)
                     if page.evaluate("document.documentElement.getAttribute('data-theme')") != "parchment":
                         fail("bible-article@desktop: parchment theme toggle failed")
                     if shots:
                         page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
-                    page.click('[data-set-theme="dark"]')
+                    page.click("#themeToggle")
                     page.wait_for_timeout(100)
+                    if page.evaluate("document.documentElement.getAttribute('data-theme')") != "dark":
+                        fail("bible-article@desktop: dark theme toggle failed")
 
                 ctx.close()
             browser.close()

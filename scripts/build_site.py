@@ -392,40 +392,6 @@ def e(s) -> str:
     return html.escape(str(s), quote=True)
 
 
-# Home-page verses (KJV, public domain), one shown at random per visit.
-LORD = '<span class="lord">Lord</span>'
-VERSES = [
-    ("Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path.", "lamp"),
-    ("John 1:5", "And the light shineth in darkness; and the darkness comprehended it not.", "candle"),
-    ("Isaiah 40:8", "The grass withereth, the flower fadeth: but the word of our God shall stand for ever.", "flower"),
-    ("Psalm 23:1", f"The {LORD} is my shepherd; I shall not want.", "crook"),
-    ("John 15:5", "I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: "
-                  "for without me ye can do nothing.", "vine"),
-    ("John 6:35", "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; "
-                  "and he that believeth on me shall never thirst.", "bread"),
-    ("Psalm 121:1", "I will lift up mine eyes unto the hills, from whence cometh my help.", "hills"),
-    ("Proverbs 30:5", "Every word of God is pure: he is a shield unto them that put their trust in him.", "shield"),
-    ("Psalm 119:160", "Thy word is true from the beginning: and every one of thy righteous judgments endureth for ever.", "book"),
-    ("Psalm 19:1", "The heavens declare the glory of God; and the firmament sheweth his handywork.", "stars"),
-    ("Lamentations 3:22–23", f"It is of the {LORD}’s mercies that we are not consumed, because his compassions fail not. "
-                              "They are new every morning: great is thy faithfulness.", "sunrise"),
-    ("Psalm 46:1", "God is our refuge and strength, a very present help in trouble.", "tower"),
-    ("Psalm 46:10", "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.", "waves"),
-    ("Matthew 24:35", "Heaven and earth shall pass away, but my words shall not pass away.", "hourglass"),
-]
-# Runs inline right after the verses so the chosen one is visible before first paint.
-VERSE_SCRIPT = ("(function(){var v=document.querySelectorAll('#verses .verse'),i=Math.floor(Math.random()*v.length);"
-                "v[0].hidden=true;v[i].hidden=false})();")
-
-
-def verses_html() -> str:
-    figs = "".join(
-        f'<figure class="verse"{"" if i == 0 else " hidden"}>'
-        f'<blockquote><p>{text}</p></blockquote><figcaption>{ref} <span class="tr">(KJV)</span></figcaption></figure>'
-        for i, (ref, text, _icon) in enumerate(VERSES))
-    return f'<div class="verses" id="verses">{figs}</div><script>{VERSE_SCRIPT}</script>'
-
-
 def read_minutes(words: int) -> int:
     return max(1, math.ceil(words / 230))
 
@@ -442,10 +408,8 @@ HEAD_SCRIPT = (
     "d.classList.add('js')})();"
 )
 
-ICON_SEARCH = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+ICON_SEARCH = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
                'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')
-ICON_SEAL = ('<svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
-             'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m8.2 12.3 2.6 2.6 5-5.6"/></svg>')
 
 
 def header(prefix: str, active: str) -> str:
@@ -453,13 +417,8 @@ def header(prefix: str, active: str) -> str:
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{prefix}{href}"{cur}>{label}</a>'
 
-    dots = "".join(
-        f'<button type="button" class="dot dot-{k}" data-set-theme="{k}" aria-pressed="false" '
-        f'aria-label="{v} theme" title="{v}"></button>' for k, v in THEMES)
     theme_opts = "".join(
-        f'<button type="button" class="t-opt" data-set-theme="{k}" aria-pressed="false">'
-        f'<span class="t-sw t-sw-{k}" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-bar"></span></span>'
-        f'<span class="t-name">{v}</span></button>' for k, v in THEMES)
+        f'<button type="button" data-set-theme="{k}" aria-pressed="false">{v}</button>' for k, v in THEMES)
     ticks = "".join(f'<i data-tick="{i}"></i>' for i in range(5))
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -499,7 +458,6 @@ def header(prefix: str, active: str) -> str:
 <div class="cbc-bar">
   <div class="cbc-bar-inner">
     <a class="wordmark" href="{prefix}index.html" aria-label="Contradicting Bible Contradictions archive home">
-      <span class="mark" aria-hidden="true">C</span>
       <span class="full">Contradicting Bible Contradictions</span>
       <span class="short" aria-hidden="true">Archive</span>
     </a>
@@ -507,12 +465,12 @@ def header(prefix: str, active: str) -> str:
       {nav("articles", "index.html#articles", "Articles")}{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
     <div class="reader">
-      <div class="dots" role="group" aria-label="Quick theme">{dots}</div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Parchment light reading mode">Parchment</button>
       <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
         <div class="c-sec">
-          <div class="c-lbl">Theme</div>
-          <div class="c-themes" role="group" aria-label="Theme">{theme_opts}</div>
+          <div class="c-lbl">Reading mode</div>
+          <div class="seg seg-2" role="group" aria-label="Theme">{theme_opts}</div>
         </div>
         <div class="c-sec">
           <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
@@ -550,7 +508,7 @@ def footer(prefix: str) -> str:
   <div class="foot-inner">
     <div>
       <p class="cbc-brand">Contradicting Bible Contradictions</p>
-      <p>Every article here was written by <strong>{AUTHOR}</strong> and first published at <strong>contradictingbiblecontradictions.com</strong>. The Narrow Gate preserves them with the author’s wording unchanged.</p>
+      <p>Every article in this archive was written by {AUTHOR} for contradictingbiblecontradictions.com. The Narrow Gate keeps his text unchanged.</p>
     </div>
     <div>
       <p>From the original site:</p>
@@ -680,17 +638,15 @@ def build_article(doc: Doc, ctx: dict) -> str:
     crumbs.append(f'<li aria-current="page"><span title="{e(doc.title)}">{e(doc.title)}</span></li>')
 
     shown_books = a["books"] if len(a["books"]) <= 7 else a["books"][:5]
-    pills = [f'<a class="pill-tag" href="{p}books/{book_slug[b]}/index.html">{e(b)}</a>' for b in shown_books]
+    link_items = [f'<a href="{p}books/{book_slug[b]}/index.html">{e(b)}</a>' for b in shown_books]
     if len(shown_books) < len(a["books"]):
-        pills.append(f'<a class="pill-tag more" href="#cited">+{len(a["books"]) - len(shown_books)} more books</a>')
-    pills += [f'<a class="pill-tag cat" href="{p}categories/{cat_slug[c]}/index.html">{e(c)}</a>'
-              for c in a["categories"] if c in cat_slug]
-    sab = ""
-    if a.get("sab_contradiction"):
+        link_items.append(f'<a href="#cited">+{len(a["books"]) - len(shown_books)} more</a>')
+    link_items += [f'<a href="{p}categories/{cat_slug[c]}/index.html">{e(c)}</a>'
+                   for c in a["categories"] if c in cat_slug]
+    if a.get("sab_contradiction") and not doc.sab_url:
         label = f'SAB Contradiction {e(a["sab_contradiction"])}'
-        sab = (f'<a class="sab-tag" href="{e(doc.sab_url)}" rel="noopener">{label} <span aria-hidden="true">↗</span></a>'
-               if doc.sab_url else f'<span class="sab-tag">{label}</span>')
-    tags = "".join(pills) + sab
+        link_items.append(f'<span>{label}</span>')
+    tags = '<span class="sep" aria-hidden="true">·</span>'.join(link_items)
 
     card = ""
     if doc.html_card:
@@ -699,15 +655,15 @@ def build_article(doc: Doc, ctx: dict) -> str:
 </section>"""
     verdict = ""
     if doc.html_verdict:
-        verdict = f"""<div class="verdict" role="note" aria-label="Verdict">
-  <div class="verdict-box">{ICON_SEAL}<div class="eyebrow">Verdict</div><div data-verbatim>{doc.html_verdict}</div></div>
+        verdict = f"""<div class="verdict" role="note" aria-label="Conclusion">
+  <div class="verdict-box"><div data-verbatim>{doc.html_verdict}</div></div>
 </div>"""
 
-    refs = "".join(
-        f'<a class="chip" href="{p}books/{book_slug[ctx["ref_book"](r)]}/index.html">{e(r)}</a>' if ctx["ref_book"](r)
-        else f'<span class="chip">{e(r)}</span>'
+    refs = ", ".join(
+        f'<a href="{p}books/{book_slug[ctx["ref_book"](r)]}/index.html">{e(r)}</a>' if ctx["ref_book"](r)
+        else f'<span>{e(r)}</span>'
         for r in a["bible_references"])
-    refs_block = f'<h2 class="eyebrow" id="cited">Passages cited</h2><div class="chips">{refs}</div>' if refs else ""
+    refs_block = f'<h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list">{refs}</p>' if refs else ""
     roundup = sab_roundup_for(a.get("sab_contradiction"), ctx["articles"])
     roundup_note = ""
     if roundup and roundup != doc.slug:
@@ -721,9 +677,9 @@ def build_article(doc: Doc, ctx: dict) -> str:
     related = ctx["related"](doc)
     related_block = ""
     if related:
-        shared = " &amp; ".join(e(b) for b in a["books"][:2]) or "the same series"
-        related_block = (f'<section class="continue" aria-labelledby="cont-title"><h2 class="eyebrow" id="cont-title">'
-                         f'Related studies · {shared}</h2><ul class="alist">'
+        shared = " &amp; ".join(e(b) for b in a["books"][:2]) or "this series"
+        related_block = (f'<section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">'
+                         f'Related in {shared}</h2><ul class="alist">'
                          + "".join(article_row(r.entry, p) for r in related) + "</ul></section>")
     prev_doc, next_doc = ctx["neighbours"](doc)
     pager = '<nav class="pager" aria-label="More articles">'
@@ -738,7 +694,7 @@ def build_article(doc: Doc, ctx: dict) -> str:
     <nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(crumbs)}</ol></nav>
     <h1 id="art-title">{e(doc.title)}</h1>
     <div class="meta"><span>{e(AUTHOR)}</span><time datetime="{e(a["date"])}">{e(a["date_display"])}</time><span class="num">{read_minutes(a["word_count"])} min read</span></div>
-    {f'<div class="tags">{tags}</div>' if tags else ''}
+    {f'<p class="art-links">{tags}</p>' if tags else ''}
   </header>
   {card}
   <div class="prose{' after-card' if card else ''}" data-verbatim>
@@ -765,8 +721,8 @@ def build_page(doc: Doc, ctx: dict) -> str:
     notice = ""
     if doc.slug == "contact":
         notice = (f'<aside class="notice" role="note"><strong>Archival note.</strong> The original domain, '
-                  f'contradictingbiblecontradictions.com, lapsed in 2026. This page is preserved from the Internet Archive; '
-                  f'the original contact form no longer works and messages cannot be delivered through this site.</aside>')
+                  f'contradictingbiblecontradictions.com, lapsed in 2026. This page comes from the Internet Archive; '
+                  f'the contact form no longer works and this site cannot deliver messages to Ben Van Noort.</aside>')
     body = f"""<article class="article page-doc" aria-labelledby="art-title">
   <header class="art-head">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li aria-current="page"><span title="{e(doc.title)}">{e(doc.title)}</span></li></ol></nav>
@@ -811,13 +767,12 @@ def build_home(ctx: dict, catalog: dict) -> str:
             first = _line(side[0][0])
             m = BOLD_LINE.match(first)
             labels.append(render_inline(m.group(1)) if m else "")
-        vs = '<span class="vs">vs</span>'.join(f'<span class="vl">{l}</span>' for l in labels if l)
-        books = " · ".join(e(b) for b in d.entry["books"][:3])
+        vs = " / ".join(l for l in labels if l)
+        books = ", ".join(e(b) for b in d.entry["books"][:3])
         feats.append(f"""<li><a class="feat" href="{p}articles/{slug}/index.html">
-  <span class="feat-books eyebrow">{books}</span>
   <span class="feat-t">{e(d.title)}</span>
   {f'<span class="feat-vs">{vs}</span>' if vs else ''}
-  <span class="meta"><time datetime="{e(d.entry["date"])}">{e(d.entry["date_display"])}</time>{sab_badge(d.entry)}</span>
+  <span class="feat-foot"><span class="feat-books">{books}</span><time datetime="{e(d.entry["date"])}">{e(d.entry["date_display"])}</time></span>
 </a></li>""")
 
     about = ctx["pages"]["about-me"]
@@ -827,21 +782,17 @@ def build_home(ctx: dict, catalog: dict) -> str:
     body = f"""<div class="col">
   <section class="cbc-hero" aria-labelledby="home-title">
     <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
-    <p class="cbc-sub-meta"><span class="nw">Preserved archive</span> · <span class="nw">{len(arts)} articles</span> · <span class="nw">2010–2016</span></p>
-    {verses_html()}
-    <p class="lede">Verse-by-verse answers to alleged Bible contradictions by {e(AUTHOR)}, preserved word for word.</p>
+    <p class="lede">{len(arts)} articles by {e(AUTHOR)} on alleged Bible contradictions, written between 2010 and 2016. Every word is kept as he wrote it.</p>
     <div class="search" id="searchWrap">
       <label class="sr-only" for="q">Search articles</label>
       {ICON_SEARCH}
-      <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search {len(arts)} articles">
-      <kbd aria-hidden="true">/</kbd>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search {len(arts)} articles or verses">
       <button type="button" class="clear" id="qClear" aria-label="Clear search">×</button>
     </div>
-    <p class="hints">Search by question, book, verse, or SAB (Skeptic’s Annotated Bible) number. Try: <button type="button" class="hint" data-q="Josiah">Josiah</button> <button type="button" class="hint" data-q="Mark 15">Mark 15</button> <button type="button" class="hint" data-q="SAB 264">SAB 264</button></p>
   </section>
 </div>
 <section class="col-wide start" aria-labelledby="start-title">
-  <div class="sec-head"><h2 id="start-title">Start here</h2><p>Six studies that set the passages side by side.</p></div>
+  <div class="sec-head"><h2 id="start-title">Selected studies</h2><p>Six side-by-side passage studies.</p></div>
   <ul class="feats">{"".join(feats)}</ul>
 </section>
 <div class="col">
@@ -859,14 +810,13 @@ def build_home(ctx: dict, catalog: dict) -> str:
     <div class="more-wrap" id="moreWrap" hidden><button type="button" class="btn-quiet" id="moreBtn">Show all</button></div>
   </section>
   <section class="about" aria-labelledby="about-title">
-    <div class="eyebrow">About the author</div>
-    <h2 id="about-title">{e(AUTHOR)}</h2>
+    <h2 id="about-title">About {e(AUTHOR)}</h2>
     <div class="about-q">{about_html}</div>
     <p class="sig"><a href="{p}pages/about-me/index.html">Read “About me” in full →</a></p>
   </section>
 </div>"""
     return layout(title="Contradicting Bible Contradictions",
-                  description=f"{len(arts)} articles by {AUTHOR} answering alleged Bible contradictions, preserved with the author’s wording unchanged.",
+                  description=f"{len(arts)} articles by {AUTHOR} on alleged Bible contradictions, kept with his original wording.",
                   prefix=p, path="", body=body, active="articles", view="home",
                   extra_scripts=f'<script src="{p}assets/search-index.js" defer></script>\n')
 
@@ -897,7 +847,7 @@ def build_books_index(ctx: dict, catalog: dict) -> str:
     body = f"""<div class="col-wide">
   <header class="cbc-head">
     <h1>Browse by book</h1>
-    <p>All 66 books of the Bible in canonical order. Each one lists the articles that discuss its passages.</p>
+    <p>All 66 books of the Bible in canonical order, with the articles that cite each one.</p>
     <div class="books-tools">
       <div class="seg" role="group" aria-label="Testament">
         <button type="button" data-tm="all" aria-pressed="true">All <span class="n">66</span></button>
@@ -960,11 +910,12 @@ def build_categories_index(ctx: dict, catalog: dict) -> str:
             items.append(f'<li><a class="cat-card" href="{c["slug"]}/index.html"><span class="cat-top"><span class="cat-n">{e(c["name"])}</span>'
                          f'<span class="cat-c">{c["article_count"]}<span class="sr-only"> articles</span></span></span>'
                          f'<ul class="cat-sample">{sample}</ul></a></li>')
-        secs.append(f'<section class="cat-group"><h2 class="eyebrow">{e(g)}</h2><ul class="cat-grid">{"".join(items)}</ul></section>')
+        heading = "" if g.lower() == "themes and series" else f'<h2 class="sec-sub">{e(g)}</h2>'
+        secs.append(f'<section class="cat-group">{heading}<ul class="cat-grid">{"".join(items)}</ul></section>')
     body = f"""<div class="col-wide">
   <header class="cbc-head">
     <h1>Themes &amp; series</h1>
-    <p>The {len(catalog["categories"])} series and themes from the original site, from the SAB roundups to the essays on Jesus’ stenographers.</p>
+    <p>The {len(catalog["categories"])} categories from the original site, including the SAB roundups and {e(AUTHOR)}’s essays on Jesus’ stenographers.</p>
   </header>
   {"".join(secs)}
 </div>"""
@@ -993,8 +944,7 @@ def build_404() -> str:
     p = "/bible/"
     body = """<div class="col">
   <section class="cbc-hero notfound" aria-labelledby="nf-title">
-    <div class="eyebrow">404 · Page not found</div>
-    <h1 class="cbc-hero-title" id="nf-title">This page isn’t here.</h1>
+    <h1 class="cbc-hero-title" id="nf-title">Page not found</h1>
     <p class="lede">If you followed an old contradictingbiblecontradictions.com link, the article is still here. Search or browse below.</p>
     <p class="nf-links"><a class="btn-quiet" href="/bible/index.html#articles">Search all articles</a> <a class="btn-quiet" href="/bible/books/index.html">Browse by book</a></p>
   </section>

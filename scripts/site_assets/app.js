@@ -40,6 +40,15 @@
     });
     var val = document.getElementById("sizeVal");
     if (val) val.textContent = SIZE_LABELS[c.size];
+    var toggle = document.getElementById("themeToggle");
+    if (toggle) {
+      var nextTheme = c.theme === "parchment" ? "dark" : "parchment";
+      toggle.textContent = nextTheme === "parchment" ? "Parchment" : "Dark";
+      toggle.setAttribute(
+        "aria-label",
+        nextTheme === "parchment" ? "Switch to Parchment light reading mode" : "Switch to Dark reading mode"
+      );
+    }
     document.querySelectorAll(".ticks i").forEach(function (t, i) {
       t.classList.toggle("on", i <= c.size);
       t.classList.toggle("cur", i === c.size);
@@ -65,6 +74,13 @@
     root.setAttribute("data-size", String(DEFAULT_SIZE));
     root.setAttribute("data-width", "comfortable");
     sync();
+  }
+
+  var themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      set("theme", current().theme === "parchment" ? "dark" : "parchment");
+    });
   }
 
   document.addEventListener("click", function (ev) {

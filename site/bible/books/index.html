@@ -66,7 +66,6 @@
 <div class="cbc-bar">
   <div class="cbc-bar-inner">
     <a class="wordmark" href="../index.html" aria-label="Contradicting Bible Contradictions archive home">
-      <span class="mark" aria-hidden="true">C</span>
       <span class="full">Contradicting Bible Contradictions</span>
       <span class="short" aria-hidden="true">Archive</span>
     </a>
@@ -74,12 +73,12 @@
       <a href="../index.html#articles">Articles</a><a href="../books/index.html" aria-current="page">Books</a><a href="../categories/index.html">Themes</a><a href="../pages/about-me/index.html">About Ben</a>
     </nav>
     <div class="reader">
-      <div class="dots" role="group" aria-label="Quick theme"><button type="button" class="dot dot-dark" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"></button><button type="button" class="dot dot-parchment" data-set-theme="parchment" aria-pressed="false" aria-label="Parchment theme" title="Parchment"></button></div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Parchment light reading mode">Parchment</button>
       <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
         <div class="c-sec">
-          <div class="c-lbl">Theme</div>
-          <div class="c-themes" role="group" aria-label="Theme"><button type="button" class="t-opt" data-set-theme="dark" aria-pressed="false"><span class="t-sw t-sw-dark" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-bar"></span></span><span class="t-name">Dark</span></button><button type="button" class="t-opt" data-set-theme="parchment" aria-pressed="false"><span class="t-sw t-sw-parchment" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-bar"></span></span><span class="t-name">Parchment</span></button></div>
+          <div class="c-lbl">Reading mode</div>
+          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
         </div>
         <div class="c-sec">
           <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
@@ -114,14 +113,14 @@
 <div class="col-wide">
   <header class="cbc-head">
     <h1>Browse by book</h1>
-    <p>All 66 books of the Bible in canonical order. Each one lists the articles that discuss its passages.</p>
+    <p>All 66 books of the Bible in canonical order, with the articles that cite each one.</p>
     <div class="books-tools">
       <div class="seg" role="group" aria-label="Testament">
         <button type="button" data-tm="all" aria-pressed="true">All <span class="n">66</span></button>
         <button type="button" data-tm="ot" aria-pressed="false">Old Testament <span class="n">39</span></button>
         <button type="button" data-tm="nt" aria-pressed="false">New Testament <span class="n">27</span></button>
       </div>
-      <div class="mini-search"><label class="sr-only" for="bookQ">Find a book</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bookQ" type="search" autocomplete="off" placeholder="Find a book"></div>
+      <div class="mini-search"><label class="sr-only" for="bookQ">Find a book</label><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bookQ" type="search" autocomplete="off" placeholder="Find a book"></div>
     </div>
   </header>
   <div class="books-cols" id="booksCols"><section class="testament" data-testament="ot" aria-labelledby="tm-ot">
@@ -139,7 +138,7 @@
   <div class="foot-inner">
     <div>
       <p class="cbc-brand">Contradicting Bible Contradictions</p>
-      <p>Every article here was written by <strong>B.J.E. (Ben) Van Noort</strong> and first published at <strong>contradictingbiblecontradictions.com</strong>. The Narrow Gate preserves them with the author’s wording unchanged.</p>
+      <p>Every article in this archive was written by B.J.E. (Ben) Van Noort for contradictingbiblecontradictions.com. The Narrow Gate keeps his text unchanged.</p>
     </div>
     <div>
       <p>From the original site:</p>

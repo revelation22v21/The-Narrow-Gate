@@ -345,7 +345,7 @@ button,
     font-size: 0.8rem;
     line-height: var(--leading-snug);
     border: var(--border-width) solid var(--border-hairline-color);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--bg-nav-pill);
   }
 
