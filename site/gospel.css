@@ -1,0 +1,346 @@
+/* ==========================================================================
+   The Gospel (/gospel/) — Four-Chapter Monograph with Varying Scale & Pauses
+   No boxed stepper, no circled 1-4 badges, no identical card boxes, no glow.
+   ========================================================================== */
+
+.gospel-open {
+  width: min(100%, var(--measure-wide));
+  margin: 0 auto;
+  padding: var(--space-page-top) var(--gutter) var(--space-12);
+}
+
+.gospel-epigraph {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  max-width: 54rem;
+}
+
+.gospel-epigraph p {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-36);
+  line-height: 1.36;
+  color: var(--ink-primary);
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+
+.gospel-epigraph sup {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.45em;
+  color: var(--ink-accent);
+  margin-right: 0.35em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.gospel-epigraph footer {
+  margin-top: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-accent);
+}
+
+.gospel-epigraph footer span {
+  color: var(--ink-muted);
+  margin-left: var(--space-1);
+}
+
+/* Quiet single inline chapter index (zero boxes) */
+.gospel-index {
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-8);
+}
+
+.gospel-index a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-20);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.gospel-index-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink-accent);
+}
+
+/* Chapters: Roman numeral in left margin, varying scale & cadence per chapter */
+.gospel-chapter {
+  padding: clamp(3.5rem, 8vh, 6rem) 0;
+}
+
+.gospel-chapter--band {
+  background: var(--bg-band);
+}
+
+.gospel-chapter-inner {
+  width: min(100%, var(--measure-wide));
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, var(--measure-reading));
+  gap: var(--space-4) var(--space-8);
+  align-items: start;
+}
+
+.chapter-numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-44);
+  line-height: 1;
+  color: var(--ink-accent);
+  padding-top: 0.15rem;
+}
+
+.chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-44);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.chapter-prose {
+  margin: var(--space-6) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-20);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Verses set as open epigraphs, never boxed pairs */
+.chapter-verses {
+  margin-top: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+}
+
+.chapter-verse {
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+}
+
+.chapter-verse p {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-28);
+  line-height: var(--leading-verse);
+  color: var(--ink-primary);
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+
+.chapter-verse sup {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.52em;
+  color: var(--ink-accent);
+  margin-right: 0.3em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.chapter-verse footer {
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-accent);
+}
+
+.chapter-verse footer span {
+  color: var(--ink-muted);
+  margin-left: var(--space-1);
+}
+
+/* Chapter III Climax: Monumental 2 Cor 5:21 set first, full weight */
+.gospel-chapter--climax .chapter-climax-verse {
+  margin: var(--space-8) 0;
+  padding: 0;
+}
+
+.gospel-chapter--climax .chapter-climax-verse p {
+  font-size: var(--text-36);
+  line-height: 1.38;
+}
+
+/* Long architectural pause before Chapter IV: crisp un-glowing flat gate mark */
+.gospel-pause {
+  padding: clamp(5rem, 11vh, 8.5rem) var(--gutter);
+  text-align: center;
+}
+
+.gospel-pause svg {
+  height: 64px;
+  width: auto;
+  color: var(--ink-accent);
+  display: block;
+  margin: 0 auto var(--space-4);
+}
+
+.gospel-pause span {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-muted);
+}
+
+/* Closing Further Reading: Spurgeon All of Grace (open print spread, zero box) */
+.gospel-resource {
+  width: min(100%, var(--measure-wide));
+  margin: var(--space-8) auto var(--space-20);
+  padding: var(--space-16) var(--gutter) 0;
+  border-top: var(--border-width) solid var(--hairline);
+}
+
+.resource-spread {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 34rem);
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.resource-cover {
+  aspect-ratio: 2 / 3;
+  background: var(--bg-book-cover);
+  color: var(--ink-book-cover);
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow: var(--shadow-book);
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  line-height: 1.1;
+  padding-top: var(--space-3);
+}
+
+.cover-rule {
+  width: 26px;
+  height: var(--border-width);
+  margin: 0 auto;
+  background: var(--border-book-cover);
+}
+
+.cover-author {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-book-author);
+}
+
+.resource-title {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-36);
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+}
+
+.resource-author {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-muted);
+}
+
+.resource-desc {
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-20);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.resource-actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-6);
+  background: var(--ink-accent);
+  color: var(--ink-on-accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.download-btn:active {
+  transform: scale(0.98);
+}
+
+.resource-meta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gospel-index a:hover {
+    color: var(--ink-primary);
+  }
+
+  .download-btn:hover {
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 760px) {
+  .gospel-chapter-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .chapter-verse {
+    padding-left: var(--space-4);
+  }
+
+  .resource-spread {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .resource-cover {
+    max-width: 152px;
+  }
+}

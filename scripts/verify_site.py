@@ -29,7 +29,8 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
-SITE = ROOT / "site"
+WEB_ROOT = ROOT / "site"
+SITE = WEB_ROOT / "bible"
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
 NOSPACE = re.compile(r"\s+")
 FRONTMATTER = re.compile(r"^---\n(.*?\n)---\n\n?(.*)$", re.S)
@@ -148,7 +149,7 @@ def main() -> int:
             if not parts.path:
                 target = f
             elif parts.path.startswith("/"):
-                target = SITE / unquote(parts.path.lstrip("/"))
+                target = WEB_ROOT / unquote(parts.path.lstrip("/"))
             else:
                 target = (f.parent / unquote(parts.path)).resolve()
             if parts.path.endswith("/") or (target.exists() and target.is_dir()):
@@ -156,7 +157,7 @@ def main() -> int:
             if not target.is_file():
                 fail(f"{rel}: broken {attr} {url}")
                 continue
-            if SITE.resolve() not in target.resolve().parents:
+            if WEB_ROOT.resolve() not in target.resolve().parents:
                 fail(f"{rel}: {attr} {url} points outside site/")
                 continue
             if parts.fragment and target.suffix == ".html" and parts.fragment not in ids_of(target):
