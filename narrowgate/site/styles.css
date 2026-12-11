@@ -1,0 +1,562 @@
+/* The Narrow Gate — Ascent */
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/eb-garamond-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/eb-garamond-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 92%;
+  ascent-override: 102%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Palette tokens */
+  --bg-ground: #0A0A0A;
+  --ink-primary: #F3EDE4;
+  --ink-verse: #EAE2D6;
+  --ink-secondary: #BDB1A2;
+  --ink-accent: #C7A475;
+  --selection-bg: rgb(199 164 117 / 0.28);
+  --border-faint: #1C1915;
+  --image-outline: rgb(255 255 255 / 0.1);
+  --play-border: rgb(243 237 228 / 0.54);
+  --play-bg: rgb(10 10 10 / 0.62);
+
+  /* Atmospheric scrim tokens */
+  --scrim-phone:
+    linear-gradient(to bottom, var(--bg-ground) 0%, rgb(10 10 10 / 0) 22%),
+    linear-gradient(to top, var(--bg-ground) 0%, rgb(10 10 10 / 0) 10%);
+  --scrim-desktop:
+    linear-gradient(to right, var(--bg-ground) 0%, rgb(10 10 10 / 0.72) 24%, rgb(10 10 10 / 0) 52%),
+    linear-gradient(to left, var(--bg-ground) 0%, rgb(10 10 10 / 0) 14%),
+    linear-gradient(to bottom, var(--bg-ground) 0%, rgb(10 10 10 / 0) 18%),
+    linear-gradient(to top, var(--bg-ground) 0%, rgb(10 10 10 / 0) 18%);
+  --cover-vignette:
+    linear-gradient(to top, rgb(10 10 10 / 0.8) 0%, rgb(10 10 10 / 0.26) 28%, rgb(10 10 10 / 0) 50%),
+    linear-gradient(to right, rgb(10 10 10 / 0.4) 0%, rgb(10 10 10 / 0) 40%);
+
+  /* Typography — 2 families, 3 body steps below hero */
+  --font-serif: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-heading: clamp(1.375rem, 2.2vw, 1.625rem);
+  --text-body: 1rem;
+  --text-sm: 0.8125rem;
+
+  /* Density-aware hairline */
+  --border-hairline: 1px;
+
+  /* Layout & motion */
+  --container-max: 76rem;
+  --stage-max: 60rem;
+  --hero-max: 100rem;
+  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --section-space: clamp(4rem, 8vw, 7.5rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fixed z-index scale */
+  --z-overlay: 10;
+  --z-header: 20;
+  --z-skip: 30;
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --border-hairline: 0.5px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg-ground);
+  color-scheme: dark;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--bg-ground);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--ink-primary);
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -6rem;
+  z-index: var(--z-skip);
+  padding: 0.65rem 1.1rem;
+  background: var(--ink-primary);
+  color: var(--bg-ground);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.6;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Header: single set of clean social icons top-right ---------- */
+.site-header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-header);
+  padding-block-start: calc(clamp(0.5rem, 1.6vw, 1.25rem) + env(safe-area-inset-top));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.social-list {
+  list-style: none;
+  margin: 0;
+  margin-inline-end: -12px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.icon-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 150ms var(--ease-out);
+}
+
+.icon-link svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+/* Squared gold indicator on the Twitch icon only when /api/latest reports live */
+.icon-link.is-live {
+  color: var(--ink-primary);
+}
+
+.icon-link.is-live::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-accent);
+}
+
+/* ---------- Hero: Ascent ---------- */
+.hero {
+  position: relative;
+  aspect-ratio: 900 / 1950;
+  overflow: hidden;
+  background: var(--bg-ground);
+}
+
+.hero-media,
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-phone);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: var(--z-overlay);
+  padding-block-start: calc(4.5rem + env(safe-area-inset-top));
+}
+
+.hero-mark {
+  width: auto;
+  height: 76px;
+}
+
+.hero-title {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 11vw, 3rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  font-kerning: normal;
+  text-wrap: balance;
+  color: var(--ink-primary);
+}
+
+.hero-verse {
+  --step: 0.85em;
+  margin: 1.5rem 0 0;
+}
+
+.hero-verse p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.42;
+  color: var(--ink-verse);
+}
+
+.hero-verse .line {
+  display: block;
+}
+
+/* Stepped lines trace a diagonal path across the dark left negative space */
+.hero-verse .l1 {
+  padding-inline-start: calc(var(--step) * 3);
+}
+
+.hero-verse .l2 {
+  padding-inline-start: calc(var(--step) * 2);
+}
+
+.hero-verse .l3 {
+  padding-inline-start: var(--step);
+}
+
+.hero-verse .strait {
+  font-style: normal;
+  color: var(--ink-primary);
+}
+
+.hero-verse .life {
+  color: var(--ink-accent);
+}
+
+.scripture-ref {
+  margin: 1rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.scripture-ref cite {
+  font-style: normal;
+  color: var(--ink-accent);
+}
+
+.translation {
+  margin-inline-start: 0.35em;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Latest video: centred cinema stage ---------- */
+.section {
+  padding-block: var(--section-space);
+}
+
+.stage {
+  max-width: calc(var(--stage-max) + 2 * var(--gutter));
+}
+
+.section-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-heading);
+  line-height: 1.18;
+  text-wrap: balance;
+  color: var(--ink-primary);
+}
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-ground);
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.74;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.video-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cover-vignette);
+}
+
+.cover-play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--play-bg);
+  border: 1px solid var(--play-border);
+  color: var(--ink-primary);
+  transition:
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    scale 150ms var(--ease-out);
+}
+
+.cover-play svg {
+  width: 38%;
+  height: 38%;
+  fill: currentColor;
+  translate: 7% 0;
+}
+
+.cover-title {
+  position: absolute;
+  inset-inline-start: clamp(1rem, 4%, 2.25rem);
+  inset-block-end: clamp(0.875rem, 4%, 2rem);
+  max-width: min(34rem, 74%);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.video-cover:active .cover-play {
+  scale: 0.97;
+}
+
+.video-cover:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- Footer: one minimal row ---------- */
+.site-footer {
+  border-top: var(--border-hairline) solid var(--border-faint);
+  padding-block: 1.75rem calc(1.75rem + env(safe-area-inset-bottom));
+}
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink-primary);
+}
+
+.footer-brand img {
+  width: auto;
+  height: 22px;
+}
+
+.copyright {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Hover (pointer devices only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .icon-link:hover {
+    color: var(--ink-primary);
+  }
+
+  .video-cover:hover .cover-img {
+    opacity: 0.86;
+  }
+
+  .video-cover:hover .cover-play {
+    border-color: var(--ink-accent);
+    color: var(--ink-accent);
+  }
+}
+
+/* ---------- Tablet & desktop: canyon pass brushwork hero ---------- */
+@media (min-width: 700px) {
+  .hero {
+    aspect-ratio: auto;
+    min-height: clamp(36rem, 56.25vw, 100svh);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-media {
+    max-width: var(--hero-max);
+    margin-inline: auto;
+  }
+
+  .hero-media img {
+    object-position: 72% 40%;
+  }
+
+  .hero::after {
+    max-width: var(--hero-max);
+    margin-inline: auto;
+    background: var(--scrim-desktop);
+  }
+
+  .hero-copy {
+    padding-block: 5rem 4rem;
+  }
+
+  .hero-mark {
+    height: clamp(84px, 6.6vw, 96px);
+  }
+
+  .hero-title {
+    margin-top: 1.75rem;
+    font-size: clamp(3.25rem, 5.4vw, 5.25rem);
+    white-space: nowrap;
+  }
+
+  .hero-verse {
+    --step: 1.25em;
+    margin-top: 2rem;
+  }
+
+  .hero-verse p {
+    font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+  }
+
+  .cover-play {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* Reduced motion: drop movement/scale, keep subtle opacity/color state feedback */
+@media (prefers-reduced-motion: reduce) {
+  .cover-play {
+    transition-property: border-color, color;
+  }
+
+  .video-cover:active .cover-play {
+    scale: 1;
+  }
+}

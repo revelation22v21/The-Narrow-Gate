@@ -1,0 +1,351 @@
+/* The Narrow Gate — one-screen homepage */
+
+:root {
+  --charcoal: #0A0A0A;
+  --warm-white: #F3EDE4;
+  --warm-gray: #BDB1A2;
+  --gold: #C7A475;
+  --hairline: rgba(199, 164, 117, 0.28);
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --panel-bg: rgba(10, 10, 10, 0.78);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--charcoal);
+  color: var(--warm-white);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 50;
+  padding: 0.6rem 1rem;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* ---------- Top area: toolbar + verse strip ---------- */
+.site-header {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  background: rgba(10, 10, 10, 0.9);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.3rem var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand img { width: auto; height: 36px; }
+.brand-name {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--warm-white);
+  white-space: nowrap;
+}
+.topbar-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--warm-white);
+  transition: color 160ms ease;
+}
+.icon-link svg { width: 21px; height: 21px; fill: currentColor; }
+.icon-link:hover { color: var(--gold); }
+
+.verse-strip {
+  border-top: 1px solid rgba(199, 164, 117, 0.16);
+  padding: 0.4rem var(--gutter) 0.45rem;
+  text-align: center;
+}
+.strip-verse { margin: 0; }
+.strip-verse p {
+  display: inline;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(0.82rem, 1.1vw, 1.02rem);
+  line-height: 1.4;
+  color: var(--warm-white);
+}
+.strip-verse footer {
+  display: inline;
+  margin-left: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold);
+}
+.strip-verse cite { font-style: normal; }
+.translation { color: var(--warm-gray); }
+
+/* ---------- Stage: hero backdrop + H1 + media panel ---------- */
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.backdrop { position: absolute; inset: 0; }
+.backdrop picture, .backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.backdrop img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.stage-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 4cqh, 3rem) var(--gutter) clamp(1.6rem, 5cqh, 2.6rem);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--warm-white);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Media panel ---------- */
+.media-panel {
+  align-self: flex-end;
+  width: min(100%, 25rem);
+  border: 1px solid var(--hairline);
+  background: var(--panel-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.slides { position: relative; }
+.slide { display: none; }
+.slide.is-active { display: block; }
+.slide-link {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  height: clamp(84px, 13cqh, 124px);
+  align-items: stretch;
+  text-decoration: none;
+  color: var(--warm-white);
+  min-height: 0;
+}
+/* mqdefault thumbnails are 16:9 */
+.slide-thumb {
+  position: relative;
+  min-width: 0;
+  display: block;
+  align-self: stretch;
+  overflow: hidden;
+  background: #000;
+  border-right: 1px solid rgba(199, 164, 117, 0.18);
+}
+.slide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide-thumb--mark {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #16140f 0%, #0A0A0A 75%);
+}
+.slide-thumb--mark img { width: auto; height: 62%; object-fit: contain; }
+.slide-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.slide-play svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.6);
+  fill: var(--warm-white);
+}
+/* keep the verse + reference together on narrow phones */
+@media (max-width: 420px) {
+  .strip-verse p { font-size: 0.8rem; }
+  .strip-verse footer { font-size: 0.64rem; margin-left: 0.35rem; }
+}
+
+.slide-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.85rem;
+  min-width: 0;
+}
+.slide-source {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.slide-source--live { color: #E5534B; }
+.slide-title {
+  font-family: var(--serif);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.slide-link:hover .slide-title { color: var(--gold); }
+
+.panel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-top: 1px solid rgba(199, 164, 117, 0.16);
+  padding: 0.1rem 0.4rem;
+}
+.panel-controls[hidden] { display: none; }
+.panel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--warm-gray);
+  cursor: pointer;
+}
+.panel-btn svg { width: 16px; height: 16px; }
+.panel-btn:hover { color: var(--gold); }
+.panel-dots { display: flex; align-items: center; gap: 0.35rem; }
+.panel-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+.panel-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(189, 177, 162, 0.45);
+}
+.panel-dot[aria-selected="true"]::before { background: var(--gold); }
+
+.copyright {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  bottom: 0.45rem;
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(189, 177, 162, 0.75);
+}
+
+/* ---------- Landscape (desktop / tablet landscape): title left, panel bottom-right ---------- */
+@media (orientation: landscape) {
+  .stage-inner { justify-content: center; }
+  .hero-title { max-width: 50%; }
+  .media-panel {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(1.4rem, 5cqh, 2.8rem);
+  }
+}
+
+/* ---------- Portrait: mountain backdrop; title in the dark sky, panel near the bottom ---------- */
+@media (orientation: portrait) {
+  .stage-inner { padding-bottom: 2rem; }
+  .backdrop img { object-position: 50% 62%; }
+  .stage-inner {
+    align-items: center;
+    text-align: center;
+    padding-top: clamp(1.2rem, 6cqh, 3.5rem);
+  }
+  .media-panel { align-self: center; width: min(100%, 23rem); }
+}
+
+/* Short landscape screens (e.g. 1366x768): keep the panel compact */
+@media (orientation: landscape) and (max-height: 800px) {
+  .slide-title { -webkit-line-clamp: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media (orientation: portrait) and (max-height: 760px) {
+  .copyright { display: none; }
+}
