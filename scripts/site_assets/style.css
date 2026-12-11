@@ -136,35 +136,18 @@ body.cbc-body {
   padding: 0 var(--gutter);
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
   font-family: var(--font-cbc-ui);
   font-size: 14px;
-}
-
-.wordmark {
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 400;
-  text-decoration: none;
-  white-space: nowrap;
-  color: var(--cbc-ink);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.wordmark .short {
-  display: none;
 }
 
 .cbc-nav {
   display: flex;
   align-items: center;
   gap: 2px;
-  margin-left: auto;
   overflow-x: auto;
   scrollbar-width: none;
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -875,6 +858,57 @@ input[type="search"]::-webkit-search-cancel-button {
   max-width: 18em;
 }
 
+.art-head--author h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.8rem + 3vw, 4.1rem);
+  letter-spacing: var(--tracking-snug);
+  margin-top: var(--space-4);
+}
+
+.archivist-note {
+  max-width: var(--cbc-measure);
+  margin: 0 auto var(--space-10);
+  padding: 0 24px;
+  font-family: var(--font-cbc-ui);
+  font-size: var(--text-15);
+  line-height: 1.7;
+  color: var(--cbc-muted);
+  text-align: center;
+}
+
+.archivist-note p {
+  margin: 0 auto;
+  max-width: 58ch;
+}
+
+.archivist-note em {
+  color: var(--cbc-ink);
+  font-style: italic;
+}
+
+.ben-words {
+  max-width: calc(var(--cbc-measure) + 64px);
+  margin: 0 auto var(--space-8);
+  padding: var(--space-8) clamp(1.5rem, 4vw, 3rem);
+  background: var(--bg-band);
+  border-left: 2px solid var(--cbc-accent);
+}
+
+.ben-words-label {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-cbc-ui);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--cbc-accent);
+}
+
+.ben-words .prose {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
 .art-head .meta { justify-content: center; }
 
 .art-links {
@@ -1476,14 +1510,20 @@ input[type="search"]::-webkit-search-cancel-button {
 .foot-inner {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 44px 24px 52px;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 44px;
+  padding: 36px 24px 44px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 32px;
   font-family: var(--font-cbc-ui);
   font-size: 13.5px;
   color: var(--cbc-muted);
   line-height: 1.65;
+}
+
+.foot-right p {
+  margin: 0;
 }
 
 .foot .cbc-brand {

@@ -98,7 +98,17 @@ If you are an AI agent working on this site, **follow every rule below without e
   python3 scripts/build_site.py
   ```
 
-### E. Preview Locally & Run Mandatory Verification Before Pushing
+### E. Creating Matching Paintings (Art Direction for AI Agents)
+All artwork across the site (homepage hero, Mission banner, Sermon stills, and Gospel side plates) shares one unified painterly identity so the site feels hand-curated rather than mixed-stock:
+- **Style:** 17th-century Old Master chiaroscuro oil painting on canvas (Rembrandt / Hudson River School / Caspar David Friedrich). Visible, rich oil brushwork and subtle canvas texture.
+- **Palette:** Deep charcoal/umber shadows (`#0A0A0A`), warm antique gold and ochre light (`#C7A475`), warm cream/ivory highlights (`#F3EDE4`). Calm, solemn, reverent, atmospheric.
+- **Hard negatives (always include in image prompts):** NO text, NO letters, NO words, NO borders/frames, NO modern digital glow, NO fantasy neon, NO glossy 3D renders.
+- **Dimensions & formats:**
+  - **Side plates** (like `/gospel/`): `3:4` vertical portrait, resized to `840×1120` — save both `.webp` (`quality=82`) and progressive `.jpg` (`quality=84`) in `site/assets/<section>/` (target under ~200 KB).
+  - **Banners & sermon stills:** `16:9` widescreen, resized to `1280×720` (sermons) or `1344×756` (banners) — save `.webp` + `.jpg`.
+- **HTML & CSS:** Wrap in `<figure class="chapter-plate"><picture><source type="image/webp" srcset="..."><img src="..." width="840" height="1120" alt="Concise factual description." decoding="async"></picture></figure>`. Style with a quiet `1px solid var(--hairline)` frame only — never add drop shadows, rounded-pill corners, or blurred vignettes.
+
+### F. Preview Locally & Run Mandatory Verification Before Pushing
 Preview locally:
 ```sh
 python3 -m http.server -d site 8080
@@ -156,7 +166,7 @@ Because the repo is currently **private**, the repo owner first grants access:
    ```
 3. **If using an AI agent (Claude Code, Cursor, Codex, Antigravity, etc.):**
    Start your prompt with:
-   > "Read `HANDOFF.md` first and follow every design rule. Work on a feature branch (never push directly to `master`), make the change below, run all four verification commands in Section 2E (`lint_style.py`, `lint_style.py --self-test`, `verify_site.py`, and `verify_narrowgate.py`), and open a draft PR so I can review before merging."
+   > "Read `HANDOFF.md` first and follow every design rule. Work on a feature branch (never push directly to `master`), make the change below, run all four verification commands in Section 2F (`lint_style.py`, `lint_style.py --self-test`, `verify_site.py`, and `verify_narrowgate.py`), and open a draft PR so I can review before merging."
 4. Preview locally (`python3 -m http.server -d site 8080`), then commit, push your branch, and open a PR into `master`:
    ```sh
    git add -A

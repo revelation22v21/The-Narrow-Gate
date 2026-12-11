@@ -483,10 +483,6 @@ def header(prefix: str, active: str) -> str:
 </header>
 <div class="cbc-bar">
   <div class="cbc-bar-inner">
-    <a class="wordmark" href="{prefix}index.html" aria-label="Contradicting Bible Contradictions archive home">
-      <span class="full">Contradicting Bible Contradictions</span>
-      <span class="short" aria-hidden="true">Archive</span>
-    </a>
     <nav class="cbc-nav" aria-label="Bible archive views and sections">
       <a href="{prefix}index.html" data-archive-view="overview"{' aria-current="page"' if active == 'articles' else ''}>Overview</a><a href="{prefix}index.html#ledger" data-archive-view="ledger">Ledger</a><a href="{prefix}index.html#atlas" data-archive-view="atlas">Atlas</a><a href="{prefix}index.html#desk" data-archive-view="desk">Desk</a><span class="cbc-sep" aria-hidden="true"></span>{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
@@ -499,12 +495,9 @@ def footer(prefix: str) -> str:
   <div class="foot-inner">
     <div>
       <p class="cbc-brand">Contradicting Bible Contradictions</p>
-      <p>Every article in this archive was written by {AUTHOR} for contradictingbiblecontradictions.com. The Narrow Gate keeps his text unchanged.</p>
       <p class="cbc-home-link"><a href="/">&larr; Home</a></p>
     </div>
-    <div>
-      <p>From the original site:</p>
-      <blockquote>“{COPY_NOTICE}”</blockquote>
+    <div class="foot-right">
       <p>Source: <a href="{WAYBACK}https://{OLD_HOST}/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="{prefix}pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
@@ -664,8 +657,7 @@ def build_article(doc: Doc, ctx: dict) -> str:
         roundup_note = (f'<p class="source-note">Also answered in the series roundup '
                         f'<a href="{p}articles/{roundup}/index.html">{e(rtitle)}</a>.</p>')
     source = (f'<p class="source-note">Originally published {e(a["date_display"])} at '
-              f'<a href="{WAYBACK}{e(a["source_url"])}" target="_blank" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>. '
-              f'Recovered from the Internet Archive; the author’s wording is unchanged.</p>')
+              f'<a href="{WAYBACK}{e(a["source_url"])}" target="_blank" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>.</p>')
 
     related = ctx["related"](doc)
     related_block = ""
@@ -709,29 +701,57 @@ def build_article(doc: Doc, ctx: dict) -> str:
 
 def build_page(doc: Doc, ctx: dict) -> str:
     p = "../../"
-    meta = f'<div class="meta"><span>{e(AUTHOR)}</span>' + (
-        f'<time datetime="{e(doc.meta["date"])}">{e(doc.meta["date_display"])}</time>' if doc.meta.get("date") else "") + "</div>"
-    notice = ""
-    if doc.slug == "contact":
-        notice = (f'<aside class="notice" role="note"><strong>Archival note.</strong> The original domain, '
-                  f'contradictingbiblecontradictions.com, lapsed in 2026. This page comes from the Internet Archive; '
-                  f'the contact form no longer works and this site cannot deliver messages to Ben Van Noort.</aside>')
-    body = f"""<article class="article page-doc" aria-labelledby="art-title">
-  <header class="art-head">
+    is_about = doc.slug == "about-me"
+    if is_about:
+        date_meta = (f'<div class="meta"><time datetime="{e(doc.meta["date"])}">{e(doc.meta["date_display"])}</time></div>'
+                     if doc.meta.get("date") else "")
+        head_html = f"""  <header class="art-head art-head--author">
+    <h1 id="art-title">{e(AUTHOR)}</h1>
+    {date_meta}
+  </header>"""
+    else:
+        meta = f'<div class="meta"><span>{e(AUTHOR)}</span>' + (
+            f'<time datetime="{e(doc.meta["date"])}">{e(doc.meta["date_display"])}</time>' if doc.meta.get("date") else "") + "</div>"
+        head_html = f"""  <header class="art-head">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li aria-current="page"><span title="{e(doc.title)}">{e(doc.title)}</span></li></ol></nav>
     <h1 id="art-title">{e(doc.title)}</h1>
     {meta}
-  </header>
+  </header>"""
+    notice = ""
+    if is_about:
+        notice = (
+            '<aside class="archivist-note" role="note">'
+            '<p>Ben’s original website, <em>contradictingbiblecontradictions.com</em>, went offline unexpectedly. '
+            'We don’t know what happened or why, and we truly hope Ben and his family are safe and doing well. '
+            'His writing is preserved below, word for word, so his years of study aren’t lost.</p>'
+            '</aside>'
+        )
+    elif doc.slug == "contact":
+        notice = (f'<aside class="notice" role="note"><strong>Archival note.</strong> The original domain, '
+                  f'contradictingbiblecontradictions.com, lapsed in 2026. This page comes from the Internet Archive; '
+                  f'the contact form no longer works and this site cannot deliver messages to Ben Van Noort.</aside>')
+    if is_about:
+        prose_block = (
+            '<section class="ben-words" aria-label="In Ben’s own words">\n'
+            '  <p class="ben-words-label">In Ben’s own words</p>\n'
+            '  <div class="prose" data-verbatim>\n'
+            f'{doc.html_body}\n'
+            '  </div>\n'
+            '</section>'
+        )
+    else:
+        prose_block = f'  <div class="prose" data-verbatim>\n{doc.html_body}\n  </div>'
+    body = f"""<article class="article page-doc" aria-labelledby="art-title">
+{head_html}
   {notice}
-  <div class="prose" data-verbatim>
-{doc.html_body}
-  </div>
+  {prose_block}
   <footer class="art-foot">
-    <p class="source-note">Originally published at <a href="{WAYBACK}{e(doc.meta["source_url"])}" target="_blank" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published at <a href="{WAYBACK}{e(doc.meta["source_url"])}" target="_blank" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>.</p>
   </footer>
 </article>"""
-    active = "about" if doc.slug == "about-me" else ""
-    return layout(title=doc.title, description=(doc.entry.get("excerpt") or doc.title)[:200], prefix=p,
+    active = "about" if is_about else ""
+    page_title = AUTHOR if is_about else doc.title
+    return layout(title=page_title, description=(doc.entry.get("excerpt") or page_title)[:200], prefix=p,
                   path=f"pages/{doc.slug}/", body=body, active=active)
 
 
