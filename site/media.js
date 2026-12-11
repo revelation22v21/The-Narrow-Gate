@@ -1,12 +1,10 @@
-// Homepage latest-sermon video stage: swaps thumbnail into youtube-nocookie.com embed on click,
-// and optionally upgrades from /api/latest when hosted on Cloudflare Workers.
+// Homepage latest-sermon video stage: swaps thumbnail into youtube-nocookie.com embed on click.
 (function () {
   "use strict";
   var still = document.getElementById("latestStill");
   var thumbBtn = document.getElementById("latestThumbBtn");
   var playBtn = document.getElementById("latestPlay");
   var titleEl = document.getElementById("latestTitle");
-  var ytLink = document.getElementById("latestWatchLink");
   if (!still || !thumbBtn) return;
 
   var videoId = thumbBtn.getAttribute("data-id") || "zaT-pOHRGtQ";

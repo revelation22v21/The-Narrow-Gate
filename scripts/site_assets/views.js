@@ -418,6 +418,11 @@
 
   function renderDeskList() {
     const list = deskList();
+    if (!list.length) {
+      K.slug = null;
+    } else if (!list.some((x) => x.slug === K.slug)) {
+      K.slug = list[0].slug;
+    }
     const ol = $("#dk-list");
     ol.replaceChildren(...list.map((a) =>
       el("li", null,
@@ -429,6 +434,7 @@
     ));
     if (!list.length) ol.append(el("li", { class: "cx-empty dk-row" }, "No questions match."));
     $("#dk-count").textContent = `${list.length} of ${D.articles.length} questions`;
+    renderDeskPreview(false, list);
     return list;
   }
 
@@ -442,9 +448,16 @@
     return out;
   }
 
-  function renderDeskPreview(focusPane) {
-    const a = bySlug.get(K.slug);
-    const list = deskList();
+  function renderDeskPreview(focusPane, currentList) {
+    const list = currentList || deskList();
+    const a = K.slug ? bySlug.get(K.slug) : null;
+    if (!a || !list.length) {
+      $("#dk-preview").replaceChildren(el("div", { class: "dk-paper" },
+        el("p", { class: "cx-empty" }, K.q ? `No studies match “${K.q}”.` : "No studies match the current filter.")
+      ));
+      $("#dk-preview").scrollTop = 0;
+      return;
+    }
     const i = list.findIndex((x) => x.slug === a.slug);
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
@@ -454,7 +467,13 @@
     const back = el("button", { type: "button", class: "dk-back" }, "← All questions");
     back.addEventListener("click", () => {
       $("#desk").classList.remove("is-reading");
-      $(`.dk-row[data-slug="${CSS.escape(a.slug)}"]`)?.scrollIntoView({ block: "center" });
+      const targetRow = $(`.dk-row[data-slug="${CSS.escape(a.slug)}"]`);
+      if (targetRow) {
+        targetRow.scrollIntoView({ block: "center" });
+        targetRow.focus({ preventScroll: true });
+      } else {
+        $("#dk-q")?.focus();
+      }
     });
     const navBtn = (target, label) => {
       const b = el("button", { type: "button", disabled: !target }, el("small", null, label), el("span", null, target ? target.title : ""));
@@ -500,11 +519,13 @@
   function selectDesk(slug, fromUser) {
     K.slug = slug;
     for (const r of $$(".dk-row")) r.setAttribute("aria-current", String(r.dataset.slug === slug));
-    renderDeskPreview(false);
-    if (fromUser && narrow.matches) {
+    const enteringMobileReader = Boolean(fromUser && narrow.matches);
+    if (enteringMobileReader) {
       $("#desk").classList.add("is-reading");
       window.scrollTo(0, 0);
-    } else {
+    }
+    renderDeskPreview(enteringMobileReader);
+    if (!enteringMobileReader) {
       scrollDeskRow(slug, false);
     }
   }
@@ -547,8 +568,7 @@
       if (!narrow.matches) selectDesk(next.dataset.slug, false);
     });
     renderDeskList();
-    renderDeskPreview(false);
-    scrollDeskRow(K.slug, true);
+    if (K.slug) scrollDeskRow(K.slug, true);
   }
 
   /* ——— Archive Sub-Menu View Switcher (Overview | Ledger | Atlas | Desk) ——— */
@@ -609,6 +629,7 @@
   // Click handler on .cbc-nav view tabs: instant switch, keep scroll if clicking already-active tab
   for (const a of $$(".cbc-nav a[data-archive-view]")) {
     a.addEventListener("click", (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
       const target = a.dataset.archiveView;
       if (!VALID.has(target) || !$("#view-overview")) return;
       ev.preventDefault();

@@ -1136,7 +1136,17 @@ def main() -> int:
     write(SITE / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
     redirects = ["# Legacy contradictingbiblecontradictions.com paths (Cloudflare Pages / Netlify)"]
-    root_redirects = ["# Legacy contradictingbiblecontradictions.com paths -> /bible/ (Cloudflare Pages / Netlify)"]
+    root_redirects = [
+        "# Former standalone archive canonical paths -> /bible/ (Cloudflare Pages / Netlify)",
+        "/articles/* /bible/articles/:splat 301",
+        "/books /bible/books/ 301",
+        "/books/* /bible/books/:splat 301",
+        "/categories /bible/categories/ 301",
+        "/categories/* /bible/categories/:splat 301",
+        "/pages/* /bible/pages/:splat 301",
+        "",
+        "# Legacy contradictingbiblecontradictions.com paths -> /bible/",
+    ]
     for d in chrono:
         redirects += [f"/{d.slug}/ /articles/{d.slug}/ 301", f"/{d.slug} /articles/{d.slug}/ 301"]
         root_redirects += [f"/{d.slug}/ /bible/articles/{d.slug}/ 301", f"/{d.slug} /bible/articles/{d.slug}/ 301"]

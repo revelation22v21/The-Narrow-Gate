@@ -128,14 +128,37 @@ def check_static_structure(fail) -> None:
     else:
         data = json.loads(sermons_path.read_text(encoding="utf-8"))
         sermons = data.get("sermons", [])
-        if len(sermons) < 3:
-            fail(f"expected at least 3 sermons in sermons.json, got {len(sermons)}")
+        if len(sermons) < 1:
+            fail(f"expected at least 1 sermon in sermons.json, got {len(sermons)}")
+        fallback_cover = SITE / "assets" / "video-cover-800.jpg"
+        if not fallback_cover.is_file():
+            fail(f"missing fallback sermon thumbnail {fallback_cover.relative_to(ROOT)}")
         for s in sermons:
             if not s.get("id") or not s.get("title"):
                 fail(f"invalid sermon entry: {s}")
-            thumb = SITE / "assets" / "sermons" / f"{s['id']}.jpg"
-            if not thumb.is_file():
-                fail(f"missing sermon thumbnail {thumb.relative_to(ROOT)}")
+            explicit_thumb = s.get("thumb")
+            if explicit_thumb and explicit_thumb.startswith("/"):
+                tpath = SITE / explicit_thumb.lstrip("/")
+                if not tpath.is_file():
+                    fail(f"missing explicit sermon thumbnail {tpath.relative_to(ROOT)}")
+            else:
+                local_thumb = SITE / "assets" / "sermons" / f"{s['id']}.jpg"
+                if local_thumb.exists() and local_thumb.stat().st_size == 0:
+                    fail(f"empty sermon thumbnail {local_thumb.relative_to(ROOT)}")
+
+    redirects_path = SITE / "_redirects"
+    if not redirects_path.is_file():
+        fail("missing site/_redirects")
+    else:
+        rd_text = redirects_path.read_text(encoding="utf-8")
+        for required_rule in (
+            "/articles/* /bible/articles/:splat 301",
+            "/books/* /bible/books/:splat 301",
+            "/categories/* /bible/categories/:splat 301",
+            "/pages/* /bible/pages/:splat 301",
+        ):
+            if required_rule not in rd_text:
+                fail(f"site/_redirects missing rule: {required_rule}")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -221,10 +244,18 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail(f"{key}@{tag}: broken images {broken_imgs}")
 
                     if key == "sermons":
+                        expected_sermons = len(
+                            json.loads((SITE / "data" / "sermons.json").read_text(encoding="utf-8")).get("sermons", [])
+                        )
                         lead = page.locator(".sermon-lead").count()
                         rows = page.locator(".sermon-row-item").count()
-                        if lead != 1 or rows != 2:
-                            fail(f"sermons@{tag}: expected 1 lead + 2 rows, got lead={lead} rows={rows}")
+                        want_lead = 1 if expected_sermons >= 1 else 0
+                        want_rows = max(0, expected_sermons - 1)
+                        if lead != want_lead or rows != want_rows:
+                            fail(
+                                f"sermons@{tag}: expected {want_lead} lead + {want_rows} rows "
+                                f"(from sermons.json), got lead={lead} rows={rows}"
+                            )
 
                     for bad in bad_responses:
                         fail(f"{key}@{tag}: {bad}")

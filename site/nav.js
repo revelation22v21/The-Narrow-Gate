@@ -206,23 +206,54 @@
   // --- Mobile menu drawer ---
   var btn = document.getElementById("navToggle");
   var nav = document.getElementById("siteNav");
+  var header = document.querySelector(".site-header");
   if (!btn || !nav) return;
+
+  function drawerFocusables() {
+    var scope = header || nav;
+    return Array.prototype.slice.call(
+      scope.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return el.getClientRects().length > 0 && !el.hidden;
+    });
+  }
 
   function setOpen(open, restore) {
     if (open && panel && panel.classList.contains("open")) setPanelOpen(false, false);
     root.classList.toggle("nav-open", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.textContent = open ? "Close" : "Menu";
-    if (!open && restore) btn.focus();
+    if (open) {
+      var firstLink = nav.querySelector("a[href]");
+      if (firstLink) firstLink.focus();
+    } else if (restore) {
+      btn.focus();
+    }
   }
 
   btn.addEventListener("click", function () {
-    setOpen(!root.classList.contains("nav-open"), false);
+    var opening = !root.classList.contains("nav-open");
+    setOpen(opening, !opening);
   });
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && root.classList.contains("nav-open")) {
+    if (!root.classList.contains("nav-open")) return;
+    if (ev.key === "Escape") {
       setOpen(false, true);
+      return;
+    }
+    if (ev.key === "Tab") {
+      var items = drawerFocusables();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || !items.includes(document.activeElement))) {
+        ev.preventDefault();
+        last.focus();
+      } else if (!ev.shiftKey && (document.activeElement === last || !items.includes(document.activeElement))) {
+        ev.preventDefault();
+        first.focus();
+      }
     }
   });
 

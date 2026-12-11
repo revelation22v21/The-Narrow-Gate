@@ -1,4 +1,12 @@
-# Legacy contradictingbiblecontradictions.com paths -> /bible/ (Cloudflare Pages / Netlify)
+# Former standalone archive canonical paths -> /bible/ (Cloudflare Pages / Netlify)
+/articles/* /bible/articles/:splat 301
+/books /bible/books/ 301
+/books/* /bible/books/:splat 301
+/categories /bible/categories/ 301
+/categories/* /bible/categories/:splat 301
+/pages/* /bible/pages/:splat 301
+
+# Legacy contradictingbiblecontradictions.com paths -> /bible/
 /7000-or-1700-horsemen/ /bible/articles/7000-or-1700-horsemen/ 301
 /7000-or-1700-horsemen /bible/articles/7000-or-1700-horsemen/ 301
 /an-old-cracking-stick-to-beat-christians/ /bible/articles/an-old-cracking-stick-to-beat-christians/ 301

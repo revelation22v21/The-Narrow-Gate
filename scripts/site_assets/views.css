@@ -2,7 +2,7 @@
    Every color, font, and measure comes from /tokens.css. */
 
 .cx-view {
-  font-family: var(--font-sans);
+  font-family: var(--font-cbc-ui);
   font-size: var(--text-16);
   line-height: 1.5;
   color: var(--cbc-ink);
@@ -216,9 +216,9 @@
 
 .side-q blockquote p {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: var(--leading-verse);
+  font-family: var(--font-cbc-read);
+  font-size: calc(var(--cbc-read-size) * 0.92);
+  line-height: var(--cbc-lh);
   color: var(--ink-primary);
   overflow-wrap: anywhere;
 }
@@ -252,10 +252,10 @@
 
 .cx-excerpt {
   margin: 0;
-  max-width: 62ch;
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: var(--leading-verse);
+  max-width: var(--cbc-measure);
+  font-family: var(--font-cbc-read);
+  font-size: calc(var(--cbc-read-size) * 0.92);
+  line-height: var(--cbc-lh);
   color: var(--ink-secondary);
   overflow-wrap: anywhere;
 }
