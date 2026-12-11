@@ -173,7 +173,8 @@ def main() -> int:
             fail(f"_redirects: no rule for {a['slug']}")
             break
     footer_missing = [str(f.relative_to(SITE)) for f in html_files
-                      if "Free copying permitted, announcing source prescribed." not in f.read_text(encoding="utf-8")]
+                      if "About Ben Van Noort" not in f.read_text(encoding="utf-8")
+                      or "contradictingbiblecontradictions.com" not in f.read_text(encoding="utf-8")]
     if footer_missing:
         fail(f"attribution footer missing on {len(footer_missing)} pages, e.g. {footer_missing[:3]}")
 

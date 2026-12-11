@@ -91,10 +91,17 @@ button {
   left: var(--gutter);
 }
 
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
 @keyframes page-fade-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(3px);
   }
   to {
     opacity: 1;
@@ -298,13 +305,13 @@ button {
   font-family: var(--font-sans);
   transform-origin: top right;
   opacity: 0;
-  transform: scale(0.97) translateY(-4px);
+  transform: translateY(-2px);
   visibility: hidden;
   pointer-events: none;
   transition:
     opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-base) var(--ease-out),
-    visibility 0s linear var(--duration-base);
+    transform var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast);
 }
 
 .site-header .comfort.open {
@@ -314,7 +321,7 @@ button {
   pointer-events: auto;
   transition:
     opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .site-header .c-sec { display: grid; gap: 8px; }

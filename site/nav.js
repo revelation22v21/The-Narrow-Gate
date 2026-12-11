@@ -19,16 +19,26 @@
 
   var prefs = load();
 
-  function applyPrefs(p) {
+  function applyPrefs(p, freezeTransition) {
     var raw = p.theme === "candlelight" ? "dark" : p.theme;
     var th = THEMES.indexOf(raw) > -1 ? raw : "dark";
     var f = FONTS.indexOf(p.font) > -1 ? p.font : "serif";
     var s = (p.size >= 0 && p.size <= 4) ? p.size : DEFAULT_SIZE;
     var w = WIDTHS.indexOf(p.width) > -1 ? p.width : "comfortable";
+    var themeChanged = root.getAttribute("data-theme") !== th;
+    if (freezeTransition && themeChanged) {
+      root.setAttribute("data-theme-switching", "");
+    }
     root.setAttribute("data-theme", th);
     root.setAttribute("data-font", f);
     root.setAttribute("data-size", String(s));
     root.setAttribute("data-width", w);
+    if (freezeTransition && themeChanged) {
+      void root.offsetWidth;
+      requestAnimationFrame(function () {
+        root.removeAttribute("data-theme-switching");
+      });
+    }
   }
 
   function current() {
@@ -120,16 +130,24 @@
   }
 
   function setPref(key, value) {
+    var freeze = key === "theme" && root.getAttribute("data-theme") !== String(value);
+    if (freeze) root.setAttribute("data-theme-switching", "");
     root.setAttribute("data-" + key, String(value));
     prefs[key] = value;
     save(prefs);
     sync();
+    if (freeze) {
+      void root.offsetWidth;
+      requestAnimationFrame(function () {
+        root.removeAttribute("data-theme-switching");
+      });
+    }
   }
 
   function resetPrefs() {
     prefs = {};
     try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-    applyPrefs(prefs);
+    applyPrefs(prefs, true);
     sync();
   }
 
