@@ -111,7 +111,56 @@
   --font-serif: Georgia, "Times New Roman", Times, serif;
   --font-display: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hyper: Verdana, Tahoma, "Segoe UI", sans-serif;
+  --font-cbc-read: var(--font-display);
+  --font-cbc-ui: var(--font-sans);
   --font-greek: "GFS Didot Greek", "GFS Didot", "Cardo", Georgia, serif;
+
+  /* ---------- Bible Archive Reader Tokens (Narrow Gate Dark Default) ---------- */
+  --cbc-bg: #0f0d0b;
+  --cbc-surface: #161310;
+  --cbc-leaf: #14110e;
+  --cbc-ink: #f3ede4;
+  --cbc-muted: #bdb1a2;
+  --cbc-faint: rgba(189, 177, 162, 0.72);
+  --cbc-accent: #c7a475;
+  --cbc-accent-soft: rgba(199, 164, 117, 0.12);
+  --cbc-accent-hover: rgba(199, 164, 117, 0.2);
+  --cbc-accent-border: rgba(199, 164, 117, 0.45);
+  --cbc-second: #9db892;
+  --cbc-second-soft: rgba(157, 184, 146, 0.12);
+  --cbc-second-border: rgba(157, 184, 146, 0.38);
+  --cbc-rule: rgba(199, 164, 117, 0.22);
+  --cbc-rule-strong: rgba(199, 164, 117, 0.42);
+  --cbc-control-border: rgba(199, 164, 117, 0.55);
+  --cbc-bar-bg: rgba(15, 13, 11, 0.92);
+  --cbc-foot-bg: rgba(20, 17, 14, 0.82);
+  --cbc-selection: rgba(199, 164, 117, 0.28);
+  --cbc-glow:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(199, 164, 117, 0.08), transparent 65%),
+    radial-gradient(ellipse 140% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+  --cbc-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(199, 164, 117, 0.24);
+  --cbc-leaf-edge: none;
+  --cbc-dot-dark: linear-gradient(135deg, #0f0d0b 50%, #c7a475 50%);
+  --cbc-dot-parchment: linear-gradient(135deg, #efe3c8 50%, #8c2f1e 50%);
+  --cbc-sw-dark-bg: #0f0d0b;
+  --cbc-sw-dark-ink: #f3ede4;
+  --cbc-sw-dark-bar: #c7a475;
+  --cbc-sw-parchment-bg: #efe3c8;
+  --cbc-sw-parchment-ink: #2b2117;
+  --cbc-sw-parchment-bar: #8c2f1e;
+  --cbc-dot-border: rgba(243, 237, 228, 0.24);
+  --cbc-sw-border: rgba(243, 237, 228, 0.16);
+  --cbc-print-bg: #ffffff;
+  --cbc-print-ink: #000000;
+  --cbc-print-muted: #444444;
+  --cbc-print-rule: #bbbbbb;
+  --cbc-grain-opacity: 0.22;
+  --cbc-header-height: 54px;
+  --cbc-radius: var(--radius-sm);
+  --cbc-read-size: 20px;
+  --cbc-measure: 64ch;
+  --cbc-lh: 1.72;
 
   /* ---------- Typography Scale ---------- */
   --text-2xs: 0.62rem;
@@ -213,4 +262,35 @@
   :root {
     --border-hairline: 0.5px;
   }
+}
+
+/* Optional warm Parchment light reader mode for long-form Bible archive reading */
+:root[data-theme="parchment"] {
+  --cbc-bg: #efe3c8;
+  --cbc-surface: #e7d9b9;
+  --cbc-leaf: #f4ead3;
+  --cbc-ink: #2b2117;
+  --cbc-muted: #6a5843;
+  --cbc-faint: rgba(106, 88, 67, 0.92);
+  --cbc-accent: #8c2f1e;
+  --cbc-accent-soft: rgba(140, 47, 30, 0.1);
+  --cbc-accent-hover: rgba(140, 47, 30, 0.16);
+  --cbc-accent-border: rgba(140, 47, 30, 0.42);
+  --cbc-second: #35594c;
+  --cbc-second-soft: rgba(53, 89, 76, 0.1);
+  --cbc-second-border: rgba(53, 89, 76, 0.38);
+  --cbc-rule: #d6c49e;
+  --cbc-rule-strong: rgba(43, 33, 23, 0.24);
+  --cbc-control-border: rgba(43, 33, 23, 0.5);
+  --cbc-bar-bg: rgba(239, 227, 200, 0.92);
+  --cbc-foot-bg: rgba(231, 217, 185, 0.72);
+  --cbc-selection: rgba(140, 47, 30, 0.18);
+  --cbc-glow:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(255, 248, 228, 0.55), transparent 60%),
+    radial-gradient(ellipse 140% 120% at 50% 50%, transparent 55%, rgba(120, 82, 36, 0.16) 100%);
+  --cbc-shadow: 0 18px 40px -18px rgba(74, 48, 18, 0.38), 0 2px 6px -2px rgba(74, 48, 18, 0.14);
+  --cbc-leaf-edge: none;
+  --cbc-dot-border: rgba(43, 33, 23, 0.24);
+  --cbc-sw-border: rgba(43, 33, 23, 0.14);
+  --cbc-grain-opacity: 0.42;
 }

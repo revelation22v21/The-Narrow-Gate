@@ -3,8 +3,8 @@
 
 Checks:
   1. Style token linter passes (scripts/lint_style.py).
-  2. All 8 Narrow Gate pages exist, have valid local href/src references,
-     the shared 7-link nav, Matthew 7:14 verse strip, and Back to Home on subpages.
+  2. All 9 Narrow Gate pages exist, have valid local href/src references,
+     the shared 8-link nav, Matthew 7:14 verse strip, and Back to Home on subpages.
   3. site/data/sermons.json is valid and renders into /sermons/.
   4. Headless Chromium checks every page over a local HTTP server at
      desktop (1440x900) and mobile (390x844) widths for zero console/page/request errors,
@@ -39,6 +39,7 @@ PAGES = [
     ("mission", "/mission/", "mission/index.html"),
     ("blog", "/blog/", "blog/index.html"),
     ("sermons", "/sermons/", "sermons/index.html"),
+    ("bible", "/bible/", "bible/index.html"),
     ("contact", "/contact/", "contact/index.html"),
     ("support", "/support/", "support/index.html"),
 ]
@@ -49,6 +50,7 @@ NAV_LINKS = [
     "/mission/",
     "/blog/",
     "/sermons/",
+    "/bible/",
     "/contact/",
     "/support/",
 ]
@@ -228,8 +230,43 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail(f"{key}@{tag}: {err}")
 
                     if shots and tag in ("desktop", "mobile"):
-                        full = key in ("gospel", "mission", "sermons", "home")
+                        full = key in ("gospel", "mission", "sermons", "home", "bible")
                         page.screenshot(path=str(shots / f"{key}-{tag}.png"), full_page=full)
+
+                # Also verify a representative Bible archive article (with side-by-side card) and books index
+                for extra_key, extra_route in (
+                    ("bible-article", "/bible/articles/how-did-king-josiah-die/"),
+                    ("bible-books", "/bible/books/"),
+                    ("bible-themes", "/bible/categories/"),
+                ):
+                    errors.clear()
+                    bad_responses.clear()
+                    resp = page.goto(f"http://127.0.0.1:{port}{extra_route}", wait_until="networkidle")
+                    if not resp or resp.status != 200:
+                        fail(f"{extra_key}@{tag}: HTTP status {resp.status if resp else 'none'}")
+                        continue
+                    page.wait_for_timeout(150)
+                    over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                    if over > 0:
+                        fail(f"{extra_key}@{tag}: horizontal overflow {over}px")
+                    for bad in bad_responses:
+                        fail(f"{extra_key}@{tag}: {bad}")
+                    for err in errors:
+                        fail(f"{extra_key}@{tag}: {err}")
+                    if shots and tag in ("desktop", "mobile"):
+                        page.screenshot(path=str(shots / f"{extra_key}-{tag}.png"), full_page=False)
+
+                # Verify Parchment light reader toggle on a Bible article at desktop width
+                if tag == "desktop":
+                    page.goto(f"http://127.0.0.1:{port}/bible/articles/how-did-king-josiah-die/", wait_until="networkidle")
+                    page.click('[data-set-theme="parchment"]')
+                    page.wait_for_timeout(200)
+                    if page.evaluate("document.documentElement.getAttribute('data-theme')") != "parchment":
+                        fail("bible-article@desktop: parchment theme toggle failed")
+                    if shots:
+                        page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
+                    page.click('[data-set-theme="dark"]')
+                    page.wait_for_timeout(100)
 
                 ctx.close()
             browser.close()

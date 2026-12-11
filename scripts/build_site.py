@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 SITE = ROOT / "site" / "bible"
 ASSET_SRC = Path(__file__).resolve().parent / "site_assets"
-SITE_URL = "https://contradictingbiblecontradictions.org"
+SITE_URL = "https://thenarrowgate.io/bible"
 OLD_HOST = "www.contradictingbiblecontradictions.com"
 WAYBACK = "https://web.archive.org/web/2026/"
 AUTHOR = "B.J.E. (Ben) Van Noort"
@@ -54,9 +54,9 @@ FILTERS = [
     ("all", "All"),
     ("gospels", "Gospels"),
     ("ot", "Old Testament"),
-    ("moral", "Moral ‘contradictions’"),
-    ("sab", "SAB Series"),
-    ("islamic", "Islamic Series"),
+    ("moral", "Moral"),
+    ("sab", "SAB series"),
+    ("islamic", "Islamic series"),
     ("background", "Background"),
 ]
 FEATURED = [
@@ -67,7 +67,7 @@ FEATURED = [
     "7000-or-1700-horsemen",
     "did-jesus-preach-his-first-sermon-on-a-mountain-or-a-plain",
 ]
-THEMES = [("parchment", "Parchment"), ("candlelight", "Candlelight")]
+THEMES = [("dark", "Dark"), ("parchment", "Parchment")]
 SAB_ROUNDUP = re.compile(r"^sab-contradictions-(\d+)-(\d+)-fully-rejected$")
 
 
@@ -445,10 +445,8 @@ VERSE_SCRIPT = ("(function(){var v=document.querySelectorAll('#verses .verse'),i
 def verses_html() -> str:
     figs = "".join(
         f'<figure class="verse"{"" if i == 0 else " hidden"}>'
-        f'<svg class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" '
-        f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{EMBLEMS[icon]}</svg>'
-        f'<blockquote><p>{text}</p></blockquote><figcaption>{ref} <span class="tr">KJV</span></figcaption></figure>'
-        for i, (ref, text, icon) in enumerate(VERSES))
+        f'<blockquote><p>{text}</p></blockquote><figcaption>{ref} <span class="tr">(KJV)</span></figcaption></figure>'
+        for i, (ref, text, _icon) in enumerate(VERSES))
     return f'<div class="verses" id="verses">{figs}</div><script>{VERSE_SCRIPT}</script>'
 
 
@@ -459,8 +457,9 @@ def read_minutes(words: int) -> int:
 HEAD_SCRIPT = (
     "(function(){var d=document.documentElement,p={};"
     "try{p=JSON.parse(localStorage.getItem('cbc-reader')||'{}')||{}}catch(e){}"
-    "var T=['parchment','candlelight'],F=['serif','sans','hyperlegible'],W=['comfortable','generous'];"
-    "var t=T.indexOf(p.theme)>-1?p.theme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'candlelight':'parchment');"
+    "var T=['dark','parchment'],F=['serif','sans','hyperlegible'],W=['comfortable','generous'];"
+    "var raw=p.theme==='candlelight'?'dark':p.theme;"
+    "var t=T.indexOf(raw)>-1?raw:'dark';"
     "var s=(p.size>=0&&p.size<=4)?p.size:2;"
     "d.setAttribute('data-theme',t);d.setAttribute('data-font',F.indexOf(p.font)>-1?p.font:'serif');"
     "d.setAttribute('data-size',String(s));d.setAttribute('data-width',W.indexOf(p.width)>-1?p.width:'comfortable');"
@@ -486,16 +485,50 @@ def header(prefix: str, active: str) -> str:
         f'<span class="t-sw t-sw-{k}" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-bar"></span></span>'
         f'<span class="t-name">{v}</span></button>' for k, v in THEMES)
     ticks = "".join(f'<i data-tick="{i}"></i>' for i in range(5))
-    return f"""<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="top-inner">
-    <a class="wordmark" href="{prefix}index.html" aria-label="Contradicting Bible Contradictions, home">
+    return f"""<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="The Narrow Gate — home">
+      <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
+      <span class="brand-name">The Narrow Gate</span>
+    </a>
+    <nav class="site-nav" aria-label="Site pages">
+      <ul class="site-nav-list">
+        <li><a href="/gospel/">Gospel</a></li>
+        <li><a href="/about/">About Me</a></li>
+        <li><a href="/mission/">Mission Statement</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li class="nav-break" aria-hidden="true"></li>
+        <li><a href="/sermons/">Sermon Archive</a></li>
+        <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </nav>
+    <nav class="social-nav" aria-label="Social links">
+      <ul class="topbar-social">
+        <li><a class="icon-link" href="https://www.youtube.com/@scripture.sentinel" target="_blank" rel="noopener" aria-label="The Narrow Gate on YouTube (Scripture Sentinel, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a></li>
+        <li><a class="icon-link" href="https://www.twitch.tv/riggnaros_gg" target="_blank" rel="noopener" aria-label="The Narrow Gate on Twitch (riggnaros_gg, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.1 0 .8 3.4v17.2h5.6V24h3.1l3.3-3.4h5.1L24 14.5V0H2.1zm19.8 13.5-3.5 3.5h-5.6l-3.3 3.3V17H4.9V2.1h17v11.4zM17.9 6h-2.1v6.2h2.1V6zm-5.7 0H10v6.2h2.2V6z"/></svg></a></li>
+        <li><a class="icon-link" href="https://x.com/riggnaros" target="_blank" rel="noopener" aria-label="The Narrow Gate on X (@riggnaros, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="verse-strip">
+    <blockquote class="strip-verse">
+      <p>&ldquo;Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.&rdquo;</p>
+      <footer><cite>Matthew 7:14</cite> <span class="translation">(KJV)</span></footer>
+    </blockquote>
+  </div>
+</header>
+<div class="cbc-bar">
+  <div class="cbc-bar-inner">
+    <a class="wordmark" href="{prefix}index.html" aria-label="Contradicting Bible Contradictions archive home">
       <span class="mark" aria-hidden="true">C</span>
       <span class="full">Contradicting Bible Contradictions</span>
-      <span class="short" aria-hidden="true">CBC</span>
+      <span class="short" aria-hidden="true">Archive</span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      {nav("articles", "index.html#articles", "Articles")}{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About")}
+    <nav class="cbc-nav" aria-label="Bible archive sections">
+      {nav("articles", "index.html#articles", "Articles")}{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
     <div class="reader">
       <div class="dots" role="group" aria-label="Quick theme">{dots}</div>
@@ -532,20 +565,21 @@ def header(prefix: str, active: str) -> str:
       </div>
     </div>
   </div>
-</header>"""
+</div>"""
 
 
 def footer(prefix: str) -> str:
-    return f"""<footer class="foot">
+    return f"""<p class="page-back cbc-back"><a class="subpage-home" href="/">&larr; Back to home</a></p>
+<footer class="foot">
   <div class="foot-inner">
     <div>
-      <p class="brand">contradictingbiblecontradictions.org</p>
-      <p>All writing on this site is by <strong>{AUTHOR}</strong>. It first appeared at <strong>contradictingbiblecontradictions.com</strong>. This preserved edition was recovered from the Internet Archive (last snapshot 11 October 2026) with the author’s wording unchanged.</p>
+      <p class="cbc-brand">Contradicting Bible Contradictions</p>
+      <p>Every article here was written by <strong>{AUTHOR}</strong> and first published at <strong>contradictingbiblecontradictions.com</strong>. The Narrow Gate preserves them with the author’s wording unchanged.</p>
     </div>
     <div>
       <p>From the original site:</p>
       <blockquote>“{COPY_NOTICE}”</blockquote>
-      <p>Source: <a href="{WAYBACK}https://{OLD_HOST}/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="{prefix}pages/about-me/index.html">About the author</a></p>
+      <p>Source: <a href="{WAYBACK}https://{OLD_HOST}/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="{prefix}pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>"""
@@ -554,10 +588,14 @@ def footer(prefix: str) -> str:
 def layout(*, title: str, description: str, prefix: str, path: str, body: str, active: str = "",
            view: str = "page", extra_scripts: str = "") -> str:
     canonical = f"{SITE_URL}/{path}"
-    full_title = title if title == "Contradicting Bible Contradictions" else f"{title} · Contradicting Bible Contradictions"
+    full_title = (
+        "Contradicting Bible Contradictions — The Narrow Gate"
+        if title == "Contradicting Bible Contradictions"
+        else f"{title} — Bible Archive — The Narrow Gate"
+    )
     progress = '<div class="progress" id="progress" aria-hidden="true"></div>' if view == "article" else ""
     return f"""<!doctype html>
-<html lang="en" data-theme="parchment">
+<html lang="en" class="cbc-html" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -566,27 +604,33 @@ def layout(*, title: str, description: str, prefix: str, path: str, body: str, a
 <meta name="author" content="{e(AUTHOR)}">
 <link rel="canonical" href="{e(canonical)}">
 <meta property="og:type" content="{'article' if view == 'article' else 'website'}">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:site_name" content="Contradicting Bible Contradictions">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#EFE3C8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1D1813" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="The Narrow Gate">
+<meta property="og:image" content="https://thenarrowgate.io/assets/share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Narrow Gate logo beside a narrow, warmly lit opening in a dark stone wall.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@riggnaros">
+<meta name="theme-color" content="#0a0a0a">
 <script>{HEAD_SCRIPT}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS_URL}">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="{prefix}assets/style.css">
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 {extra_scripts}<script src="{prefix}assets/app.js" defer></script>
 </head>
-<body data-view="{view}">
+<body class="cbc-body" data-view="{view}">
 {progress}{header(prefix, active)}
-<main id="main" tabindex="-1">
+<div class="cbc-canvas">
+<main id="main" class="cbc-main" tabindex="-1">
 {body}
 </main>
 {footer(prefix)}
+</div>
 </body>
 </html>
 """
@@ -654,7 +698,7 @@ def build_article(doc: Doc, ctx: dict) -> str:
     a = doc.entry
     book_slug = ctx["book_slug"]
     cat_slug = ctx["cat_slug"]
-    crumbs = [f'<li><a href="{p}index.html">Home</a></li>', f'<li><a href="{p}books/index.html">Books</a></li>']
+    crumbs = [f'<li><a href="{p}index.html">Archive</a></li>', f'<li><a href="{p}books/index.html">Books</a></li>']
     if a["books"]:
         crumbs.append(f'<li><a href="{p}books/{book_slug[a["books"][0]]}/index.html">{e(a["books"][0])}</a></li>')
     crumbs.append(f'<li aria-current="page"><span>{e(doc.title)}</span></li>')
@@ -750,7 +794,7 @@ def build_page(doc: Doc, ctx: dict) -> str:
                   f'the original contact form no longer works and messages cannot be delivered through this site.</aside>')
     body = f"""<article class="article page-doc" aria-labelledby="art-title">
   <header class="art-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Home</a></li><li aria-current="page"><span>{e(doc.title)}</span></li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li aria-current="page"><span>{e(doc.title)}</span></li></ol></nav>
     <h1 id="art-title">{e(doc.title)}</h1>
     {meta}
   </header>
@@ -806,11 +850,11 @@ def build_home(ctx: dict, catalog: dict) -> str:
     about_html = ctx["renderer"].fragment("\n\n".join(about_paras[1:4]), p)
 
     body = f"""<div class="col">
-  <section class="hero" aria-labelledby="home-title">
-    <div class="eyebrow">A preserved archive · {len(arts)} articles · 2010–2016</div>
-    <h1 class="sr-only" id="home-title">Contradicting Bible Contradictions</h1>
+  <section class="cbc-hero" aria-labelledby="home-title">
+    <div class="eyebrow"><span class="nw">Preserved archive</span> · <span class="nw">{len(arts)} articles</span> · <span class="nw">2010–2016</span></div>
+    <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
     {verses_html()}
-    <p class="lede">Patient, verse-by-verse answers to the alleged contradictions of the Bible, written by {e(AUTHOR)} and kept here exactly as he wrote them.</p>
+    <p class="lede">Verse-by-verse answers to alleged Bible contradictions by {e(AUTHOR)}, preserved word for word.</p>
     <div class="search" id="searchWrap">
       <label class="sr-only" for="q">Search articles</label>
       {ICON_SEARCH}
@@ -818,7 +862,7 @@ def build_home(ctx: dict, catalog: dict) -> str:
       <kbd aria-hidden="true">/</kbd>
       <button type="button" class="clear" id="qClear" aria-label="Clear search">×</button>
     </div>
-    <p class="hints">Search by question, book, verse, or SAB number. Try <button type="button" class="hint" data-q="Josiah">Josiah</button> <button type="button" class="hint" data-q="Mark 15">Mark 15</button> <button type="button" class="hint" data-q="SAB 264">SAB 264</button></p>
+    <p class="hints">Search by question, book, verse, or SAB (Skeptic’s Annotated Bible) number. Try: <button type="button" class="hint" data-q="Josiah">Josiah</button> <button type="button" class="hint" data-q="Mark 15">Mark 15</button> <button type="button" class="hint" data-q="SAB 264">SAB 264</button></p>
   </section>
 </div>
 <section class="col-wide start" aria-labelledby="start-title">
@@ -868,7 +912,7 @@ def build_books_index(ctx: dict, catalog: dict) -> str:
             items = "".join(
                 f'<li data-name="{e(b["name"].lower())}"><a class="brow{" none" if not b["article_count"] else ""}" href="{b["slug"]}/index.html">'
                 f'<span class="nm">{e(b["name"])}</span>'
-                f'<span class="bar" aria-hidden="true"><i style="width:{(b["article_count"] / mx) * 100:.1f}%"></i></span>'
+                f'<meter class="bar-meter" min="0" max="{mx}" value="{b["article_count"]}" aria-hidden="true"></meter>'
                 f'<span class="c">{b["article_count"]}<span class="sr-only"> articles</span></span></a></li>' for b in bs)
             g_html.append(f'<div class="bgroup"><h3 class="eyebrow">{e(g)}</h3><ul class="blist">{items}</ul></div>')
         cols.append(f"""<section class="testament" data-testament="{key}" aria-labelledby="tm-{key}">
@@ -876,9 +920,9 @@ def build_books_index(ctx: dict, catalog: dict) -> str:
   {"".join(g_html)}
 </section>""")
     body = f"""<div class="col-wide">
-  <header class="page-head">
-    <div class="eyebrow">Browse by book</div>
-    <h1>Every book, every answer.</h1>
+  <header class="cbc-head">
+    <div class="eyebrow">Books</div>
+    <h1>Browse by book</h1>
     <p>All 66 books of the Bible in canonical order. Each one lists the articles that discuss its passages.</p>
     <div class="books-tools">
       <div class="seg" role="group" aria-label="Testament">
@@ -915,8 +959,8 @@ def build_book(book: dict, idx: int, ctx: dict, catalog: dict) -> str:
               f'<span class="pg-t">{e(next_b["name"])}</span></a>') if next_b else "<span></span>"
     pager += "</nav>"
     body = f"""<div class="col">
-  <header class="page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Home</a></li><li><a href="../index.html">Books</a></li><li aria-current="page"><span>{e(book["name"])}</span></li></ol></nav>
+  <header class="cbc-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Books</a></li><li aria-current="page"><span>{e(book["name"])}</span></li></ol></nav>
     <div class="eyebrow">{e(book["testament"])} · {e(book["group"])}</div>
     <h1>{e(book["name"])}</h1>
     <p>{n} article{"s" if n != 1 else ""} discuss{"" if n != 1 else "es"} passages from {e(book["name"])}.</p>
@@ -944,10 +988,10 @@ def build_categories_index(ctx: dict, catalog: dict) -> str:
                          f'<ul class="cat-sample">{sample}</ul></a></li>')
         secs.append(f'<section class="cat-group"><h2 class="eyebrow">{e(g)}</h2><ul class="cat-grid">{"".join(items)}</ul></section>')
     body = f"""<div class="col-wide">
-  <header class="page-head">
-    <div class="eyebrow">Themes &amp; series</div>
-    <h1>Read by theme.</h1>
-    <p>The {len(catalog["categories"])} series and themes from the original site, from the 25-at-a-time SAB roundups to the background essays on Jesus’ stenographers.</p>
+  <header class="cbc-head">
+    <div class="eyebrow">Browse by theme</div>
+    <h1>Themes &amp; series</h1>
+    <p>The {len(catalog["categories"])} series and themes from the original site, from the SAB roundups to the essays on Jesus’ stenographers.</p>
   </header>
   {"".join(secs)}
 </div>"""
@@ -960,26 +1004,26 @@ def build_category(cat: dict, ctx: dict) -> str:
     arts = sorted((ctx["articles"][s] for s in cat["article_slugs"]), key=lambda d: (d.entry["date"], d.slug), reverse=True)
     n = len(arts)
     body = f"""<div class="col">
-  <header class="page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Home</a></li><li><a href="../index.html">Themes</a></li><li aria-current="page"><span>{e(cat["name"])}</span></li></ol></nav>
+  <header class="cbc-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Themes</a></li><li aria-current="page"><span>{e(cat["name"])}</span></li></ol></nav>
     <div class="eyebrow">{e(cat["group"])}</div>
     <h1>{e(cat["name"])}</h1>
-    <p>{n} article{"s" if n != 1 else ""} in this series.</p>
+    <p>{n} article{"s" if n != 1 else ""}.</p>
   </header>
   <ul class="alist rich">{"".join(article_row(d.entry, p, excerpt=True) for d in arts)}</ul>
 </div>"""
-    return layout(title=cat["name"], description=f"{n} articles in the series {cat['name']}.", prefix=p,
+    return layout(title=cat["name"], description=f"{n} articles filed under {cat['name']}.", prefix=p,
                   path=f"categories/{cat['slug']}/", body=body, active="themes")
 
 
 def build_404() -> str:
-    p = "/"
+    p = "/bible/"
     body = """<div class="col">
-  <section class="hero notfound" aria-labelledby="nf-title">
+  <section class="cbc-hero notfound" aria-labelledby="nf-title">
     <div class="eyebrow">404 · Page not found</div>
-    <h1 id="nf-title">This page isn’t here.</h1>
-    <p class="lede">The address may come from the original .com site. Every article is still here, under a new address.</p>
-    <p class="nf-links"><a class="btn-quiet" href="/index.html#articles">Search all articles</a> <a class="btn-quiet" href="/books/index.html">Browse by book</a></p>
+    <h1 class="cbc-hero-title" id="nf-title">This page isn’t here.</h1>
+    <p class="lede">If you followed an old contradictingbiblecontradictions.com link, the article is still here. Search or browse below.</p>
+    <p class="nf-links"><a class="btn-quiet" href="/bible/index.html#articles">Search all articles</a> <a class="btn-quiet" href="/bible/books/index.html">Browse by book</a></p>
   </section>
 </div>"""
     return layout(title="Page not found", description="Page not found.", prefix=p, path="404.html", body=body)
@@ -1081,15 +1125,22 @@ def main() -> int:
     write(SITE / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
     redirects = ["# Legacy contradictingbiblecontradictions.com paths (Cloudflare Pages / Netlify)"]
+    root_redirects = ["# Legacy contradictingbiblecontradictions.com paths -> /bible/ (Cloudflare Pages / Netlify)"]
     for d in chrono:
         redirects += [f"/{d.slug}/ /articles/{d.slug}/ 301", f"/{d.slug} /articles/{d.slug}/ 301"]
+        root_redirects += [f"/{d.slug}/ /bible/articles/{d.slug}/ 301", f"/{d.slug} /bible/articles/{d.slug}/ 301"]
     for s in pages:
         redirects += [f"/{s}/ /pages/{s}/ 301", f"/{s} /pages/{s}/ 301"]
+        if s not in ("contact", "about-me"):
+            root_redirects += [f"/{s}/ /bible/pages/{s}/ 301", f"/{s} /bible/pages/{s}/ 301"]
     for b in catalog["books"]:
         redirects.append(f"/category/{b['slug']}/ /books/{b['slug']}/ 301")
+        root_redirects.append(f"/category/{b['slug']}/ /bible/books/{b['slug']}/ 301")
     for c in catalog["categories"]:
         redirects.append(f"/category/{c['slug']}/ /categories/{c['slug']}/ 301")
+        root_redirects.append(f"/category/{c['slug']}/ /bible/categories/{c['slug']}/ 301")
     write(SITE / "_redirects", "\n".join(redirects) + "\n")
+    write(ROOT / "site" / "_redirects", "\n".join(root_redirects) + "\n")
 
     cards = sum(1 for d in articles.values() if d.passages)
     verdicts = sum(1 for d in list(articles.values()) + list(pages.values()) if d.html_verdict)

@@ -230,9 +230,12 @@ def iter_narrowgate_files() -> tuple[list[Path], list[Path], list[Path]]:
         if not path.is_file():
             continue
         resolved = path.resolve()
-        if bible_dir in resolved.parents or resolved == bible_dir:
-            continue
         if resolved == TOKENS_FILE.resolve():
+            continue
+        if bible_dir in resolved.parents or resolved == bible_dir:
+            # Lint the unified Bible archive stylesheet too so zero hardcoded colors/fonts slip in.
+            if path.suffix == ".css":
+                css_files.append(path)
             continue
         if path.suffix == ".css":
             css_files.append(path)
@@ -240,6 +243,10 @@ def iter_narrowgate_files() -> tuple[list[Path], list[Path], list[Path]]:
             html_files.append(path)
         elif path.suffix == ".js":
             js_files.append(path)
+
+    source_bible_css = ROOT / "scripts" / "site_assets" / "style.css"
+    if source_bible_css.is_file():
+        css_files.append(source_bible_css)
 
     return css_files, html_files, js_files
 

@@ -4,7 +4,7 @@
 
   var root = document.documentElement;
   var KEY = "cbc-reader";
-  var THEMES = ["parchment", "candlelight"];
+  var THEMES = ["dark", "parchment"];
   var FONTS = ["serif", "sans", "hyperlegible"];
   var WIDTHS = ["comfortable", "generous"];
   var SIZE_LABELS = ["84%", "92%", "100%", "111%", "121%"];
@@ -64,8 +64,7 @@
   function reset() {
     prefs = {};
     try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.setAttribute("data-theme", dark ? "candlelight" : "parchment");
+    root.setAttribute("data-theme", "dark");
     root.setAttribute("data-font", "serif");
     root.setAttribute("data-size", String(DEFAULT_SIZE));
     root.setAttribute("data-width", "comfortable");
@@ -90,21 +89,11 @@
     }
   });
 
-  // Follow the OS theme only while the reader hasn't picked one.
-  if (window.matchMedia) {
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var onScheme = function (e) {
-      if (!load().theme) { root.setAttribute("data-theme", e.matches ? "candlelight" : "parchment"); sync(); }
-    };
-    if (mq.addEventListener) mq.addEventListener("change", onScheme);
-  }
-
   // Keep tabs in step when settings change elsewhere.
   window.addEventListener("storage", function (e) {
     if (e.key !== KEY) return;
     prefs = load();
-    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.setAttribute("data-theme", THEMES.indexOf(prefs.theme) > -1 ? prefs.theme : (dark ? "candlelight" : "parchment"));
+    root.setAttribute("data-theme", THEMES.indexOf(prefs.theme) > -1 ? prefs.theme : "dark");
     root.setAttribute("data-font", FONTS.indexOf(prefs.font) > -1 ? prefs.font : "serif");
     root.setAttribute("data-size", String(prefs.size >= 0 && prefs.size <= 4 ? prefs.size : DEFAULT_SIZE));
     root.setAttribute("data-width", WIDTHS.indexOf(prefs.width) > -1 ? prefs.width : "comfortable");
