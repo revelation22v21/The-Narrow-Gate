@@ -51,10 +51,6 @@
   }
 
   function set(key, value) {
-    if (key === "theme") {
-      root.classList.add("theme-anim");
-      window.setTimeout(function () { root.classList.remove("theme-anim"); }, 300);
-    }
     root.setAttribute("data-" + key, String(value));
     prefs[key] = value;
     save(prefs);
@@ -106,6 +102,7 @@
   function setOpen(open, restoreFocus) {
     if (!panel) return;
     panel.classList.toggle("open", open);
+    panel.inert = !open;
     aa.setAttribute("aria-expanded", String(open));
     if (open) {
       var first = panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button");
@@ -115,6 +112,7 @@
     }
   }
   if (aa && panel) {
+    panel.inert = true;
     aa.addEventListener("click", function () { setOpen(!panel.classList.contains("open"), false); });
     document.addEventListener("pointerdown", function (ev) {
       if (panel.classList.contains("open") && !panel.contains(ev.target) && !aa.contains(ev.target)) setOpen(false, false);
@@ -335,7 +333,7 @@
         sec.hidden = !secAny;
         if (secAny) any = true;
       });
-      cols.style.gridTemplateColumns = tm === "all" ? "" : "minmax(0, 1fr)";
+      cols.classList.toggle("single-tm", tm !== "all");
       booksEmpty.hidden = any;
     };
     tabs.forEach(function (b) {

@@ -73,6 +73,8 @@
   gap: 0.2rem;
   text-align: center;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
   width: min(100%, 11.5rem);
   padding: 0.85rem 0.6rem 0.9rem;
   border: var(--border-width) solid var(--border-hairline-color);
@@ -263,6 +265,7 @@
   font-weight: 400;
   font-size: var(--text-step-title);
   line-height: var(--leading-snug);
+  text-wrap: balance;
   color: var(--ink-primary);
 }
 
@@ -391,7 +394,10 @@
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
   padding: var(--space-3) 1.4rem;
+  min-height: 44px;
   border: var(--border-width) solid var(--ink-accent);
   color: var(--ink-on-accent);
   background: var(--ink-accent);
@@ -400,6 +406,10 @@
   text-transform: uppercase;
   font-weight: 600;
   transition: filter var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.download-btn:active {
+  transform: scale(0.97);
 }
 
 .download-btn svg {
@@ -411,6 +421,7 @@
   margin: 0.7rem 0 0;
   font-size: 0.76rem;
   letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-secondary);
 }
 

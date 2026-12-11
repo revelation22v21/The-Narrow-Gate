@@ -25,6 +25,7 @@
   }
 
   function card(s) {
+    var title = s.title || "Untitled sermon";
     var watch = "https://www.youtube.com/watch?v=" + encodeURIComponent(s.id);
     var thumb = s.thumb || ("/assets/sermons/" + encodeURIComponent(s.id) + ".jpg");
     var fallbackThumb = "https://i.ytimg.com/vi/" + encodeURIComponent(s.id) + "/hqdefault.jpg";
@@ -35,15 +36,15 @@
     return (
       '<li class="sermon-card">' +
         '<div class="sermon-media">' +
-          '<button type="button" class="sermon-facade" data-id="' + esc(s.id) + '" aria-label="Play sermon: ' + esc(s.title) + '">' +
+          '<button type="button" class="sermon-facade" data-id="' + esc(s.id) + '" aria-label="Play sermon: ' + esc(title) + '">' +
             '<img src="' + esc(thumb) + '" data-fallback="' + esc(fallbackThumb) + '" alt="" width="1280" height="720" loading="lazy" decoding="async">' +
             PLAY +
           "</button>" +
         "</div>" +
         '<div class="sermon-body">' +
-          '<h2 class="sermon-title">' + esc(s.title) + "</h2>" +
+          '<h2 class="sermon-title">' + esc(title) + "</h2>" +
           (meta.length ? '<p class="sermon-meta">' + meta.join('<span class="sermon-dot" aria-hidden="true">&middot;</span>') + "</p>" : "") +
-          '<a class="sermon-yt" href="' + esc(watch) + '" target="_blank" rel="noopener">Watch on YouTube<span class="visually-hidden">: ' + esc(s.title) + " (opens in a new tab)</span></a>" +
+          '<a class="sermon-yt" href="' + esc(watch) + '" target="_blank" rel="noopener">Watch on YouTube<span class="visually-hidden">: ' + esc(title) + " (opens in a new tab)</span></a>" +
         "</div>" +
       "</li>"
     );
@@ -52,9 +53,14 @@
   function bindFallbacks() {
     grid.querySelectorAll(".sermon-facade img[data-fallback]").forEach(function (img) {
       img.addEventListener("error", function onErr() {
-        img.removeEventListener("error", onErr);
         var fb = img.getAttribute("data-fallback");
-        if (fb && img.src !== fb) img.src = fb;
+        if (fb && img.src !== fb) {
+          img.removeAttribute("data-fallback");
+          img.src = fb;
+        } else {
+          img.removeEventListener("error", onErr);
+          img.src = "/assets/video-cover-800.jpg";
+        }
       });
     });
   }
@@ -90,8 +96,12 @@
       return r.json();
     })
     .then(function (data) {
-      var list = (data && data.sermons) || [];
-      if (!list.length) return;
+      var list = data && Array.isArray(data.sermons) ? data.sermons : null;
+      if (!list) return;
+      if (!list.length) {
+        grid.innerHTML = '<li class="sermon-empty">No sermons archived yet.</li>';
+        return;
+      }
       grid.innerHTML = list.map(card).join("");
       bindFallbacks();
     })

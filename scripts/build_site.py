@@ -392,31 +392,7 @@ def e(s) -> str:
     return html.escape(str(s), quote=True)
 
 
-# Home-page verses (KJV, public domain), one shown at random per visit, each with a line-drawn emblem.
-# Inner SVG markup for a 48x48 viewBox, stroked in currentColor.
-EMBLEMS = {
-    "lamp": '<path d="M7 30q0 6 13 6h8q8 0 14-8h-8q-4-2-10-2-13 0-17 4z"/><path d="M8 29q-5-2-3-6 2-3 5 0"/><path d="M19 36l-2 4h14l-2-4"/>'
-            '<path d="M41 25c-2-3-1-7 1-11 2 4 3 8-1 11z"/>',
-    "candle": '<rect x="19" y="22" width="10" height="19" rx="1"/><path d="M15 41h18M24 22v-3"/>'
-              '<path d="M24 18c-3-3-2-7 0-11 2 4 3 8 0 11z"/><path d="M13 12l3 2M35 12l-3 2"/>',
-    "flower": '<path d="M17 11c0 8 3 13 7 13s7-5 7-13l-3.5 3.5L24 9l-3.5 5.5z"/><path d="M24 24v20"/>'
-              '<path d="M24 37c-6 0-9-4-9-8 5 0 9 3 9 8zM24 33c5 0 8-3 8-7-4 0-8 3-8 7"/><path d="M8 44c2-4 3-8 2-12M13 44c0-3 1-5 2-7M40 44c-2-4-3-8-2-12M35 44c0-3-1-5-2-7"/>',
-    "crook": '<path d="M20 44V17a8 8 0 1 1 16 0v3"/><path d="M14 44h12"/>',
-    "vine": '<path d="M24 4c0 4 3 6 6 6M24 8c-6 0-12 2-14 8 5 1 10-1 14-8z"/>'
-            '<circle cx="20" cy="18" r="3.5"/><circle cx="28" cy="18" r="3.5"/><circle cx="16" cy="25" r="3.5"/><circle cx="24" cy="25" r="3.5"/>'
-            '<circle cx="32" cy="25" r="3.5"/><circle cx="20" cy="32" r="3.5"/><circle cx="28" cy="32" r="3.5"/><circle cx="24" cy="39" r="3.5"/>',
-    "bread": '<path d="M6 32c0-10 9-15 18-15s18 5 18 15v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 23l4 6M23 20l4 7M31 22l4 6"/>',
-    "hills": '<path d="M3 40l13-17 8 10 8-13 13 20z"/><path d="M12 28l4-5 3 4"/><circle cx="38" cy="10" r="4"/>',
-    "shield": '<path d="M24 5l15 5v11c0 11-6 18-15 22-9-4-15-11-15-22V10z"/><path d="M24 14v20M17 21h14"/>',
-    "book": '<path d="M24 13c-6-4-13-4-18-2v27c5-2 12-2 18 2 6-4 13-4 18-2V11c-5-2-12-2-18 2z"/><path d="M24 13v27"/>'
-            '<path d="M10 18c3-1 6-1 9 1M10 24c3-1 6-1 9 1M29 19c3-2 6-2 9-1M29 25c3-2 6-2 9-1"/>',
-    "stars": '<path d="M30 8a12 12 0 1 0 10 18 10 10 0 0 1-10-18z"/><path d="M12 8v6M9 11h6M10 30v4M8 32h4M38 6v4M36 8h4"/>',
-    "sunrise": '<path d="M4 36h40M12 36a12 12 0 0 1 24 0"/><path d="M24 14v4M10 20l3 3M38 20l-3 3M4 28h4M40 28h4M12 42h24"/>',
-    "tower": '<path d="M14 44V18h20v26M10 44h28M14 18v-6h4v3h4v-3h4v3h4v-3h4v6"/><path d="M21 44v-8a3 3 0 0 1 6 0v8M22 25h4"/>',
-    "waves": '<path d="M4 18c5-4 8-4 12 0s8 4 12 0 8-4 12 0 6 3 4 2"/><path d="M4 27c5-4 8-4 12 0s8 4 12 0 8-4 12 0 6 3 4 2"/>'
-             '<path d="M4 36c5-4 8-4 12 0s8 4 12 0 8-4 12 0 6 3 4 2"/>',
-    "hourglass": '<path d="M12 5h24M12 43h24M15 5c0 10 9 13 9 19s-9 9-9 19M33 5c0 10-9 13-9 19s9 9 9 19"/><path d="M19 38c2-3 8-3 10 0z"/>',
-}
+# Home-page verses (KJV, public domain), one shown at random per visit.
 LORD = '<span class="lord">Lord</span>'
 VERSES = [
     ("Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path.", "lamp"),
@@ -701,7 +677,7 @@ def build_article(doc: Doc, ctx: dict) -> str:
     crumbs = [f'<li><a href="{p}index.html">Archive</a></li>', f'<li><a href="{p}books/index.html">Books</a></li>']
     if a["books"]:
         crumbs.append(f'<li><a href="{p}books/{book_slug[a["books"][0]]}/index.html">{e(a["books"][0])}</a></li>')
-    crumbs.append(f'<li aria-current="page"><span>{e(doc.title)}</span></li>')
+    crumbs.append(f'<li aria-current="page"><span title="{e(doc.title)}">{e(doc.title)}</span></li>')
 
     shown_books = a["books"] if len(a["books"]) <= 7 else a["books"][:5]
     pills = [f'<a class="pill-tag" href="{p}books/{book_slug[b]}/index.html">{e(b)}</a>' for b in shown_books]
@@ -719,7 +695,6 @@ def build_article(doc: Doc, ctx: dict) -> str:
     card = ""
     if doc.html_card:
         card = f"""<section class="compare" aria-label="The passages side by side">
-  <p class="compare-eyebrow eyebrow" aria-hidden="true">The passages</p>
   {doc.html_card}
 </section>"""
     verdict = ""
@@ -794,7 +769,7 @@ def build_page(doc: Doc, ctx: dict) -> str:
                   f'the original contact form no longer works and messages cannot be delivered through this site.</aside>')
     body = f"""<article class="article page-doc" aria-labelledby="art-title">
   <header class="art-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li aria-current="page"><span>{e(doc.title)}</span></li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li aria-current="page"><span title="{e(doc.title)}">{e(doc.title)}</span></li></ol></nav>
     <h1 id="art-title">{e(doc.title)}</h1>
     {meta}
   </header>
@@ -851,8 +826,8 @@ def build_home(ctx: dict, catalog: dict) -> str:
 
     body = f"""<div class="col">
   <section class="cbc-hero" aria-labelledby="home-title">
-    <div class="eyebrow"><span class="nw">Preserved archive</span> · <span class="nw">{len(arts)} articles</span> · <span class="nw">2010–2016</span></div>
     <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
+    <p class="cbc-sub-meta"><span class="nw">Preserved archive</span> · <span class="nw">{len(arts)} articles</span> · <span class="nw">2010–2016</span></p>
     {verses_html()}
     <p class="lede">Verse-by-verse answers to alleged Bible contradictions by {e(AUTHOR)}, preserved word for word.</p>
     <div class="search" id="searchWrap">
@@ -921,7 +896,6 @@ def build_books_index(ctx: dict, catalog: dict) -> str:
 </section>""")
     body = f"""<div class="col-wide">
   <header class="cbc-head">
-    <div class="eyebrow">Books</div>
     <h1>Browse by book</h1>
     <p>All 66 books of the Bible in canonical order. Each one lists the articles that discuss its passages.</p>
     <div class="books-tools">
@@ -960,7 +934,7 @@ def build_book(book: dict, idx: int, ctx: dict, catalog: dict) -> str:
     pager += "</nav>"
     body = f"""<div class="col">
   <header class="cbc-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Books</a></li><li aria-current="page"><span>{e(book["name"])}</span></li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Books</a></li><li aria-current="page"><span title="{e(book["name"])}">{e(book["name"])}</span></li></ol></nav>
     <div class="eyebrow">{e(book["testament"])} · {e(book["group"])}</div>
     <h1>{e(book["name"])}</h1>
     <p>{n} article{"s" if n != 1 else ""} discuss{"" if n != 1 else "es"} passages from {e(book["name"])}.</p>
@@ -982,14 +956,13 @@ def build_categories_index(ctx: dict, catalog: dict) -> str:
         items = []
         for c in cats:
             arts = sorted((ctx["articles"][s] for s in c["article_slugs"]), key=lambda d: d.entry["date"], reverse=True)
-            sample = "".join(f"<li>{e(d.title)}</li>" for d in arts[:3])
+            sample = "".join(f'<li title="{e(d.title)}">{e(d.title)}</li>' for d in arts[:3])
             items.append(f'<li><a class="cat-card" href="{c["slug"]}/index.html"><span class="cat-top"><span class="cat-n">{e(c["name"])}</span>'
                          f'<span class="cat-c">{c["article_count"]}<span class="sr-only"> articles</span></span></span>'
                          f'<ul class="cat-sample">{sample}</ul></a></li>')
         secs.append(f'<section class="cat-group"><h2 class="eyebrow">{e(g)}</h2><ul class="cat-grid">{"".join(items)}</ul></section>')
     body = f"""<div class="col-wide">
   <header class="cbc-head">
-    <div class="eyebrow">Browse by theme</div>
     <h1>Themes &amp; series</h1>
     <p>The {len(catalog["categories"])} series and themes from the original site, from the SAB roundups to the essays on Jesus’ stenographers.</p>
   </header>
@@ -1005,7 +978,7 @@ def build_category(cat: dict, ctx: dict) -> str:
     n = len(arts)
     body = f"""<div class="col">
   <header class="cbc-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Themes</a></li><li aria-current="page"><span>{e(cat["name"])}</span></li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Themes</a></li><li aria-current="page"><span title="{e(cat["name"])}">{e(cat["name"])}</span></li></ol></nav>
     <div class="eyebrow">{e(cat["group"])}</div>
     <h1>{e(cat["name"])}</h1>
     <p>{n} article{"s" if n != 1 else ""}.</p>
