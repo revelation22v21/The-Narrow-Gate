@@ -292,16 +292,18 @@ def check_browser(fail, shots: Path | None) -> None:
                 # Verify site-wide Light (Parchment) / Dark toggle in top-right header
                 if tag == "desktop":
                     page.goto(f"http://127.0.0.1:{port}/bible/articles/how-did-king-josiah-die/", wait_until="networkidle")
+                    if page.evaluate("document.documentElement.getAttribute('data-theme')") != "parchment":
+                        fail("bible-article@desktop: default theme is not parchment")
                     page.click("#siteThemeToggle")
                     page.wait_for_timeout(150)
+                    if page.evaluate("document.documentElement.getAttribute('data-theme')") != "dark":
+                        fail("bible-article@desktop: dark theme toggle failed")
+                    page.click("#siteThemeToggle")
+                    page.wait_for_timeout(100)
                     if page.evaluate("document.documentElement.getAttribute('data-theme')") != "parchment":
                         fail("bible-article@desktop: parchment theme toggle failed")
                     if shots:
                         page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
-                    page.click("#siteThemeToggle")
-                    page.wait_for_timeout(100)
-                    if page.evaluate("document.documentElement.getAttribute('data-theme')") != "dark":
-                        fail("bible-article@desktop: dark theme toggle failed")
 
                 ctx.close()
             browser.close()

@@ -44,6 +44,10 @@ img {
 
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
 }
 
 button {
@@ -700,6 +704,40 @@ html:has(body.page-home) {
   margin-left: var(--space-1);
 }
 
+.daily-verse {
+  max-width: 34rem;
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--hairline-hero);
+}
+
+.daily-verse-date {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-hero-accent);
+}
+
+.daily-verse-text {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-16);
+  line-height: 1.45;
+  color: var(--ink-hero-primary);
+}
+
+.daily-verse-ref {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-hero-accent);
+}
+
 .home-latest {
   max-width: min(44rem, 52vw);
   margin-top: var(--space-8);
@@ -1091,10 +1129,19 @@ html:has(body.page-home) {
 
 .sermon-row {
   display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr) 4.5rem auto;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-6);
-  padding: var(--space-5) 0;
+  grid-template-columns: 7.5rem 9.5rem minmax(0, 1fr) 4.5rem auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) 0;
+}
+
+.sermon-row-thumb {
+  width: 7.5rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border: var(--border-width) solid var(--hairline);
+  background: var(--bg-band);
 }
 
 .sermon-row-date,
@@ -1178,28 +1225,43 @@ html:has(body.page-home) {
   }
 
   .sermon-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-4);
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .sermon-row-thumb {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 6.25rem;
   }
 
   .sermon-row-title-wrap {
-    grid-column: 1 / -1;
-    order: 1;
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
   }
 
   .sermon-row-date {
-    grid-column: 1;
-    order: 2;
+    grid-column: 2;
+    grid-row: 2;
+    order: 0;
+    white-space: normal;
   }
 
   .sermon-row-dur {
     grid-column: 2;
-    order: 2;
+    grid-row: 3;
+    justify-self: start;
+    order: 0;
+    text-align: left;
   }
 
   .sermon-row-actions {
-    grid-column: 1 / -1;
-    order: 3;
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    order: 0;
   }
 }
 
@@ -1409,48 +1471,162 @@ html:has(body.page-home) {
    Hover (Pointer Fine Only) & Reduced Motion
    ========================================================================== */
 
+a:focus-visible {
+  color: var(--ink-link-hover);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ink-link-hover);
+}
+
+a:active {
+  color: var(--ink-link-active);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ink-link-active);
+}
+
+.source-link:focus-visible,
+.source-link:active,
+.page-ref:focus-visible,
+.page-ref:active,
+.contact-heading a:focus-visible,
+.contact-heading a:active,
+.giving-link:focus-visible,
+.giving-link:active,
+a.brand:focus-visible,
+a.brand:active,
+a.download-btn:focus-visible,
+a.download-btn:active {
+  text-decoration: none;
+}
+
+.source-link:focus-visible,
+.page-ref:focus-visible,
+.contact-heading a:focus-visible,
+.giving-link:focus-visible .giving-handle {
+  color: var(--ink-link-hover);
+  border-bottom-color: var(--ink-link-hover);
+}
+
+.source-link:active,
+.page-ref:active,
+.contact-heading a:active,
+.giving-link:active .giving-handle {
+  color: var(--ink-link-active);
+  border-bottom-color: var(--ink-link-active);
+}
+
+.site-header--overlay a:focus-visible,
+.hero a:focus-visible,
+.home-latest a:focus-visible {
+  color: var(--ink-link-hover-hero);
+  text-decoration-color: var(--ink-link-hover-hero);
+}
+
+.site-header--overlay a:active,
+.hero a:active,
+.home-latest a:active {
+  color: var(--ink-link-active-hero);
+  text-decoration-color: var(--ink-link-active-hero);
+}
+
+.hero .source-link:focus-visible,
+.hero-verse .source-link:focus-visible,
+.daily-verse .source-link:focus-visible {
+  color: var(--ink-link-hover-hero);
+  border-bottom-color: var(--ink-link-hover-hero);
+  text-decoration: none;
+}
+
+.hero .source-link:active,
+.hero-verse .source-link:active,
+.daily-verse .source-link:active {
+  color: var(--ink-link-active-hero);
+  border-bottom-color: var(--ink-link-active-hero);
+  text-decoration: none;
+}
+
+a.download-btn:hover,
+a.download-btn:focus-visible,
+a.download-btn:active {
+  color: var(--ink-on-accent);
+  text-decoration: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .brand:hover .brand-name,
-  .site-nav-list a:hover,
+  a:hover {
+    color: var(--ink-link-hover);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--ink-link-hover);
+  }
+
   .theme-switch:hover,
   .aa-toggle:hover,
-  .page-ref:hover,
+  .nav-toggle:hover,
+  .sermon-row-btn:hover {
+    color: var(--ink-link-hover);
+  }
+
   .source-link:hover,
-  .footer-inner a:hover,
-  .quiet-link:hover,
-  .sermon-row-btn:hover,
-  .sermon-row-yt:hover,
-  .narrow-links a:hover,
-  .contact-channels a:hover,
-  .contact-channels a:hover span,
-  .giving-link:hover .giving-via {
-    color: var(--ink-primary);
-  }
-
   .page-ref:hover,
-  .source-link:hover {
-    border-bottom-color: var(--ink-accent);
+  .contact-heading a:hover,
+  .giving-link:hover,
+  a.brand:hover,
+  a.download-btn:hover {
+    text-decoration: none;
   }
 
-  .site-header--overlay .site-nav-list a:hover,
+  .source-link:hover,
+  .page-ref:hover,
+  .contact-heading a:hover,
+  .giving-link:hover .giving-handle {
+    color: var(--ink-link-hover);
+    border-bottom-color: var(--ink-link-hover);
+  }
+
+  a.brand:hover .brand-name {
+    color: var(--ink-link-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--ink-link-hover);
+  }
+
+  .site-header--overlay a:hover,
+  .hero a:hover,
+  .home-latest a:hover {
+    color: var(--ink-link-hover-hero);
+    text-decoration-color: var(--ink-link-hover-hero);
+  }
+
   .site-header--overlay .theme-switch:hover,
   .site-header--overlay .aa-toggle:hover,
-  .site-header--overlay .brand:hover .brand-name,
+  .site-header--overlay .nav-toggle:hover,
+  .site-header--overlay a.brand:hover .brand-name {
+    color: var(--ink-link-hover-hero);
+    text-decoration-color: var(--ink-link-hover-hero);
+  }
+
+  .hero .source-link:hover,
   .hero-verse .source-link:hover,
-  .home-latest .quiet-link:hover {
-    color: var(--ink-hero-primary);
+  .daily-verse .source-link:hover {
+    color: var(--ink-link-hover-hero);
+    border-bottom-color: var(--ink-link-hover-hero);
+    text-decoration: none;
   }
 
   .contact-channels a:hover .channel-icon,
   .giving-link:hover .giving-icon {
-    fill: var(--ink-primary);
-    color: var(--ink-primary);
+    fill: var(--ink-link-hover);
+    color: var(--ink-link-hover);
   }
 
-  .contact-heading a:hover,
-  .giving-link:hover .giving-handle {
-    color: var(--ink-accent);
-    border-bottom-color: var(--ink-accent);
+  .giving-link:hover .giving-via {
+    color: var(--ink-link-hover);
   }
 
   .sermon-still button:hover img {

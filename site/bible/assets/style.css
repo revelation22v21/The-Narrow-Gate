@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The Narrow Gate — Bible Archive (/bible/) Reader Stylesheet
+   The Narrow Gate — Apologetics (/bible/) Reader Stylesheet
    Inherits all color, font, and spacing tokens from /tokens.css and global
    chrome from /styles.css. Defaults to Narrow Gate dark; supports optional
    Parchment light reading mode via :root[data-theme="parchment"].
@@ -200,8 +200,12 @@ body.cbc-body {
 
 @media (hover: hover) and (pointer: fine) {
   .cbc-nav a:hover {
-    color: var(--cbc-ink);
-    background: var(--cbc-surface);
+    color: var(--ink-link-hover);
+    background: transparent;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--ink-link-hover);
   }
 }
 
@@ -835,7 +839,13 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .crumbs a:hover { color: var(--cbc-accent); }
+  .crumbs a:hover {
+    color: var(--ink-link-hover);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--ink-link-hover);
+  }
 }
 
 /* ---------- Article ---------- */
@@ -938,7 +948,9 @@ input[type="search"]::-webkit-search-cancel-button {
 
 @media (hover: hover) and (pointer: fine) {
   .art-links a:hover {
-    border-bottom-color: var(--cbc-accent);
+    color: var(--ink-link-hover);
+    border-bottom-color: var(--ink-link-hover);
+    text-decoration: none;
   }
 }
 
@@ -1059,7 +1071,11 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .prose a:hover { text-decoration-color: var(--cbc-accent); }
+  .prose a:hover {
+    color: var(--ink-link-hover);
+    text-decoration-color: var(--ink-link-hover);
+    text-decoration-thickness: 1px;
+  }
 }
 
 .prose p.has-lead { margin-top: 1.9em; }
@@ -1176,8 +1192,9 @@ input[type="search"]::-webkit-search-cancel-button {
 
 @media (hover: hover) and (pointer: fine) {
   .cited-list a:hover {
-    color: var(--cbc-accent);
-    text-decoration-color: var(--cbc-accent);
+    color: var(--ink-link-hover);
+    text-decoration-color: var(--ink-link-hover);
+    text-decoration-thickness: 1px;
   }
 }
 
@@ -1680,4 +1697,70 @@ input[type="search"]::-webkit-search-cancel-button {
   .foot { margin-top: 24pt; background: none; }
   .foot-inner { padding: 12pt 0; grid-template-columns: 1fr 1fr; }
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: var(--cbc-print-muted); word-break: break-all; }
+}
+
+.cbc-body a:focus-visible {
+  color: var(--ink-link-hover);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ink-link-hover);
+}
+
+.cbc-body a:active {
+  color: var(--ink-link-active);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ink-link-active);
+}
+
+.cbc-body a.brand:focus-visible,
+.cbc-body a.brand:active,
+.cbc-body .art-links a:focus-visible,
+.cbc-body .art-links a:active {
+  text-decoration: none;
+}
+
+.cbc-body a.brand:focus-visible .brand-name {
+  color: var(--ink-link-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ink-link-hover);
+}
+
+.cbc-body a.brand:active .brand-name,
+.cbc-body .art-links a:active {
+  color: var(--ink-link-active);
+  text-decoration-color: var(--ink-link-active);
+  border-bottom-color: var(--ink-link-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cbc-body a:hover {
+    color: var(--ink-link-hover);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--ink-link-hover);
+  }
+
+  .cbc-body a.brand:hover,
+  .cbc-body .art-links a:hover {
+    text-decoration: none;
+  }
+
+  .cbc-body a.brand:hover .brand-name {
+    color: var(--ink-link-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--ink-link-hover);
+  }
+
+  .cbc-body .art-links a:hover {
+    color: var(--ink-link-hover);
+    border-bottom-color: var(--ink-link-hover);
+  }
 }

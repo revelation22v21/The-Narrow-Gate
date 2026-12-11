@@ -46,8 +46,8 @@
     var date = fmtDate(s.date);
     var dur = s.duration || "\u2014";
     var watch = "https://www.youtube.com/watch?v=" + encodeURIComponent(s.id);
-    var thumb = s.thumb || ("/assets/sermons/" + encodeURIComponent(s.id) + ".jpg");
-    var fallback = "https://i.ytimg.com/vi/" + encodeURIComponent(s.id) + "/hqdefault.jpg";
+    var thumb = thumbFor(s);
+    var fallback = ytFallback(s);
     return (
       '<article class="sermon-lead">' +
         '<div class="sermon-still">' +
@@ -69,6 +69,14 @@
     );
   }
 
+  function thumbFor(s) {
+    return s.thumb || ("/assets/sermons/" + encodeURIComponent(s.id) + ".jpg");
+  }
+
+  function ytFallback(s) {
+    return "https://i.ytimg.com/vi/" + encodeURIComponent(s.id) + "/hqdefault.jpg";
+  }
+
   function renderRow(s) {
     var parts = splitTitle(s.title);
     var date = fmtDate(s.date);
@@ -77,6 +85,7 @@
     return (
       '<li class="sermon-row-item">' +
         '<div class="sermon-row">' +
+          '<img class="sermon-row-thumb" src="' + esc(thumbFor(s)) + '" data-fallback="' + esc(ytFallback(s)) + '" alt="" width="1280" height="720" decoding="async">' +
           '<time class="sermon-row-date" datetime="' + esc(s.date || "") + '">' + esc(date) + "</time>" +
           '<div class="sermon-row-title-wrap">' +
             '<h2 class="sermon-row-title">' + esc(parts.main) + "</h2>" +

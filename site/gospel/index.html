@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="parchment">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,12 +18,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Narrow Gate mark beside a narrow, warmly lit opening in a dark stone wall.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@riggnaros">
+  <meta name="twitter:site" content="@revelation22v21">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
-  <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};if(p.theme==="parchment")d.setAttribute("data-theme","parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}</script>
+  <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};var raw=p.theme==="candlelight"?"dark":p.theme;d.setAttribute("data-theme",raw==="dark"?"dark":"parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}</script>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/gospel.css">
@@ -43,7 +43,7 @@
           <ul class="site-nav-list">
             <li><a href="/mission/">Mission</a></li>
             <li><a href="/gospel/" aria-current="page">Gospel</a></li>
-            <li><a href="/bible/">Bible Archive</a></li>
+            <li><a href="/bible/">Apologetics</a></li>
             <li><a href="/sermons/">Sermons</a></li>
             <li class="nav-sep" aria-hidden="true"></li>
             <li><a href="/about/">About</a></li>
@@ -51,7 +51,7 @@
           </ul>
         </nav>
         <div class="topbar-tools">
-          <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="true" aria-label="Switch to dark mode">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
@@ -72,18 +72,31 @@
         <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=1+Corinthians+15%3A3-4&amp;version=KJV" target="_blank" rel="noopener"><cite>1 Corinthians 15:3&ndash;4</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
       </blockquote>
 
-      <nav class="gospel-index" aria-label="Gospel chapters">
-        <a href="#god"><span class="gospel-index-num" aria-hidden="true">I</span> God</a>
-        <a href="#man"><span class="gospel-index-num" aria-hidden="true">II</span> Man</a>
-        <a href="#christ"><span class="gospel-index-num" aria-hidden="true">III</span> Christ</a>
-        <a href="#response"><span class="gospel-index-num" aria-hidden="true">IV</span> Response</a>
+      <nav class="gospel-map" aria-label="The gospel in four steps">
+        <ol class="gospel-path">
+          <li class="path-step"><a href="#god"><span class="path-num">1</span><span class="path-name">God</span><span class="path-sub">Holy Creator</span></a></li>
+          <li class="path-step"><a href="#man"><span class="path-num">2</span><span class="path-name">Man</span><span class="path-sub">Sinful and condemned</span></a></li>
+          <li class="path-step"><a href="#christ"><span class="path-num">3</span><span class="path-name">Christ</span><span class="path-sub">Our substitute</span></a></li>
+          <li class="path-gate" aria-hidden="true">
+            <svg class="gate-icon" viewBox="0 0 134 424" focusable="false"><path fill="currentColor" transform="translate(-189 -44)" d="M189 44h57.5v134H189zM265.5 44H323v134h-57.5zM189 197h57.5v271H189zM265.5 197H323v271h-57.5z"/></svg>
+            <span class="gate-label">The Narrow Gate</span>
+          </li>
+          <li class="path-step"><a href="#response"><span class="path-num">4</span><span class="path-name">Response</span><span class="path-sub">Repent, believe, be baptized</span></a></li>
+        </ol>
       </nav>
     </header>
 
     <section class="gospel-chapter" id="god" aria-labelledby="god-title">
       <div class="gospel-chapter-inner">
-        <span class="chapter-numeral" aria-hidden="true">I</span>
+        <span class="chapter-numeral" aria-hidden="true">1</span>
         <div class="chapter-body">
+          <ol class="chapter-path" aria-label="Step 1 of 4">
+            <li class="is-current"><a href="#god"><span>1</span> God</a></li>
+            <li><a href="#man"><span>2</span> Man</a></li>
+            <li><a href="#christ"><span>3</span> Christ</a></li>
+            <li class="chapter-path-gate" aria-hidden="true"><svg viewBox="0 0 134 424" focusable="false"><path fill="currentColor" transform="translate(-189 -44)" d="M189 44h57.5v134H189zM265.5 44H323v134h-57.5zM189 197h57.5v271H189zM265.5 197H323v271h-57.5z"/></svg></li>
+            <li><a href="#response"><span>4</span> Response</a></li>
+          </ol>
           <h2 class="chapter-title" id="god-title">Holy Creator</h2>
           <p class="chapter-prose">The Bible begins with God. He made the heavens and the earth, and He made us in His own image. He is holy, and we belong to Him. The gospel begins here, with the God who created us and to whom we will give account.</p>
           <div class="chapter-verses">
@@ -108,8 +121,15 @@
 
     <section class="gospel-chapter gospel-chapter--band gospel-chapter--flip" id="man" aria-labelledby="man-title">
       <div class="gospel-chapter-inner">
-        <span class="chapter-numeral" aria-hidden="true">II</span>
+        <span class="chapter-numeral" aria-hidden="true">2</span>
         <div class="chapter-body">
+          <ol class="chapter-path" aria-label="Step 2 of 4">
+            <li><a href="#god"><span>1</span> God</a></li>
+            <li class="is-current"><a href="#man"><span>2</span> Man</a></li>
+            <li><a href="#christ"><span>3</span> Christ</a></li>
+            <li class="chapter-path-gate" aria-hidden="true"><svg viewBox="0 0 134 424" focusable="false"><path fill="currentColor" transform="translate(-189 -44)" d="M189 44h57.5v134H189zM265.5 44H323v134h-57.5zM189 197h57.5v271H189zM265.5 197H323v271h-57.5z"/></svg></li>
+            <li><a href="#response"><span>4</span> Response</a></li>
+          </ol>
           <h2 class="chapter-title" id="man-title">Sinful and Condemned</h2>
           <p class="chapter-prose">We were made for God, but all of us have sinned and fallen short of His glory. The wages of sin is death. We cannot put this right by our own goodness. We stand condemned and need a Savior.</p>
           <div class="chapter-verses">
@@ -134,8 +154,15 @@
 
     <section class="gospel-chapter gospel-chapter--climax" id="christ" aria-labelledby="christ-title">
       <div class="gospel-chapter-inner">
-        <span class="chapter-numeral" aria-hidden="true">III</span>
+        <span class="chapter-numeral" aria-hidden="true">3</span>
         <div class="chapter-body">
+          <ol class="chapter-path" aria-label="Step 3 of 4">
+            <li><a href="#god"><span>1</span> God</a></li>
+            <li><a href="#man"><span>2</span> Man</a></li>
+            <li class="is-current"><a href="#christ"><span>3</span> Christ</a></li>
+            <li class="chapter-path-gate" aria-hidden="true"><svg viewBox="0 0 134 424" focusable="false"><path fill="currentColor" transform="translate(-189 -44)" d="M189 44h57.5v134H189zM265.5 44H323v134h-57.5zM189 197h57.5v271H189zM265.5 197H323v271h-57.5z"/></svg></li>
+            <li><a href="#response"><span>4</span> Response</a></li>
+          </ol>
           <h2 class="chapter-title" id="christ-title">Our Substitute, Who Died and Rose</h2>
           <blockquote class="chapter-verse chapter-climax-verse">
             <p>For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him.</p>
@@ -154,8 +181,15 @@
 
     <section class="gospel-chapter gospel-chapter--flip" id="response" aria-labelledby="response-title">
       <div class="gospel-chapter-inner">
-        <span class="chapter-numeral" aria-hidden="true">IV</span>
+        <span class="chapter-numeral" aria-hidden="true">4</span>
         <div class="chapter-body">
+          <ol class="chapter-path" aria-label="Step 4 of 4">
+            <li><a href="#god"><span>1</span> God</a></li>
+            <li><a href="#man"><span>2</span> Man</a></li>
+            <li><a href="#christ"><span>3</span> Christ</a></li>
+            <li class="chapter-path-gate" aria-hidden="true"><svg viewBox="0 0 134 424" focusable="false"><path fill="currentColor" transform="translate(-189 -44)" d="M189 44h57.5v134H189zM265.5 44H323v134h-57.5zM189 197h57.5v271H189zM265.5 197H323v271h-57.5z"/></svg></li>
+            <li class="is-current"><a href="#response"><span>4</span> Response</a></li>
+          </ol>
           <h2 class="chapter-title" id="response-title">Repent, Believe, and Be Baptized</h2>
           <p class="chapter-prose">The Lord Jesus calls us to repent and believe the gospel, and to be baptized, as He commanded and as the apostles preached from the first day of the church. Salvation is God&rsquo;s gift of grace, received through faith, not earned by our works. Turn from your sin, trust in Christ, who died for our sins and rose again, and obey Him in baptism.</p>
           <div class="chapter-verses">
@@ -221,8 +255,8 @@
       </div>
       <div class="footer-links">
         <a href="https://www.youtube.com/@scripture.sentinel" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.twitch.tv/riggnaros_gg" target="_blank" rel="noopener">Twitch</a>
-        <a href="https://x.com/riggnaros" target="_blank" rel="noopener">X</a>
+        <a href="https://www.twitch.tv/revelation22v21" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://x.com/revelation22v21" target="_blank" rel="noopener">X</a>
       </div>
     </div>
   </footer>

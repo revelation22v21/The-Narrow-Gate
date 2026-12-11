@@ -51,34 +51,149 @@
   margin-left: var(--space-1);
 }
 
-/* Quiet single inline chapter index (zero boxes) */
-.gospel-index {
+/* Four-step path: hairline only, no boxes, badges, or glow */
+.gospel-map {
   margin-top: var(--space-12);
-  padding-top: var(--space-5);
+  padding-top: var(--space-6);
   border-top: var(--border-width) solid var(--hairline);
+}
+
+.gospel-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.gospel-path::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: var(--border-width);
+  background: var(--hairline-strong);
+}
+
+.path-step,
+.path-gate {
+  position: relative;
+  z-index: 1;
+}
+
+.path-step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.path-step a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 44px;
+  width: min(100%, 11rem);
+  padding: var(--space-2) var(--space-2);
+  text-align: center;
+  text-decoration: none;
+  background: var(--bg-ground);
+}
+
+.path-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-28);
+  line-height: 1;
+  color: var(--ink-accent);
+}
+
+.path-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-20);
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.path-sub {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-muted);
+}
+
+.path-gate {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  color: var(--ink-accent);
+  background: var(--bg-ground);
+}
+
+.gate-icon {
+  width: auto;
+  height: 64px;
+  display: block;
+}
+
+.gate-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.chapter-path {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-8);
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: 0 0 var(--space-3);
+  border-bottom: var(--border-width) solid var(--hairline);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
 }
 
-.gospel-index a {
+.chapter-path a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-serif);
-  font-size: var(--text-20);
-  color: var(--ink-secondary);
+  gap: 0.35rem;
+  color: var(--ink-muted);
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.gospel-index-num {
-  font-family: var(--font-serif);
-  font-style: italic;
+.chapter-path .is-current a {
   color: var(--ink-accent);
+}
+
+.chapter-path-gate {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-accent);
+}
+
+.chapter-path-gate svg {
+  height: 28px;
+  width: auto;
+  display: block;
 }
 
 /* Chapters: Roman numeral in left margin, varying scale & cadence per chapter */
@@ -361,12 +476,37 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .gospel-index a:hover {
-    color: var(--ink-primary);
-  }
-
   .download-btn:hover {
     opacity: 0.9;
+  }
+}
+
+@media (max-width: 960px) {
+  .gospel-path {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .gospel-path::before {
+    left: 50%;
+    right: auto;
+    top: 4%;
+    bottom: 4%;
+    width: var(--border-width);
+    height: auto;
+  }
+
+  .path-step a {
+    width: min(100%, 16rem);
+    margin-inline: auto;
+    background: var(--bg-ground);
+  }
+
+  .path-gate {
+    flex-direction: row;
+    justify-content: center;
+    padding: var(--space-3) 0;
   }
 }
 
