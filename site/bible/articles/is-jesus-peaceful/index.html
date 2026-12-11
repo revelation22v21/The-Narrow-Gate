@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>Yes.</strong></p><blockquote><p><em>Blessed are the peacemakers, for they shall be called sons of God.</em></p></blockquote><p class="ref"><strong>Matthew 5:9</strong> NASB</p><blockquote><p><em>And behold, one of those who were with Jesus reached and drew out his sword, and struck the slave of the high priest and cut off his ear.</em><br/><em>52 Then Jesus said to him, “Put your sword back into its place; for all those who take up the sword shall perish by the sword.”</em></p></blockquote><p class="ref"><strong>Matthew 26:51-52</strong> NASB</p><blockquote><p><em>Glory to God in the highest,</em><br/><em>And on earth peace among men with whom He is pleased.</em></p></blockquote><p class="ref"><strong>Luke 2:14</strong> NASB</p><blockquote><p><em>Peace I leave with you; My peace I give to you; not as the world gives do I give to you. Do not let your heart be troubled, nor let it be fearful.</em></p></blockquote><p class="ref"><strong>John 14:27</strong> NASB</p><blockquote><p><em>These things I have spoken to you, so that in Me you may have peace. In the world you have tribulation, but take courage; I have overcome the world.</em></p></blockquote><p class="ref"><strong>John 16:33</strong> NASB</p><blockquote><p><em>The word which He sent to the sons of Israel, preaching peace through Jesus Christ (He is Lord of all)</em></p></blockquote><p class="ref"><strong>Acts 10:36</strong> NASB</p></div><div class="side-q side-b"><p class="lbl"><strong>No.</strong></p><blockquote><p><em>Do not think that I came to bring peace on the earth; I did not come to bring peace, but a sword.</em></p></blockquote><p class="ref"><strong>Matthew 10:34</strong> NASB</p><blockquote><p><em>Do you suppose that I came to grant peace on earth? I tell you, no, but rather division;</em><br/><em>52 for from now on five members in one household will be divided, three against two and two against three.</em></p></blockquote><p class="ref"><strong>Luke 12:51-52</strong> NASB</p><blockquote><p><em>And He said to them, “But now, whoever has a money belt is to take it along, likewise also a bag, and whoever has no sword is to sell his coat and buy one.”</em></p></blockquote><p class="ref"><strong>Luke 22:36</strong> NASB</p><blockquote><p><em>And I saw heaven opened, and behold, a white horse, and He who sat on it is called Faithful and True, and in righteousness He judges and wages war.</em></p></blockquote><p class="ref"><strong>Revelation 19:11</strong> NASB</p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/sword.html" rel="noopener"><strong>SAB Contradiction 438</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/sword.html" rel="noopener" target="_blank"><strong>SAB Contradiction 438</strong></a></p>
 <p class="has-lead"><strong class="lead">The Problem</strong><br class="lead-br"/>
 Is Jesus peaceful? The trigger in this question is that we should reply a priori: Yes, of course He is. However reading all the texts we discover that it is not as easy as that.</p>
 <p class="has-lead"><strong class="lead">List 1, Yes.</strong><br class="lead-br"/>
@@ -152,7 +122,7 @@ The second list is remarkably smaller, only 4 texts to prove that Jesus is not p
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/matthew/index.html">Matthew 5:9</a>, <a href="../../books/matthew/index.html">Matthew 10:34</a>, <a href="../../books/matthew/index.html">Matthew 26:51-52</a>, <a href="../../books/luke/index.html">Luke 2:14</a>, <a href="../../books/luke/index.html">Luke 12:51-52</a>, <a href="../../books/luke/index.html">Luke 22:36</a>, <a href="../../books/john/index.html">John 14:27</a>, <a href="../../books/john/index.html">John 16:33</a>, <a href="../../books/acts/index.html">Acts 10:36</a>, <a href="../../books/revelation/index.html">Revelation 19:11</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-426-450-fully-rejected/index.html">SAB Contradictions 426 – 450 fully rejected</a>.</p>
-    <p class="source-note">Originally published 17 November 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/is-jesus-peaceful/" rel="noopener">contradictingbiblecontradictions.com/is-jesus-peaceful/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 17 November 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/is-jesus-peaceful/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/is-jesus-peaceful/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Matthew &amp; Luke</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-426-450-fully-rejected/index.html"><span class="t">SAB Contradictions 426 – 450 fully rejected</span><span class="meta"><time datetime="2016-04-04">04 April 2016</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +25</span></span><span class="side"><span class="sab">SAB 426-450</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-476-492-fully-rejected/index.html"><span class="t">SAB Contradictions 476 – 492 fully rejected</span><span class="meta"><time datetime="2016-05-19">19 May 2016</time><span class="bk">Genesis, 2 Kings, 1 Chronicles, 2 Chronicles +19</span></span><span class="side"><span class="sab">SAB 476-492</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-201-225-fully-rejected/index.html"><span class="t">SAB Contradictions 201 – 225 fully rejected</span><span class="meta"><time datetime="2012-12-10">10 December 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +26</span></span><span class="side"><span class="sab">SAB 201-225</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-126-150-fully-rejected/index.html"><span class="t">SAB Contradictions 126 – 150 fully rejected.</span><span class="meta"><time datetime="2011-07-04">04 July 2011</time><span class="bk">Genesis, Exodus, Leviticus, 2 Samuel +28</span></span><span class="side"><span class="sab">SAB 126-150</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/in-whose-name-is-baptism-to-be-performed/index.html"><span class="eyebrow">← Older</span><span class="pg-t">In whose name is baptism to be performed?</span></a><a class="pg next" href="../../articles/does-god-have-a-body/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Does God have a Body?</span></a></nav>
@@ -168,7 +138,7 @@ The second list is remarkably smaller, only 4 texts to prove that Jesus is not p
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

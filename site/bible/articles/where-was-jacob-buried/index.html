@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>Machpelah</strong></p><blockquote><p><em>13 for his sons carried him [Jacob] to the land of Canaan and buried him in the cave of the field of Machpelah before Mamre, which Abraham had bought along with the field for a burial site from Ephron the Hittite.</em></p></blockquote><p class="ref"><strong>NASB Genesis 50:13</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>Shechem</strong></p><blockquote><p><em>15 And Jacob went down to Egypt and there he and our fathers died.</em><br/><em>16 From there they were removed to Shechem and laid in the tomb which Abraham had purchased for a sum of money from the sons of Hamor in Shechem.</em></p></blockquote><p class="ref"><strong>NASB Acts 7:15-16</strong></p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/jacob_buried.html" rel="noopener"><strong>SAB Contradiction 242</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/jacob_buried.html" rel="noopener" target="_blank"><strong>SAB Contradiction 242</strong></a></p>
 <h2>The Problem</h2>
 <p>Jacob was buried in Machpelah according to Moses (Genesis), but according to Stephen (Acts) it seems that he was buried in Shechem. What now?</p>
 <h2>Correct translation</h2>
@@ -132,7 +102,7 @@
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 50:13</a>, <a href="../../books/acts/index.html">Acts 7:15</a>, <a href="../../books/acts/index.html">Acts 7:15-16</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-226-250-fully-rejected/index.html">SAB Contradictions 226 – 250 fully rejected</a>.</p>
-    <p class="source-note">Originally published 24 January 2011 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/where-was-jacob-buried/" rel="noopener">contradictingbiblecontradictions.com/where-was-jacob-buried/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 24 January 2011 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/where-was-jacob-buried/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/where-was-jacob-buried/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Acts</h2><ul class="alist"><li><a class="arow" href="../../articles/who-bought-the-sepulchre-in-shechem-from-the-sons-of-hamor/index.html"><span class="t">Who bought the sepulchre in Shechem from the sons of Hamor?</span><span class="meta"><time datetime="2011-01-31">31 January 2011</time><span class="bk">Genesis, Joshua, Acts</span></span><span class="side"><span class="sab">SAB 241</span></span></a></li><li><a class="arow" href="../../articles/how-many-were-in-jacobs-family-when-they-came-into-egypt/index.html"><span class="t">How many were in Jacob’s family when they came into Egypt?</span><span class="meta"><time datetime="2010-12-13">13 December 2010</time><span class="bk">Genesis, Exodus, Acts</span></span><span class="side"><span class="sab">SAB 234</span></span></a></li><li><a class="arow" href="../../articles/how-long-was-the-egyptian-captivity/index.html"><span class="t">How long was the Egyptian Captivity?</span><span class="meta"><time datetime="2010-11-29">29 November 2010</time><span class="bk">Genesis, Exodus, Acts, Galatians</span></span><span class="side"><span class="sab">SAB 86</span></span></a></li><li><a class="arow" href="../../articles/how-old-was-abram-when-ishmael-was-born/index.html"><span class="t">How old was Abram when Ishmael was born?</span><span class="meta"><time datetime="2010-11-22">22 November 2010</time><span class="bk">Genesis, Acts</span></span><span class="side"><span class="sab">SAB 8</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/who-appeared-to-moses-in-the-burning-bush/index.html"><span class="eyebrow">← Older</span><span class="pg-t">Who appeared to Moses in the burning bush?</span></a><a class="pg next" href="../../articles/who-bought-the-sepulchre-in-shechem-from-the-sons-of-hamor/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Who bought the sepulchre in Shechem from the sons of Hamor?</span></a></nav>
@@ -148,7 +118,7 @@
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

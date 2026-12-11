@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,27 +83,27 @@
   <div class="prose" data-verbatim>
 <p>Unmasking of 25 alleged Bible Contradictions of different nature.<br/>
 (Used version: NASB, unless differently mentioned)</p>
-<p class="has-lead"><strong class="lead">426. <a href="http://skepticsannotatedbible.com/contra/sons_of_Heman.html" rel="noopener">Who were the sons of Heman?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">426. <a href="http://skepticsannotatedbible.com/contra/sons_of_Heman.html" rel="noopener" target="_blank">Who were the sons of Heman?</a></strong><br class="lead-br"/>
 Bukkiah, Mattaniah, Uzziel, Shebuel and Jerimoth, Hananiah, Hanani, Eliathah, Giddalti and Romamti-ezer, Joshbekashah, Mallothi, Hothir, Mahazioth (1 Chronicles 25:4)<br/>
 <strong>Right so</strong>. Heman who worked under king David had 14 sons. David reigned from 1010 – 970 BC.</p>
 <p>Jehiel and Shimei (2 Chronicles 29:14)<br/>
 <strong>Partly right</strong>. These two descendants of Heman lived about 300 years later, at the time of Hezekiah, who was king from 715 – 686 BC. According to the rule “The son of a son is a son,” each descendant of Heman could be called “son of Heman”. Compare: Jesus the Son of David.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">427. <a href="http://skepticsannotatedbible.com/contra/speech.html" rel="noopener">Was Jesus silent during his trial before Pilate?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">427. <a href="http://skepticsannotatedbible.com/contra/speech.html" rel="noopener" target="_blank">Was Jesus silent during his trial before Pilate?</a></strong><br class="lead-br"/>
 He was silent. (Matthew 27:12-14, Mark 15:3-5)<br/>
 <strong>Very wrong</strong>. The <em>first part of the trial</em> before Pilate (i.e. before his interview with Herod). Jesus was accused of claiming to be the King of the Jews and by speaking <em>Jesus confirmed that claim</em>. This was not so great a problem for Pilate as everyone could speak as he pleased. What were his punishable activities, that was the question. The accusers saw that Pilate was not impressed, and therefore came up with all sorts of accusations on which Jesus refused to react. Jesus probably started from the principle that the accuser had the burden to give proof. This was pretty confusing for a man like Pilate who turned out to be a man following the movements of the people instead of principles of justice.</p>
 <p>He spoke many words on his own behalf. (John 18:33-37)<br/>
 <strong>Very wrong</strong>. The first part of the trial Jesus spoke during His confirmation and then did not speak in public again. Then Pilate took him inside the Praetorium (John 18:33-38a) and had a short personal interview with Jesus concerning the type of Jesus’ kingdom (not of this world).<br/>
 Hereafter Jesus was sent to Herod (Luke 23:8-12) and after his return <em>the second part of Pilate’s public trial</em> became a complete failure resulting in a bloody affaire from beginning to end (it was here <em>in which Jesus was not heard at all</em>; Yes, then things are disposed to end up in misery): scourging, first mockery (crown and humiliation), presentation by Pilate in public, return inside and second mockery (and second humiliation), Thereafter: (last sayings of Jesus) followed by the way to Golgotha, the crucifixion, and death.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">428. <a href="http://skepticsannotatedbible.com/contra/spit.html" rel="noopener">How did Jesus cure the blind man?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">428. <a href="http://skepticsannotatedbible.com/contra/spit.html" rel="noopener" target="_blank">How did Jesus cure the blind man?</a></strong><br class="lead-br"/>
 This is not one instance, but two different ones.<br/>
 By spitting on his eyes (Mark 8:22-25)<br/>
 <strong>Partly right</strong>. Jesus also laid hands on his eyes and He did it two times. This happened in Bethsaida (8:22) halfway Jesus’ ministry, short before Peter’s Confession.</p>
 <p>By spitting on the ground, wiping the muddy spit in his eyes, and then washing it off (John 9:1-6)<br/>
 <strong>Right</strong>. This happened in Jerusalem, shortly before Jesus’ Passion.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">429. <a href="http://skepticsannotatedbible.com/contra/spirit.html" rel="noopener">Does God have a body?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">429. <a href="http://skepticsannotatedbible.com/contra/spirit.html" rel="noopener" target="_blank">Does God have a body?</a></strong><br class="lead-br"/>
 Yes, God has a body. (9 instances)<br/>
 <strong>Wrong</strong>. He created man in his image, i.e. as spiritual individuals, as God is Spirit. Sometimes this is spoken in the Bible about God in a metaphorical way; “The right hand of the Lord is exalted the right hand of the Lord doeth valiantly. I will not die, but live,” (Psalm 118:16-17 KJV). The 9 quoted instances are all examples of metaphorical speech.</p>
 <p>No, God is a bodiless Spirit. (John 4:24, 24:39)<br/>
@@ -141,7 +111,7 @@ Yes, God has a body. (9 instances)<br/>
 He is a living Spirit, therefore He is called the eternal Spirit and the living God (Hebrews 9:14).<br/>
 See the <a href="../../articles/does-god-have-a-body/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">430. <a href="http://skepticsannotatedbible.com/contra/stalls.html" rel="noopener">How many stalls did Solomon have?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">430. <a href="http://skepticsannotatedbible.com/contra/stalls.html" rel="noopener" target="_blank">How many stalls did Solomon have?</a></strong><br class="lead-br"/>
 40,000 (1 Kings 4:26)<br/>
 “Solomon had 40,000 stalls of horses for his chariots”<br/>
 <strong>Right</strong>. Cribs for the horses.</p>
@@ -150,7 +120,7 @@ No Contradiction</p>
 <strong>Right</strong>. Stables for the horses and their chariots. (Read your texts. Please.<em>)</em><br/>
 That means: one stable for ten horses with their chariots.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">431. <a href="http://skepticsannotatedbible.com/contra/stars_made.html" rel="noopener">When were the stars made?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">431. <a href="http://skepticsannotatedbible.com/contra/stars_made.html" rel="noopener" target="_blank">When were the stars made?</a></strong><br class="lead-br"/>
 On the fourth day of creation, after the earth was made. (Genesis 1:1, 16-19)<br/>
 <strong>Partly right</strong>. It is not impossible that there existed already materials (heavenly bodies?) in the universe used by the Lord for the creation of the stars. At least on the fourth day they got their fixed lights and fixed motion.</p>
 <p>Before the earth was made. (Job 38:4-7)<br/>
@@ -160,7 +130,7 @@ On the fourth day of creation, after the earth was made. (Genesis 1:1, 16-19)<br
 <strong>Very wrong</strong>. Foundation of the earth, this is what happened in the earth crust: the rising of mountains and the lowering of the seafloor. It all resting on the bedrock of the earth (on the third day). The Morning Stars and the Sons of God are identical: God’s armies of angels (Lucifer is a fallen morning star, Isaiah 14:12).<br/>
 Compare the <a href="../../articles/what-is-the-earth-set-upon/index.html">article</a>: What is the earth set upon?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">432. <a href="http://skepticsannotatedbible.com/contra/steal.html" rel="noopener">Is it wrong to steal?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">432. <a href="http://skepticsannotatedbible.com/contra/steal.html" rel="noopener" target="_blank">Is it wrong to steal?</a></strong><br class="lead-br"/>
 Yes, it is always wrong to steal. (Exodus 20:15, Matthew 19:18 and 9 more instances)<br/>
 <strong>Wrong</strong>. All the examples have the eightieth commandment as their fundament. However the Ten Commandments were given for normal life. Sometimes there could be made a deviation from the rule, e.g. in times of war it was accepted to kill enemies. The following examples for stealing are also clear.</p>
 <p>No, it’s OK to steal sometimes.<br/>
@@ -171,7 +141,7 @@ Ezekiel 39:9-10 They will take the spoil of weapons from their enemies.<br/>
 Nahum 2:9 After the fall of Nineveh the people will take the valuables of the city.<br/>
 Wisdom 10:19 (No biblical book; outside the canon of the Hebrew Bible)<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">433. <a href="http://skepticsannotatedbible.com/contra/stones.html" rel="noopener">Did Joshua remove the twelve stones from the Jordan River?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">433. <a href="http://skepticsannotatedbible.com/contra/stones.html" rel="noopener" target="_blank">Did Joshua remove the twelve stones from the Jordan River?</a></strong><br class="lead-br"/>
 Yes, he took them to Gilgal. (Joshua 4:20)<br/>
 The critic suggests that there is one set of twelve stones at stake. However it is all about two sets of twelve stones.<br/>
 <strong>Partly right</strong>. (About the first set of twelve stones) The Israelites entering Canaan under Joshua crossed the river Jordan. There were taken twelve stones from the river Jordan for a monument ashore; Gilgal. “And those twelve stones, which they took out of the Jordan, did Joshua pitch in Gilgal.” (Joshua 4:3, 4-8, 20)</p>
@@ -179,7 +149,7 @@ The critic suggests that there is one set of twelve stones at stake. However it 
 <strong>Wrong</strong>. (About the second set of twelve stones) There were also twelve stones taken for a monument in the middle of the river Jordan (4:9), “And Joshua set up twelve stones in the midst of Jordan, … and they are there unto this day.” The words <em>are there unto this day</em> refers to the time of writing and publishing of the book of Joshua in the past. These words do not refer to a promise that they would always remain there.<br/>
 See the <a href="../../articles/did-joshua-remove-the-twelve-stones-from-the-river-jordan/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">434. <a href="http://skepticsannotatedbible.com/contra/stranger.html" rel="noopener">May strangers observe the Passover?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">434. <a href="http://skepticsannotatedbible.com/contra/stranger.html" rel="noopener" target="_blank">May strangers observe the Passover?</a></strong><br class="lead-br"/>
 Yes (Numbers 9:14)<br/>
 “If an alien sojourns among you and observes the Passover to the Lord, … so he shall do; you shall have one statute, both for the alien and for the native of the land.”<br/>
 <strong>Right</strong>. The used Hebrew word is <em>gér</em> (sojourner, new-comer): someone who has been constrained to leave his place or tribe and seeks shelter and dwelling in another place. It is not at all clear what his rights were in Israel, but he had the possibility to celebrate the Passover.</p>
@@ -188,7 +158,7 @@ Yes (Numbers 9:14)<br/>
 <strong>Right</strong>. The used Hebrew word is here: nékar (foreigner, someone from a foreign country): It was not allowed to let him attend the Passover, as he was no Israelite and belonged to another country. This was certainly a precaution that nothing went wrong with the most holiest celebration in Israel, due to unconcern.<br/>
 Anyway the critic has compared two different classes of people to build his Bible Contradiction. However that is not acceptable.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">435. <a href="http://skepticsannotatedbible.com/contra/strangers.html" rel="noopener">How should strangers be treated?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">435. <a href="http://skepticsannotatedbible.com/contra/strangers.html" rel="noopener" target="_blank">How should strangers be treated?</a></strong><br class="lead-br"/>
 Love and be kind to them. (13 instances)<br/>
 <strong>Right</strong>.</p>
 <p>Kill them. (5 instances)<br/>
@@ -197,7 +167,7 @@ Love and be kind to them. (13 instances)<br/>
 2. There are nearly no occasions that these things happened.<br/>
 See the <a href="../../articles/how-should-strangers-be-treated/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">436. <a href="http://skepticsannotatedbible.com/contra/subdued.html" rel="noopener">Were the Philistines subdued all the days of Samuel?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">436. <a href="http://skepticsannotatedbible.com/contra/subdued.html" rel="noopener" target="_blank">Were the Philistines subdued all the days of Samuel?</a></strong><br class="lead-br"/>
 Yes (1 Samuel 7:13)<br/>
 “So the Philistines were subdued and they did not come anymore within the border of Israel. And the hand of the Lord was against the Philistines all the days of Samuel.”<br/>
 <strong>Right</strong>. With <em>the days of</em> a ruler are defined the period of his leadership.</p>
@@ -205,7 +175,7 @@ Yes (1 Samuel 7:13)<br/>
 “Now the Philistines assembled to fight with Israel, 30,000 chariots and 6,000 horsemen, and people like the sand which is on the seashore in abundance;”<br/>
 <strong>Wrong</strong>. Only when Saul became king in Israel (after Samuel as a judge) the Philistines saw again there options to invade the land of the Israelites.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">437. <a href="http://skepticsannotatedbible.com/contra/sundial.html" rel="noopener">Why did God turn the sundial back ten degrees?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">437. <a href="http://skepticsannotatedbible.com/contra/sundial.html" rel="noopener" target="_blank">Why did God turn the sundial back ten degrees?</a></strong><br class="lead-br"/>
 As a sign that He would heal Hezekiah’s boil. (2 Kings 20:7-11)<br/>
 <strong>Partly right</strong>. The return of the sun shadow ten steps on the stairs was the sign that Hezekiah would enter the temple the third day (healing is implied). “What will be the sign that the Lord will heal me, and that I shall go up to the house of the Lord the third day?” (2 Kings 20:8)</p>
 <p>As a sign that he would defend the city against the Assyrians. (Isaiah 38:4-8)<br/>
@@ -213,7 +183,7 @@ As a sign that He would heal Hezekiah’s boil. (2 Kings 20:7-11)<br/>
 <strong>Take note</strong>. The threat of the Assyrians and the fact that Hezekiah had lived for the Lord with whole his heart and the disappointment to die so early are in both descriptions (2 Kings and Isaiah) important circumstantial motives, but the return of the sunlight was strictly speaking the sign that Hezekiah would return into the house of the Lord again.<br/>
 Compare the <a href="../../articles/is-it-ok-to-test-or-tempt-god/index.html">article</a>: Is it OK to tempt (or test) God?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">438. <a href="http://skepticsannotatedbible.com/contra/sword.html" rel="noopener">Is Jesus peaceful?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">438. <a href="http://skepticsannotatedbible.com/contra/sword.html" rel="noopener" target="_blank">Is Jesus peaceful?</a></strong><br class="lead-br"/>
 Yes (Matthew 5:9 and many more instances)<br/>
 “Blessed are the peacemakers, for they shall be called sons of God.”<br/>
 <strong>Right</strong>. Jesus, while being arrested forbade Peter to use the knife for his defense. It is very clear that Jesus ordered his followers to be peaceful in society. This will be very important still. The <em>modern</em> power of destruction has turned <em>modern</em> wars into uncontrollable <em>modern</em> monsters. Prevention of war will therefore be of major importance in the <em>modern</em> world, but to what costs?</p>
@@ -222,7 +192,7 @@ Yes (Matthew 5:9 and many more instances)<br/>
 <strong>Partly right</strong>. As Jesus is the Righteous One. He is the Mirror of Mankind in which the unrighteous see themselves. So, there is an ongoing spiritual war in this world which no one can escape. And yes, the results of this spiritual war are reflected in the wars of this world. Of this spiritual war Revelation 19:11 testifies: “and behold, a white horse, and He who sat on it <em>is</em> called Faithful and True, and in righteousness He judges and wages war.” (Revelation 19:11) Nevertheless Jesus himself <em>remains peaceful in this process</em>, and He also asks that from his followers.<br/>
 See the <a href="../../articles/is-jesus-peaceful/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">439. <a href="http://skepticsannotatedbible.com/contra/tantrum.html" rel="noopener">When did Jesus’ temple tantrum occur?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">439. <a href="http://skepticsannotatedbible.com/contra/tantrum.html" rel="noopener" target="_blank">When did Jesus’ temple tantrum occur?</a></strong><br class="lead-br"/>
 The story is that Jesus expelled merchants from the temple courts. It is the interpretation of the critic that this was Jesus’ tantrum, instead of an act of righteousness concerning the central place of prayer in Israel. There are given three different moments this happened. What was the right moment? the critic asks. However there is no need of questioning here. If Jesus was a man of consequence He acted in this way consequently: i.e. He did that more times, each time when He came in the temple at market day.<br/>
 At the beginning of his ministry (John 2:11-16)<br/>
 The day of his Triumphal Entry (Luke 19:36-45)<br/>
@@ -230,48 +200,48 @@ The day after his Triumphal Entry (Matthew 21:2-3 mistakenly, Mark 11:1-17)<br/>
 <strong>Take note</strong>. The critic mistakenly refers to Matthew 21:2-3, should be 21:12-13 and is to be reckoned together with Luke 19:36-45; the day of the Triumphal Entry.<br/>
 <strong>Right</strong>. It was at least three times that Jesus expelled the merchants.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">440. <a href="http://skepticsannotatedbible.com/contra/tarry.html" rel="noopener">Where did Jesus tell his disciples to go after his resurrection?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">440. <a href="http://skepticsannotatedbible.com/contra/tarry.html" rel="noopener" target="_blank">Where did Jesus tell his disciples to go after his resurrection?</a></strong><br class="lead-br"/>
 He told them to go to Galilee. (Matthew 28:10, Mark 16:7)<br/>
 <strong>Right</strong>. Between Jesus’ resurrection and Ascension (40 days) there was a short period in Galilee where Jesus appeared again to his eleven disciples (Matthew 28:16-20) and where Jesus again spoke with them about the Great Commandment (28:18-20). This is the final passage of the Gospel of Matthew and it gives the impression to also be the last words of Jesus to his disciples. However, that occurred shortly thereafter (Ascension), near Jerusalem. and that is related in the final passage of Luke 24:46-49.</p>
 <p>He told them to tarry in Jerusalem. (Luke 24:49, Acts 1:4)<br/>
 <strong>Right</strong>. The Ascension is described in Luke 24:46-49 and Acts 1:4-11. Back in Jerusalem, <em>after the Galilee visit</em>, Jesus again appeared to the eleven and He instructed them to remain in Jerusalem. The Ascension took place near Bethany (Luke 24:50) and ten days later the outpouring of the Holy Spirit took place.<br/>
 Compare the <a href="../../articles/did-jesus-go-to-heaven-after-his-death-and-before-his-ascension/index.html">article</a>: Did Jesus go to heaven after his death and before Ascension?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">441. <a href="http://skepticsannotatedbible.com/contra/tell.html" rel="noopener">Did the women immediately tell the disciples?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">441. <a href="http://skepticsannotatedbible.com/contra/tell.html" rel="noopener" target="_blank">Did the women immediately tell the disciples?</a></strong><br class="lead-br"/>
 Yes, they immediately ran to tell the disciples. (Matthew 28:8, Luke 24:8-9)<br/>
 <strong>Partly right</strong>. It is likely they first told other women and together they went to the apostles (Luke 24:8-9).</p>
 <p>No, they told no one since they were afraid. (Mark 16:8)<br/>
 <strong>Wrong</strong>. “They went out and fled from the tomb, for trembling and astonishment had gripped them; and they said nothing to anyone, for they were afraid.” Note that ‘anyone’ is an indefinite pronoun! That is: it is not be taken in an absolute sense, but the context has to explain it. Firstly: if a messenger didn’t tell anyone en route it was a good messenger! Secondly: Mark 16:9-10 describes Mary Magdalene as the main reporter, which is in accordance with Matthew 28:1 where she is described as the <em>initiator to go and inspect the grave</em>.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">442. <a href="http://skepticsannotatedbible.com/contra/temple.html" rel="noopener">Did Jesus say, “Destroy this temple, and in three days I will raise it up”?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">442. <a href="http://skepticsannotatedbible.com/contra/temple.html" rel="noopener" target="_blank">Did Jesus say, “Destroy this temple, and in three days I will raise it up”?</a></strong><br class="lead-br"/>
 Yes, he did. (John 2:19-21)<br/>
 <strong>Right</strong>. It was a strange saying that no one understood it, not even his opponents. John adds that they later understood that He spoke about his resurrection “But He was speaking of the temple of His body.”</p>
 <p>No, he didn’t. (Matthew 26:59-61, Mark 24:57-58)<br/>
 <strong>Wrong.</strong> Only two false witnesses spoke about ‘the temple of God’ (Matthew) and ‘this temple made with hands’ (Mark). Jesus being the dwelling place of God, didn’t say so.<br/>
 See the <a href="../../articles/did-jesus-say-destroy-this-temple-and-in-three-days-i-will-raise-it-up/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">443. <a href="http://skepticsannotatedbible.com/contra/temples.html" rel="noopener">Does God dwell in temples?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">443. <a href="http://skepticsannotatedbible.com/contra/temples.html" rel="noopener" target="_blank">Does God dwell in temples?</a></strong><br class="lead-br"/>
 God dwells in temples. (1 Kings 8:13, 2 Chronicles 7:12, 16)<br/>
 <strong>Wrong</strong>. The Biblical view is that God dwelled at the place where the temple stood with the surrounding courts and with an open contact to the sky to bring offerings and prayers unto heaven in a holy place.</p>
 <p>God does not dwell in temples. (Acts 7:48)<br/>
 <strong>Right</strong>. Stephen and Paul have stated in clear words that God doesn’t dwell in manmade temples.<br/>
 See the <a href="../../articles/does-god-dwell-in-temples/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">444. <a href="http://skepticsannotatedbible.com/contra/tempt_God.html" rel="noopener">Can God be tempted?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">444. <a href="http://skepticsannotatedbible.com/contra/tempt_God.html" rel="noopener" target="_blank">Can God be tempted?</a></strong><br class="lead-br"/>
 God can’t be tempted. (James 1:13)<br/>
 <strong>Right</strong>. “God cannot be tempted by evil, and He Himself does not tempt anyone.” The meaning is clear: "God cannot be tempted <em>successfully</em> by evil.” It is impossible how often people have tried.</p>
 <p>God can be tempted. (9 instances)<br/>
 <strong>Wrong</strong>. Of course many people have tried to tempt God. No question of that. But they did not do that successfully. It brought only bad luck. Unbelief is the feature of temptation, and temptation is never trusting. Being active while trusting is the most wonderful attitude for a Christian.<br/>
 Compare the <a href="../../articles/is-it-ok-to-test-or-tempt-god/index.html">article</a>: Is it OK to test or tempt God?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">445. <a href="http://skepticsannotatedbible.com/contra/tempted.html" rel="noopener">Who tempted David to number Israel?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">445. <a href="http://skepticsannotatedbible.com/contra/tempted.html" rel="noopener" target="_blank">Who tempted David to number Israel?</a></strong><br class="lead-br"/>
 God (2 Samuel 24:1)<br/>
 <strong>Wrong</strong>. Due to a mistranslation this is a persistent theological misconception. The Hebrew text <em>nowhere says</em> that God tempted David. It is not “and He [God] moved David against them to say, Go, number Israel and Judah.” But: “and <em>one</em> moved David against them to say, Go, number Israel and Judah.”</p>
 <p>Satan (1 Chronicles 21:1)<br/>
 <strong>Right</strong>.<br/>
 See the <a href="../../articles/who-tempted-david-to-number-israel/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">446. <a href="http://skepticsannotatedbible.com/contra/tempted_by_God.html" rel="noopener">Has God ever tempted anyone?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">446. <a href="http://skepticsannotatedbible.com/contra/tempted_by_God.html" rel="noopener" target="_blank">Has God ever tempted anyone?</a></strong><br class="lead-br"/>
 God has never tempted anyone. (James 1:13)<br/>
 <strong>Right</strong>.</p>
 <p>Some people have been tempted by God. (Genesis 22:1, 2 Samuel 24:1, Matthew 6:13)<br/>
@@ -280,14 +250,14 @@ God has never tempted anyone. (James 1:13)<br/>
 <em>David.</em> He was not tempted by God, see SAB 445.<br/>
 <em>Jesus</em>. The prayer “And do not lead us into temptation, but deliver us from evil,” does not suggest that God is the author of temptation, but that the believer needs God’s help to not fall into temptation of God (blaming God), instead we need trust in God and deliverance from the evil of tempting God. See the <a href="../../articles/has-god-ever-tempted-anyone/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">447. <a href="http://skepticsannotatedbible.com/contra/terah.html" rel="noopener">How old was Terah when he died?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">447. <a href="http://skepticsannotatedbible.com/contra/terah.html" rel="noopener" target="_blank">How old was Terah when he died?</a></strong><br class="lead-br"/>
 145 (Genesis 11:26, 12:4, Acts 7:2-4)<br/>
 <strong>Wrong</strong>. The critic’s starting point is 11:26 that Terah had three sons at his 70th year, all in one and the same year. That is not realistic, instead they were born after that year one after another. And Abram was the youngest of them. Then the scriptural age of Terah being 205 years old is acceptable, and the constructed unbiblical figure 145 is wrong.</p>
 <p>205 (Genesis 11:32)<br/>
 <strong>Right</strong>.<br/>
 Compare the <a href="../../articles/how-old-was-abram-when-he-left-haran/index.html">article</a>: How old was Abraham when he left Haran?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">448. <a href="http://skepticsannotatedbible.com/contra/test.html" rel="noopener">Is it OK to test (or tempt) God?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">448. <a href="http://skepticsannotatedbible.com/contra/test.html" rel="noopener" target="_blank">Is it OK to test (or tempt) God?</a></strong><br class="lead-br"/>
 Yes, certain kinds of tests are OK. (Judges 6:36-40, 2 Kings 18:36-38, 20:8-11)<br/>
 <strong>Wrong</strong>. All the examples here are actually prayers and not temptations.<br/>
 <em>Gideon</em> was called to expel the Midianites out of the country. In prayers he found out what God’s will was.<br/>
@@ -297,13 +267,13 @@ Yes, certain kinds of tests are OK. (Judges 6:36-40, 2 Kings 18:36-38, 20:8-11)<
 <strong>Right</strong>. Testing or tempting God always goes together with blaming God instead of trusting Him.<br/>
 See the <a href="../../articles/is-it-ok-to-test-or-tempt-god/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">449. <a href="http://skepticsannotatedbible.com/contra/thieves.html" rel="noopener">Can thieves go to heaven?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">449. <a href="http://skepticsannotatedbible.com/contra/thieves.html" rel="noopener" target="_blank">Can thieves go to heaven?</a></strong><br class="lead-br"/>
 Yes (Mark 15:27, Luke 23:32-43)<br/>
 <strong>Partly right</strong>. If they repent (with all their heart), Yes.</p>
 <p>No (1 Corinthians 6:9-10)<br/>
 <strong>Partly right</strong>. If they don’t repent (with all their heart), No.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">450. <a href="http://skepticsannotatedbible.com/contra/think.html" rel="noopener">Should we think for ourselves?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">450. <a href="http://skepticsannotatedbible.com/contra/think.html" rel="noopener" target="_blank">Should we think for ourselves?</a></strong><br class="lead-br"/>
 Yes (Proverbs 2:2, Ecclesiastes 7:25)<br/>
 <strong>Right</strong>.</p>
 <p>No (1 Thessalonians 5:21)<br/>
@@ -318,7 +288,7 @@ No Contradiction</p>
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 1:1</a>, <a href="../../books/genesis/index.html">Genesis 1:16-19</a>, <a href="../../books/genesis/index.html">Genesis 11:26</a>, <a href="../../books/genesis/index.html">Genesis 11:32</a>, <a href="../../books/genesis/index.html">Genesis 12:4</a>, <a href="../../books/genesis/index.html">Genesis 22:1</a>, <a href="../../books/genesis/index.html">Genesis 22:2</a>, <a href="../../books/genesis/index.html">Genesis 22:5</a>, <a href="../../books/exodus/index.html">Exodus 12:35-36</a>, <a href="../../books/exodus/index.html">Exodus 12:43</a>, <a href="../../books/exodus/index.html">Exodus 20:15</a>, <a href="../../books/numbers/index.html">Numbers 9:14</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 6:16</a>, <a href="../../books/joshua/index.html">Joshua 4:3</a>, <a href="../../books/joshua/index.html">Joshua 4:4-8</a>, <a href="../../books/joshua/index.html">Joshua 4:9</a>, <a href="../../books/joshua/index.html">Joshua 4:20</a>, <a href="../../books/judges/index.html">Judges 6:2</a>, <a href="../../books/judges/index.html">Judges 6:36-40</a>, <a href="../../books/1-samuel/index.html">1 Samuel 7:13</a>, <a href="../../books/1-samuel/index.html">1 Samuel 13:5-10</a>, <a href="../../books/2-samuel/index.html">2 Samuel 24:1</a>, <a href="../../books/1-kings/index.html">1 Kings 4:26</a>, <a href="../../books/1-kings/index.html">1 Kings 8:2</a>, <a href="../../books/1-kings/index.html">1 Kings 8:13</a>, <a href="../../books/2-kings/index.html">2 Kings 20:7-11</a>, <a href="../../books/2-kings/index.html">2 Kings 20:8</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 21:1</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 25:4</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 9:25</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 29:14</a>, <a href="../../books/job/index.html">Job 38:4-7</a>, <a href="../../books/psalms/index.html">Psalms 118:16-17</a>, <a href="../../books/proverbs/index.html">Proverbs 2:2</a>, <a href="../../books/ecclesiastes/index.html">Ecclesiastes 7:25</a>, <a href="../../books/isaiah/index.html">Isaiah 14:12</a>, <a href="../../books/isaiah/index.html">Isaiah 38:4-8</a>, <a href="../../books/isaiah/index.html">Isaiah 38:22</a>, <a href="../../books/ezekiel/index.html">Ezekiel 39:9-10</a>, <a href="../../books/nahum/index.html">Nahum 2:9</a>, <a href="../../books/matthew/index.html">Matthew 4:7</a>, <a href="../../books/matthew/index.html">Matthew 5:9</a>, <a href="../../books/matthew/index.html">Matthew 6:13</a>, <a href="../../books/matthew/index.html">Matthew 10:34</a>, <a href="../../books/matthew/index.html">Matthew 19:18</a>, <a href="../../books/matthew/index.html">Matthew 21:2-3</a>, <a href="../../books/matthew/index.html">Matthew 26:59-61</a>, <a href="../../books/matthew/index.html">Matthew 27:12-14</a>, <a href="../../books/matthew/index.html">Matthew 28:1</a>, <a href="../../books/matthew/index.html">Matthew 28:8</a>, <a href="../../books/matthew/index.html">Matthew 28:10</a>, <a href="../../books/matthew/index.html">Matthew 28:16-20</a>, <a href="../../books/mark/index.html">Mark 8:22-25</a>, <a href="../../books/mark/index.html">Mark 11:1-17</a>, <a href="../../books/mark/index.html">Mark 15:3-5</a>, <a href="../../books/mark/index.html">Mark 15:27</a>, <a href="../../books/mark/index.html">Mark 16:7</a>, <a href="../../books/mark/index.html">Mark 16:8</a>, <a href="../../books/mark/index.html">Mark 16:9-10</a>, <a href="../../books/mark/index.html">Mark 24:57-58</a>, <a href="../../books/luke/index.html">Luke 4:12</a>, <a href="../../books/luke/index.html">Luke 12:51-52</a>, <a href="../../books/luke/index.html">Luke 19:36-45</a>, <a href="../../books/luke/index.html">Luke 22:36</a>, <a href="../../books/luke/index.html">Luke 23:8-12</a>, <a href="../../books/luke/index.html">Luke 23:32-43</a>, <a href="../../books/luke/index.html">Luke 24:8-9</a>, <a href="../../books/luke/index.html">Luke 24:39</a>, <a href="../../books/luke/index.html">Luke 24:46-49</a>, <a href="../../books/luke/index.html">Luke 24:49</a>, <a href="../../books/luke/index.html">Luke 24:50</a>, <a href="../../books/john/index.html">John 2:11-16</a>, <a href="../../books/john/index.html">John 2:19-21</a>, <a href="../../books/john/index.html">John 4:24</a>, <a href="../../books/john/index.html">John 9:1-6</a>, <a href="../../books/john/index.html">John 18:33-37</a>, <a href="../../books/john/index.html">John 18:33-38</a>, <a href="../../books/john/index.html">John 24:39</a>, <a href="../../books/acts/index.html">Acts 1:4</a>, <a href="../../books/acts/index.html">Acts 1:4-11</a>, <a href="../../books/acts/index.html">Acts 7:2-4</a>, <a href="../../books/acts/index.html">Acts 7:48</a>, <a href="../../books/1-corinthians/index.html">1 Corinthians 6:9-10</a>, <a href="../../books/1-thessalonians/index.html">1 Thessalonians 5:21</a>, <a href="../../books/hebrews/index.html">Hebrews 9:14</a>, <a href="../../books/james/index.html">James 1:13</a>, <a href="../../books/james/index.html">James 5:17</a>, <a href="../../books/revelation/index.html">Revelation 19:11</a></p>
     
-    <p class="source-note">Originally published 04 April 2016 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-426-450-fully-rejected/" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-426-450-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 04 April 2016 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-426-450-fully-rejected/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-426-450-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Exodus</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-176-200-fully-rejected/index.html"><span class="t">SAB Contradictions 176 – 200 fully rejected.</span><span class="meta"><time datetime="2012-03-29">29 March 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +39</span></span><span class="side"><span class="sab">SAB 176-200</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-201-225-fully-rejected/index.html"><span class="t">SAB Contradictions 201 – 225 fully rejected</span><span class="meta"><time datetime="2012-12-10">10 December 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +26</span></span><span class="side"><span class="sab">SAB 201-225</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-101-125-fully-rejected/index.html"><span class="t">SAB Contradictions 101 – 125 fully rejected.</span><span class="meta"><time datetime="2011-06-23">23 June 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +36</span></span><span class="side"><span class="sab">SAB 101-125</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-376-400-fully-rejected/index.html"><span class="t">SAB Contradictions 376 – 400 fully rejected</span><span class="meta"><time datetime="2015-02-16">16 February 2015</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +24</span></span><span class="side"><span class="sab">SAB 376-400</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/sab-contradictions-401-425-fully-rejected/index.html"><span class="eyebrow">← Older</span><span class="pg-t">SAB Contradictions 401 – 425 fully rejected</span></a><a class="pg next" href="../../articles/sab-contradictions-451-475-fully-rejected/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">SAB Contradictions 451 – 475 fully rejected.</span></a></nav>
@@ -334,7 +304,7 @@ No Contradiction</p>
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

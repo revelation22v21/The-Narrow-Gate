@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -111,14 +81,14 @@
   </header>
   
   <div class="prose" data-verbatim>
-<p><strong>326.</strong> <a href="http://skepticsannotatedbible.com/contra/nicanor2.html" rel="noopener"><strong>How many soldiers were in Nicanor’s army?</strong></a><br/>
+<p><strong>326.</strong> <a href="http://skepticsannotatedbible.com/contra/nicanor2.html" rel="noopener" target="_blank"><strong>How many soldiers were in Nicanor’s army?</strong></a><br/>
 This subject can’t be counted among Bible Contradictions. The critic should know that the books of the Machabees are not Bible Books at all.</p>
 <p>40,000 (1 Machabees 3:38-39)<br/>
 <strong>Wrong</strong>. This was the total army that accompanied three military leaders: Ptolomeus, Nicanor and Gorgias who was the strategist of them. It seems that Ptolomeus had a military power equal to that of Nicanor: 20,000 and 7,000 men cavalry (3:39).</p>
 <p>20,000 (2 Machabees 8:9)<br/>
 <strong>Right</strong>. This was the army under the command of Nicanor personally (8:9).<br/>
 No Contradiction</p>
-<p><strong>327.</strong> <a href="http://skepticsannotatedbible.com/contra/no_enemies.html" rel="noopener"><strong>If God likes you, will everyone else like you?</strong></a><br/>
+<p><strong>327.</strong> <a href="http://skepticsannotatedbible.com/contra/no_enemies.html" rel="noopener" target="_blank"><strong>If God likes you, will everyone else like you?</strong></a><br/>
 If God likes you, so will your enemies. (Proverbs 16:7)<br/>
 “When a man’s ways are pleasing to the Lord,<br/>
 He makes even his enemies to be at peace with him.”<br/>
@@ -127,13 +97,13 @@ He makes even his enemies to be at peace with him.”<br/>
 “Indeed, all who desire to live godly in Christ Jesus will be persecuted.”<br/>
 <strong>Right</strong>. But building the house on the rock Jesus Christ is enough to trust in God.<br/>
 No Contradiction</p>
-<p><strong>328.</strong> <a href="http://skepticsannotatedbible.com/contra/noah_enter.html" rel="noopener"><strong>When did Noah enter the ark?</strong></a><br/>
+<p><strong>328.</strong> <a href="http://skepticsannotatedbible.com/contra/noah_enter.html" rel="noopener" target="_blank"><strong>When did Noah enter the ark?</strong></a><br/>
 Seven days before the flood began. (Genesis 7:7-10)<br/>
 <strong>Right</strong>. He and his family went into the ark to live there some days before the flood began. There was a lot to be done as the animals came to the ark in this week. It is remarkable that the Hebrew imperfect is used; that is, the action of entering is not wholly completed (7:7).</p>
 <p>The day that the flood began. (Genesis 7:11-13)<br/>
 <strong>Right</strong>. Here the perfect is used of the verb (enter), that is: it is finished. The meaning of entering here is that everyone and every animal had been entered (7:13-16).<br/>
 No Contradiction</p>
-<p><strong>329.</strong> <a href="http://skepticsannotatedbible.com/contra/nonbelievers.html" rel="noopener"><strong>How should non believers be treated?</strong></a><br/>
+<p><strong>329.</strong> <a href="http://skepticsannotatedbible.com/contra/nonbelievers.html" rel="noopener" target="_blank"><strong>How should non believers be treated?</strong></a><br/>
 1. Kill them! (Deuteronomy 13:6-10)<br/>
 “If your brother, your mother’s son, or your son or daughter, or the wife you cherish, or your friend who is as your own soul, entice you secretly, saying, ‘Let us go and serve other gods …you shall surely kill him; your hand shall be first against him to put him to death, and afterwards the hand of all the people.”<br/>
 <strong>Very wrong</strong><em>.</em> In Old Israel it was a prescript for Israel to remain in the service of JHWH. If someone or some people started to preach <em>new gods</em> within the institutions of JHWH (e.g. local and or national assemblies) he or they was/were punishable (capital punishment). This had nothing to do with a general treatment of nonbelievers, but to save the national codes of protection and rights.</p>
@@ -145,7 +115,7 @@ No Contradiction</p>
 <strong>Right</strong>. This is the true Christian code to be proud of. As Paul said: “Let your gentle spirit be known to all men.” (Philippians 4:5)<br/>
 See the <a href="../../articles/how-should-nonbelievers-be-treated/index.html">article.</a><br/>
 No Contradiction</p>
-<p><strong>330.</strong> <a href="http://skepticsannotatedbible.com/contra/oaths.html" rel="noopener"><strong>Is it OK to take oaths?</strong></a><br/>
+<p><strong>330.</strong> <a href="http://skepticsannotatedbible.com/contra/oaths.html" rel="noopener" target="_blank"><strong>Is it OK to take oaths?</strong></a><br/>
 Yes (18 instances)<br/>
 <strong>Partly right</strong>. Jesus reacted positively when he was forced to speak on an oath of the high priest. “And the high priest said to Him, “<em>I adjure You [charge You under oath] by the living God,</em> that You tell us whether You are the Christ, the Son of God.” Jesus said to him, “You have said it yourself…” Jesus could have remained silent to avoid the oath of the high priest, <em>but he answered positively</em>.</p>
 <p>No (Matthew 5:34-37, James 5:12)<br/>
@@ -153,34 +123,34 @@ Yes (18 instances)<br/>
 <strong>Right</strong>. Jesus' prescript of the new covenant was that swearing was <em>not acceptable for the Christian.</em> That became the new moral standard in daily life and inside the Church.<br/>
 See the <a href="../../articles/is-it-ok-to-take-oaths/index.html">article.</a><br/>
 No Contradiction</p>
-<p><strong>331.</strong> <a href="http://skepticsannotatedbible.com/contra/of_god.html" rel="noopener"><strong>Are those who believe Jesus is the Christ ‘of God’?</strong></a><br/>
+<p><strong>331.</strong> <a href="http://skepticsannotatedbible.com/contra/of_god.html" rel="noopener" target="_blank"><strong>Are those who believe Jesus is the Christ ‘of God’?</strong></a><br/>
 Yes (1 John 4:2, 15, 5:1)<br/>
 <strong>Right</strong>. Those who have accepted Jesus as Lord and Savior, they can confess rightly, they are ‘of God’. Let’s look at the Bible verse “Whoever confesses that Jesus is the Son of God, <em>God abides in him, and he in God.”</em> (1 John 4:15) The Greek word in these cases is <em>homologéoo</em> = <em>agree, correspond</em>. The idea is: agree in thought and conviction, and: agree with yourself. The verb ‘confess’ has the same idea <em>acknowledge</em> = <em>say what you really know, what is in you</em>. Now let’s look at 4:15. If (the Spirit of) God is in the speaker he will always speak righteously about Jesus, i.e. He is the Son of God. It is recognizable for the hearer, as the heart of the speaker is recognizable.</p>
 <p>No, some are devils. (Mark 1:23-24, 3:11, 5:2-7, James 2:19)<br/>
 <strong>Partly right</strong>. “And unclean spirits, when they saw him, fell down before him, and cried, saying, Thou art the Son of God.” (3:11)<br/>
 The verb <em>homologéoo</em> is not used in these instances, a different meaning is used: cry, say. But it is not speaking with the intention of personal commitment. James 2:19 is different: <em>“…You believe that God is one. You do well; the demons also believe …”</em> Nothing about Jesus and who He is, so this example is not relevant to the issue.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">332. <a href="http://skepticsannotatedbible.com/contra/officers.html" rel="noopener">How many officers did Solomon have?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">332. <a href="http://skepticsannotatedbible.com/contra/officers.html" rel="noopener" target="_blank">How many officers did Solomon have?</a></strong><br class="lead-br"/>
 550 (1 Kings 9:23)<br/>
 <strong>Partly right</strong>. "These were the chief officers who were over Solomon's work, five hundred and fifty, who ruled over the people doing the work." It is clear that the leaders are men who controlled the great undertakings of Solomon: building activities, trading etc.</p>
 <p>250 (2 Chronicles 8:10)<br/>
 <strong>Partly right</strong>. "These were the chief officers of King Solomon, two hundred and fifty who ruled over the people." Here we are dealing with Solomon's top advisers to govern the people (the nation). Actually two different groups of leadership are meant in 1 Kings and 2 Chronicles.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">333. <a href="http://skepticsannotatedbible.com/contra/oldabe.html" rel="noopener">How old was Abraham when he left Haran?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">333. <a href="http://skepticsannotatedbible.com/contra/oldabe.html" rel="noopener" target="_blank">How old was Abraham when he left Haran?</a></strong><br class="lead-br"/>
 At least 135 years old (Acts 7:4, Genesis 11:26, 32)<br/>
 <strong>Wrong</strong>. After the death of his father, Abraham left Haran. He was not 135 years then. The critic supposes that Terah got three sons in one year when he was 70. This is not convincing at all. After his seventieth he got three sons of which Abraham was the last when Terah was 130 years.</p>
 <p>At least 75 years old (Genesis 12:4)<br/>
 <strong>Right</strong>.<br/>
 See the <a href="../../articles/how-old-was-abram-when-he-left-haran/index.html">article</a>.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">334. <a href="http://skepticsannotatedbible.com/contra/open.html" rel="noopener">Was the tomb opened or closed when the women arrived?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">334. <a href="http://skepticsannotatedbible.com/contra/open.html" rel="noopener" target="_blank">Was the tomb opened or closed when the women arrived?</a></strong><br class="lead-br"/>
 The tomb was open. (Luke 24:2, Mark 16:3-4, John 20:1)<br/>
 <strong>Right</strong>.</p>
 <p>The tomb was closed. (Matthew 28:2)<br/>
 <strong>Wrong</strong>. “1. Mary Magdalene and the other Mary came to look at the grave. 2. And behold, a severe earthquake had occurred, for an angel of the Lord descended from heaven and came and rolled away the Stone …” The critic reads mistakenly: ‘came at the grave to look’ instead of ‘came to look at the grave’. So actually is said that they were <em>moving, walking to the grave while the earthquake happened</em>. And that means that when they entered the garden the stone was rolled away already.<br/>
 See also the <a href="../../articles/were-men-or-angels-inside-or-outside-the-tomb-when-the-women-arrived/index.html">article</a>: Were men or angels inside or outside the tomb when the women arrived?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">335. <a href="http://skepticsannotatedbible.com/contra/otlaw.html" rel="noopener">Do Christians need to obey Old Testament laws?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">335. <a href="http://skepticsannotatedbible.com/contra/otlaw.html" rel="noopener" target="_blank">Do Christians need to obey Old Testament laws?</a></strong><br class="lead-br"/>
 Yes, they are binding forever. (Genesis 17:19, Exodus 12:14, 17, 24 a.o. Matthew 5:18-19, Luke 16:17)<br/>
 <strong>Wrong</strong>. Do Christians need the Old Testament?<br/>
 1. Yes, Jewish- as well as gentile-Christians are in need to understand the teaching of God's work through the ages (the Law), culminating in the revelation of Jesus Christ. Jewish-Christians have certainly the possibility to keep the old Jewish traditions to live according to them as they feel it should be. 2. Gentile-Christians are not bound to keep all the old traditions (Acts 15:19-21). Only four specific things they have to reject: idolatry, fornication, (consumption of) what is strangled and blood.<br/>
@@ -188,14 +158,14 @@ See the <a href="../../articles/are-the-laws-of-the-old-testament-still-binding/
 <p>No, Christians are not under the law. (Luke 16:16, Romans 3:28, 6:14 a.o.)<br/>
 <strong>Wrong</strong>. Gentile-Christians are not under the law to perform all what is said in the Law. However they are under the law to understand who Jesus was who fulfilled the law.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">336. <a href="http://skepticsannotatedbible.com/contra/overseers.html" rel="noopener">How many overseers did Solomon have?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">336. <a href="http://skepticsannotatedbible.com/contra/overseers.html" rel="noopener" target="_blank">How many overseers did Solomon have?</a></strong><br class="lead-br"/>
 3,300 overseers (1 Kings 5:16)<br/>
 <strong>Right</strong>. Foremen: overseers over the people at work for the building of the temple.</p>
 <p>3,600 overseers (2 Chronicles 2:18)<br/>
 <strong>Right</strong>. Not only the 3,300 foremen over the people are taken into account, but also 300 inspectors who controlled the plans and the work itself.<br/>
 See the <a href="../../articles/how-many-overseers-did-solomon-have/index.html">article</a>.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">337. <a href="http://skepticsannotatedbible.com/contra/owns.html" rel="noopener">Who owns the earth?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">337. <a href="http://skepticsannotatedbible.com/contra/owns.html" rel="noopener" target="_blank">Who owns the earth?</a></strong><br class="lead-br"/>
 God (Genesis 14:19, 22 a.o.)<br/>
 <strong>Right</strong>. God is the legal owner of the earth as He is the Creator. “The earth is the Lord’s, and all it contains, The world, and those who dwell in it.” (Psalm 24:1)</p>
 <p>Satan (Matthew 4:8-9, Luke 4:5-6)<br/>
@@ -204,14 +174,14 @@ God (Genesis 14:19, 22 a.o.)<br/>
 <strong>Partly right</strong>. Adam and Eve received the earth from God as He gave it to mankind to rule over the earth (Genesis 1:26-28). We were set by God as stewards, but later we lost our authority by our submission to the devil. However this is not the end as the Bible describes: faith sets people free for the kingdom of God to rule again on earth, to be even more than conquerors through Jesus Christ (but not without suffering, Romans 8:37).<br/>
 See also SAB <a href="../../articles/sab-contradictions-276-300-fully-rejected/index.html">289.</a><br/>
 No Contradiction</p>
-<p><strong>338.</strong> <a href="http://skepticsannotatedbible.com/contra/pahathmoab.html" rel="noopener"><strong>How many of Pahatmoab, Jeshua, and Joab’s offspring returned from Babylon?</strong></a><br/>
+<p><strong>338.</strong> <a href="http://skepticsannotatedbible.com/contra/pahathmoab.html" rel="noopener" target="_blank"><strong>How many of Pahatmoab, Jeshua, and Joab’s offspring returned from Babylon?</strong></a><br/>
 2812 (Ezra 2:6)<br/>
 <strong>Right</strong><em>.</em> This is a quotation from the list that Ezra recorded in Babylon at the meeting place of departure.</p>
 <p>2818 Nehemiah 7:11)<br/>
 <strong>Right</strong>. This is a quotation from the list that was made up after the journey to Jerusalem. It shows that after the departure, some came up later and joined the stream of immigrants; Or that some births took place en route.<br/>
 See the <a href="../../articles/contradictory-lists-about-israelites-that-returned-from-babel/index.html">article</a>: Contradictory lists about Israelites that returned from Babel?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">339. <a href="http://skepticsannotatedbible.com/contra/parents.html" rel="noopener">How should parents be treated?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">339. <a href="http://skepticsannotatedbible.com/contra/parents.html" rel="noopener" target="_blank">How should parents be treated?</a></strong><br class="lead-br"/>
 Honor your parents! (Exodus 20:12 a.o.)<br/>
 <strong>Right</strong>.</p>
 <p>Disrespect and hate your parents (Matthew 12:47-48, 23:9, Mark 3:32-33, Luke 9:59-60, 14:26)<br/>
@@ -220,14 +190,14 @@ Honor your parents! (Exodus 20:12 a.o.)<br/>
 2. Luke 14:26 “If anyone comes to Me, and does not hate his own father and mother and wife and children and brothers and sisters, yes, and even his own life, he cannot be My disciple.”<br/>
 The Greek <em>miseoo</em> has the basic meaning: <em>hate</em>. However it has a variegation of submeanings; here: <em>love less, postpone</em> (Thayer’s Greek Lexicon); in short: <em>subordinate.</em><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">340. <a href="http://skepticsannotatedbible.com/contra/passover.html" rel="noopener">How many days is unleavened bread to be eaten during the Passover?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">340. <a href="http://skepticsannotatedbible.com/contra/passover.html" rel="noopener" target="_blank">How many days is unleavened bread to be eaten during the Passover?</a></strong><br class="lead-br"/>
 6 days (Deuteronomy 16:8)<br/>
 <strong>Wrong</strong>. Unleavened bread was eaten on Passover. The <em>six days thereafter</em> it was also eaten. Together seven days of the Festival week of Unleavened Bread.</p>
 <p>7 days (Deuteronomy 16:3, Exodus 12:15, 23:15)<br/>
 <strong>Right</strong>.<br/>
 <strong>Take note</strong>: It was also eaten one day (14 Nisan) before the week of Unleavened Bread (15-21 Nisan).<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">341. <a href="http://skepticsannotatedbible.com/contra/passover_meal.html" rel="noopener">Was Jesus crucified the day before or the day after the Passover meal?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">341. <a href="http://skepticsannotatedbible.com/contra/passover_meal.html" rel="noopener" target="_blank">Was Jesus crucified the day before or the day after the Passover meal?</a></strong><br class="lead-br"/>
 <strong>Remark</strong>. In Judaism there have always been two days in succession for Seder meal, i.e. two possibilities to have Seder. After the day of the first Seder and before the second evening of Seder Jesus was crucified.<br/>
 The first Seder was the evening of the 14th Nisan, when the meat of a lamb was eaten.<br/>
 Take Note 1: this evening was following after daytime of 13 Nisan, when the lamb was slaughtered. After the first Seder evening came daytime of 14 Nisan, the day of liberation, a festival day <em>but no Sabbath</em>. Then followed the 15th Nisan and this was a Sabbath beginning at the evening after daytime of 14 Nisan. With the 15th Nisan (Festival Sabbath) began the week of Unleavened Bread and this week was also called Pesach in broader sense.<br/>
@@ -240,7 +210,7 @@ Take Note 3: Pesach of John 18:28 is the second Seder evening of 15 Nisan.</p>
 <strong>Right</strong>. He was crucified at the third hour in the morning (common timereckoning). That is (reckoned from 6 a.m.) about <u>9 a.m.</u> in the morning (formal time reckoning). It was at 14 Nisan after the Passover meal the evening before (first Seder evening).<br/>
 See the <a href="../../articles/when-was-jesus-crucified/index.html">article</a>, and: <a href="../../articles/ehrman-contradictions/index.html">Ehrman-Contradictions</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">342. <a href="http://skepticsannotatedbible.com/contra/paul_see.html" rel="noopener">Did Paul see Jesus on the road to Damascus?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">342. <a href="http://skepticsannotatedbible.com/contra/paul_see.html" rel="noopener" target="_blank">Did Paul see Jesus on the road to Damascus?</a></strong><br class="lead-br"/>
 Yes (1 Corinthians 9:1)<br/>
 <strong>Right</strong>. This is Paul’s testimony about the occurrence.</p>
 <p>No (Acts 9:8, 1 Corinthians 15:8)<br/>
@@ -248,25 +218,25 @@ Yes (1 Corinthians 9:1)<br/>
 1. Acts 9:8. “Saul got up from the ground, but when he opened his eyes he could see nothing.” After the occurrence Paul couldn’t see anything, but in the beginning and during a great part of the event he certainly could see.<br/>
 2. 1 Corinthians 15:8. “and last of all he <em>appeared to me also</em>, as to one abnormally born.” Again no word that Paul didn’t see the Lord.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">343. <a href="http://skepticsannotatedbible.com/contra/paul_visit.html" rel="noopener">Did Paul visit all of the disciples when he went to Jerusalem after his conversion?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">343. <a href="http://skepticsannotatedbible.com/contra/paul_visit.html" rel="noopener" target="_blank">Did Paul visit all of the disciples when he went to Jerusalem after his conversion?</a></strong><br class="lead-br"/>
 Yes (Acts 9:26-28)<br/>
 <strong>Wrong</strong>. This was his first visit to Jerusalem after his conversion (take note: not immediately after it!) with the goal to join Christians in general, not to meet apostles. “When he came to Jerusalem, he was trying to associate <em>with the disciples</em>; but they were all afraid of him, not believing that he was a disciple.”</p>
 <p>No, only Peter and James (Galatians 1:18-19)<br/>
 <strong>Wrong</strong>. This happened three years after his conversion. “Then three years later I went up to Jerusalem to become acquainted with Cephas, and stayed with him fifteen days. But I did not see any other of the apostles except James, the Lord’s brother.”<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">344. <a href="http://skepticsannotatedbible.com/contra/peace.html" rel="noopener">Is God warlike or peaceful?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">344. <a href="http://skepticsannotatedbible.com/contra/peace.html" rel="noopener" target="_blank">Is God warlike or peaceful?</a></strong><br class="lead-br"/>
 Warlike (Exodus 15:3, Psalm 18:34, 144:1)<br/>
 <strong>Wrong</strong>. He is not warlike, but always ready for war against evil.</p>
 <p>Peaceful (Romans 15:33, a.o.)<br/>
 <strong>Right</strong>. In essence He is, and therefore He is also a revenger of all evil.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">345. <a href="http://skepticsannotatedbible.com/contra/perfectlaw.html" rel="noopener">Is the Law of God perfect?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">345. <a href="http://skepticsannotatedbible.com/contra/perfectlaw.html" rel="noopener" target="_blank">Is the Law of God perfect?</a></strong><br class="lead-br"/>
 Yes (Psalm 18:30, 19:7)<br/>
 <strong>Right</strong>. But it doesn’t gain perfection for man. Jesus did.</p>
 <p>No (Hebrews 8:6-7)<br/>
 <strong>Wrong</strong>. “But now He has obtained a more excellent ministry, by as much as He is also the mediator of a better covenant, which has been enacted on better promises.” No word about a better law. The new covenant doesn’t mean a new law. Part of the new covenant is even (Hebrews 8:10): “I will put My laws into their minds and I will write them on their hearts” Why? Of course <em>as the Law is perfect</em>.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">346. <a href="http://skepticsannotatedbible.com/contra/perfume.html" rel="noopener">Is it OK to use perfume?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">346. <a href="http://skepticsannotatedbible.com/contra/perfume.html" rel="noopener" target="_blank">Is it OK to use perfume?</a></strong><br class="lead-br"/>
 Yes (Proverbs 27:9 a.o.)<br/>
 <strong>Right</strong>.</p>
 <p>No (Exodus 30:37, Proverbs 7:17, Isaiah 3:16-24, 57:9)<br/>
@@ -275,7 +245,7 @@ Yes (Proverbs 27:9 a.o.)<br/>
 2. Proverbs doesn’t reject perfume but <em>sexual misbehaviour: "</em>“I have sprinkled my bed, with myrrh, aloes and cinnamon." (said by a prostitute)<br/>
 3. Isaiah rejects (a) the empty wealth of his time expressed in meaningless luxury of women, among others perfume. He doesn’t say that perfume is wrong, neither in the next. (b) He also rejects ceremonial sacrifices (with perfume) for the Moloch, an evil god of the Canaanites.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">347. <a href="http://skepticsannotatedbible.com/contra/pentateuch.html" rel="noopener">Who wrote the Pentateuch?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">347. <a href="http://skepticsannotatedbible.com/contra/pentateuch.html" rel="noopener" target="_blank">Who wrote the Pentateuch?</a></strong><br class="lead-br"/>
 Moses wrote the entire Pentateuch. (Deuteronomy 31:9, 1:1)<br/>
 (Pentateuch = First five books of the Hebrew Bible, Old Testament)<br/>
 <strong>Partly right</strong>. Yes, in wider sense. Compare: “Solomon built the temple.” That is Solomon was responsible for all the ins and outs of the building: it was built under his guidance. He used precious materials brought together by his father David. This is the broad meaning of ‘Solomon built’. In the same way we have to use the broad meaning of “Moses wrote the Pentateuch”. It was written by prophetical writers under his control and approval. His own notes got a dominant place in the work. He even used historic documents from the patriarchs (e.g. Genesis 26:5) up to his time, which were continued by Moses with the story of the people of Israel in Egypt and in the desert. The last chapter (34) of Deuteronomy describing Moses end no doubt had been added under Joshua’s supervision which was not inappropriate as he had got the authority of Moses (Deuteronomy 31:7). Moreover Joshua was Moses' companion when they went up the mountain before Moses died.</p>
@@ -283,20 +253,20 @@ Moses wrote the entire Pentateuch. (Deuteronomy 31:9, 1:1)<br/>
 <strong>Right</strong>, but that is not a contradiction within the broad meaning of “Moses wrote the Pentateuch.”<br/>
 See the <a href="../../articles/did-moses-write-the-pentateuch/index.html">article</a>: Did Moses write the Pentateuch?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">348. <a href="http://skepticsannotatedbible.com/contra/peter_find_out.html" rel="noopener">How did Peter find out the Jesus was the Messiah?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">348. <a href="http://skepticsannotatedbible.com/contra/peter_find_out.html" rel="noopener" target="_blank">How did Peter find out the Jesus was the Messiah?</a></strong><br class="lead-br"/>
 God revealed it to him; no human told him. (Matthew 16:16-17)<br/>
 <strong>Right</strong>. ‘Simon Peter answered, “You are the Christ, the Son of the living God.” And Jesus said to him, “Blessed are you, Simon Barjona, because flesh and blood did not reveal this to you, but My Father who is in heaven.”’</p>
 <p>His brother Andrew told him. (John 1:40-41)<br/>
 <strong>Partly right</strong>. Yes, his brother Andrew told him about Jesus as the Messiah to bring him in contact with Jesus, but that wouldn’t be enough for Peter’s <em>personal conviction</em>. Divine revelation is necessary to come to this creed.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">349. <a href="http://skepticsannotatedbible.com/contra/peters_home.html" rel="noopener">Where was the home of Peter and Andrew?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">349. <a href="http://skepticsannotatedbible.com/contra/peters_home.html" rel="noopener" target="_blank">Where was the home of Peter and Andrew?</a></strong><br class="lead-br"/>
 Capernaum (Mark 1:21, 29)<br/>
 <strong>Right</strong>. The disciples of a teacher formed a learning community. Often the members had to leave their town to live in the Rabbi’s neighborhood. And so it was quite natural that Peter and Andrew also left their home town Bethsaida to move to Capernaum. There they bought (or hired) a house, as they also had to care for Peter’s mother-in-law.</p>
 <p>Bethsaida (John 1:44)<br/>
 <strong>Partly right</strong>. In the beginning they lived in Bethsaida, later on they moved to Capernaum.<br/>
 See the <a href="../../articles/where-was-the-home-of-peter-and-andrew/index.html">article.</a><br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">350. <a href="http://skepticsannotatedbible.com/contra/pharisees.html" rel="noopener">Were the Pharisees baptized by John?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">350. <a href="http://skepticsannotatedbible.com/contra/pharisees.html" rel="noopener" target="_blank">Were the Pharisees baptized by John?</a></strong><br class="lead-br"/>
 Yes (Matthew 3:7-11)<br/>
 <strong>Wrong</strong>. It is not said here that they actually had been baptized by John the Baptist. The Pharizees came to the baptism. Yes, but before this John preached to them in strong words that they had to repent before the baptism and immediately following he said “I baptize you with water <em>for repentance</em>,” (NASB). So in the end he invited them to be baptized. However here the story ends. Obviously the Pharizees then refused the baptism not needing repentance as ordinary people, as they supposed.</p>
 <p>No (Luke 7:29-30)<br/>
@@ -311,7 +281,7 @@ No Contradiction</p>
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 1:26-28</a>, <a href="../../books/genesis/index.html">Genesis 7:7-10</a>, <a href="../../books/genesis/index.html">Genesis 7:11-13</a>, <a href="../../books/genesis/index.html">Genesis 11:26</a>, <a href="../../books/genesis/index.html">Genesis 11:32</a>, <a href="../../books/genesis/index.html">Genesis 12:4</a>, <a href="../../books/genesis/index.html">Genesis 14:19</a>, <a href="../../books/genesis/index.html">Genesis 14:22</a>, <a href="../../books/genesis/index.html">Genesis 17:19</a>, <a href="../../books/genesis/index.html">Genesis 26:5</a>, <a href="../../books/exodus/index.html">Exodus 12:14</a>, <a href="../../books/exodus/index.html">Exodus 12:15</a>, <a href="../../books/exodus/index.html">Exodus 12:17</a>, <a href="../../books/exodus/index.html">Exodus 12:24</a>, <a href="../../books/exodus/index.html">Exodus 15:3</a>, <a href="../../books/exodus/index.html">Exodus 20:12</a>, <a href="../../books/exodus/index.html">Exodus 23:15</a>, <a href="../../books/exodus/index.html">Exodus 30:37</a>, <a href="../../books/leviticus/index.html">Leviticus 23:4-7</a>, <a href="../../books/numbers/index.html">Numbers 12:3</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 1:1</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 13:6-10</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 16:3</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 16:8</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 31:7</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 31:9</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 34:5-6</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 34:10</a>, <a href="../../books/1-kings/index.html">1 Kings 5:16</a>, <a href="../../books/1-kings/index.html">1 Kings 9:23</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 2:18</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 8:10</a>, <a href="../../books/ezra/index.html">Ezra 2:6</a>, <a href="../../books/nehemiah/index.html">Nehemiah 7:11</a>, <a href="../../books/psalms/index.html">Psalms 18:30</a>, <a href="../../books/psalms/index.html">Psalms 18:34</a>, <a href="../../books/psalms/index.html">Psalms 19:7</a>, <a href="../../books/psalms/index.html">Psalms 24:1</a>, <a href="../../books/psalms/index.html">Psalms 115:16</a>, <a href="../../books/psalms/index.html">Psalms 144:1</a>, <a href="../../books/proverbs/index.html">Proverbs 7:17</a>, <a href="../../books/proverbs/index.html">Proverbs 16:7</a>, <a href="../../books/proverbs/index.html">Proverbs 27:9</a>, <a href="../../books/isaiah/index.html">Isaiah 3:16-24</a>, <a href="../../books/isaiah/index.html">Isaiah 57:9</a>, <a href="../../books/matthew/index.html">Matthew 3:7-11</a>, <a href="../../books/matthew/index.html">Matthew 4:8-9</a>, <a href="../../books/matthew/index.html">Matthew 5:18-19</a>, <a href="../../books/matthew/index.html">Matthew 5:34-37</a>, <a href="../../books/matthew/index.html">Matthew 5:36-37</a>, <a href="../../books/matthew/index.html">Matthew 12:47-48</a>, <a href="../../books/matthew/index.html">Matthew 16:16-17</a>, <a href="../../books/matthew/index.html">Matthew 23:9</a>, <a href="../../books/matthew/index.html">Matthew 28:2</a>, <a href="../../books/mark/index.html">Mark 1:21</a>, <a href="../../books/mark/index.html">Mark 1:23-24</a>, <a href="../../books/mark/index.html">Mark 1:29</a>, <a href="../../books/mark/index.html">Mark 3:11</a>, <a href="../../books/mark/index.html">Mark 3:32-33</a>, <a href="../../books/mark/index.html">Mark 5:2-7</a>, <a href="../../books/mark/index.html">Mark 14:12</a>, <a href="../../books/mark/index.html">Mark 14:12-16</a>, <a href="../../books/mark/index.html">Mark 15:25</a>, <a href="../../books/mark/index.html">Mark 16:3-4</a>, <a href="../../books/luke/index.html">Luke 4:5-6</a>, <a href="../../books/luke/index.html">Luke 7:29-30</a>, <a href="../../books/luke/index.html">Luke 9:59-60</a>, <a href="../../books/luke/index.html">Luke 14:26</a>, <a href="../../books/luke/index.html">Luke 16:16</a>, <a href="../../books/luke/index.html">Luke 16:17</a>, <a href="../../books/luke/index.html">Luke 24:2</a>, <a href="../../books/john/index.html">John 1:40-41</a>, <a href="../../books/john/index.html">John 1:44</a>, <a href="../../books/john/index.html">John 18:28</a>, <a href="../../books/john/index.html">John 19:14</a>, <a href="../../books/john/index.html">John 19:14-16</a>, <a href="../../books/john/index.html">John 19:31</a>, <a href="../../books/john/index.html">John 20:1</a>, <a href="../../books/acts/index.html">Acts 7:4</a>, <a href="../../books/acts/index.html">Acts 9:1</a>, <a href="../../books/acts/index.html">Acts 9:8</a>, <a href="../../books/acts/index.html">Acts 9:26-28</a>, <a href="../../books/acts/index.html">Acts 15:19-21</a>, <a href="../../books/romans/index.html">Romans 3:28</a>, <a href="../../books/romans/index.html">Romans 6:14</a>, <a href="../../books/romans/index.html">Romans 8:37</a>, <a href="../../books/romans/index.html">Romans 15:33</a>, <a href="../../books/1-corinthians/index.html">1 Corinthians 9:1</a>, <a href="../../books/1-corinthians/index.html">1 Corinthians 15:8</a>, <a href="../../books/2-corinthians/index.html">2 Corinthians 4:4</a>, <a href="../../books/2-corinthians/index.html">2 Corinthians 6:14-17</a>, <a href="../../books/galatians/index.html">Galatians 1:18-19</a>, <a href="../../books/philippians/index.html">Philippians 4:5</a>, <a href="../../books/2-timothy/index.html">2 Timothy 3:12</a>, <a href="../../books/hebrews/index.html">Hebrews 8:6-7</a>, <a href="../../books/hebrews/index.html">Hebrews 8:10</a>, <a href="../../books/james/index.html">James 2:19</a>, <a href="../../books/james/index.html">James 5:12</a>, <a href="../../books/1-john/index.html">1 John 4:2</a>, <a href="../../books/1-john/index.html">1 John 4:15</a>, <a href="../../books/1-john/index.html">1 John 5:1</a></p>
     
-    <p class="source-note">Originally published 30 May 2014 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-326-350-fully-rejected/" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-326-350-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 30 May 2014 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-326-350-fully-rejected/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-326-350-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Exodus</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-276-300-fully-rejected/index.html"><span class="t">SAB Contradictions 276 – 300 fully rejected</span><span class="meta"><time datetime="2014-01-03">03 January 2014</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +27</span></span><span class="side"><span class="sab">SAB 276-300</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-176-200-fully-rejected/index.html"><span class="t">SAB Contradictions 176 – 200 fully rejected.</span><span class="meta"><time datetime="2012-03-29">29 March 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +39</span></span><span class="side"><span class="sab">SAB 176-200</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-351-375-fully-rejected/index.html"><span class="t">SAB Contradictions 351 – 375 fully rejected</span><span class="meta"><time datetime="2014-10-08">08 October 2014</time><span class="bk">Genesis, Deuteronomy, 1 Samuel, 1 Kings +25</span></span><span class="side"><span class="sab">SAB 351-375</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-151-175-fully-rejected/index.html"><span class="t">SAB Contradictions 151 – 175 fully rejected.</span><span class="meta"><time datetime="2011-11-09">09 November 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +28</span></span><span class="side"><span class="sab">SAB 151-175</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/are-the-laws-of-the-old-testament-still-binding/index.html"><span class="eyebrow">← Older</span><span class="pg-t">Are the laws of the Old Testament still binding?</span></a><a class="pg next" href="../../articles/did-mary-magdalene-recognize-jesus-when-he-first-appeared-to-her/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Did Mary Magdalene recognize Jesus when he first appeared to her?</span></a></nav>
@@ -327,7 +297,7 @@ No Contradiction</p>
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

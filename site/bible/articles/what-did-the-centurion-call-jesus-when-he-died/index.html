@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -134,7 +104,7 @@
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/matthew/index.html">Matthew 27:54</a>, <a href="../../books/mark/index.html">Mark 15:39</a>, <a href="../../books/luke/index.html">Luke 23:4</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-76-100-fully-rejected/index.html">SAB Contradictions 76 – 100 fully rejected.</a>.</p>
-    <p class="source-note">Originally published 27 April 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/what-did-the-centurion-call-jesus-when-he-died/" rel="noopener">contradictingbiblecontradictions.com/what-did-the-centurion-call-jesus-when-he-died/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 27 April 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/what-did-the-centurion-call-jesus-when-he-died/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/what-did-the-centurion-call-jesus-when-he-died/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Matthew &amp; Mark</h2><ul class="alist"><li><a class="arow" href="../../articles/how-many-blind-men-were-healed-near-jericho/index.html"><span class="t">How many blind men were healed near Jericho?</span><span class="meta"><time datetime="2010-04-27">27 April 2010</time><span class="bk">Matthew, Mark, Luke</span></span><span class="side"><span class="sab">SAB 876</span></span></a></li><li><a class="arow" href="../../articles/the-rules-of-jesus-stenographers/index.html"><span class="t">The rules of Jesus’ Stenographers</span><span class="meta"><time datetime="2010-04-17">17 April 2010</time><span class="bk">Matthew, Mark, Luke</span></span><span class="side"></span></a></li><li><a class="arow" href="../../articles/how-did-jesus-respond-when-questioned-by-the-high-priest/index.html"><span class="t">How did Jesus respond when questioned by the high priest?</span><span class="meta"><time datetime="2010-05-13">13 May 2010</time><span class="bk">Matthew, Mark, Luke</span></span><span class="side"><span class="sab">SAB 893</span></span></a></li><li><a class="arow" href="../../articles/31-40-of-101-islamic-bible-contradictions/index.html"><span class="t">31-40 of 101 Islamic Bible Contradictions?</span><span class="meta"><time datetime="2010-06-13">13 June 2010</time><span class="bk">Genesis, 1 Chronicles, Matthew, Mark +2</span></span><span class="side"></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/how-many-blind-men-were-healed-near-jericho/index.html"><span class="eyebrow">← Older</span><span class="pg-t">How many blind men were healed near Jericho?</span></a><a class="pg next" href="../../articles/to-bear-or-not-to-bear/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">To bear or not to bear?</span></a></nav>
@@ -150,7 +120,7 @@
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

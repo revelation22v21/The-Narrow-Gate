@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n3" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>David killed Goliath</strong></p><blockquote><p><em>4 Then a champion came out from the armies of the Philistines named Goliath, from Gath, …</em><br/><em>50 Thus David prevailed over the Philistine with a sling and a stone, and he struck the Philistine and killed him …</em></p></blockquote><p class="ref"><strong>NASB 1 Samuel 17:4, 50</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>Elhanan killed Goliath</strong></p><blockquote><p><em>19 There was war with the Philistines again at Gob, and Elhanan the son of Jaare-oregim the Bethlehemite killed Goliath the Gittite, the shaft of whose spear was like a weaver's beam.</em></p></blockquote><p class="ref"><strong>NASB 2 Samuel 21:19</strong></p></div><div class="side-q side-c"><p class="lbl"><strong>Elhanan killed Goliath's brother</strong></p><blockquote><p><em>And there was war with the Philistines again, and Elhanan the son of Jair killed Lahmi the brother of Goliath the Gittite, the shaft of whose spear was like a weaver's beam.</em></p></blockquote><p class="ref"><strong>NASB 1 Chronicles 20:5</strong></p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/goliath.html" rel="noopener"><strong>SAB Contradiction 203</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/goliath.html" rel="noopener" target="_blank"><strong>SAB Contradiction 203</strong></a></p>
 <h2>Bible critics still beaten by Goliath</h2>
 <p>The giant Goliath was beaten long ago, but he still seems to be wandering about playing nasty tricks on people, as becomes clear from the following questions put forward by many critics of the Bible: “Did David kill Goliath (1 Samuel), or did Elhanan (2 Samuel)?” And: “If Elhanan did, which Elhanan was it (the one of 2 Samuel or of 1 Chronicles)?” The question: “Did David beat Goliath?” is not a question for the common man. “David against Goliath” is a common expression to refer to the unequal fighting of a minority against a mighty enemy. This question seems a typical problem for Bible critics.</p>
 <p>Among the Philistines there was a family of bruisers, giants, who were descendants of a certain Rapha. In the armed conflicts that David had, these feared enemies turned up regularly. It is possible, but not probable that all these guys were named Goliath in the family. And so the question “Who killed Goliath?” seems rather complicated.</p>
@@ -133,7 +103,7 @@
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/1-samuel/index.html">1 Samuel 17:4</a>, <a href="../../books/1-samuel/index.html">1 Samuel 17:50</a>, <a href="../../books/2-samuel/index.html">2 Samuel 21:19</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 20:5</a>, <a href="../../books/isaiah/index.html">Isaiah 40:5</a>, <a href="../../books/isaiah/index.html">Isaiah 47:3</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-201-225-fully-rejected/index.html">SAB Contradictions 201 – 225 fully rejected</a>.</p>
-    <p class="source-note">Originally published 25 February 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-david-beat-goliath/" rel="noopener">contradictingbiblecontradictions.com/did-david-beat-goliath/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 25 February 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-david-beat-goliath/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/did-david-beat-goliath/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in 1 Samuel &amp; 2 Samuel</h2><ul class="alist"><li><a class="arow" href="../../articles/who-killed-saul/index.html"><span class="t">Who killed Saul?</span><span class="meta"><time datetime="2011-09-26">26 September 2011</time><span class="bk">1 Samuel, 2 Samuel, 1 Chronicles</span></span><span class="side"><span class="sab">SAB 318</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-1-25-fully-rejected/index.html"><span class="t">SAB Contradictions 1 – 25 fully rejected.</span><span class="meta"><time datetime="2011-05-06">06 May 2011</time><span class="bk">Genesis, Exodus, Leviticus, Joshua +22</span></span><span class="side"><span class="sab">SAB 1-25</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-26-50-fully-rejected/index.html"><span class="t">SAB Contradictions 26 – 50 fully rejected.</span><span class="meta"><time datetime="2011-05-20">20 May 2011</time><span class="bk">Genesis, Numbers, Joshua, Judges +19</span></span><span class="side"><span class="sab">SAB 26-50</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-101-125-fully-rejected/index.html"><span class="t">SAB Contradictions 101 – 125 fully rejected.</span><span class="meta"><time datetime="2011-06-23">23 June 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +36</span></span><span class="side"><span class="sab">SAB 101-125</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/what-about-the-only-begotten-son-of-abraham/index.html"><span class="eyebrow">← Older</span><span class="pg-t">What about the “only begotten son” of Abraham?</span></a><a class="pg next" href="../../articles/is-god-good-to-all/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Is God good to all?</span></a></nav>
@@ -149,7 +119,7 @@
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

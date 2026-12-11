@@ -45,10 +45,10 @@ PAGES = [
 ]
 
 NAV_LINKS = [
-    "/gospel/",
     "/mission/",
-    "/sermons/",
+    "/gospel/",
     "/bible/",
+    "/sermons/",
     "/about/",
     "/contact/",
 ]

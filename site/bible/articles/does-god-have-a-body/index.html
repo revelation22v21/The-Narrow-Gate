@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -111,7 +81,7 @@
   </header>
   
   <div class="prose" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/spirit.html" rel="noopener"><strong>SAB Contradiction 429</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/spirit.html" rel="noopener" target="_blank"><strong>SAB Contradiction 429</strong></a></p>
 <p class="has-lead"><strong class="lead">Let’s start with the list “No, God is a bodiless Spirit.”</strong><br class="lead-br"/>
 Yes, indeed God is a Spirit and a Spirit doesn’t have flesh and bones (Luke 24:39). God is incorporeal, but that is no loss for Him as we will see. God is life and the source of all life. He is a living Spirit, therefore He is called the eternal Spirit and the living God (Hebrews 9:14). He created man in his image, that is with his Life: i.e. with possibilities to communicate, senses of hearing, sight, taste, smell, touch etc. When Jesus said: “Whoever has seen Me, has seen the Father.” Truly, this was his greatest statement (John 14:9).</p>
 <p class="has-lead"><strong class="lead">Our physical and non-physical part</strong><br class="lead-br"/>
@@ -180,7 +150,7 @@ KJV translates <em>horns</em> instead of <em>rays</em> which is more appropriate
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 1:2</a>, <a href="../../books/genesis/index.html">Genesis 2:7</a>, <a href="../../books/genesis/index.html">Genesis 3:8</a>, <a href="../../books/exodus/index.html">Exodus 13:3</a>, <a href="../../books/exodus/index.html">Exodus 33:11</a>, <a href="../../books/exodus/index.html">Exodus 33:20</a>, <a href="../../books/exodus/index.html">Exodus 33:22-23</a>, <a href="../../books/exodus/index.html">Exodus 34:5</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 23:13-14</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 34:10</a>, <a href="../../books/psalms/index.html">Psalms 27:9</a>, <a href="../../books/psalms/index.html">Psalms 94:9</a>, <a href="../../books/proverbs/index.html">Proverbs 4:23</a>, <a href="../../books/ezekiel/index.html">Ezekiel 1:27</a>, <a href="../../books/ezekiel/index.html">Ezekiel 8:2</a>, <a href="../../books/habakkuk/index.html">Habakkuk 3:4</a>, <a href="../../books/luke/index.html">Luke 24:39</a>, <a href="../../books/john/index.html">John 14:9</a>, <a href="../../books/hebrews/index.html">Hebrews 9:14</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-426-450-fully-rejected/index.html">SAB Contradictions 426 – 450 fully rejected</a>.</p>
-    <p class="source-note">Originally published 24 November 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/does-god-have-a-body/" rel="noopener">contradictingbiblecontradictions.com/does-god-have-a-body/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 24 November 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/does-god-have-a-body/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/does-god-have-a-body/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Exodus</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-401-425-fully-rejected/index.html"><span class="t">SAB Contradictions 401 – 425 fully rejected</span><span class="meta"><time datetime="2016-03-21">21 March 2016</time><span class="bk">Genesis, Exodus, Leviticus, Deuteronomy +23</span></span><span class="side"><span class="sab">SAB 401-425</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-426-450-fully-rejected/index.html"><span class="t">SAB Contradictions 426 – 450 fully rejected</span><span class="meta"><time datetime="2016-04-04">04 April 2016</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +25</span></span><span class="side"><span class="sab">SAB 426-450</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-201-225-fully-rejected/index.html"><span class="t">SAB Contradictions 201 – 225 fully rejected</span><span class="meta"><time datetime="2012-12-10">10 December 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +26</span></span><span class="side"><span class="sab">SAB 201-225</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-176-200-fully-rejected/index.html"><span class="t">SAB Contradictions 176 – 200 fully rejected.</span><span class="meta"><time datetime="2012-03-29">29 March 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +39</span></span><span class="side"><span class="sab">SAB 176-200</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/is-jesus-peaceful/index.html"><span class="eyebrow">← Older</span><span class="pg-t">Is Jesus peaceful?</span></a><a class="pg next" href="../../articles/should-we-believe-in-unseen-things/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Should we believe in unseen things?</span></a></nav>
@@ -196,7 +166,7 @@ KJV translates <em>horns</em> instead of <em>rays</em> which is more appropriate
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

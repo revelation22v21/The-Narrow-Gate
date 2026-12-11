@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -112,7 +82,7 @@
   
   <div class="prose" data-verbatim>
 <p>This is the first series of 25 rejected SAB Bible Contradictions. Among them are famous problems as: Was Abraham justified by faith or by works? How should adultery be punished? Did God ordain genocide? Does God want some to go to hell? Still intriguing questions and many others.</p>
-<p><strong>1.</strong> <a href="http://skepticsannotatedbible.com/contra/300or800.html" rel="noopener"><strong>How many men did the chief of David’s captains kill?</strong></a><br/>
+<p><strong>1.</strong> <a href="http://skepticsannotatedbible.com/contra/300or800.html" rel="noopener" target="_blank"><strong>How many men did the chief of David’s captains kill?</strong></a><br/>
 800 (2 Samuel 23:8)<br/>
 <strong>Wrong</strong>. Josheb-Basshebeth slew 800 enemies at one time. He was “Chief of the Three (Adjutants)”.</p>
 <p>300 (1 Chronicles 11:11)<br/>
@@ -120,70 +90,70 @@
 Note. Two individuals are sometimes taken as one person due to the KJV which mistakenly calls them “Chief of the Captains”. No contradiction at all.<br/>
 See the <a href="../../articles/how-many-did-the-chief-of-davids-captains-kill/index.html">article</a>.<br/>
 No Contradiction</p>
-<p><strong>2.</strong> <a href="http://skepticsannotatedbible.com/contra/abe_justified.html" rel="noopener"><strong>Was Abraham justified by faith or by works?</strong></a><br/>
+<p><strong>2.</strong> <a href="http://skepticsannotatedbible.com/contra/abe_justified.html" rel="noopener" target="_blank"><strong>Was Abraham justified by faith or by works?</strong></a><br/>
 He was justified by faith. (Romans 4:2)<br/>
 <strong>Right</strong>. He was justified <strong>unto God</strong> by faith.<br/>
-Read about justification the <a href="http://www.rationalchristianity.net/gospel.html" rel="noopener">article</a>: The four spiritual laws explained for Skeptics.</p>
+Read about justification the <a href="http://www.rationalchristianity.net/gospel.html" rel="noopener" target="_blank">article</a>: The four spiritual laws explained for Skeptics.</p>
 <p>He was justified by works. (James 2:21)<br/>
 <strong>Right</strong>. He was justified <strong>unto men</strong> by works (as people don’t recognize faith).<br/>
 Note. People don’t accept faith as a convincing argument. However the works unto men are in need of God’s ongoing justification as they are never perfect. The offering of Isaac should convince the world later on that Abraham and Isaac were the rightly chosen patriarchs of Israel.<br/>
 See the <a href="../../articles/was-abraham-justified-by-faith-or-works/index.html">article.</a><br/>
 No Contradiction</p>
-<p><strong>3.</strong> <a href="http://skepticsannotatedbible.com/contra/abes_sons.html" rel="noopener"><strong>How many sons did Abraham have?</strong></a><br/>
+<p><strong>3.</strong> <a href="http://skepticsannotatedbible.com/contra/abes_sons.html" rel="noopener" target="_blank"><strong>How many sons did Abraham have?</strong></a><br/>
 Abraham had only one son. (Genesis 22:2)<br/>
 <strong>Right</strong>. Abram had got the new name Abraham; thereafter Isaac was born. And so Isaac was the only begotten son of Abraham at that time.</p>
 <p>Abraham had more than one son. (Genesis 16:5 etc.)<br/>
 <strong>Wrong</strong>. Ishmael was the son of Abram, who had not yet received the new name Abraham. So Ishmael was at that moment the only begotten son of Abram.<br/>
 See the <a href="../../articles/what-about-the-only-begotten-son-of-abraham/index.html">article</a>: What about the “only begotten son” of Abraham?<br/>
 No Contradiction</p>
-<p><strong>4.</strong> <a href="http://skepticsannotatedbible.com/contra/abiathar.html" rel="noopener"><strong>Was Abiathar the father or the son of Ahimelech?</strong></a><br/>
+<p><strong>4.</strong> <a href="http://skepticsannotatedbible.com/contra/abiathar.html" rel="noopener" target="_blank"><strong>Was Abiathar the father or the son of Ahimelech?</strong></a><br/>
 Abiathar was the son of Ahimelech. (1 Samuel 23:6)<br/>
 <strong>Right</strong>.</p>
 <p>Abiathar was the father of Ahimelech. (2 Samuel 8:17)<br/>
 <strong>Right</strong>. Abiathar apparently named a son of his Ahimelech, who also worked as priest during David’s reign.<br/>
 No Contradiction</p>
-<p><strong>5.</strong> <a href="http://skepticsannotatedbible.com/contra/abijam.html" rel="noopener"><strong>Who was Abijam’s mother?</strong></a><br/>
+<p><strong>5.</strong> <a href="http://skepticsannotatedbible.com/contra/abijam.html" rel="noopener" target="_blank"><strong>Who was Abijam’s mother?</strong></a><br/>
 Maachah, the daughter of Abishalom (1 Kings 15:1-2)<br/>
 <strong>Right.</strong> Maachah (or Michaiah) was the granddaughter of Abishalom. According to the rule: “a daughter of a daughter is a daughter”, she is named as his “daughter”. Tamar was the biological daughter of Abishalom (2 Samuel 14:27).<br/>
 Note. This move was only accepted when the accurate genealogical status of an individual was clear from the book(s)context.</p>
 <p>Michaiah the daughter of Uriel (2 Chronicles 13:1-2)<br/>
 <strong>Right. Uriel</strong> was the biological father and <strong>Tamar</strong> was the biological mother of Michaiah (or Maachah).<br/>
 No Contradiction</p>
-<p><strong>6.</strong> <a href="http://skepticsannotatedbible.com/contra/abijam_asa.html" rel="noopener"><strong>How were Abijam and Asa related?</strong></a><br/>
+<p><strong>6.</strong> <a href="http://skepticsannotatedbible.com/contra/abijam_asa.html" rel="noopener" target="_blank"><strong>How were Abijam and Asa related?</strong></a><br/>
 Abijam was Asa’s father. (1 Kings 15:8)<br/>
 <strong>Right</strong>. Asa was heir to the throne after his father Abijam.</p>
 <p>Abijam was Asa’s brother. Both are said to have Maacha as mother (1 Kings 15:2, 10)<br/>
 <strong>Wrong</strong>. Maachah was the biological mother of Abijam and the grandmother of Asa. According to the rule “a mother of a son is a mother of his son”, there is no contradiction.<br/>
 Note. This move was only accepted when the accurate genealogical status of an individual was clear from the book(s)context.<br/>
 No Contradiction</p>
-<p><strong>7.</strong> <a href="http://skepticsannotatedbible.com/contra/abinadab.html" rel="noopener"><strong>How long was the ark of the covenant at Abinadab’s house?</strong></a><br/>
+<p><strong>7.</strong> <a href="http://skepticsannotatedbible.com/contra/abinadab.html" rel="noopener" target="_blank"><strong>How long was the ark of the covenant at Abinadab’s house?</strong></a><br/>
 20 years (1 Samuel 7:1-2, 10:24)<br/>
 <strong>Right</strong>. This was the first period previous to Saul’s reign.</p>
 <p>More than 40 years (1 Samuel 6:2-3)<br/>
 <strong>Right</strong>. This was the first and the second period together: the period previous to Saul’s reign and the period of Saul’s reign (40 years), at least 60 years.<br/>
 I don’t see a problem.<br/>
 No Contradiction</p>
-<p><strong>8.</strong> <a href="http://skepticsannotatedbible.com/contra/abram_ishmael.html" rel="noopener"><strong>How old was Abram when Ishmael was born?</strong></a><br/>
+<p><strong>8.</strong> <a href="http://skepticsannotatedbible.com/contra/abram_ishmael.html" rel="noopener" target="_blank"><strong>How old was Abram when Ishmael was born?</strong></a><br/>
 86 years old (Genesis 16:16)<br/>
 <strong>Right</strong>. This is clear from the text; 11 years after his entering in Canaan (age 75).</p>
 <p>More than 135 years old (Genesis 11:32, Acts 7:2-4)<br/>
 <strong>Wrong.</strong> Sometimes it is supposed that Abram entered into Canaan at the age of 135 instead of 75 years. This is based only on a clear misinterpretation of Genesis 11:26-27<em>.</em><br/>
 See the <a href="../../articles/how-old-was-abram-when-ishmael-was-born/index.html">article</a> and <a href="../../articles/how-old-was-abram-when-he-left-haran/index.html">also</a>: How old was Abram when he left Haran?<br/>
 No Contradiction</p>
-<p><strong>9.</strong> <a href="http://skepticsannotatedbible.com/contra/absalom.html" rel="noopener"><strong>How many sons did Absalom have?</strong></a><br/>
+<p><strong>9.</strong> <a href="http://skepticsannotatedbible.com/contra/absalom.html" rel="noopener" target="_blank"><strong>How many sons did Absalom have?</strong></a><br/>
 Absalom had three sons. (2 Samuel 14:27)<br/>
 <strong>Right</strong>.</p>
 <p>Absalom had no sons. (2 Samuel 18:18)<br/>
 <strong>Wrong</strong>. They died – certainly due to an accident or deadly illness – and Absalom built a monument for them and for himself with the remark “I have no son to keep my name in remembrance”.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">10. <a href="http://skepticsannotatedbible.com/contra/absalom_rebel.html" rel="noopener">When did Absalom rebel against David?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">10. <a href="http://skepticsannotatedbible.com/contra/absalom_rebel.html" rel="noopener" target="_blank">When did Absalom rebel against David?</a></strong><br class="lead-br"/>
 After forty years. (2 Samuel 15:7)<br/>
 <strong>Right</strong>. Shortly after the festivities of David’s forty year jubilee.</p>
 <p>Much less than forty years since David only ruled for a total of forty years. (2 Samuel 5:4)<br/>
 <strong>Wrong</strong>. David reigned 40 and a half years (2 Samuel 5:5). Immediately after the festivities, Absalom initiated the revolt and within a month the fight was done.<br/>
 See the <a href="../../articles/when-did-absalom-rebel-against-david/index.html">article</a>.<br/>
 No Contradiction</p>
-<p><strong>11.</strong> <a href="http://skepticsannotatedbible.com/contra/accounts.html" rel="noopener"><strong>The two contradictory creation accounts</strong></a><br/>
+<p><strong>11.</strong> <a href="http://skepticsannotatedbible.com/contra/accounts.html" rel="noopener" target="_blank"><strong>The two contradictory creation accounts</strong></a><br/>
 – First Account (Genesis 1:1-2:3)<br/>
 Humans were created <em>after</em> the ‘other animals’. (Genesis 1:25-27)<br/>
 <strong>Wrong.</strong> They were created <em>after the animals?</em> Humans are not simply “other animals”. We don’t eat humans, do we?<br/>
@@ -198,61 +168,61 @@ The man was created first, then the animals, then the woman from the man’s rib
 <strong>Wrong</strong>. The animals were created first, then the man and then the woman from the man’s rib.<br/>
 Note. The critic tries to wrong-foot the reader with the argument that the sequence of events should always correspond with the given information in the biblical narratives. This is not to the point as flashbacks in a narrative will always obstruct the historical sequence of events. It is quite amusing that the critic himself does the same. He gives the SAB Contradictions <em>in at random sequence</em>. Does he want to suggest that his proposed contradictions are wrong?<br/>
 No Contradictions</p>
-<p class="has-lead"><strong class="lead">12. <a href="http://skepticsannotatedbible.com/contra/achan.html" rel="noopener">Who was Achan’s father?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">12. <a href="http://skepticsannotatedbible.com/contra/achan.html" rel="noopener" target="_blank">Who was Achan’s father?</a></strong><br class="lead-br"/>
 Achan’s father was Carmi. (Joshua 7:1)<br/>
 <strong>Right</strong>. Carmi was the biological father of Achan.</p>
 <p>Achan’s father is Zerah. ( Joshua 7:24 and 22:20)<br/>
 <strong>Wrong</strong>. Zerah was Achan’s great-grandfather, but according to the rule “a father of a father is a father etc.” Achan can be named “the son of Zerah”.<br/>
 Note. This move was accepted when the accurate genealogical status of an individual was clear from the context of the book(s); which is the case here.<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">13. <a href="http://skepticsannotatedbible.com/contra/adin.html" rel="noopener">How many of Adin’s offspring returned from Babylon?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">13. <a href="http://skepticsannotatedbible.com/contra/adin.html" rel="noopener" target="_blank">How many of Adin’s offspring returned from Babylon?</a></strong><br class="lead-br"/>
 454 (Ezra 2:15)<br/>
 <strong>Right</strong>. This is a quotation from the list that Ezra recorded in Babylon at the meeting place of departure.</p>
 <p>655 (Nehemiah 7:20)<br/>
 <strong>Right</strong>. This is a quotation from the list that was made up after the journey to Jerusalem. It shows that after the departure many of Adin’s offspring who came up later, joined the stream of immigrants.<br/>
 See the <a href="../../articles/contradictory-lists-about-israelites-that-returned-from-babel/index.html">article</a>: Contradictory lists about Israelites that returned from Babel?<br/>
 No Contradiction</p>
-<p><strong>14.</strong> <a href="http://skepticsannotatedbible.com/contra/adonikam.html" rel="noopener"><strong>How many of Adonikam’s offspring returned from Babylon?</strong></a><br/>
+<p><strong>14.</strong> <a href="http://skepticsannotatedbible.com/contra/adonikam.html" rel="noopener" target="_blank"><strong>How many of Adonikam’s offspring returned from Babylon?</strong></a><br/>
 666 (Ezra 2:13)<br/>
 <strong>Right</strong>. This is a quotation from the list that Ezra recorded in Babylon at the meeting place of departure.</p>
 <p>667 (Nehemiah 7:18)<br/>
 <strong>Right</strong>. This is a quotation from the list that was made up after the journey to Jerusalem. It seems that a birth during the journey took place.<br/>
 See the <a href="../../articles/contradictory-lists-about-israelites-that-returned-from-babel/index.html">article</a>: Contradicting lists about Israelites that returned from Babel?<br/>
 No Contradiction</p>
-<p><strong>15.</strong> <a href="http://skepticsannotatedbible.com/contra/adultery_punishment.html" rel="noopener"><strong>How should adultery be punished?</strong></a><br/>
+<p><strong>15.</strong> <a href="http://skepticsannotatedbible.com/contra/adultery_punishment.html" rel="noopener" target="_blank"><strong>How should adultery be punished?</strong></a><br/>
 They should be executed. (Leviticus 20:10)<br/>
 <strong>Wrong</strong>. The aggrieved person had to lodge a complaint against the guilty party. That was not always possible. Uriah could not complain anymore. David and Bathsheba stayed alive. The aggrieved was free to not complain and could remain silent. No complainant, no case. Joseph didn’t want to accuse Mary, but tried to leave her. The death penalty for adultery was only meant as an <em>ultimate possibility to protect the status of matrimony</em>. Generally the complainant accepted a large amount of compensation.</p>
 <p>They should not be punished. (John 8:3-8)<br/>
 <strong>Wrong</strong>. Jesus accepted fully the Law of Moses. In this story there was only the guilty woman and so according to the law there was no case as the adultery man was missing. No case, no condemnation.<br/>
 No Contradiction</p>
-<p><strong>16.</strong> <a href="http://skepticsannotatedbible.com/contra/adultery.html" rel="noopener"><strong>Is it wrong to commit adultery?</strong></a><br/>
+<p><strong>16.</strong> <a href="http://skepticsannotatedbible.com/contra/adultery.html" rel="noopener" target="_blank"><strong>Is it wrong to commit adultery?</strong></a><br/>
 Yes (Exodus 20:14, Deuteronomy 5:18, Hebrews 13:4)<br/>
 <strong>Right</strong>.</p>
 <p>No (Hosea 1:2, Hosea 3:1)<br/>
 <strong>Wrong</strong>. (Hosea 1:2) The prophet Hosea married a converted woman who had lived in adultery in her former life. She had abandoned her former life as is clear from the fact that she became a faithful wife of Hosea who bore him three children. As the apostle Paul said “What they were, makes no difference to me.” (Galatians 2:6)<br/>
 (Hosea 3:1 “love” has the meaning of “choose” here and is not related to marriage or sexual intercourse as is clear from the context.)<br/>
 No Contradiction</p>
-<p><strong>17.</strong> <a href="http://skepticsannotatedbible.com/contra/agagite.html" rel="noopener"><strong>Was Haman an Agagite?</strong></a><br/>
+<p><strong>17.</strong> <a href="http://skepticsannotatedbible.com/contra/agagite.html" rel="noopener" target="_blank"><strong>Was Haman an Agagite?</strong></a><br/>
 Yes (Esther 3:1)<br/>
 <strong>Right</strong>.</p>
 <p>No, Agag and all Amalekites were killed in a God-ordained genocide. (1 Samuel 15:2-3, 7-8, 32-33)<br/>
 <strong>Very wrong</strong>. Not all Amalekites had been killed, <em>only the guilty ones.</em> There is no question of a God-ordained genocide in the referred texts. Compare: Moses proclaimed in the desert the conquest of Canaan; <em>only the cities that attacked the Israelites</em> were taken (Joshua 11:19-20). Only the Amalekites that had cruelly oppressed the Israelites, were attacked. Those who didn’t want to flee were slain with the ban, the general rule of war at that time; as the Amalekites had applied in Israel for years and worse.<br/>
 No Contradiction</p>
-<p><strong>18.</strong> <a href="http://skepticsannotatedbible.com/contra/ahaz.html" rel="noopener"><strong>Was Ahaz buried with his fathers?</strong></a><br/>
+<p><strong>18.</strong> <a href="http://skepticsannotatedbible.com/contra/ahaz.html" rel="noopener" target="_blank"><strong>Was Ahaz buried with his fathers?</strong></a><br/>
 Yes (2 Kings 16:20)<br/>
 <strong>Right</strong>. “And Achaz slept <em>with his fathers</em>, and was buried with his fathers in the city of David.”</p>
 <p>No (2 Chronicles 28:27)<br/>
 <strong>Wrong</strong>. “And Achaz slept <em>with his fathers</em>, and they buried him in the city, even in Jerusalem: but they brought him not into the sepulchres of the kings of Israel.”<br/>
 There was a hill with the tombs of the sons of David (2 Chronicles 32:33). Obviously a part of this hill was used for the tombs of the Kings of Judah. Ahaz was not buried in the royal tombs but he was buried on the hill “with his fathers”.<br/>
 No Contradiction</p>
-<p><strong>19.</strong> <a href="http://skepticsannotatedbible.com/contra/ahaziah.html" rel="noopener"><strong>When did Ahaziah begin to reign?</strong></a><br/>
+<p><strong>19.</strong> <a href="http://skepticsannotatedbible.com/contra/ahaziah.html" rel="noopener" target="_blank"><strong>When did Ahaziah begin to reign?</strong></a><br/>
 In the twelfth year of Joram (2 Kings 8:25)<br/>
 <strong>Right</strong>. The part of the year that Joram started to reign is taken as “a year”, resulting in 12 years at the moment of speaking. This was the year reckoning of kings in North Israel and also accepted in the South (Judah) as in that period many marriages between the two royal houses took place.</p>
 <p>In the eleventh year of Joram (2 Kings 9:29)<br/>
 <strong>Right</strong>. Joram’s reign is counted from the <em>full first year of his royalty</em> according to the original Southern way of counting periods of reign.<br/>
 (Compare: E.R. Thiele, The mysterious numbers of the Hebrew Kings, Zondervan, 1983)<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">20. <a href="http://skepticsannotatedbible.com/contra/ahaziah_age.html" rel="noopener">How old was Ahaziah when he began to reign?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">20. <a href="http://skepticsannotatedbible.com/contra/ahaziah_age.html" rel="noopener" target="_blank">How old was Ahaziah when he began to reign?</a></strong><br class="lead-br"/>
 22 years (2 Kings 8:26)<br/>
 <strong>Right</strong>. The correct translation is: ‘he became <strong>22 during his reign</strong>,’ which refers to his first birthday during his reign.<br/>
 It is said about him that he reigned 1 year in Jerusalem (2 Kings 8:26, 2 Chronicles 22:2). Generally one takes this that he died after one year on the throne of Judah (however things are not always what they seem.) If so he only reigned one year and died when he was 23 of age. He then would probably not have many sons who could later succeed him 1, 2 or 3? The succession of kings in Judah was according the rule “Behold, the kings’s son shall reign, as the Lord has spoken concerning the sons of David,” (1 Chronicles 23:3). The slaughter of royal princes by Athaliah is unexplicable as these little princes were in no way able to reign and she could take the place of the oldest as Mother of the King and reign for at least two decades. It is also not explicable that from such a small number of princes that were killed, the little baby Joash could be saved by an aunt of the children.</p>
@@ -260,19 +230,19 @@ It is said about him that he reigned 1 year in Jerusalem (2 Kings 8:26, 2 Chroni
 <strong>Wrong.</strong> The correct translation is: ‘he became <strong>42 during his reign</strong>,’ which refers to his last birthday during his reign.<br/>
 The figure of 42 year as the age of his death is much more convenient. After one year of Ahaziah’s reign in Jerusalem, his mother Athaliah would not give up the royal palace, her dwelling place, and brought her son thus far that he left Jerusalem to live in the countryside, and managed to be an autocrat monarch in his place. When he died at the age of 42, the slaughter of his sons by Athaliah, the cruel grandmother, is much more understandable. They were at an age of succession (circa 15-20 years), and there were certainly about 7 to 10 (ore more) princes, and of course the late arrival, baby Joash, was out of the picture concerning immediate royal succession. Of course Athaliah broadcasted the lie that there had been a fight to death between the princes when they were gathered to arrange the succession affairs.<br/>
 No Contradiction</p>
-<p><strong>21.</strong> <a href="http://skepticsannotatedbible.com/contra/ai.html" rel="noopener"><strong>Did the city of Ai exist after Joshua destroyed it?</strong></a><br/>
+<p><strong>21.</strong> <a href="http://skepticsannotatedbible.com/contra/ai.html" rel="noopener" target="_blank"><strong>Did the city of Ai exist after Joshua destroyed it?</strong></a><br/>
 No, it was never rebuilt after Joshua destroyed it. (Joshua 8:28)<br/>
 <strong>Right</strong>. It remained a permanent heap of ruins, a desolate place.</p>
 <p>Yes, it existed at the time of the Babylonian captivity. (Nehemiah 7:32)<br/>
 <strong>Wrong</strong>. It was never rebuilt, but a new city arose in the neighbourhood of the ruins and received the old name.<br/>
 No Contradiction</p>
-<p><strong>22.</strong> <a href="http://skepticsannotatedbible.com/contra/aijalon.html" rel="noopener"><strong>What tribe was Aijalon from?</strong></a><br/>
+<p><strong>22.</strong> <a href="http://skepticsannotatedbible.com/contra/aijalon.html" rel="noopener" target="_blank"><strong>What tribe was Aijalon from?</strong></a><br/>
 Dan (Joshua 21:23-24)<br/>
 <strong>Partly right</strong>. Already under Joshua, the tribe of Dan had to give this city up to the tribe of the Levites.</p>
 <p>Ephraim (1 Chronicles 6:66, 69)<br/>
 <strong>Right</strong>. Later in history Dan had lost strength and moved to the north of Israel; Ephraim—instead of Dan—controlled Aijalon, a city of the Levites.<br/>
 No Contradiction</p>
-<p><strong>23.</strong> <a href="http://skepticsannotatedbible.com/contra/all_saved.html" rel="noopener"><strong>Does God want some to go to hell?</strong></a><br/>
+<p><strong>23.</strong> <a href="http://skepticsannotatedbible.com/contra/all_saved.html" rel="noopener" target="_blank"><strong>Does God want some to go to hell?</strong></a><br/>
 God wants everyone to go to heaven. (1 Timothy 2:3-4, 2 Peter 3:9)<br/>
 <strong>Right</strong>. This was, is, and will always be God’s intention.</p>
 <p>God wants some to go to hell.<br/>
@@ -280,13 +250,13 @@ God wants everyone to go to heaven. (1 Timothy 2:3-4, 2 Peter 3:9)<br/>
 Proverbs 16:4. This verse doesn’t relate to hell at all.<br/>
 John 12:40, Romans 9:18, 2 Thessalonians 2:11-12 also don’t relate to hell, but to wilful separation from God which results – in this life – in: spiritual blindness, hardness of heart, rejection of the truth and believing in falsity.<br/>
 No Contradiction</p>
-<p><strong>24.</strong> <a href="http://skepticsannotatedbible.com/contra/allthings.html" rel="noopener"><strong>Did Jesus tell his disciples everything?</strong></a><br/>
+<p><strong>24.</strong> <a href="http://skepticsannotatedbible.com/contra/allthings.html" rel="noopener" target="_blank"><strong>Did Jesus tell his disciples everything?</strong></a><br/>
 Jesus told his disciples everything. (John 15:15)<br/>
 <strong>Right</strong>. Unto that moment.</p>
 <p>There were some things that Jesus didn’t tell them. (John 16:12)<br/>
 <strong>Wrong</strong>. This is later. He is saying that he had more to tell them. There is no questioning here about the past. After his resurrection He taught them the last lessons, when He appeared to them forty days, between Resurrection and Ascension. (Acts 1:3).<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">25. <a href="http://skepticsannotatedbible.com/contra/alone.html" rel="noopener">Was David alone when asking for the holy bread at Nob?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">25. <a href="http://skepticsannotatedbible.com/contra/alone.html" rel="noopener" target="_blank">Was David alone when asking for the holy bread at Nob?</a></strong><br class="lead-br"/>
 He was alone. (1 Samuel 21:1).<br/>
 <strong>Wrong</strong>. He asked bread for himself and for those who were with him. “But the priest answered David: ‘… there is some consecrated bread here – provided the men have kept themselves from women.’”</p>
 <p>He was with others. (Matthew 12:3-4, Mark 2:25-26, Luke 6:3-4).<br/>
@@ -301,7 +271,7 @@ No Contradiction</p>
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 1:1-2:3</a>, <a href="../../books/genesis/index.html">Genesis 1:25-27</a>, <a href="../../books/genesis/index.html">Genesis 1:27</a>, <a href="../../books/genesis/index.html">Genesis 2:4-25</a>, <a href="../../books/genesis/index.html">Genesis 2:18-19</a>, <a href="../../books/genesis/index.html">Genesis 2:18-22</a>, <a href="../../books/genesis/index.html">Genesis 11:26-27</a>, <a href="../../books/genesis/index.html">Genesis 11:32</a>, <a href="../../books/genesis/index.html">Genesis 16:5</a>, <a href="../../books/genesis/index.html">Genesis 16:16</a>, <a href="../../books/genesis/index.html">Genesis 22:2</a>, <a href="../../books/exodus/index.html">Exodus 20:14</a>, <a href="../../books/leviticus/index.html">Leviticus 20:10</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 5:18</a>, <a href="../../books/joshua/index.html">Joshua 7:1</a>, <a href="../../books/joshua/index.html">Joshua 7:24</a>, <a href="../../books/joshua/index.html">Joshua 8:28</a>, <a href="../../books/joshua/index.html">Joshua 11:19-20</a>, <a href="../../books/joshua/index.html">Joshua 21:23-24</a>, <a href="../../books/1-samuel/index.html">1 Samuel 6:2-3</a>, <a href="../../books/1-samuel/index.html">1 Samuel 7:1-2</a>, <a href="../../books/1-samuel/index.html">1 Samuel 10:24</a>, <a href="../../books/1-samuel/index.html">1 Samuel 15:2-3</a>, <a href="../../books/1-samuel/index.html">1 Samuel 15:7-8</a>, <a href="../../books/1-samuel/index.html">1 Samuel 15:32-33</a>, <a href="../../books/1-samuel/index.html">1 Samuel 21:1</a>, <a href="../../books/1-samuel/index.html">1 Samuel 23:6</a>, <a href="../../books/2-samuel/index.html">2 Samuel 5:4</a>, <a href="../../books/2-samuel/index.html">2 Samuel 5:5</a>, <a href="../../books/2-samuel/index.html">2 Samuel 8:17</a>, <a href="../../books/2-samuel/index.html">2 Samuel 14:27</a>, <a href="../../books/2-samuel/index.html">2 Samuel 15:7</a>, <a href="../../books/2-samuel/index.html">2 Samuel 18:18</a>, <a href="../../books/2-samuel/index.html">2 Samuel 23:8</a>, <a href="../../books/1-kings/index.html">1 Kings 15:1-2</a>, <a href="../../books/1-kings/index.html">1 Kings 15:2</a>, <a href="../../books/1-kings/index.html">1 Kings 15:8</a>, <a href="../../books/1-kings/index.html">1 Kings 15:10</a>, <a href="../../books/2-kings/index.html">2 Kings 8:2</a>, <a href="../../books/2-kings/index.html">2 Kings 8:25</a>, <a href="../../books/2-kings/index.html">2 Kings 8:26</a>, <a href="../../books/2-kings/index.html">2 Kings 9:29</a>, <a href="../../books/2-kings/index.html">2 Kings 16:20</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 6:66</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 6:69</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 11:11</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 23:3</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 13:1-2</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 22:2</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 28:27</a>, <a href="../../books/2-chronicles/index.html">2 Chronicles 32:33</a>, <a href="../../books/ezra/index.html">Ezra 2:13</a>, <a href="../../books/ezra/index.html">Ezra 2:15</a>, <a href="../../books/nehemiah/index.html">Nehemiah 7:18</a>, <a href="../../books/nehemiah/index.html">Nehemiah 7:20</a>, <a href="../../books/nehemiah/index.html">Nehemiah 7:32</a>, <a href="../../books/esther/index.html">Esther 3:1</a>, <a href="../../books/proverbs/index.html">Proverbs 16:4</a>, <a href="../../books/hosea/index.html">Hosea 1:2</a>, <a href="../../books/hosea/index.html">Hosea 3:1</a>, <a href="../../books/matthew/index.html">Matthew 12:3-4</a>, <a href="../../books/mark/index.html">Mark 2:25-26</a>, <a href="../../books/luke/index.html">Luke 6:3-4</a>, <a href="../../books/john/index.html">John 8:3-8</a>, <a href="../../books/john/index.html">John 12:40</a>, <a href="../../books/john/index.html">John 15:15</a>, <a href="../../books/john/index.html">John 16:12</a>, <a href="../../books/acts/index.html">Acts 1:3</a>, <a href="../../books/acts/index.html">Acts 7:2-4</a>, <a href="../../books/romans/index.html">Romans 4:2</a>, <a href="../../books/romans/index.html">Romans 9:2</a>, <a href="../../books/romans/index.html">Romans 9:18</a>, <a href="../../books/galatians/index.html">Galatians 2:6</a>, <a href="../../books/1-timothy/index.html">1 Timothy 2:2</a>, <a href="../../books/1-timothy/index.html">1 Timothy 2:3-4</a>, <a href="../../books/hebrews/index.html">Hebrews 13:4</a>, <a href="../../books/james/index.html">James 2:21</a></p>
     
-    <p class="source-note">Originally published 06 May 2011 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-1-25-fully-rejected/" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-1-25-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 06 May 2011 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-1-25-fully-rejected/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-1-25-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Exodus</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-176-200-fully-rejected/index.html"><span class="t">SAB Contradictions 176 – 200 fully rejected.</span><span class="meta"><time datetime="2012-03-29">29 March 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +39</span></span><span class="side"><span class="sab">SAB 176-200</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-51-75-fully-rejected/index.html"><span class="t">SAB Contradictions 51 – 75 fully rejected.</span><span class="meta"><time datetime="2011-05-27">27 May 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +21</span></span><span class="side"><span class="sab">SAB 51-75</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-101-125-fully-rejected/index.html"><span class="t">SAB Contradictions 101 – 125 fully rejected.</span><span class="meta"><time datetime="2011-06-23">23 June 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +36</span></span><span class="side"><span class="sab">SAB 101-125</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-151-175-fully-rejected/index.html"><span class="t">SAB Contradictions 151 – 175 fully rejected.</span><span class="meta"><time datetime="2011-11-09">09 November 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +28</span></span><span class="side"><span class="sab">SAB 151-175</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/when-did-absalom-rebel-against-david/index.html"><span class="eyebrow">← Older</span><span class="pg-t">When did Absalom rebel against David?</span></a><a class="pg next" href="../../articles/sab-contradictions-26-50-fully-rejected/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">SAB Contradictions 26 – 50 fully rejected.</span></a></nav>
@@ -317,7 +287,7 @@ No Contradiction</p>
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

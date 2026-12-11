@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>Before 4 BC</strong></p><blockquote><p><em>1 Now after Jesus was born in Bethlehem of Judea in the days of Herod the king, magi from the east arrived in Jerusalem, saying, …</em></p></blockquote><p class="ref"><strong>Matthew 2:1 NASB</strong></p><blockquote><p><em>5 In the days of Herod, king of Judea, there was a priest named Zacharias, of the division of Abijah; and he had a wife from the daughters of Aaron, and her name was Elizabeth.</em></p></blockquote><p class="ref"><strong>Luke 1:5 NASB</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>After 6 AD</strong></p><blockquote><p><em>1 Now in those days a decree went out from Caesar Augustus, that a census be taken of all the inhabited earth.</em><br/><em>2 This was the first census taken while Quirinius was governor of Syria.</em><br/><em>3 And everyone was on his way to register for the census, each to his own city.</em><br/><em>4 Joseph also went up from Galilee, from the city of Nazareth, to Judea, to the city of David which is called Bethlehem …</em></p></blockquote><p class="ref"><strong>Luke 2:1-4 NASB</strong></p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/jesus_born.html" rel="noopener"><strong>SAB Contradiction 248</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/jesus_born.html" rel="noopener" target="_blank"><strong>SAB Contradiction 248</strong></a></p>
 <p class="has-lead"><strong class="lead">Jesus’ birth date</strong><br class="lead-br"/>
 The SAB critic has pulled a new Bible Contradiction out of his hat: when was Jesus born? In 4 BC or 6 AD? We would of course expect the year 1, the beginning of the era according to the birth of Christ. However it was pretty late when the Christian counting was introduced which resulted in an inaccuracy. Historical studies pointed out that Herod the Great died about 4 BC.</p>
 <p>What is the rabbit Bible critics conjure up out of their hat concerning the date of Jesus’ birth? (We should not imagine that the SAB critic is the first to come up with this accusation. It is an old and persistent deceit.) They claim that the time of the census under Quirinius in the Bible contradicts the real historical time about that census being in 6 AD. However we will see that the Bible gives two census and not one.</p>
@@ -130,7 +100,7 @@ However this was not the same census as the one at the end of Herod’s reign. A
 <p>The second census was an instrument for the Romans to get more money from the rich if they knew their properties <em>and that brought revolt</em>.<br/>
 In the Bible it is Gamaliel who refers to the second census and the revolt of it (Acts 5:37): “After this man, Judas of Galilee rose up in the days of the census and drew away <em>some</em> people after him; he too perished, and all those who followed him were scattered.”</p>
 <p class="has-lead"><strong class="lead">Sufficiency of Biblical data</strong><br class="lead-br"/>
-In the past not infrequently one has tried to handle the historical data we know about Quirinius to prove that he represented the Roman power in Syria during different periods. A noble approach, but it is quite difficult to handle the extra biblical data as they are not at all clear. E.g. Wikipedia – <a href="http://en.wikipedia.org/wiki/Quirinius" rel="noopener">Quirinius</a>: “From 12 – 1 BC, he led a campaign against the Homonadenses, a tribe based in the mountainous region of Galatia and Cilicia, around 5 – 3 BC, <em>probably</em> as legate of Galatia.” The use of the word <em>probably</em> is much too weak to conclude that Quirinius wasn’t governor of Syria-Cilicia around 5 – 3 BC, the time of the first census under Herod (according to clear Biblical information).<br/>
+In the past not infrequently one has tried to handle the historical data we know about Quirinius to prove that he represented the Roman power in Syria during different periods. A noble approach, but it is quite difficult to handle the extra biblical data as they are not at all clear. E.g. Wikipedia – <a href="http://en.wikipedia.org/wiki/Quirinius" rel="noopener" target="_blank">Quirinius</a>: “From 12 – 1 BC, he led a campaign against the Homonadenses, a tribe based in the mountainous region of Galatia and Cilicia, around 5 – 3 BC, <em>probably</em> as legate of Galatia.” The use of the word <em>probably</em> is much too weak to conclude that Quirinius wasn’t governor of Syria-Cilicia around 5 – 3 BC, the time of the first census under Herod (according to clear Biblical information).<br/>
 The Biblical data (in combination with Josephus) are enough to settle the matter: it is absolutely improper to claim a Bible Contradiction here.</p>
 <p><strong>No Bible Contradiction</strong></p>
 <p class="has-lead"><strong class="lead">Additional Note</strong><br class="lead-br"/>
@@ -141,7 +111,7 @@ In 525 the monk Dionysius Exiguus came with a new method to define the counting 
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/matthew/index.html">Matthew 2:1</a>, <a href="../../books/matthew/index.html">Matthew 22:19</a>, <a href="../../books/luke/index.html">Luke 1:5</a>, <a href="../../books/luke/index.html">Luke 2:1-4</a>, <a href="../../books/acts/index.html">Acts 5:37</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-226-250-fully-rejected/index.html">SAB Contradictions 226 – 250 fully rejected</a>.</p>
-    <p class="source-note">Originally published 11 February 2013 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/when-was-jesus-born/" rel="noopener">contradictingbiblecontradictions.com/when-was-jesus-born/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 11 February 2013 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/when-was-jesus-born/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/when-was-jesus-born/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Matthew &amp; Luke</h2><ul class="alist"><li><a class="arow" href="../../articles/was-joseph-the-father-of-jesus/index.html"><span class="t">Was Joseph the father of Jesus?</span><span class="meta"><time datetime="2013-02-25">25 February 2013</time><span class="bk">Genesis, Matthew, Luke, Acts +4</span></span><span class="side"><span class="sab">SAB 249</span></span></a></li><li><a class="arow" href="../../articles/did-jesus-preach-his-first-sermon-on-a-mountain-or-a-plain/index.html"><span class="t">Did Jesus preach his first sermon on a mountain or a plain?</span><span class="meta"><time datetime="2013-05-13">13 May 2013</time><span class="bk">Matthew, Luke</span></span><span class="side"><span class="sab">SAB 309</span></span></a></li><li><a class="arow" href="../../articles/did-jesus-bear-witness-of-himself/index.html"><span class="t">Did Jesus bear witness of himself?</span><span class="meta"><time datetime="2013-05-28">28 May 2013</time><span class="bk">Deuteronomy, Matthew, Luke, John +1</span></span><span class="side"><span class="sab">SAB 253</span></span></a></li><li><a class="arow" href="../../articles/were-men-or-angels-inside-or-outside-the-tomb-when-the-women-arrived/index.html"><span class="t">Were men or angels inside or outside the tomb when the women arrived?</span><span class="meta"><time datetime="2012-10-02">02 October 2012</time><span class="bk">Matthew, Mark, Luke, John</span></span><span class="side"><span class="sab">SAB 236</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/how-many-sons-did-jesse-have/index.html"><span class="eyebrow">← Older</span><span class="pg-t">How many sons did Jesse have?</span></a><a class="pg next" href="../../articles/did-jesus-know-everything/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Did Jesus know everything?</span></a></nav>
@@ -157,7 +127,7 @@ In 525 the monk Dionysius Exiguus came with a new method to define the counting 
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

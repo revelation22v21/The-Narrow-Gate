@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -118,7 +88,7 @@
 <em>39 But He answered and said to them, “An evil and adulterous generation craves for a sign; and yet no sign will be given to it but the sign of Jonah the prophet;</em><br/>
 <em>40 for just as Jonah was three days and three nights in the belly of the sea monster, so will the Son of Man be three days and three nights in the heart of the earth…”</em><br/>
 <strong>Matthew 12:39-40</strong> NASB</p>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/signs.html" rel="noopener"><strong>SAB Contradiction 413</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/signs.html" rel="noopener" target="_blank"><strong>SAB Contradiction 413</strong></a></p>
 <p class="has-lead"><strong class="lead">No sign?</strong><br class="lead-br"/>
 In <em>three Gospels</em> the question came to Jesus to do a miracle, a sign. And in all occasions Jesus was disgusted about it. Why?</p>
 <p class="has-lead"><strong class="lead">The power of unbelief</strong><br class="lead-br"/>
@@ -139,7 +109,7 @@ After Jesus’ resurrection the Pharisees would be confronted with a new generat
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/matthew/index.html">Matthew 12:39-40</a>, <a href="../../books/matthew/index.html">Matthew 16:4</a>, <a href="../../books/mark/index.html">Mark 8:12</a>, <a href="../../books/mark/index.html">Mark 8:17</a>, <a href="../../books/mark/index.html">Mark 16:20</a>, <a href="../../books/luke/index.html">Luke 11:29</a>, <a href="../../books/john/index.html">John 3:2</a>, <a href="../../books/john/index.html">John 20:30</a>, <a href="../../books/acts/index.html">Acts 2:22</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-401-425-fully-rejected/index.html">SAB Contradictions 401 – 425 fully rejected</a>.</p>
-    <p class="source-note">Originally published 07 July 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-jesus-perform-many-signs-and-wonders/" rel="noopener">contradictingbiblecontradictions.com/did-jesus-perform-many-signs-and-wonders/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 07 July 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-jesus-perform-many-signs-and-wonders/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/did-jesus-perform-many-signs-and-wonders/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Isaiah &amp; Matthew</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-376-400-fully-rejected/index.html"><span class="t">SAB Contradictions 376 – 400 fully rejected</span><span class="meta"><time datetime="2015-02-16">16 February 2015</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +24</span></span><span class="side"><span class="sab">SAB 376-400</span></span></a></li><li><a class="arow" href="../../articles/can-god-be-seen/index.html"><span class="t">Can God be seen?</span><span class="meta"><time datetime="2016-02-29">29 February 2016</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +15</span></span><span class="side"><span class="sab">SAB 402</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-326-350-fully-rejected/index.html"><span class="t">SAB Contradictions 326 – 350 fully rejected</span><span class="meta"><time datetime="2014-05-30">30 May 2014</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +19</span></span><span class="side"><span class="sab">SAB 326-350</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-301-325-fully-rejected/index.html"><span class="t">SAB Contradictions 301 – 325 fully rejected</span><span class="meta"><time datetime="2014-03-26">26 March 2014</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +26</span></span><span class="side"><span class="sab">SAB 301-325</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/may-adam-eat-from-any-tree/index.html"><span class="eyebrow">← Older</span><span class="pg-t">May Adam eat from any tree?</span></a><a class="pg next" href="../../articles/should-you-speak-in-tongues/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Should you speak in tongues?</span></a></nav>
@@ -155,7 +125,7 @@ After Jesus’ resurrection the Pharisees would be confronted with a new generat
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

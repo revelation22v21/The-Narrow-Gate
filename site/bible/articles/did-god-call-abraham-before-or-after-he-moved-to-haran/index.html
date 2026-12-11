@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -124,7 +94,7 @@
 <em>To the land which I will show you; …”</em></p>
 <p>(12:4) <em>So Abram went forth as the Lord had spoken to him; and Lot went with him. Now Abram was seventy-five years old when he departed from Haran.</em><br/>
 <strong>Genesis 11:32-12:1, 4</strong> NASB</p>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/haran.html" rel="noopener"><strong>SAB Contradiction 494</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/haran.html" rel="noopener" target="_blank"><strong>SAB Contradiction 494</strong></a></p>
 <p class="has-lead"><strong class="lead">Intro</strong><br class="lead-br"/>
 The critic claims that Abraham was called in Haran and not in Ur of the Chaldeans stating: “Stephen had no way of knowing what happened nearly 2000 years before he was born. What he "knew" he got from Genesis, and he just got some of the details confused.”<br/>
 In my view the critic has reached a false conclusion. He ignores the fact that after the death of his father Terah in Gen 11:32 <em>a completely new story begins</em>: the story of Abraham (Gen 12:1).</p>
@@ -143,7 +113,7 @@ Stephen was not the only person who referred to Abram’s calling in Ur of the C
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 11:4</a>, <a href="../../books/genesis/index.html">Genesis 11:31</a>, <a href="../../books/genesis/index.html">Genesis 11:32</a>, <a href="../../books/genesis/index.html">Genesis 11:32-12:1</a>, <a href="../../books/genesis/index.html">Genesis 12:1</a>, <a href="../../books/genesis/index.html">Genesis 12:1-3</a>, <a href="../../books/genesis/index.html">Genesis 15:7</a>, <a href="../../books/genesis/index.html">Genesis 24:4</a>, <a href="../../books/genesis/index.html">Genesis 25:19</a>, <a href="../../books/nehemiah/index.html">Nehemiah 9:7</a>, <a href="../../books/acts/index.html">Acts 7:2-3</a></p>
     
-    <p class="source-note">Originally published 21 April 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-god-call-abraham-before-or-after-he-moved-to-haran/" rel="noopener">contradictingbiblecontradictions.com/did-god-call-abraham-before-or-after-he-moved-to-haran/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 21 April 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/did-god-call-abraham-before-or-after-he-moved-to-haran/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/did-god-call-abraham-before-or-after-he-moved-to-haran/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Acts</h2><ul class="alist"><li><a class="arow" href="../../articles/was-joseph-the-father-of-jesus/index.html"><span class="t">Was Joseph the father of Jesus?</span><span class="meta"><time datetime="2013-02-25">25 February 2013</time><span class="bk">Genesis, Matthew, Luke, Acts +4</span></span><span class="side"><span class="sab">SAB 249</span></span></a></li><li><a class="arow" href="../../articles/who-bought-the-sepulchre-in-shechem-from-the-sons-of-hamor/index.html"><span class="t">Who bought the sepulchre in Shechem from the sons of Hamor?</span><span class="meta"><time datetime="2011-01-31">31 January 2011</time><span class="bk">Genesis, Joshua, Acts</span></span><span class="side"><span class="sab">SAB 241</span></span></a></li><li><a class="arow" href="../../articles/where-was-jacob-buried/index.html"><span class="t">Where was Jacob buried?</span><span class="meta"><time datetime="2011-01-24">24 January 2011</time><span class="bk">Genesis, Acts</span></span><span class="side"><span class="sab">SAB 242</span></span></a></li><li><a class="arow" href="../../articles/how-many-were-in-jacobs-family-when-they-came-into-egypt/index.html"><span class="t">How many were in Jacob’s family when they came into Egypt?</span><span class="meta"><time datetime="2010-12-13">13 December 2010</time><span class="bk">Genesis, Exodus, Acts</span></span><span class="side"><span class="sab">SAB 234</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/how-many-women-came-to-the-sepulcher/index.html"><span class="eyebrow">← Older</span><span class="pg-t">How many women came to the sepulcher?</span></a><a class="pg next" href="../../articles/who-was-zerubbabels-father/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Who was Zerubbabel’s father?</span></a></nav>
@@ -159,7 +129,7 @@ Stephen was not the only person who referred to Abram’s calling in Ur of the C
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

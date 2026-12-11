@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>Five men</strong></p><blockquote><p><em>18 And the captain of the guard took Seraiah the chief priest, and Zephaniah the second priest, and the three keepers of the door: 19 And out of the city he took an officer that was set over the men of war, and five men of them that were in the king's presence, which were found in the city, and the principal scribe of the host, which mustered the people of the land, and threescore men of the people of the land that were found in the city.</em></p></blockquote><p class="ref">2 Kings 25:18-19 KJV</p></div><div class="side-q side-b"><p class="lbl"><strong>Seven Men</strong></p><blockquote><p><em>24 And the captain of the guard took Seraiah the chief priest, and Zephaniah the second priest, and the three keepers of the door: 25 He took also out of the city an eunuch, which had the charge of the men of war; and seven men of them that were near the king's person, which were found in the city; and the principal scribe of the host, who mustered the people of the land; and threescore men of the people of the land, that were found in the midst of the city.</em></p></blockquote><p class="ref">Jeremiah 52:24-25 KJV</p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/with_king.html" rel="noopener"><strong>SAB Contradiction 483</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/with_king.html" rel="noopener" target="_blank"><strong>SAB Contradiction 483</strong></a></p>
 <p class="has-lead"><strong class="lead">The fatal ‘And’</strong><br class="lead-br"/>
 The Septuagint translators (200 BC) primarily used the meaning <em>and</em> with sometimes disastrous consequences and the Christians in their translations depended heavily on the Septuagint.<br/>
 The Hebrew word for <em>And, and</em> is the small copula <em>w</em> (pronounced wu as in wump). As with many small words it has a variety of connected meanings like: <em>and, also, together (with), with, (and) that is, or</em>. They are all in the vocabularies (e.g. Koehler Baumgartner – 1953). In short, the Hebrew word for <em>And</em> is an elastic word with many possibilities of meaning and a correct translation is to be deduced from the context, which implies that all features of that context are involved (Tout se tient.). Otherwise the result will be a flat and empty translation or even a false translation.<br/>
@@ -146,7 +116,7 @@ True, the usual translations taken together may support the feeling that somethi
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/2-kings/index.html">2 Kings 25:18-19</a>, <a href="../../books/jeremiah/index.html">Jeremiah 52:24-25</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-476-492-fully-rejected/index.html">SAB Contradictions 476 – 492 fully rejected</a>.</p>
-    <p class="source-note">Originally published 24 August 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/how-many-were-in-the-kings-presence/" rel="noopener">contradictingbiblecontradictions.com/how-many-were-in-the-kings-presence/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 24 August 2015 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/how-many-were-in-the-kings-presence/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/how-many-were-in-the-kings-presence/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in 2 Kings &amp; Jeremiah</h2><ul class="alist"><li><a class="arow" href="../../articles/does-god-destroy-both-the-righteous-and-the-wicked/index.html"><span class="t">Does God destroy both the righteous and the wicked?</span><span class="meta"><time datetime="2015-10-27">27 October 2015</time><span class="bk">2 Kings, Job, Ecclesiastes, Jeremiah +2</span></span><span class="side"><span class="sab">SAB 475</span></span></a></li><li><a class="arow" href="../../articles/did-zedekiah-see-the-king-of-babylon/index.html"><span class="t">Did Zedekiah see the King of Babylon?</span><span class="meta"><time datetime="2015-06-01">01 June 2015</time><span class="bk">2 Kings, Jeremiah</span></span><span class="side"><span class="sab">SAB 492</span></span></a></li><li><a class="arow" href="../../articles/who-succeeded-jehoiakim-as-king/index.html"><span class="t">Who succeeded Jehoiakim as king?</span><span class="meta"><time datetime="2013-03-17">17 March 2013</time><span class="bk">2 Kings, 2 Chronicles, Jeremiah</span></span><span class="side"><span class="sab">SAB 241</span></span></a></li><li><a class="arow" href="../../articles/is-it-ok-to-test-or-tempt-god/index.html"><span class="t">Is it OK to test (or tempt) God?</span><span class="meta"><time datetime="2015-12-27">27 December 2015</time><span class="bk">Exodus, Deuteronomy, Judges, 1 Kings +5</span></span><span class="side"><span class="sab">SAB 448</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/where-did-the-women-watching-the-crucifixion-stand/index.html"><span class="eyebrow">← Older</span><span class="pg-t">Where did the women watching the crucifixion stand?</span></a><a class="pg next" href="../../articles/does-wisdom-make-people-happy/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Does wisdom make people happy?</span></a></nav>
@@ -162,7 +132,7 @@ True, the usual translations taken together may support the feeling that somethi
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

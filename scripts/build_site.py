@@ -312,6 +312,7 @@ class Renderer:
         for a in soup.find_all("a", href=True):
             a["href"] = rewrite_href(a["href"], prefix, self.slugs, self.page_slugs, self.cat_slugs)
             if a["href"].startswith("http"):
+                a["target"] = "_blank"
                 a["rel"] = "noopener"
         for img in soup.find_all("img", src=True):
             img["src"] = rewrite_href(img["src"], prefix, self.slugs, self.page_slugs, self.cat_slugs)
@@ -426,13 +427,16 @@ VERSE_SCRIPT = (
 
 
 def verses_html() -> str:
-    figs = "".join(
-        f'<figure class="verse"{"" if i == 0 else " hidden"}>'
-        f'<blockquote><p>{text}</p></blockquote>'
-        f'<figcaption>{ref} <span class="tr">(KJV)</span></figcaption></figure>'
-        for i, (ref, text) in enumerate(VERSES)
-    )
-    return f'<div class="verses" id="verses">{figs}</div><script>{VERSE_SCRIPT}</script>'
+    figs = []
+    for i, (ref, text) in enumerate(VERSES):
+        q = ref.replace("–", "-").replace(" ", "+")
+        url = f"https://www.biblegateway.com/passage/?search={q}&amp;version=KJV"
+        figs.append(
+            f'<figure class="verse"{"" if i == 0 else " hidden"}>'
+            f'<blockquote><p>{text}</p></blockquote>'
+            f'<figcaption><a class="source-link" href="{url}" target="_blank" rel="noopener">{ref} <span class="tr">(KJV)</span></a></figcaption></figure>'
+        )
+    return f'<div class="verses" id="verses">{"".join(figs)}</div><script>{VERSE_SCRIPT}</script>'
 
 
 ICON_SEARCH = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
@@ -457,19 +461,22 @@ def header(prefix: str, active: str) -> str:
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -483,39 +490,6 @@ def header(prefix: str, active: str) -> str:
     <nav class="cbc-nav" aria-label="Bible archive sections">
       {nav("articles", "index.html#articles", "Articles")}{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme">{theme_opts}</div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true">{ticks}</div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>"""
 
@@ -531,7 +505,7 @@ def footer(prefix: str) -> str:
     <div>
       <p>From the original site:</p>
       <blockquote>“{COPY_NOTICE}”</blockquote>
-      <p>Source: <a href="{WAYBACK}https://{OLD_HOST}/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="{prefix}pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="{WAYBACK}https://{OLD_HOST}/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="{prefix}pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>"""
@@ -690,7 +664,7 @@ def build_article(doc: Doc, ctx: dict) -> str:
         roundup_note = (f'<p class="source-note">Also answered in the series roundup '
                         f'<a href="{p}articles/{roundup}/index.html">{e(rtitle)}</a>.</p>')
     source = (f'<p class="source-note">Originally published {e(a["date_display"])} at '
-              f'<a href="{WAYBACK}{e(a["source_url"])}" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>. '
+              f'<a href="{WAYBACK}{e(a["source_url"])}" target="_blank" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>. '
               f'Recovered from the Internet Archive; the author’s wording is unchanged.</p>')
 
     related = ctx["related"](doc)
@@ -753,7 +727,7 @@ def build_page(doc: Doc, ctx: dict) -> str:
 {doc.html_body}
   </div>
   <footer class="art-foot">
-    <p class="source-note">Originally published at <a href="{WAYBACK}{e(doc.meta["source_url"])}" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published at <a href="{WAYBACK}{e(doc.meta["source_url"])}" target="_blank" rel="noopener">contradictingbiblecontradictions.com/{e(doc.slug)}/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
 </article>"""
     active = "about" if doc.slug == "about-me" else ""

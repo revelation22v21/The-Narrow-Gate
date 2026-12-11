@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>Yes, he was the meekest man who ever lived.</strong></p><blockquote><p><em>3 Now the man Moses was very humble, more than any man who was on the face of the earth.</em></p></blockquote><p class="ref"><strong>Numbers 12:3 NASB</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>No, he was vicious and cruel.</strong></p><blockquote><p><em>14 Moses was angry with the officers of the army, the captains of thousands and the captains of hundreds, who had come from service in the war.</em><br/><em>15 And Moses said to them, “Have you spared all the women?</em><br/><em>16 Behold, these caused the sons of Israel, through the counsel of Balaam, to trespass against the Lord in the matter of Peor, so the plague was among the congregation of the Lord. 17 Now therefore, kill every male among the little ones, and kill every woman who has known man intimately.</em><br/><em>18 But all the girls who have not known man intimately, spare for yourselves</em>.</p></blockquote><p class="ref"><strong>Numbers 31:14-18 NASB</strong></p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/meek.html" rel="noopener"><strong>SAB Contradiction 309</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/meek.html" rel="noopener" target="_blank"><strong>SAB Contradiction 309</strong></a></p>
 <p class="has-lead"><strong class="lead">Problem 1</strong><br class="lead-br"/>
 Moses as a leader of the people of Israel is said to have a <em>humble</em> character, but when his officers returned from a battle he became <em>angry</em>. Isn’t this an evident Bible Contradiction?</p>
 <p class="has-lead"><strong class="lead">Answer 1</strong><br class="lead-br"/>
@@ -158,7 +128,7 @@ In Numbers 31:17 is the translation “… kill every male among the little ones
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/numbers/index.html">Numbers 12:3</a>, <a href="../../books/numbers/index.html">Numbers 14:3</a>, <a href="../../books/numbers/index.html">Numbers 25:1</a>, <a href="../../books/numbers/index.html">Numbers 25:9</a>, <a href="../../books/numbers/index.html">Numbers 25:16-18</a>, <a href="../../books/numbers/index.html">Numbers 31:7</a>, <a href="../../books/numbers/index.html">Numbers 31:10</a>, <a href="../../books/numbers/index.html">Numbers 31:14-18</a>, <a href="../../books/numbers/index.html">Numbers 31:17</a>, <a href="../../books/numbers/index.html">Numbers 31:35</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 9:5</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 25:17-18</a>, <a href="../../books/joshua/index.html">Joshua 2:1</a>, <a href="../../books/joshua/index.html">Joshua 6:21</a>, <a href="../../books/joshua/index.html">Joshua 6:22</a>, <a href="../../books/joshua/index.html">Joshua 8:2</a>, <a href="../../books/joshua/index.html">Joshua 8:16-17</a>, <a href="../../books/joshua/index.html">Joshua 8:24-25</a>, <a href="../../books/joshua/index.html">Joshua 11:15</a>, <a href="../../books/1-kings/index.html">1 Kings 18:28</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-301-325-fully-rejected/index.html">SAB Contradictions 301 – 325 fully rejected</a>.</p>
-    <p class="source-note">Originally published 09 December 2013 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/was-moses-meek/" rel="noopener">contradictingbiblecontradictions.com/was-moses-meek/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 09 December 2013 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/was-moses-meek/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/was-moses-meek/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Numbers &amp; Deuteronomy</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-276-300-fully-rejected/index.html"><span class="t">SAB Contradictions 276 – 300 fully rejected</span><span class="meta"><time datetime="2014-01-03">03 January 2014</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +27</span></span><span class="side"><span class="sab">SAB 276-300</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-301-325-fully-rejected/index.html"><span class="t">SAB Contradictions 301 – 325 fully rejected</span><span class="meta"><time datetime="2014-03-26">26 March 2014</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +26</span></span><span class="side"><span class="sab">SAB 301-325</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-226-250-fully-rejected/index.html"><span class="t">SAB Contradictions 226 – 250 fully rejected</span><span class="meta"><time datetime="2013-04-29">29 April 2013</time><span class="bk">Genesis, Exodus, Numbers, Deuteronomy +14</span></span><span class="side"><span class="sab">SAB 226-250</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-176-200-fully-rejected/index.html"><span class="t">SAB Contradictions 176 – 200 fully rejected.</span><span class="meta"><time datetime="2012-03-29">29 March 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +39</span></span><span class="side"><span class="sab">SAB 176-200</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/is-it-ok-to-take-oaths/index.html"><span class="eyebrow">← Older</span><span class="pg-t">Is it OK to take oaths?</span></a><a class="pg next" href="../../articles/how-should-nonbelievers-be-treated/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">How should nonbelievers be treated?</span></a></nav>
@@ -174,7 +144,7 @@ In Numbers 31:17 is the translation “… kill every male among the little ones
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

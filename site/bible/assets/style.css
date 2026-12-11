@@ -1185,9 +1185,10 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--cbc-accent);
   text-decoration: underline;
   text-decoration-color: var(--cbc-accent-border);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.09em;
   text-decoration-skip-ink: auto;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {

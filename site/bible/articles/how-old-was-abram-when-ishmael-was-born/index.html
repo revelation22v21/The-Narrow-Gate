@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>86 years old</strong></p><blockquote><p><em>16 Abram was eighty-six years old when Hagar bore Ishmael to him.</em></p></blockquote><p class="ref"><strong>NASB Genesis 16:16</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>More then 135 years old</strong></p><blockquote><p><em>4 Then he left the land of the Chaldeans and settled in Haran. From there, after his father died, God had him move to this country in which you are now living.</em></p></blockquote><p class="ref"><strong>NASB Acts 7:4</strong></p><blockquote><p><em>26 Terah lived seventy years, and became the father of Abram, Nahor and Haran.</em></p></blockquote><p class="ref"><strong>NASB Genesis 11:26</strong></p><blockquote><p><em>32 The days of Terah were two hundred and five years; and Terah died in Haran.</em></p></blockquote><p class="ref"><strong>NASB Genesis 11:32</strong></p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/abram_ishmael.html" rel="noopener"><strong>SAB Contradiction 8</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/abram_ishmael.html" rel="noopener" target="_blank"><strong>SAB Contradiction 8</strong></a></p>
 <h2>Supposed Bible Contradiction</h2>
 <p>Acts 7:4 says that Abram didn't leave Haran until after his father died. That happened when Abram was 135 (Genesis 11:26, 32) and then he left Haran.<br/>
 So how is it possible that Abram, living in Haran at the same time, had the child named Ishmael in Canaan at the age of 86?</p>
@@ -129,7 +99,7 @@ Compare the article: <a href="../../articles/how-old-was-abram-when-he-left-hara
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 11:26</a>, <a href="../../books/genesis/index.html">Genesis 11:32</a>, <a href="../../books/genesis/index.html">Genesis 16:16</a>, <a href="../../books/acts/index.html">Acts 7:4</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-1-25-fully-rejected/index.html">SAB Contradictions 1 – 25 fully rejected.</a>.</p>
-    <p class="source-note">Originally published 22 November 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/how-old-was-abram-when-ishmael-was-born/" rel="noopener">contradictingbiblecontradictions.com/how-old-was-abram-when-ishmael-was-born/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 22 November 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/how-old-was-abram-when-ishmael-was-born/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/how-old-was-abram-when-ishmael-was-born/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Acts</h2><ul class="alist"><li><a class="arow" href="../../articles/how-long-was-the-egyptian-captivity/index.html"><span class="t">How long was the Egyptian Captivity?</span><span class="meta"><time datetime="2010-11-29">29 November 2010</time><span class="bk">Genesis, Exodus, Acts, Galatians</span></span><span class="side"><span class="sab">SAB 86</span></span></a></li><li><a class="arow" href="../../articles/how-old-was-abram-when-he-left-haran/index.html"><span class="t">How old was Abram when he left Haran?</span><span class="meta"><time datetime="2010-11-15">15 November 2010</time><span class="bk">Genesis, 1 Chronicles, Acts</span></span><span class="side"><span class="sab">SAB 333</span></span></a></li><li><a class="arow" href="../../articles/how-many-were-in-jacobs-family-when-they-came-into-egypt/index.html"><span class="t">How many were in Jacob’s family when they came into Egypt?</span><span class="meta"><time datetime="2010-12-13">13 December 2010</time><span class="bk">Genesis, Exodus, Acts</span></span><span class="side"><span class="sab">SAB 234</span></span></a></li><li><a class="arow" href="../../articles/81-90-of-101-islamic-bible-contradictions/index.html"><span class="t">81-90 of 101 Islamic Bible Contradictions?</span><span class="meta"><time datetime="2010-06-20">20 June 2010</time><span class="bk">Genesis, Matthew, Mark, Luke +3</span></span><span class="side"></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/how-old-was-abram-when-he-left-haran/index.html"><span class="eyebrow">← Older</span><span class="pg-t">How old was Abram when he left Haran?</span></a><a class="pg next" href="../../articles/how-long-was-the-egyptian-captivity/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">How long was the Egyptian Captivity?</span></a></nav>
@@ -145,7 +115,7 @@ Compare the article: <a href="../../articles/how-old-was-abram-when-he-left-hara
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

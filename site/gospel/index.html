@@ -23,7 +23,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
-  <script>try{var p=JSON.parse(localStorage.getItem("cbc-reader")||"{}");if(p.theme==="parchment")document.documentElement.setAttribute("data-theme","parchment");}catch(e){}</script>
+  <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};if(p.theme==="parchment")d.setAttribute("data-theme","parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}</script>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/gospel.css">
@@ -41,19 +41,22 @@
       <div class="topbar-right">
         <nav class="site-nav" id="siteNav" aria-label="Site pages">
           <ul class="site-nav-list">
-            <li><a href="/gospel/" aria-current="page">Gospel</a></li>
             <li><a href="/mission/">Mission</a></li>
-            <li><a href="/sermons/">Sermons</a></li>
+            <li><a href="/gospel/" aria-current="page">Gospel</a></li>
             <li><a href="/bible/">Bible Archive</a></li>
+            <li><a href="/sermons/">Sermons</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
-        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span class="theme-switch-label">Light</span>
-        </button>
+        <div class="topbar-tools">
+          <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+        </div>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
       </div>
     </div>
@@ -66,7 +69,7 @@
       <blockquote class="gospel-epigraph">
         <p><sup>3</sup>For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures;</p>
         <p><sup>4</sup>And that he was buried, and that he rose again the third day according to the scriptures:</p>
-        <footer><cite>1 Corinthians 15:3&ndash;4</cite> <span>(KJV)</span></footer>
+        <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=1+Corinthians+15%3A3-4&amp;version=KJV" target="_blank" rel="noopener"><cite>1 Corinthians 15:3&ndash;4</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
       </blockquote>
 
       <nav class="gospel-index" aria-label="Gospel chapters">
@@ -86,11 +89,11 @@
           <div class="chapter-verses">
             <blockquote class="chapter-verse">
               <p>In the beginning God created the heaven and the earth.</p>
-              <footer><cite>Genesis 1:1</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Genesis+1%3A1&amp;version=KJV" target="_blank" rel="noopener"><cite>Genesis 1:1</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
             <blockquote class="chapter-verse">
               <p>So God created man in his own image, in the image of God created he him; male and female created he them.</p>
-              <footer><cite>Genesis 1:27</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Genesis+1%3A27&amp;version=KJV" target="_blank" rel="noopener"><cite>Genesis 1:27</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
           </div>
         </div>
@@ -106,11 +109,11 @@
           <div class="chapter-verses">
             <blockquote class="chapter-verse">
               <p>For all have sinned, and come short of the glory of God;</p>
-              <footer><cite>Romans 3:23</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Romans+3%3A23&amp;version=KJV" target="_blank" rel="noopener"><cite>Romans 3:23</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
             <blockquote class="chapter-verse">
               <p>For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.</p>
-              <footer><cite>Romans 6:23</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Romans+6%3A23&amp;version=KJV" target="_blank" rel="noopener"><cite>Romans 6:23</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
           </div>
         </div>
@@ -124,7 +127,7 @@
           <h2 class="chapter-title" id="christ-title">Our Substitute, Who Died and Rose</h2>
           <blockquote class="chapter-verse chapter-climax-verse">
             <p>For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him.</p>
-            <footer><cite>2 Corinthians 5:21</cite> <span>(KJV)</span></footer>
+            <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=2+Corinthians+5%3A21&amp;version=KJV" target="_blank" rel="noopener"><cite>2 Corinthians 5:21</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
           </blockquote>
           <p class="chapter-prose">God did not leave us in our sin. Jesus Christ, who knew no sin, was made sin for us, so that we might be made the righteousness of God in Him. This is the gospel Paul delivered first of all: Christ died for our sins, was buried, and rose again the third day.</p>
         </div>
@@ -145,20 +148,20 @@
           <div class="chapter-verses">
             <blockquote class="chapter-verse">
               <p>And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel.</p>
-              <footer><cite>Mark 1:15</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Mark+1%3A15&amp;version=KJV" target="_blank" rel="noopener"><cite>Mark 1:15</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
             <blockquote class="chapter-verse">
               <p>He that believeth and is baptized shall be saved; but he that believeth not shall be damned.</p>
-              <footer><cite>Mark 16:16</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Mark+16%3A16&amp;version=KJV" target="_blank" rel="noopener"><cite>Mark 16:16</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
             <blockquote class="chapter-verse">
               <p>Then Peter said unto them, Repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins, and ye shall receive the gift of the Holy Ghost.</p>
-              <footer><cite>Acts 2:38</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Acts+2%3A38&amp;version=KJV" target="_blank" rel="noopener"><cite>Acts 2:38</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
             <blockquote class="chapter-verse">
               <p><sup>8</sup>For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:</p>
               <p><sup>9</sup>Not of works, lest any man should boast.</p>
-              <footer><cite>Ephesians 2:8&ndash;9</cite> <span>(KJV)</span></footer>
+              <footer><a class="source-link" href="https://www.biblegateway.com/passage/?search=Ephesians+2%3A8-9&amp;version=KJV" target="_blank" rel="noopener"><cite>Ephesians 2:8&ndash;9</cite> <span>(KJV)</span><span class="visually-hidden"> (opens in a new tab)</span></a></footer>
             </blockquote>
           </div>
         </div>

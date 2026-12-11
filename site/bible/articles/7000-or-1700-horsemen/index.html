@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -113,7 +83,7 @@
   <div class="compare-card n2" data-verbatim><div class="side-q side-a"><p class="lbl"><strong>1,700 horsemen</strong></p><blockquote><p><em>Then David defeated Hadadezer, the son of Rehob king of Zobah, as he went to restore his rule at the River. 4 David captured from him 1,700 horsemen and 20,000 foot soldiers; and David hamstrung the chariot horses, but reserved enough of them for 100 chariots.</em></p></blockquote><p class="ref"><strong>NASB 2 Samuel 8:3-4</strong></p></div><div class="side-q side-b"><p class="lbl"><strong>7,000 horsemen</strong></p><blockquote><p><em>David also defeated Hadadezer king of Zobah as far as Hamath, as he went to establish his rule to the Euphrates River. 4 David took from him 1,000 chariots and 7,000 horsemen and 20,000 foot soldiers, and David hamstrung all the chariot horses, but reserved enough of them for 100 chariots.</em></p></blockquote><p class="ref"><strong>NASB 1 Chronicles 18:3-4</strong></p></div></div>
 </section>
   <div class="prose after-card" data-verbatim>
-<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/horsemen.html" rel="noopener"><strong>SAB Contradiction 223</strong></a></p>
+<p class="sab-line"><a href="http://skepticsannotatedbible.com/contra/horsemen.html" rel="noopener" target="_blank"><strong>SAB Contradiction 223</strong></a></p>
 <h2>An old problem</h2>
 <p>Did David capture 1,700 or 7,000 horsemen from Hadadezer to restore his rule at the River Euphrates? A serious discrepancy between 2 Samuel and 1 Chronicles?<br/>
 From antiquity onwards, a lot has already been done to bring the different numbers of these texts into agreement. The Septuagint, (old Greek translation, approximately 2nd century B.C.), translated it as ‘7,000 riding-horses’ instead of ‘7,000 horsemen’. And so the discrepancy between 7,000 horsemen (1 Chronicles) and 1,700 horsemen (2 Samuel) disappeared. Flavius Josephus says about the cavalry 'approximately 5,000'; so he didn't want to commit himself.</p>
@@ -134,7 +104,7 @@ From antiquity onwards, a lot has already been done to bring the different numbe
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/2-samuel/index.html">2 Samuel 8:3-4</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 18:3-4</a></p>
     <p class="source-note">Also answered in the series roundup <a href="../../articles/sab-contradictions-201-225-fully-rejected/index.html">SAB Contradictions 201 – 225 fully rejected</a>.</p>
-    <p class="source-note">Originally published 04 January 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/7000-or-1700-horsemen/" rel="noopener">contradictingbiblecontradictions.com/7000-or-1700-horsemen/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 04 January 2010 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/7000-or-1700-horsemen/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/7000-or-1700-horsemen/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in 2 Samuel &amp; 1 Chronicles</h2><ul class="alist"><li><a class="arow" href="../../articles/did-david-beat-goliath/index.html"><span class="t">Did David beat Goliath?</span><span class="meta"><time datetime="2010-02-25">25 February 2010</time><span class="bk">1 Samuel, 2 Samuel, 1 Chronicles</span></span><span class="side"><span class="sab">SAB 203</span></span></a></li><li><a class="arow" href="../../articles/couldnt-joab-count/index.html"><span class="t">Couldn’t Joab count?</span><span class="meta"><time datetime="2010-02-26">26 February 2010</time><span class="bk">2 Samuel, 1 Chronicles</span></span><span class="side"><span class="sab">SAB 341</span></span></a></li><li><a class="arow" href="../../articles/how-many-did-the-chief-of-davids-captains-kill/index.html"><span class="t">How many did the chief of David’s captains kill?</span><span class="meta"><time datetime="2010-02-28">28 February 2010</time><span class="bk">2 Samuel, 1 Chronicles</span></span><span class="side"><span class="sab">SAB 1</span></span></a></li><li><a class="arow" href="../../articles/1-10-of-101-islamic-bible-contradictions/index.html"><span class="t">1-10 of 101 Islamic Bible Contradictions?</span><span class="meta"><time datetime="2010-05-13">13 May 2010</time><span class="bk">Genesis, 2 Samuel, 2 Kings, 1 Chronicles +1</span></span><span class="side"></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><span></span><a class="pg next" href="../../articles/an-old-cracking-stick-to-beat-christians/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">An old cracking stick to beat Christians</span></a></nav>
@@ -150,7 +120,7 @@ From antiquity onwards, a lot has already been done to bring the different numbe
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

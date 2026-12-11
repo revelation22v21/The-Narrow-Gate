@@ -39,19 +39,22 @@
     <div class="topbar-right">
       <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
-          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/mission/">Mission</a></li>
-          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/gospel/">Gospel</a></li>
           <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
-      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="theme-switch-label">Light</span>
-      </button>
+      <div class="topbar-tools">
+        <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="aa-toggle" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+      </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
   </div>
@@ -65,39 +68,6 @@
     <nav class="cbc-nav" aria-label="Bible archive sections">
       <a href="../../index.html#articles" aria-current="page">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
-    <div class="reader">
-      <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
-      <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
-        <div class="c-sec">
-          <div class="c-lbl">Reading mode</div>
-          <div class="seg seg-2" role="group" aria-label="Theme"><button type="button" data-set-theme="dark" aria-pressed="false">Dark</button><button type="button" data-set-theme="parchment" aria-pressed="false">Parchment</button></div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl"><span id="sizeLbl">Text size</span><output class="c-val" id="sizeVal" aria-live="polite">100%</output></div>
-          <div class="stepper" role="group" aria-labelledby="sizeLbl">
-            <button type="button" class="st-btn" data-size-step="-1" aria-label="Smaller text"><span class="sm">A</span></button>
-            <div class="ticks" aria-hidden="true"><i data-tick="0"></i><i data-tick="1"></i><i data-tick="2"></i><i data-tick="3"></i><i data-tick="4"></i></div>
-            <button type="button" class="st-btn" data-size-step="1" aria-label="Larger text"><span class="lg">A</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Typeface</div>
-          <div class="seg seg-3" role="group" aria-label="Typeface">
-            <button type="button" data-set-font="serif" aria-pressed="false"><span class="f-serif">Serif</span></button>
-            <button type="button" data-set-font="sans" aria-pressed="false"><span class="f-sans">Sans</span></button>
-            <button type="button" data-set-font="hyperlegible" aria-pressed="false"><span class="f-hyper">Hyperlegible</span></button>
-          </div>
-        </div>
-        <div class="c-sec">
-          <div class="c-lbl">Line width &amp; spacing</div>
-          <div class="seg seg-2" role="group" aria-label="Line width and spacing">
-            <button type="button" data-set-width="comfortable" aria-pressed="false">Comfortable <span class="n">65ch</span></button>
-            <button type="button" data-set-width="generous" aria-pressed="false">Generous <span class="n">76ch</span></button>
-          </div>
-        </div>
-        <button type="button" class="c-reset" id="readerReset">Reset to defaults</button>
-      </div>
-    </div>
   </div>
 </div>
 <div class="cbc-canvas">
@@ -112,56 +82,56 @@
   
   <div class="prose" data-verbatim>
 <p>Do evildoers prosper? Is it possible to fall from grace? Should we fear God? Will the righteous flourish? Important questions, aren’t they? Or is it all contradictory nonsense? Let’s have a look.</p>
-<p><strong>151.</strong> <a href="http://skepticsannotatedbible.com/contra/enemies.html" rel="noopener"><strong>How should we treat our enemies?</strong></a><br/>
+<p><strong>151.</strong> <a href="http://skepticsannotatedbible.com/contra/enemies.html" rel="noopener" target="_blank"><strong>How should we treat our enemies?</strong></a><br/>
 We should love them, be kind to them, and treat them well. (Exodus 23:4, Proverbs 25:21, Matthew 5:44, Luke 6:35)<br/>
 <strong>Partly right</strong><em>.</em> Its here about opponents in daily life; not about enemies in war.</p>
 <p>We should hate them and wish them evil. (Psalm 35:6,8, 55:15, 58:6-7, 68:23, 69:22-28, 83:9-10, 83:15-17, 109:6-14, 139:22, Lamentations 1:21-22, 3:64-66, 1 Corinthians 16:22)<br/>
 <strong>Wrong</strong><em>.</em> It has nothing to do with hate. All references except 1 Corinthians are concerned with enemies who have killed or are ready to kill. In all these cases the believer asks God to intervene and to act with the enemy according to his brutal intention of killing. And Yes, this is expressed in a very plastic way of speaking but it doesn’t go beyond the saying: “Avenge not yourselves, but rather give place unto wrath: for it is written, Vengeance is mine; I will repay, says the Lord.” (Romans 12:19; 1 Corinthians (Anathema, be accursed.) has to do with the unbeliever who denies the work of Christ: He who rejects God, God can’t but give him over to his fate, the curse that is over the face of the earth since the Fall of man (Genesis 3:17).<br/>
 No Contradiction</p>
-<p><strong>152.</strong> <a href="http://skepticsannotatedbible.com/contra/enoch.html" rel="noopener"><strong>Has anyone ever ascended into heaven?</strong></a><br/>
+<p><strong>152.</strong> <a href="http://skepticsannotatedbible.com/contra/enoch.html" rel="noopener" target="_blank"><strong>Has anyone ever ascended into heaven?</strong></a><br/>
 No one (except Jesus) has ascended into heaven. (John 3:13)<br/>
 <strong>Right</strong><em>.</em> “No man has ascended into heaven, but he who descended from heaven: the Son of Man” NASB (John 3:13)<br/>
 When God descended on Mount Sinai he later on ascended back to heaven in his own power. Jesus then being the Word of God, the Messiah, descended on Sinai and ascended thereafter into heaven, united with God. So He is the only one who is able to teach about heaven, being the Word, the Messiah, the Son of Man.</p>
 <p>Some have ascended into heaven. (Genesis 5:24, 2 Kings 2:11, Hebrews 11:5)<br/>
 <strong>Wrong</strong><em>.</em> Enoch and Elijah did not ascend in their own power into heaven. They were taken up into heaven by the power of God.<br/>
 No Contradiction</p>
-<p><strong>153.</strong> <a href="http://skepticsannotatedbible.com/contra/enoch_die.html" rel="noopener"><strong>Did Enoch die?</strong></a><br/>
+<p><strong>153.</strong> <a href="http://skepticsannotatedbible.com/contra/enoch_die.html" rel="noopener" target="_blank"><strong>Did Enoch die?</strong></a><br/>
 Yes (Hebrews 11:13)<br/>
 <strong>Wrong</strong><em>.</em> “All these died in faith, <strong>without receiving the promises</strong>, but having seen them and having welcomed them from a distance … make it clear that they were seeking a country of their own.” (verse 13, 14 NASB) The critic reckons among “All these” also Abel, Enoch and Noah, but that is impossible. “All these” means the patriarchs (and Sarah), they were the owners of the promises and not Enoch, nor Noah who are mentioned earlier.</p>
 <p>No (Genesis 5:24, Hebrews 11:5)<br/>
 <strong>Right</strong><em>.</em> He was taken up alive.<br/>
 No Contradiction</p>
-<p><strong>154.</strong> <a href="http://skepticsannotatedbible.com/contra/enoch7.html" rel="noopener"><strong>Was Enoch the sixth or the seventh from Adam?</strong></a><br/>
+<p><strong>154.</strong> <a href="http://skepticsannotatedbible.com/contra/enoch7.html" rel="noopener" target="_blank"><strong>Was Enoch the sixth or the seventh from Adam?</strong></a><br/>
 He was the sixth from Adam. (Genesis 5:3-18, 1 Chronicles 1:1-2, Luke 3:37-38)<br/>
 <strong>Wrong</strong><em>.</em> In the referred texts are three genealogies given with in the sixth place after Adam the name Enoch. So he was the sixth after Adam and not “from Adam”.</p>
 <p>He was the seventh from Adam. (Jude 14)<br/>
 <strong>Right</strong><em>.</em> Here is no genealogy. Here is the expression; “And Enoch, the seventh from Adam, …” The Greek preposition “apo” (from) in this respect gives the <em>inclusion of the first one</em>. Compare Matthew 1:17 “So all the generations from (apo) Abraham to David are fourteen generations; …” Counting all the names including that of Abraham and David gives the result of fourteen.<br/>
 No Contradiction</p>
-<p><strong>155.</strong> <a href="http://skepticsannotatedbible.com/contra/ephraim.html" rel="noopener"><strong>Will Ephraim return to Egypt?</strong></a><br/>
+<p><strong>155.</strong> <a href="http://skepticsannotatedbible.com/contra/ephraim.html" rel="noopener" target="_blank"><strong>Will Ephraim return to Egypt?</strong></a><br/>
 Yes (Hosea 8:11-13, 9:3)<br/>
 <strong>Right</strong><em>.</em> Because of their sins Ephraim would return to Egypt, that was a severe judgement as they were liberated by Moses from Egypt in the past.</p>
 <p>No (Hosea 11:3-5)<br/>
 <strong>Wrong</strong><em>.</em> There is here a translation problem. Many English translations had/have: “… shall not return into the land of Egypt.” The French Bible de Jerusalem accepted a “text correction” (the word “not” would be a failure of latter copyists): “… shall return into the land of Egypt.” The German Luther Bible made a wish of it: “… that Ephraim might not return into the land of Egypt.” The Dutch NBG 1951 made a rhetorical question of it: “Will they not return to Egypt?” (figure of speech with the answer: Yes they will.) Also the NIV has this translation, which is grammatically correct.<br/>
 No Contradiction</p>
-<p><strong>156.</strong> <a href="http://skepticsannotatedbible.com/contra/eve.html" rel="noopener"><strong>When was Eve created?</strong></a><br/>
+<p><strong>156.</strong> <a href="http://skepticsannotatedbible.com/contra/eve.html" rel="noopener" target="_blank"><strong>When was Eve created?</strong></a><br/>
 At the same time as Adam (Genesis 1:27)<br/>
 <strong>Wrong</strong><em>.</em> “… in the image of God created he him; male and female created He them.” There is here no mentioning of time order at all.</p>
 <p>After Adam and all the animals were created. (Genesis 2:20-22)<br/>
 <strong>Right</strong><em>.</em> (And Adam gave names to all cattle and to the fowl of the air …, but for Adam there was not found an help meet for him.)<br/>
 No Contradiction</p>
-<p><strong>157.</strong> <a href="http://skepticsannotatedbible.com/contra/everyone.html" rel="noopener"><strong>Is everyone descended from Adam and Eve?</strong></a><br/>
+<p><strong>157.</strong> <a href="http://skepticsannotatedbible.com/contra/everyone.html" rel="noopener" target="_blank"><strong>Is everyone descended from Adam and Eve?</strong></a><br/>
 Yes, everyone is descended from Adam and Eve. (Genesis 3:20)<br/>
 <strong>Right</strong><em>.</em></p>
 <p>Some are not. (Hebrews 7:3)<br/>
 <strong>Wrong</strong><em>.</em> It is said here that Melchisedec was: “… without … descent etc.” This is in Greek <em>agenealogètos</em>: without genealogy, written descent. NASB translates correctly: without genealogy. So Melchisedek descended as every human being from Adam, but the Bible doesn’t give a written descent of him.<br/>
 No Contradiction</p>
-<p><strong>158.</strong> <a href="http://skepticsannotatedbible.com/contra/evil.html" rel="noopener"><strong>Is God the creator of evil?</strong></a><br/>
+<p><strong>158.</strong> <a href="http://skepticsannotatedbible.com/contra/evil.html" rel="noopener" target="_blank"><strong>Is God the creator of evil?</strong></a><br/>
 Yes (2 Kings 6:33, Isaiah 45:7, Lamentations 3:38, Amos 3:6)<br/>
 <strong>Wrong</strong><em>.</em> In all the referred texts God is not the creator of evil; but he is the Judge of Evil and he judges with righteous judgement. Sometimes judging evil He turns his back upon an evil matter/person and his counter player, the devil, immediately strikes; he pays evil with evil, being the creator of evil. However he cannot go further than God’s judgement about the case. This doesn’t mean in any way that God creates evil. God is light and there is no darkness in Him. He is compassionate and gracious, slow to anger and abounding in loving-kindness and truth …!</p>
 <p>No (Psalm 5:4, 1 John 4:8)<br/>
 <strong>Right</strong><em>.</em><br/>
 No Contradiction</p>
-<p><strong>159.</strong> <a href="http://skepticsannotatedbible.com/contra/evildoers.html" rel="noopener"><strong>Do evildoers prosper?</strong></a><br/>
+<p><strong>159.</strong> <a href="http://skepticsannotatedbible.com/contra/evildoers.html" rel="noopener" target="_blank"><strong>Do evildoers prosper?</strong></a><br/>
 Those who do evil prosper. (Job 12:6, Psalm 73:3-7,12, Jeremiah 12:1<br/>
 <strong>Wrong</strong>. “The tents of the destroyers prosper, and those who provoke God are secure …” In Job the opinion of the evildoers is given, not God’s opinion (Read your text critic!). Even the animals know better, verse 7: “But now ask the beasts, and let them teach you; …”<br/>
 <em>–</em> In Psalm 73:3-12 a first impression of Asaf is given about the wealth of the wicked, but then follows the insight that nothing is what it seems. The final conclusion of Asaf is: “Surely You set them in slippery places; You cast them down to destruction.”<br/>
@@ -169,7 +139,7 @@ Those who do evil prosper. (Job 12:6, Psalm 73:3-7,12, Jeremiah 12:1<br/>
 <p>Those who do evil are made desolate. (Psalm 34:21)<br/>
 <strong>Right</strong>. Sometimes it takes time, but it will surely come.<br/>
 No Contradiction, but extremely accurate!</p>
-<p><strong>160.</strong> <a href="http://skepticsannotatedbible.com/contra/face.html" rel="noopener"><strong>Did Moses see God face to face?</strong></a><br/>
+<p><strong>160.</strong> <a href="http://skepticsannotatedbible.com/contra/face.html" rel="noopener" target="_blank"><strong>Did Moses see God face to face?</strong></a><br/>
 Yes (Exodus 33:11, Deuteronomy 34:10)<br/>
 <strong>Wrong</strong>. “Thus the LORD used to speak to Moses face to face, just as a man speaks to his friend.” (Exodus 33:11) This is figurative. The used expression is: <u>speak</u> face to face (Exodus), or: <u>know</u> face to face (Deuteronomy) and not: <u>see</u> face to face!!!!<br/>
 This figurative way of speaking is not unusual: “Do not hide Your face from me, …O God of my salvation!” (Psalm 27:9)</p>
@@ -177,21 +147,21 @@ This figurative way of speaking is not unusual: “Do not hide Your face from me
 <strong>Right</strong>. This is literal. The expression is indeed: <u>saw</u> his back parts.<br/>
 See the <a href="../../articles/can-god-be-seen/index.html">article</a>: Can God be seen? <a href="../../articles/does-god-have-a-body/index.html">and</a>: Does God have a body?<br/>
 No Contradiction</p>
-<p><strong>161.</strong> <a href="http://skepticsannotatedbible.com/contra/faithalone.html" rel="noopener"><strong>Is Salvation by faith alone?</strong></a><br/>
+<p><strong>161.</strong> <a href="http://skepticsannotatedbible.com/contra/faithalone.html" rel="noopener" target="_blank"><strong>Is Salvation by faith alone?</strong></a><br/>
 Salvation is by faith alone. (Mark 16:16, John 3:18,36 and many more references)<br/>
 <strong>Right</strong>. Faith (trust) through Jesus brings acceptance by God, that’s what we call salvation. Nearly all the references contain words as saved, salvation etc. Clear and convincing are: Romans 3:28, Ephesians 2:8-9: <strong>salvation by faith, not by works and not without works</strong>.</p>
 <p>Salvation is not by faith alone. (Psalm 62:12, Proverbs 10:16 and many more references)<br/>
 <strong>Wrong</strong>. There is a difference between two things: belief in God and good works. The critic doesn’t see a difference between the two. In all the referred cases he fails to see: <strong>salvation by faith, not by works and not without works</strong>. The biblical faith is always followed by good works, however they don’t bring salvation, they are a result of salvation. All the referred texts testify about that.<br/>
 See the <a href="../../articles/was-abraham-justified-by-faith-or-works/index.html">article</a>: Was Abraham justified by faith or by works?<br/>
 No Contradiction</p>
-<p><strong>162.</strong> <a href="http://skepticsannotatedbible.com/contra/fall.html" rel="noopener"><strong>Were the man with Paul nocked to the ground?</strong></a><br/>
+<p><strong>162.</strong> <a href="http://skepticsannotatedbible.com/contra/fall.html" rel="noopener" target="_blank"><strong>Were the man with Paul nocked to the ground?</strong></a><br/>
 Yes, they fell to the ground. (Acts 26:14)<br/>
 <strong>Partly</strong>, those <strong>who were ‘with him’</strong>. The occurrence happened at midday (twelve o’clock); that was a moment of prayer to Pharisees. Paul and some others ‘those who were with him’ separated to say their prayers.</p>
 <p>No, they remained standing. (Acts 9:7)<br/>
 <strong>Partly</strong>, those <strong>who remained on the road</strong> (9:7) didn’t fall; in general his fellow-travellers.<br/>
 See also the <a href="../../articles/did-the-men-with-paul-hear-the-voice-update/index.html">article</a>: Did the men with Paul hear the voice?<br/>
 No Contradiction</p>
-<p><strong>163.</strong> <a href="http://skepticsannotatedbible.com/contra/fall_from.html" rel="noopener"><strong>Is it possible to fall from grace?</strong></a><br/>
+<p><strong>163.</strong> <a href="http://skepticsannotatedbible.com/contra/fall_from.html" rel="noopener" target="_blank"><strong>Is it possible to fall from grace?</strong></a><br/>
 Yes (Galatians 5:4, Hebrews 6:4-6, 2 Peter 2:20-21)<br/>
 <strong>Wrong</strong>. ‘Falling from grace’ refers to those who try to please God BY their behavior rather than relying on HIS GRACE!<br/>
 – Galatians 5:4-5 “You have been severed from Christ, you who are seeking to be justified by law; you have fallen from grace. 5 For we through the Spirit, by faith, are waiting for the hope of righteousness.” The critic didn’t quote verse 5 from which it is clear that Paul gives in verse 4 an unacceptable and also an impossible option for a true Christian.<br/>
@@ -200,50 +170,50 @@ Yes (Galatians 5:4, Hebrews 6:4-6, 2 Peter 2:20-21)<br/>
 <strong>Right</strong>. There exists personal security in the term “eternal life”. Receiving eternal life has the implication that it is a possession forever. In other words, Jesus’ promise “Who believes in Me has eternal life,” is the guaranty that <em>He will never leave</em> who converted to Him wholeheartedly.<br/>
 Read the <a href="../../articles/is-it-possible-to-fall-from-grace/index.html">article</a>.<br/>
 No Contradiction</p>
-<p><strong>164.</strong> <a href="http://skepticsannotatedbible.com/contra/famine.html" rel="noopener"><strong>How many years of famine?</strong></a><br/>
+<p><strong>164.</strong> <a href="http://skepticsannotatedbible.com/contra/famine.html" rel="noopener" target="_blank"><strong>How many years of famine?</strong></a><br/>
 Seven years of famine (2 Samuel 24:13)<br/>
 <strong>Yes</strong>, <strong>included are 4 years of famine</strong> that earlier passed during David’s reign<em>.</em></p>
 <p>Three years of famine (1 Chronicles 21:11-12)<br/>
 <strong>Yes</strong>, <strong>not included are the 4 years of famine</strong> that earlier passed during David’s reign.<br/>
 No Contradiction</p>
-<p><strong>165.</strong> <a href="http://skepticsannotatedbible.com/contra/father.html" rel="noopener"><strong>Is it OK to call your father (or anyone else) father?</strong></a><br/>
+<p><strong>165.</strong> <a href="http://skepticsannotatedbible.com/contra/father.html" rel="noopener" target="_blank"><strong>Is it OK to call your father (or anyone else) father?</strong></a><br/>
 No (Matthew 23:9)<br/>
 <strong>Wrong</strong>. With a capital the word ‘Father’ can refer to a spiritual leader, or God. Only for God it is applicable. The idea is that no person should depend on a spiritual leader in such a way that it opens the door for spiritual manipulation. Grace of God is the best and there is no substitute for that given by any spiritual leader<em>.</em> It is better to live without any Christian than to live without grace of God!</p>
 <p>Yes (Exodus 20:12, Deuteronomy 5:16, Ephesians 6:2, 2 Kings 2:12, 6:21, 1 John 2:13-14)<br/>
 <strong>Right</strong>. Without a capital ‘father’ meaning (1) a biological father; (2) a respected person.<br/>
 No Contradiction</p>
-<p><strong>166.</strong> <a href="http://skepticsannotatedbible.com/contra/fear.html" rel="noopener"><strong>Did Moses fear the king?</strong></a><br/>
+<p><strong>166.</strong> <a href="http://skepticsannotatedbible.com/contra/fear.html" rel="noopener" target="_blank"><strong>Did Moses fear the king?</strong></a><br/>
 Moses feared the king. (Exodus 2:14-15)<br/>
 <strong>Right</strong>. When Moses had killed the Egyptian he feared the king and left Egypt.</p>
 <p>Moses did not fear the king. (Hebrews 11:27)<br/>
 <strong>Right</strong>. When Moses left Egypt for the second time with the people of Israel forty years later he didn’t fear the king.<br/>
 No Contradiction</p>
-<p><strong>167.</strong> <a href="http://skepticsannotatedbible.com/contra/fearful.html" rel="noopener"><strong>Should we look for signs in the heavens?</strong></a><br/>
+<p><strong>167.</strong> <a href="http://skepticsannotatedbible.com/contra/fearful.html" rel="noopener" target="_blank"><strong>Should we look for signs in the heavens?</strong></a><br/>
 Yes (Luke 21:11)<br/>
 <strong>Right</strong>. ‘Signs <strong>from heaven</strong>’ have here the meaning of fearful cosmic events that will happen at the end of human history: “There will be signs in sun and moon and stars, and on the earth dismay among nations, in perplexity at the roaring of the sea and the waves.” (Luke 21:25)</p>
 <p>No (Jeremiah 10:2)<br/>
 <strong>Right</strong>. ‘Signs <strong>of heaven</strong>’ have here the meaning of heavenly bodies that should not be used for idolatrous worship (gods; Jeremiah 10:11).<br/>
 No Contradiction</p>
-<p><strong>168.</strong> <a href="http://skepticsannotatedbible.com/contra/feargod.html" rel="noopener"><strong>Should we fear God?</strong></a><br/>
+<p><strong>168.</strong> <a href="http://skepticsannotatedbible.com/contra/feargod.html" rel="noopener" target="_blank"><strong>Should we fear God?</strong></a><br/>
 Yes (Leviticus 25:17, Deuteronomy 4:10 and many more references)<br/>
 <strong>Right</strong>. Fear with the meaning of ‘respect’, not with the negative meaning of ‘anxiety and distress’. “The fear of the LORD is the beginning of knowledge.” (Proverbs 1:7) Where people start fearing God in this way they will experience God’s grace abundantly.</p>
 <p>No (2 Timothy 1:7, 1 John 4:8,18)<br/>
 <strong>Right</strong>. With ‘we’ in the main question “Should we fear God?” are meant the faithful believers. Fear with the negative meaning of ‘anxiety and distress’ unto God is no option for them. And that is explained in these verses. “For God has not given us a spirit of timidity, but of power and love and discipline.” (2 Timothy 1:7)<br/>
 No Contradiction</p>
-<p><strong>169.</strong> <a href="http://skepticsannotatedbible.com/contra/field.html" rel="noopener"><strong>Who bought the potter’s field?</strong></a><br/>
+<p><strong>169.</strong> <a href="http://skepticsannotatedbible.com/contra/field.html" rel="noopener" target="_blank"><strong>Who bought the potter’s field?</strong></a><br/>
 The chief priests bought the potter’s field. (Matthew 27:6)<br/>
 <strong>Right</strong>.</p>
 <p>Judas bought the potter’s field. (Acts 1:18)<br/>
 <strong>Wrong</strong>, he didn’t buy it, but the chief priests did (Matthew 27:6). Judas’ name remained connected with it. Judas was buried in it and that is what is meant by “this man purchased (i.e. acquired) a field with the reward of iniquity.”<br/>
 No Contradiction</p>
-<p><strong>170.</strong> <a href="http://skepticsannotatedbible.com/contra/fig.html" rel="noopener"><strong>When did the cursed fig tree die?</strong></a><br/>
+<p><strong>170.</strong> <a href="http://skepticsannotatedbible.com/contra/fig.html" rel="noopener" target="_blank"><strong>When did the cursed fig tree die?</strong></a><br/>
 It died immediately. (Matthew 21:19-20)<br/>
 <strong>Right</strong>. The day after the Glorious Entry, immediately after the cursing.</p>
 <p>It didn’t die until the next morning. (Mark 11:13-14, 20-21)<br/>
 <strong>Wrong</strong>. Mark also reminds the cursing of the fig tree at the day after the Glorious Entry (11:12-14). But there is a severe mistranslation. Having taught in the temple that morning Jesus leaves <u>late</u>, that is: at <u>the end of the morning</u> (19). He returned to the temple <u>early</u> (20) that is: <u>early in the after noon</u>, after the midday rest or siesta. This return in the afternoon is often wrongly translated as a return to the temple <u>early in the morning of the next day</u> (20). During this return in the afternoon Peter said: “Rabbi, look, the fig tree which You cursed has withered.”<br/>
 See the <a href="../../articles/did-the-fig-tree-die-the-day-of-the-cursing-or-a-day-later/index.html">article</a>: Did the fig tree die the day of the Cursing, or a day later?<br/>
 No Contradiction</p>
-<p><strong>171.</strong> <a href="http://skepticsannotatedbible.com/contra/fig_temple.html" rel="noopener"><strong>When did Jesus curse the fig tree?</strong></a><br/>
+<p><strong>171.</strong> <a href="http://skepticsannotatedbible.com/contra/fig_temple.html" rel="noopener" target="_blank"><strong>When did Jesus curse the fig tree?</strong></a><br/>
 Before driving the merchant from the temple. (Mark 11:12-17)<br/>
 General answer. Jesus drove out the merchants two times: the day of his Glorious Entry (Matthew 21:12) and the next morning when he came to the temple (Mark 11:12, 15). So the driving out of the merchants is not a bench mark<em>.</em><br/>
 <strong>Right</strong>. Before the second driving out in the morning, when Jesus went to the temple<em>.</em></p>
@@ -251,7 +221,7 @@ General answer. Jesus drove out the merchants two times: the day of his Glorious
 <strong>Right</strong>. The morning after the first driving out, that is the day after the day of the Glorious Entry.<br/>
 See the <a href="../../articles/did-the-fig-tree-die-the-day-of-the-cursing-or-a-day-later/index.html">article</a>: Did the fig tree die the day of the Cursing, or a day later?<br/>
 No Contradiction</p>
-<p><strong>172.</strong> <a href="http://skepticsannotatedbible.com/contra/first.html" rel="noopener"><strong>Was Jesus the first to rise from the dead?</strong></a><br/>
+<p><strong>172.</strong> <a href="http://skepticsannotatedbible.com/contra/first.html" rel="noopener" target="_blank"><strong>Was Jesus the first to rise from the dead?</strong></a><br/>
 Jesus was the first person to rise from the dead. (Acts 26:23, 1 Corinthians 15:20)<br/>
 <strong>Wrong</strong>. Acts 26:23 “the first that should rise from the dead”<em>;</em> More accurate is the NASB translation: “He would be the first to proclaim light both to the <em>Jewish</em> people and to the Gentiles.” The first doesn’t refer to sequence here, but to order of importance; He made a general resurrection possible for those who expected the Messiah and believed in Him.<br/>
 – 1 Corinthians 15:20 “the first fruits”; Again not referring to sequence, the first fruits from the harvest, but the best fruits from the harvest were set apart for the Lord. Those who die in the Lord are seen as a harvest, the resurrection, of which Jesus is the first, the most important one.<br/>
@@ -261,7 +231,7 @@ As said earlier it is not a matter of being the first being risen from the dead,
 <strong>Wrong</strong>. Samuel did not return on earth into a natural body. Neither did Moses, nor Elijah.<br/>
 <strong>Right</strong>. A boy brought back to life by Elijah. Also by Elisha. The dead man who came in contact with the bones of Elisha. Jairus’ daughter. Risen saints appeared in Jerusalem after Jesus’ resurrection. The boy of Nain. Lazarus.<br/>
 No Contradiction</p>
-<p><strong>173.</strong> <a href="http://skepticsannotatedbible.com/contra/first_ap.html" rel="noopener"><strong>To whom did Jesus make his first post-resurrection appearance?</strong></a><br/>
+<p><strong>173.</strong> <a href="http://skepticsannotatedbible.com/contra/first_ap.html" rel="noopener" target="_blank"><strong>To whom did Jesus make his first post-resurrection appearance?</strong></a><br/>
 The two Marys (Matthew 28:1, 9)<br/>
 <strong>Wrong</strong>. It is not claimed in this text that they were the first to see Jesus. Moreover from other sources we know that Mary Magdalene was the first to see Jesus after his resurrection.</p>
 <p>Mary Magdalene (Mark 16:9, John 20:13-31)<br/>
@@ -272,7 +242,7 @@ The two Marys (Matthew 28:1, 9)<br/>
 <strong>Wrong</strong>. It is not claimed in this text that he was the first to see Jesus. Moreover from other sources we know that Mary Magdalene was the first to see Jesus after his resurrection.<br/>
 See the <a href="../../articles/how-many-women-came-to-the-sepulcher/index.html">article</a>: How many women came to the sepulcher? And <a href="../../articles/were-the-men-or-angels-inside-the-tomb-sitting-or-standing/index.html">also</a>: Were the men or angles inside the tomb sitting or standing?<br/>
 No Contradiction</p>
-<p class="has-lead"><strong class="lead">174. <a href="http://skepticsannotatedbible.com/contra/firstborn.html" rel="noopener">Who was God’s firstborn son?</a></strong><br class="lead-br"/>
+<p class="has-lead"><strong class="lead">174. <a href="http://skepticsannotatedbible.com/contra/firstborn.html" rel="noopener" target="_blank">Who was God’s firstborn son?</a></strong><br class="lead-br"/>
 Israel (Exodus 4:22)<br/>
 Ephraim (Jeremiah 31:9)<br/>
 <strong>Right</strong>. In these cases the term <em>God’s firstborn son</em> is used metaphorically. I.e. figuratively with the meaning: <em>most preciously beloved</em> son (Israel) among the nations. Why? As Abraham had accepted God’s commandments by documentation and by doing them (Genesis 26:5) and the prophets after him continued to do so in his footsteps. The term does not refer to a sort of biological connecton between Israel and God. <em>Ephraim</em> was also a name for Israel in the days of Jeremiah.</p>
@@ -280,7 +250,7 @@ Ephraim (Jeremiah 31:9)<br/>
 <strong>Right</strong>. It is here not only used with the meaning <em>most preciously beloved</em> (metaphorical). Jesus was in a special way <em>God’s personal son</em> as Mary conceived through the Holy Spirit. So it has also the literal meaning of <em>God’s firstborn son</em>.<br/>
 The apostle Paul was keen enough to not take away the firstborn state from Israel <em>as a nation</em> when he called Jesus God’s firstborn son.<br/>
 No Contradiction</p>
-<p><strong>175.</strong> <a href="http://skepticsannotatedbible.com/contra/float.html" rel="noopener"><strong>How long was the ark afloat?</strong></a><br/>
+<p><strong>175.</strong> <a href="http://skepticsannotatedbible.com/contra/float.html" rel="noopener" target="_blank"><strong>How long was the ark afloat?</strong></a><br/>
 For seven months or so (Genesis 8:4)<br/>
 <strong>Right</strong>. “And the ark rested in the seventh month, … , upon the mountains of Ararat.” Ararat is a chain of high mountains.</p>
 <p>For at least ten months (Genesis 8:5)<br/>
@@ -295,7 +265,7 @@ No Contradiction</p>
   <footer class="art-foot">
     <h2 class="foot-label" id="cited">Passages cited</h2><p class="cited-list"><a href="../../books/genesis/index.html">Genesis 1:27</a>, <a href="../../books/genesis/index.html">Genesis 2:20-22</a>, <a href="../../books/genesis/index.html">Genesis 3:17</a>, <a href="../../books/genesis/index.html">Genesis 3:20</a>, <a href="../../books/genesis/index.html">Genesis 5:1</a>, <a href="../../books/genesis/index.html">Genesis 5:2</a>, <a href="../../books/genesis/index.html">Genesis 5:3-18</a>, <a href="../../books/genesis/index.html">Genesis 5:24</a>, <a href="../../books/genesis/index.html">Genesis 8:4</a>, <a href="../../books/genesis/index.html">Genesis 8:5</a>, <a href="../../books/genesis/index.html">Genesis 26:5</a>, <a href="../../books/exodus/index.html">Exodus 2:14-15</a>, <a href="../../books/exodus/index.html">Exodus 4:22</a>, <a href="../../books/exodus/index.html">Exodus 20:12</a>, <a href="../../books/exodus/index.html">Exodus 23:4</a>, <a href="../../books/exodus/index.html">Exodus 33:11</a>, <a href="../../books/exodus/index.html">Exodus 33:20-23</a>, <a href="../../books/leviticus/index.html">Leviticus 25:17</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 4:10</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 5:16</a>, <a href="../../books/deuteronomy/index.html">Deuteronomy 34:10</a>, <a href="../../books/1-samuel/index.html">1 Samuel 28:1</a>, <a href="../../books/1-samuel/index.html">1 Samuel 28:11</a>, <a href="../../books/1-samuel/index.html">1 Samuel 28:14</a>, <a href="../../books/2-samuel/index.html">2 Samuel 24:13</a>, <a href="../../books/2-kings/index.html">2 Kings 6:33</a>, <a href="../../books/1-chronicles/index.html">1 Chronicles 21:11-12</a>, <a href="../../books/job/index.html">Job 12:6</a>, <a href="../../books/psalms/index.html">Psalms 5:4</a>, <a href="../../books/psalms/index.html">Psalms 27:9</a>, <a href="../../books/psalms/index.html">Psalms 34:21</a>, <a href="../../books/psalms/index.html">Psalms 35:6</a>, <a href="../../books/psalms/index.html">Psalms 35:8</a>, <a href="../../books/psalms/index.html">Psalms 55:15</a>, <a href="../../books/psalms/index.html">Psalms 58:6-7</a>, <a href="../../books/psalms/index.html">Psalms 62:12</a>, <a href="../../books/psalms/index.html">Psalms 68:23</a>, <a href="../../books/psalms/index.html">Psalms 69:22-28</a>, <a href="../../books/psalms/index.html">Psalms 73:3-12</a>, <a href="../../books/psalms/index.html">Psalms 73:3-7</a>, <a href="../../books/psalms/index.html">Psalms 73:12</a>, <a href="../../books/psalms/index.html">Psalms 83:9-10</a>, <a href="../../books/psalms/index.html">Psalms 83:15-17</a>, <a href="../../books/psalms/index.html">Psalms 109:6-14</a>, <a href="../../books/psalms/index.html">Psalms 139:22</a>, <a href="../../books/proverbs/index.html">Proverbs 1:7</a>, <a href="../../books/proverbs/index.html">Proverbs 10:16</a>, <a href="../../books/proverbs/index.html">Proverbs 25:21</a>, <a href="../../books/isaiah/index.html">Isaiah 45:7</a>, <a href="../../books/jeremiah/index.html">Jeremiah 10:2</a>, <a href="../../books/jeremiah/index.html">Jeremiah 10:11</a>, <a href="../../books/jeremiah/index.html">Jeremiah 12:1</a>, <a href="../../books/jeremiah/index.html">Jeremiah 31:9</a>, <a href="../../books/lamentations/index.html">Lamentations 1:21-22</a>, <a href="../../books/lamentations/index.html">Lamentations 3:1</a>, <a href="../../books/lamentations/index.html">Lamentations 3:38</a>, <a href="../../books/lamentations/index.html">Lamentations 3:64-66</a>, <a href="../../books/hosea/index.html">Hosea 8:11-13</a>, <a href="../../books/hosea/index.html">Hosea 9:3</a>, <a href="../../books/hosea/index.html">Hosea 11:3-5</a>, <a href="../../books/amos/index.html">Amos 3:6</a>, <a href="../../books/matthew/index.html">Matthew 1:17</a>, <a href="../../books/matthew/index.html">Matthew 5:44</a>, <a href="../../books/matthew/index.html">Matthew 21:12</a>, <a href="../../books/matthew/index.html">Matthew 21:17-19</a>, <a href="../../books/matthew/index.html">Matthew 21:19-20</a>, <a href="../../books/matthew/index.html">Matthew 23:9</a>, <a href="../../books/matthew/index.html">Matthew 27:6</a>, <a href="../../books/matthew/index.html">Matthew 28:1</a>, <a href="../../books/matthew/index.html">Matthew 28:9</a>, <a href="../../books/mark/index.html">Mark 11:12</a>, <a href="../../books/mark/index.html">Mark 11:12-17</a>, <a href="../../books/mark/index.html">Mark 11:13-14</a>, <a href="../../books/mark/index.html">Mark 11:15</a>, <a href="../../books/mark/index.html">Mark 11:20-21</a>, <a href="../../books/mark/index.html">Mark 16:9</a>, <a href="../../books/mark/index.html">Mark 16:16</a>, <a href="../../books/luke/index.html">Luke 3:37-38</a>, <a href="../../books/luke/index.html">Luke 6:35</a>, <a href="../../books/luke/index.html">Luke 21:11</a>, <a href="../../books/luke/index.html">Luke 21:25</a>, <a href="../../books/luke/index.html">Luke 24:1-12</a>, <a href="../../books/luke/index.html">Luke 24:13-31</a>, <a href="../../books/john/index.html">John 3:13</a>, <a href="../../books/john/index.html">John 3:18</a>, <a href="../../books/john/index.html">John 3:36</a>, <a href="../../books/john/index.html">John 10:28</a>, <a href="../../books/john/index.html">John 20:2</a>, <a href="../../books/john/index.html">John 20:13-31</a>, <a href="../../books/acts/index.html">Acts 1:18</a>, <a href="../../books/acts/index.html">Acts 9:7</a>, <a href="../../books/acts/index.html">Acts 26:1</a>, <a href="../../books/acts/index.html">Acts 26:14</a>, <a href="../../books/acts/index.html">Acts 26:23</a>, <a href="../../books/romans/index.html">Romans 3:28</a>, <a href="../../books/romans/index.html">Romans 8:29</a>, <a href="../../books/romans/index.html">Romans 8:38-39</a>, <a href="../../books/romans/index.html">Romans 12:1</a>, <a href="../../books/romans/index.html">Romans 12:19</a>, <a href="../../books/1-corinthians/index.html">1 Corinthians 15:4-5</a>, <a href="../../books/1-corinthians/index.html">1 Corinthians 15:20</a>, <a href="../../books/galatians/index.html">Galatians 5:4</a>, <a href="../../books/galatians/index.html">Galatians 5:4-5</a>, <a href="../../books/ephesians/index.html">Ephesians 2:8-9</a>, <a href="../../books/ephesians/index.html">Ephesians 6:2</a>, <a href="../../books/colossians/index.html">Colossians 1:13-15</a>, <a href="../../books/2-timothy/index.html">2 Timothy 1:7</a>, <a href="../../books/hebrews/index.html">Hebrews 6:2</a>, <a href="../../books/hebrews/index.html">Hebrews 6:4-6</a>, <a href="../../books/hebrews/index.html">Hebrews 7:3</a>, <a href="../../books/hebrews/index.html">Hebrews 11:5</a>, <a href="../../books/hebrews/index.html">Hebrews 11:13</a>, <a href="../../books/hebrews/index.html">Hebrews 11:27</a>, <a href="../../books/2-peter/index.html">2 Peter 2:20-21</a>, <a href="../../books/1-john/index.html">1 John 2:13-14</a>, <a href="../../books/1-john/index.html">1 John 4:8</a>, <a href="../../books/1-john/index.html">1 John 4:18</a></p>
     
-    <p class="source-note">Originally published 09 November 2011 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-151-175-fully-rejected/" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-151-175-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
+    <p class="source-note">Originally published 09 November 2011 at <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/sab-contradictions-151-175-fully-rejected/" target="_blank" rel="noopener">contradictingbiblecontradictions.com/sab-contradictions-151-175-fully-rejected/</a>. Recovered from the Internet Archive; the author’s wording is unchanged.</p>
   </footer>
   <section class="continue" aria-labelledby="cont-title"><h2 class="foot-label" id="cont-title">Related in Genesis &amp; Exodus</h2><ul class="alist"><li><a class="arow" href="../../articles/sab-contradictions-176-200-fully-rejected/index.html"><span class="t">SAB Contradictions 176 – 200 fully rejected.</span><span class="meta"><time datetime="2012-03-29">29 March 2012</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +39</span></span><span class="side"><span class="sab">SAB 176-200</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-101-125-fully-rejected/index.html"><span class="t">SAB Contradictions 101 – 125 fully rejected.</span><span class="meta"><time datetime="2011-06-23">23 June 2011</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +36</span></span><span class="side"><span class="sab">SAB 101-125</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-276-300-fully-rejected/index.html"><span class="t">SAB Contradictions 276 – 300 fully rejected</span><span class="meta"><time datetime="2014-01-03">03 January 2014</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +27</span></span><span class="side"><span class="sab">SAB 276-300</span></span></a></li><li><a class="arow" href="../../articles/sab-contradictions-376-400-fully-rejected/index.html"><span class="t">SAB Contradictions 376 – 400 fully rejected</span><span class="meta"><time datetime="2015-02-16">16 February 2015</time><span class="bk">Genesis, Exodus, Leviticus, Numbers +24</span></span><span class="side"><span class="sab">SAB 376-400</span></span></a></li></ul></section>
   <nav class="pager" aria-label="More articles"><a class="pg prev" href="../../articles/the-editor-about-jesus-stenographers/index.html"><span class="eyebrow">← Older</span><span class="pg-t">The Editor about “Jesus’ Stenographers”</span></a><a class="pg next" href="../../articles/ehrman-contradictions/index.html"><span class="eyebrow">Newer →</span><span class="pg-t">Ehrman-Contradictions</span></a></nav>
@@ -311,7 +281,7 @@ No Contradiction</p>
     <div>
       <p>From the original site:</p>
       <blockquote>“Free copying permitted, announcing source prescribed. (Name of the site or the author)”</blockquote>
-      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
+      <p>Source: <a href="https://web.archive.org/web/2026/https://www.contradictingbiblecontradictions.com/" target="_blank" rel="noopener">contradictingbiblecontradictions.com</a> · <a href="../../pages/about-me/index.html">About Ben Van Noort</a></p>
     </div>
   </div>
 </footer>

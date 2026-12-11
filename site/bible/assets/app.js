@@ -1,150 +1,16 @@
-/* Contradicting Bible Contradictions — reader controls, search, filters. No dependencies. */
+/* Contradicting Bible Contradictions — reading progress, search, filters.
+   Global theme & Aa reading settings live in /nav.js. No dependencies. */
 (function () {
   "use strict";
 
-  var root = document.documentElement;
-  var KEY = "cbc-reader";
-  var THEMES = ["dark", "parchment"];
-  var FONTS = ["serif", "sans", "hyperlegible"];
-  var WIDTHS = ["comfortable", "generous"];
-  var SIZE_LABELS = ["84%", "92%", "100%", "111%", "121%"];
-  var DEFAULT_SIZE = 2;
-
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
-  }
-  function save(prefs) {
-    try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* storage blocked: settings last for this page */ }
-  }
-  var prefs = load();
-
-  function current() {
-    return {
-      theme: root.getAttribute("data-theme"),
-      font: root.getAttribute("data-font"),
-      size: parseInt(root.getAttribute("data-size"), 10),
-      width: root.getAttribute("data-width")
-    };
-  }
-
-  function sync() {
-    var c = current();
-    document.querySelectorAll("[data-set-theme]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-theme") === c.theme));
+  // Keep exact scroll position when clicking the already-active archive nav tab (e.g., Articles)
+  document.querySelectorAll('.cbc-nav a[aria-current="page"]').forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (a.pathname === window.location.pathname) {
+        ev.preventDefault();
+      }
     });
-    document.querySelectorAll("[data-set-font]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-font") === c.font));
-    });
-    document.querySelectorAll("[data-set-width]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-width") === c.width));
-    });
-    var val = document.getElementById("sizeVal");
-    if (val) val.textContent = SIZE_LABELS[c.size];
-    var toggle = document.getElementById("themeToggle");
-    if (toggle) {
-      var nextTheme = c.theme === "parchment" ? "dark" : "parchment";
-      toggle.textContent = nextTheme === "parchment" ? "Parchment" : "Dark";
-      toggle.setAttribute(
-        "aria-label",
-        nextTheme === "parchment" ? "Switch to Parchment light reading mode" : "Switch to Dark reading mode"
-      );
-    }
-    document.querySelectorAll(".ticks i").forEach(function (t, i) {
-      t.classList.toggle("on", i <= c.size);
-      t.classList.toggle("cur", i === c.size);
-    });
-    document.querySelectorAll("[data-size-step]").forEach(function (b) {
-      var step = parseInt(b.getAttribute("data-size-step"), 10);
-      b.disabled = step < 0 ? c.size <= 0 : c.size >= SIZE_LABELS.length - 1;
-    });
-  }
-
-  function set(key, value) {
-    root.setAttribute("data-" + key, String(value));
-    prefs[key] = value;
-    save(prefs);
-    sync();
-    if (key === "theme") {
-      window.dispatchEvent(new CustomEvent("tng:theme", { detail: { theme: value } }));
-    }
-  }
-
-  function reset() {
-    prefs = {};
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-    root.setAttribute("data-theme", "dark");
-    root.setAttribute("data-font", "serif");
-    root.setAttribute("data-size", String(DEFAULT_SIZE));
-    root.setAttribute("data-width", "comfortable");
-    sync();
-    window.dispatchEvent(new CustomEvent("tng:theme", { detail: { theme: "dark" } }));
-  }
-
-  window.addEventListener("tng:theme", function () {
-    prefs = load();
-    sync();
   });
-
-  document.addEventListener("click", function (ev) {
-    var t = ev.target.closest("[data-set-theme],[data-set-font],[data-set-width],[data-size-step]");
-    if (!t) return;
-    if (t.hasAttribute("data-set-theme")) {
-      var th = t.getAttribute("data-set-theme");
-      if (THEMES.indexOf(th) > -1) set("theme", th);
-    } else if (t.hasAttribute("data-set-font")) {
-      var f = t.getAttribute("data-set-font");
-      if (FONTS.indexOf(f) > -1) set("font", f);
-    } else if (t.hasAttribute("data-set-width")) {
-      var w = t.getAttribute("data-set-width");
-      if (WIDTHS.indexOf(w) > -1) set("width", w);
-    } else {
-      var next = current().size + parseInt(t.getAttribute("data-size-step"), 10);
-      if (next >= 0 && next < SIZE_LABELS.length) set("size", next);
-    }
-  });
-
-  // Keep tabs in step when settings change elsewhere.
-  window.addEventListener("storage", function (e) {
-    if (e.key !== KEY) return;
-    prefs = load();
-    root.setAttribute("data-theme", THEMES.indexOf(prefs.theme) > -1 ? prefs.theme : "dark");
-    root.setAttribute("data-font", FONTS.indexOf(prefs.font) > -1 ? prefs.font : "serif");
-    root.setAttribute("data-size", String(prefs.size >= 0 && prefs.size <= 4 ? prefs.size : DEFAULT_SIZE));
-    root.setAttribute("data-width", WIDTHS.indexOf(prefs.width) > -1 ? prefs.width : "comfortable");
-    sync();
-  });
-
-  // ——— Popover ———
-  var aa = document.getElementById("aaBtn");
-  var panel = document.getElementById("comfort");
-  function setOpen(open, restoreFocus) {
-    if (!panel) return;
-    panel.classList.toggle("open", open);
-    panel.inert = !open;
-    aa.setAttribute("aria-expanded", String(open));
-    if (open) {
-      var first = panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button");
-      if (first) first.focus({ preventScroll: true });
-    } else if (restoreFocus) {
-      aa.focus({ preventScroll: true });
-    }
-  }
-  if (aa && panel) {
-    panel.inert = true;
-    aa.addEventListener("click", function () { setOpen(!panel.classList.contains("open"), false); });
-    document.addEventListener("pointerdown", function (ev) {
-      if (panel.classList.contains("open") && !panel.contains(ev.target) && !aa.contains(ev.target)) setOpen(false, false);
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && panel.classList.contains("open")) { setOpen(false, true); ev.stopPropagation(); }
-    });
-    panel.addEventListener("focusout", function (ev) {
-      if (ev.relatedTarget && !panel.contains(ev.relatedTarget) && ev.relatedTarget !== aa) setOpen(false, false);
-    });
-    var resetBtn = document.getElementById("readerReset");
-    if (resetBtn) resetBtn.addEventListener("click", reset);
-  }
-  sync();
 
   // ——— Reading progress ———
   var bar = document.getElementById("progress");
