@@ -29,7 +29,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
-SITE = ROOT / "site"
+SITE = ROOT / "site" / "bible"
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
 NOSPACE = re.compile(r"\s+")
 FRONTMATTER = re.compile(r"^---\n(.*?\n)---\n\n?(.*)$", re.S)

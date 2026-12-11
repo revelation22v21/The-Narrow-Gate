@@ -27,7 +27,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
-SITE = ROOT / "site"
+SITE = ROOT / "site" / "bible"
 ASSET_SRC = Path(__file__).resolve().parent / "site_assets"
 SITE_URL = "https://contradictingbiblecontradictions.org"
 OLD_HOST = "www.contradictingbiblecontradictions.com"

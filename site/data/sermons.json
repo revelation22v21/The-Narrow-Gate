@@ -1,0 +1,23 @@
+{
+  "_comment": "Sermon Archive list for /sermons/. Order here is the display order on the page. To add a sermon, add one entry with id (YouTube video ID), title, date (YYYY-MM-DD, optional), and duration (m:ss, optional). Save a 16:9 thumbnail at site/assets/sermons/<id>.jpg or omit it to fall back to YouTube's hqdefault thumbnail.",
+  "sermons": [
+    {
+      "id": "zaT-pOHRGtQ",
+      "title": "Unseen Battleground - Navarre Church of Christ",
+      "date": "2026-08-30",
+      "duration": "32:39"
+    },
+    {
+      "id": "Icr8YEzSqTI",
+      "title": "Seasons of Life - Navarre Church of Christ",
+      "date": "2026-03-29",
+      "duration": "31:09"
+    },
+    {
+      "id": "1qYMjOuXQ5A",
+      "title": "Brevity of Life - Navarre Church of Christ",
+      "date": "2026-02-01",
+      "duration": "35:19"
+    }
+  ]
+}

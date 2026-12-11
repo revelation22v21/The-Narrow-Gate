@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://contradictingbiblecontradictions.org/sitemap.xml
+Sitemap: https://thenarrowgate.io/sitemap.xml
