@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<script src="/nav.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </head>
 <body class="cbc-body" data-view="page">
@@ -35,32 +36,18 @@
       <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
       <span class="brand-name">The Narrow Gate</span>
     </a>
-    <nav class="site-nav" aria-label="Site pages">
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Site pages">
       <ul class="site-nav-list">
         <li><a href="/gospel/">Gospel</a></li>
-        <li><a href="/about/">About Me</a></li>
-        <li><a href="/mission/">Mission Statement</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li class="nav-break" aria-hidden="true"></li>
-        <li><a href="/sermons/">Sermon Archive</a></li>
+        <li><a href="/mission/">Mission</a></li>
+        <li><a href="/sermons/">Sermons</a></li>
         <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+        <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/support/">Support</a></li>
       </ul>
     </nav>
-    <nav class="social-nav" aria-label="Social links">
-      <ul class="topbar-social">
-        <li><a class="icon-link" href="https://www.youtube.com/@scripture.sentinel" target="_blank" rel="noopener" aria-label="The Narrow Gate on YouTube (Scripture Sentinel, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a></li>
-        <li><a class="icon-link" href="https://www.twitch.tv/riggnaros_gg" target="_blank" rel="noopener" aria-label="The Narrow Gate on Twitch (riggnaros_gg, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.1 0 .8 3.4v17.2h5.6V24h3.1l3.3-3.4h5.1L24 14.5V0H2.1zm19.8 13.5-3.5 3.5h-5.6l-3.3 3.3V17H4.9V2.1h17v11.4zM17.9 6h-2.1v6.2h2.1V6zm-5.7 0H10v6.2h2.2V6z"/></svg></a></li>
-        <li><a class="icon-link" href="https://x.com/riggnaros" target="_blank" rel="noopener" aria-label="The Narrow Gate on X (@riggnaros, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="verse-strip">
-    <blockquote class="strip-verse">
-      <p>&ldquo;Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.&rdquo;</p>
-      <footer><cite>Matthew 7:14</cite> <span class="translation">(KJV)</span></footer>
-    </blockquote>
   </div>
 </header>
 <div class="cbc-bar">
@@ -118,12 +105,12 @@
   <section class="cat-group"><ul class="cat-grid"><li><a class="cat-card" href="sab-contradictions/index.html"><span class="cat-top"><span class="cat-n">SAB Contradictions</span><span class="cat-c">20<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="SAB Contradictions 476 – 492 fully rejected">SAB Contradictions 476 – 492 fully rejected</li><li title="SAB Contradictions 451 – 475 fully rejected.">SAB Contradictions 451 – 475 fully rejected.</li><li title="SAB Contradictions 426 – 450 fully rejected">SAB Contradictions 426 – 450 fully rejected</li></ul></a></li><li><a class="cat-card" href="islamic-contradictions/index.html"><span class="cat-top"><span class="cat-n">Islamic Contradictions</span><span class="cat-c">10<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="91-101 of 101 Islamic Bible Contradictions?">91-101 of 101 Islamic Bible Contradictions?</li><li title="81-90 of 101 Islamic Bible Contradictions?">81-90 of 101 Islamic Bible Contradictions?</li><li title="31-40 of 101 Islamic Bible Contradictions?">31-40 of 101 Islamic Bible Contradictions?</li></ul></a></li><li><a class="cat-card" href="small-bites/index.html"><span class="cat-top"><span class="cat-n">Small bites</span><span class="cat-c">6<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="SAB Contradictions 351 – 375 fully rejected">SAB Contradictions 351 – 375 fully rejected</li><li title="SAB Contradictions 301 – 325 fully rejected">SAB Contradictions 301 – 325 fully rejected</li><li title="SAB Contradictions 276 – 300 fully rejected">SAB Contradictions 276 – 300 fully rejected</li></ul></a></li><li><a class="cat-card" href="short-answers/index.html"><span class="cat-top"><span class="cat-n">Short Answers</span><span class="cat-c">17<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="SAB Contradictions 151 – 175 fully rejected.">SAB Contradictions 151 – 175 fully rejected.</li><li title="SAB Contradictions 126 – 150 fully rejected.">SAB Contradictions 126 – 150 fully rejected.</li><li title="SAB Contradictions 101 – 125 fully rejected.">SAB Contradictions 101 – 125 fully rejected.</li></ul></a></li><li><a class="cat-card" href="moral-contradictions/index.html"><span class="cat-top"><span class="cat-n">Moral ‘contradictions’</span><span class="cat-c">17<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="How anti-Semitic is the Gospel of John?">How anti-Semitic is the Gospel of John?</li><li title="How should strangers be treated?">How should strangers be treated?</li><li title="Capital Punishment in Biblical Times">Capital Punishment in Biblical Times</li></ul></a></li><li><a class="cat-card" href="background-articles/index.html"><span class="cat-top"><span class="cat-n">Background articles</span><span class="cat-c">11<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Variant readings and inerrancy of the Old and New Testament">Variant readings and inerrancy of the Old and New Testament</li><li title="Stenography in the Roman Empire">Stenography in the Roman Empire</li><li title="Writing Discussions">Writing Discussions</li></ul></a></li><li><a class="cat-card" href="background-articles-more/index.html"><span class="cat-top"><span class="cat-n">Background articles More</span><span class="cat-c">6<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Christ, Uninterrupted">Christ, Uninterrupted</li><li title="Did the men with Paul hear the voice? (update)">Did the men with Paul hear the voice? (update)</li><li title="Whom did the women see at the tomb?">Whom did the women see at the tomb?</li></ul></a></li><li><a class="cat-card" href="documentation-nt/index.html"><span class="cat-top"><span class="cat-n">Documentation NT</span><span class="cat-c">3<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Stenography in the Roman Empire">Stenography in the Roman Empire</li><li title="The rules of Jesus’ Stenographers">The rules of Jesus’ Stenographers</li><li title="Jesus’ Stenographers 1">Jesus’ Stenographers 1</li></ul></a></li><li><a class="cat-card" href="documentation-ot/index.html"><span class="cat-top"><span class="cat-n">Documentation OT</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Writing Discussions">Writing Discussions</li></ul></a></li><li><a class="cat-card" href="documentation-forms/index.html"><span class="cat-top"><span class="cat-n">Documentation forms</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Documentation Forms and the Hebrew Bible">Documentation Forms and the Hebrew Bible</li></ul></a></li><li><a class="cat-card" href="jesus-stenographers-1/index.html"><span class="cat-top"><span class="cat-n">Jesus’ Stenographers 1</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Jesus’ Stenographers 1">Jesus’ Stenographers 1</li></ul></a></li><li><a class="cat-card" href="the-langugage-of-jesus/index.html"><span class="cat-top"><span class="cat-n">The langugage of Jesus</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="The language of Jesus">The language of Jesus</li></ul></a></li><li><a class="cat-card" href="more/index.html"><span class="cat-top"><span class="cat-n">More</span><span class="cat-c">6<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Christ, Uninterrupted">Christ, Uninterrupted</li><li title="Did the men with Paul hear the voice? (update)">Did the men with Paul hear the voice? (update)</li><li title="Whom did the women see at the tomb?">Whom did the women see at the tomb?</li></ul></a></li><li><a class="cat-card" href="uncategorized/index.html"><span class="cat-top"><span class="cat-n">Uncategorized</span><span class="cat-c">2<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="101 Shabir Bible Contradictions tested and falsified">101 Shabir Bible Contradictions tested and falsified</li><li title="SAB Contradictions 1 – 492 tested and falsified">SAB Contradictions 1 – 492 tested and falsified</li></ul></a></li></ul></section><section class="cat-group"><h2 class="sec-sub">Other</h2><ul class="cat-grid"><li><a class="cat-card" href="jesus-stenographers-2/index.html"><span class="cat-top"><span class="cat-n">Jesus Stenographers 2</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Jesus’ Stenographers 2">Jesus’ Stenographers 2</li></ul></a></li><li><a class="cat-card" href="jesus-stenographers-3/index.html"><span class="cat-top"><span class="cat-n">Jesus Stenographers 3</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Jesus’ Stenographers 3">Jesus’ Stenographers 3</li></ul></a></li><li><a class="cat-card" href="stenography-in-the-roman-empire/index.html"><span class="cat-top"><span class="cat-n">Stenography In the Roman Empire</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Stenography in the Roman Empire">Stenography in the Roman Empire</li></ul></a></li><li><a class="cat-card" href="the-rules-of-jesus-stenographers/index.html"><span class="cat-top"><span class="cat-n">The Rules of Jesus Stenographers</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="The rules of Jesus’ Stenographers">The rules of Jesus’ Stenographers</li></ul></a></li><li><a class="cat-card" href="writing-discussions/index.html"><span class="cat-top"><span class="cat-n">Writing Discussions</span><span class="cat-c">1<span class="sr-only"> articles</span></span></span><ul class="cat-sample"><li title="Writing Discussions">Writing Discussions</li></ul></a></li></ul></section>
 </div>
 </main>
-<p class="page-back cbc-back"><a class="subpage-home" href="/">&larr; Back to home</a></p>
 <footer class="foot">
   <div class="foot-inner">
     <div>
       <p class="cbc-brand">Contradicting Bible Contradictions</p>
       <p>Every article in this archive was written by B.J.E. (Ben) Van Noort for contradictingbiblecontradictions.com. The Narrow Gate keeps his text unchanged.</p>
+      <p class="cbc-home-link"><a href="/">&larr; Home</a></p>
     </div>
     <div>
       <p>From the original site:</p>

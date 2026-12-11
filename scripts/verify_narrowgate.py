@@ -46,11 +46,10 @@ PAGES = [
 
 NAV_LINKS = [
     "/gospel/",
-    "/about/",
     "/mission/",
-    "/blog/",
     "/sermons/",
     "/bible/",
+    "/about/",
     "/contact/",
     "/support/",
 ]
@@ -97,12 +96,14 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        if key != "home" and col.active_hrefs != [route]:
+        if key not in ("home", "blog") and col.active_hrefs != [route]:
             fail(f"{rel}: active nav {col.active_hrefs} != [{route}]")
-        if "Matthew 7:14" not in html or "Because strait is the gate" not in html:
-            fail(f"{rel}: missing Matthew 7:14 verse strip")
-        if key != "home" and "Back to home" not in html:
-            fail(f"{rel}: missing Back to home link")
+        if key == "home" and ("Matthew 7:14" not in html or "Because strait is the gate" not in html):
+            fail(f"{rel}: missing Matthew 7:14 hero verse")
+        if key != "home" and "Matthew 7:14" in html:
+            fail(f"{rel}: Matthew 7:14 should not repeat on inner pages")
+        if key != "home" and 'href="/"' not in html:
+            fail(f"{rel}: missing link back to home")
 
         for attr, url in col.refs:
             parts = urlsplit(url)
@@ -220,9 +221,10 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail(f"{key}@{tag}: broken images {broken_imgs}")
 
                     if key == "sermons":
-                        cards = page.locator(".sermon-card").count()
-                        if cards != 3:
-                            fail(f"sermons@{tag}: expected 3 rendered sermon cards, got {cards}")
+                        lead = page.locator(".sermon-lead").count()
+                        rows = page.locator(".sermon-row-item").count()
+                        if lead != 1 or rows != 2:
+                            fail(f"sermons@{tag}: expected 1 lead + 2 rows, got lead={lead} rows={rows}")
 
                     for bad in bad_responses:
                         fail(f"{key}@{tag}: {bad}")

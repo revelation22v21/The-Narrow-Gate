@@ -427,32 +427,18 @@ def header(prefix: str, active: str) -> str:
       <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
       <span class="brand-name">The Narrow Gate</span>
     </a>
-    <nav class="site-nav" aria-label="Site pages">
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Site pages">
       <ul class="site-nav-list">
         <li><a href="/gospel/">Gospel</a></li>
-        <li><a href="/about/">About Me</a></li>
-        <li><a href="/mission/">Mission Statement</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li class="nav-break" aria-hidden="true"></li>
-        <li><a href="/sermons/">Sermon Archive</a></li>
+        <li><a href="/mission/">Mission</a></li>
+        <li><a href="/sermons/">Sermons</a></li>
         <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+        <li><a href="/about/">About</a></li>
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/support/">Support</a></li>
       </ul>
     </nav>
-    <nav class="social-nav" aria-label="Social links">
-      <ul class="topbar-social">
-        <li><a class="icon-link" href="https://www.youtube.com/@scripture.sentinel" target="_blank" rel="noopener" aria-label="The Narrow Gate on YouTube (Scripture Sentinel, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a></li>
-        <li><a class="icon-link" href="https://www.twitch.tv/riggnaros_gg" target="_blank" rel="noopener" aria-label="The Narrow Gate on Twitch (riggnaros_gg, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.1 0 .8 3.4v17.2h5.6V24h3.1l3.3-3.4h5.1L24 14.5V0H2.1zm19.8 13.5-3.5 3.5h-5.6l-3.3 3.3V17H4.9V2.1h17v11.4zM17.9 6h-2.1v6.2h2.1V6zm-5.7 0H10v6.2h2.2V6z"/></svg></a></li>
-        <li><a class="icon-link" href="https://x.com/riggnaros" target="_blank" rel="noopener" aria-label="The Narrow Gate on X (@riggnaros, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="verse-strip">
-    <blockquote class="strip-verse">
-      <p>&ldquo;Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.&rdquo;</p>
-      <footer><cite>Matthew 7:14</cite> <span class="translation">(KJV)</span></footer>
-    </blockquote>
   </div>
 </header>
 <div class="cbc-bar">
@@ -503,12 +489,12 @@ def header(prefix: str, active: str) -> str:
 
 
 def footer(prefix: str) -> str:
-    return f"""<p class="page-back cbc-back"><a class="subpage-home" href="/">&larr; Back to home</a></p>
-<footer class="foot">
+    return f"""<footer class="foot">
   <div class="foot-inner">
     <div>
       <p class="cbc-brand">Contradicting Bible Contradictions</p>
       <p>Every article in this archive was written by {AUTHOR} for contradictingbiblecontradictions.com. The Narrow Gate keeps his text unchanged.</p>
+      <p class="cbc-home-link"><a href="/">&larr; Home</a></p>
     </div>
     <div>
       <p>From the original site:</p>
@@ -555,6 +541,7 @@ def layout(*, title: str, description: str, prefix: str, path: str, body: str, a
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<script src="/nav.js" defer></script>
 {extra_scripts}<script src="{prefix}assets/app.js" defer></script>
 </head>
 <body class="cbc-body" data-view="{view}">
@@ -759,22 +746,6 @@ def build_home(ctx: dict, catalog: dict) -> str:
         f'<button type="button" class="pill" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
         f'{e(label)} <span class="n">{counts[k]}</span></button>' for k, label in FILTERS)
 
-    feats = []
-    for slug in FEATURED:
-        d = ctx["articles"][slug]
-        labels = []
-        for side in d.passages:
-            first = _line(side[0][0])
-            m = BOLD_LINE.match(first)
-            labels.append(render_inline(m.group(1)) if m else "")
-        vs = " / ".join(l for l in labels if l)
-        books = ", ".join(e(b) for b in d.entry["books"][:3])
-        feats.append(f"""<li><a class="feat" href="{p}articles/{slug}/index.html">
-  <span class="feat-t">{e(d.title)}</span>
-  {f'<span class="feat-vs">{vs}</span>' if vs else ''}
-  <span class="feat-foot"><span class="feat-books">{books}</span><time datetime="{e(d.entry["date"])}">{e(d.entry["date_display"])}</time></span>
-</a></li>""")
-
     about = ctx["pages"]["about-me"]
     about_paras = [p_ for p_ in about.body.strip().split("\n\n")]
     about_html = ctx["renderer"].fragment("\n\n".join(about_paras[1:4]), p)
@@ -790,15 +761,9 @@ def build_home(ctx: dict, catalog: dict) -> str:
       <button type="button" class="clear" id="qClear" aria-label="Clear search">×</button>
     </div>
   </section>
-</div>
-<section class="col-wide start" aria-labelledby="start-title">
-  <div class="sec-head"><h2 id="start-title">Selected studies</h2><p>Six side-by-side passage studies.</p></div>
-  <ul class="feats">{"".join(feats)}</ul>
-</section>
-<div class="col">
   <section id="articles" class="articles" aria-labelledby="list-title">
     <div class="list-head">
-      <h2 id="list-title">All articles</h2>
+      <h2 id="list-title">Index</h2>
       <label class="sort"><span class="sr-only">Sort articles</span>
         <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A–Z</option></select>
       </label>

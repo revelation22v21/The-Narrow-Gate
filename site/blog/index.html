@@ -3,28 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Blog — The Narrow Gate</title>
-  <meta name="description" content="Blog and written studies from The Narrow Gate.">
+  <title>Writing — The Narrow Gate</title>
+  <meta name="description" content="Written studies and archive from The Narrow Gate.">
   <link rel="canonical" href="https://thenarrowgate.io/blog/">
   <meta name="theme-color" content="#0a0a0a">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="The Narrow Gate">
-  <meta property="og:title" content="Blog — The Narrow Gate">
-  <meta property="og:description" content="Blog and written studies from The Narrow Gate.">
-  <meta property="og:url" content="https://thenarrowgate.io/blog/">
-  <meta property="og:image" content="https://thenarrowgate.io/assets/share-1200x630.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Narrow Gate logo beside a narrow, warmly lit opening in a dark stone wall.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@riggnaros">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/nav.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,45 +24,44 @@
         <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
         <span class="brand-name">The Narrow Gate</span>
       </a>
-      <nav class="site-nav" aria-label="Site pages">
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav class="site-nav" id="siteNav" aria-label="Site pages">
         <ul class="site-nav-list">
           <li><a href="/gospel/">Gospel</a></li>
-          <li><a href="/about/">About Me</a></li>
-          <li><a href="/mission/">Mission Statement</a></li>
-          <li><a href="/blog/" aria-current="page">Blog</a></li>
-          <li class="nav-break" aria-hidden="true"></li>
-          <li><a href="/sermons/">Sermon Archive</a></li>
+          <li><a href="/mission/">Mission</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
           <li><a href="/bible/">Bible Archive</a></li>
+          <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/support/">Support</a></li>
         </ul>
       </nav>
-      <nav class="social-nav" aria-label="Social links">
-        <ul class="topbar-social">
-          <li><a class="icon-link" href="https://www.youtube.com/@scripture.sentinel" target="_blank" rel="noopener" aria-label="The Narrow Gate on YouTube (Scripture Sentinel, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a></li>
-          <li><a class="icon-link" href="https://www.twitch.tv/riggnaros_gg" target="_blank" rel="noopener" aria-label="The Narrow Gate on Twitch (riggnaros_gg, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.1 0 .8 3.4v17.2h5.6V24h3.1l3.3-3.4h5.1L24 14.5V0H2.1zm19.8 13.5-3.5 3.5h-5.6l-3.3 3.3V17H4.9V2.1h17v11.4zM17.9 6h-2.1v6.2h2.1V6zm-5.7 0H10v6.2h2.2V6z"/></svg></a></li>
-          <li><a class="icon-link" href="https://x.com/riggnaros" target="_blank" rel="noopener" aria-label="The Narrow Gate on X (@riggnaros, opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="verse-strip">
-      <blockquote class="strip-verse">
-        <p>&ldquo;Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.&rdquo;</p>
-        <footer><cite>Matthew 7:14</cite> <span class="translation">(KJV)</span></footer>
-      </blockquote>
     </div>
   </header>
 
-  <main id="main" class="subpage subpage--centered">
-    <div class="subpage-inner">
-      <img class="subpage-mark" src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="" aria-hidden="true">
-      <header class="page-head">
-        <h1 class="page-title">Blog</h1>
-      </header>
-      <p class="subpage-note">Coming soon.</p>
-      <p class="page-back"><a class="subpage-home" href="/">&larr; Back to home</a></p>
+  <main id="main" class="narrow-col page-reveal">
+    <h1 class="page-heading">Writing</h1>
+    <div class="narrow-prose">
+      <p>New essays will appear here as they are written. In the meantime, 199 verse-by-verse studies are available in the preserved Bible Archive.</p>
     </div>
-    <p class="copyright">&copy; 2026 The Narrow Gate</p>
+    <div class="narrow-links">
+      <a href="/bible/">Open Bible Archive &rarr;</a>
+      <a href="/sermons/">Sermon Archive &rarr;</a>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner footer-inner--narrow">
+      <div class="footer-left">
+        <a class="footer-back" href="/">&larr; Home</a>
+        <span>&copy; 2026 The Narrow Gate</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@scripture.sentinel" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.twitch.tv/riggnaros_gg" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://x.com/riggnaros" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

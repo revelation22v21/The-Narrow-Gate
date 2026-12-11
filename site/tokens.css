@@ -1,8 +1,7 @@
 /* ==========================================================================
    The Narrow Gate — Design Tokens (Single Source of Truth)
-   Every color, font, and spacing value for the site lives in this file.
-   Do NOT hardcode colors or font-family values outside tokens.css.
-   Run `python3 scripts/lint_style.py` to verify compliance.
+   Every color, font, spacing, hairline, and motion value lives here.
+   Outside this file, reference tokens via var(--...) only.
    ========================================================================== */
 
 @font-face {
@@ -10,10 +9,10 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("./assets/fonts/eb-garamond-400-latin.woff2") format("woff2");
+  src: url("/assets/fonts/eb-garamond-400-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
-    U+FFFD;
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -21,251 +20,207 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("./assets/fonts/eb-garamond-400-italic-latin.woff2") format("woff2");
+  src: url("/assets/fonts/eb-garamond-400-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
-    U+FFFD;
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
   font-family: "EB Garamond Fallback";
   src: local("Georgia"), local("Times New Roman");
-  size-adjust: 92%;
-  ascent-override: 102%;
-  descent-override: 28%;
+  ascent-override: 98%;
+  descent-override: 30%;
   line-gap-override: 0%;
+  size-adjust: 97%;
 }
 
 @font-face {
   font-family: "GFS Didot Greek";
-  src: url("./assets/fonts/gfs-didot-greek.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
+  src: url("/assets/fonts/gfs-didot-greek.ttf") format("truetype");
 }
 
 :root {
-  /* ---------- Core Palette ---------- */
-  --bg-ground: #0a0a0a;
-  --bg-warm: #0f0d0b;
-  --bg-surface-glow: #1a1712;
-  --bg-header: rgba(10, 10, 10, 0.94);
-  --bg-card: rgba(16, 14, 11, 0.72);
-  --bg-card-hover: rgba(199, 164, 117, 0.08);
-  --bg-media: #000000;
-  --bg-nav-pill: rgba(199, 164, 117, 0.07);
-  --bg-nav-pill-active: rgba(199, 164, 117, 0.16);
-  --bg-play: rgba(10, 10, 10, 0.62);
-  --bg-play-hover: rgba(199, 164, 117, 0.9);
-  --bg-book-cover: #f3ede4;
-  --bg-cashapp: #00d632;
-  --bg-cashapp-mark: #ffffff;
-  --bg-subpage: radial-gradient(ellipse at 50% 40%, #1a1712 0%, #0a0a0a 70%);
+  color-scheme: dark;
 
-  /* ---------- Ink / Text Colors ---------- */
+  /* ---------- Palette (Obsidian, Warm Cream, Muted Stone, Sole Gold Accent) ---------- */
+  --bg-ground: #0a0a0a;
+  --bg-nav-drawer: #0a0a0a;
+  --bg-band: #110f0d;
+  --bg-surface: #161310;
+  --bg-surface-hover: #1d1915;
+  --bg-book-cover: #f1e9da;
+  --bg-cashapp-tile: #00c832;
+  --bg-play-chip: rgba(10, 10, 10, 0.8);
+
   --ink-primary: #f3ede4;
-  --ink-verse: #eae2d6;
   --ink-secondary: #bdb1a2;
-  --ink-muted: rgba(189, 177, 162, 0.72);
+  --ink-muted: #8a8074;
+  --ink-faint: rgba(189, 177, 162, 0.56);
   --ink-accent: #c7a475;
   --ink-on-accent: #0a0a0a;
-  --ink-book-cover: #1a1714;
-  --ink-cashapp: #06240d;
-  --ink-cashapp-mark: #00d632;
-  --selection-bg: rgba(199, 164, 117, 0.28);
+  --ink-book-cover: #1e1812;
+  --ink-book-author: rgba(30, 24, 18, 0.72);
+  --ink-cashapp-mark: #051608;
+  --ink-selection-bg: rgba(199, 164, 117, 0.28);
 
-  /* ---------- Borders & Dividers ---------- */
-  --border-faint: #1c1915;
-  --border-subtle: rgba(199, 164, 117, 0.16);
-  --border-hairline-color: rgba(199, 164, 117, 0.28);
-  --border-card-emphasis: rgba(199, 164, 117, 0.5);
-  --border-card-hover: rgba(199, 164, 117, 0.55);
-  --border-card-strong: rgba(199, 164, 117, 0.6);
-  --border-step-target: rgba(199, 164, 117, 0.7);
-  --border-book-cover: rgba(199, 164, 117, 0.8);
-  --border-play: rgba(243, 237, 228, 0.54);
-  --border-play-gold: rgba(199, 164, 117, 0.6);
-  --border-cashapp: rgba(255, 255, 255, 0.18);
-  --image-outline: rgba(255, 255, 255, 0.1);
-  --rule-book-cover: #9a7b4f;
-  --rule-divider-gradient: linear-gradient(90deg, transparent, #c7a475, transparent);
-  --rule-path-gradient: linear-gradient(90deg, transparent, #c7a475 12%, #c7a475 88%, transparent);
-  --rule-path-gradient-vertical: linear-gradient(180deg, transparent, #c7a475 8%, #c7a475 92%, transparent);
+  /* ---------- Hairlines & Scrims (8-12% warm white) ---------- */
+  --hairline: rgba(243, 237, 228, 0.1);
+  --hairline-strong: rgba(243, 237, 228, 0.2);
+  --hairline-accent: rgba(199, 164, 117, 0.42);
+  --border-book-cover: rgba(30, 24, 18, 0.18);
 
-  /* ---------- Atmospheric Scrims & Shadows ---------- */
-  --scrim-phone:
-    linear-gradient(to bottom, #0a0a0a 0%, rgba(10, 10, 10, 0) 22%),
-    linear-gradient(to top, #0a0a0a 0%, rgba(10, 10, 10, 0) 10%);
-  --scrim-desktop:
-    linear-gradient(to right, #0a0a0a 0%, rgba(10, 10, 10, 0.72) 24%, rgba(10, 10, 10, 0) 52%),
-    linear-gradient(to left, #0a0a0a 0%, rgba(10, 10, 10, 0) 14%),
-    linear-gradient(to bottom, #0a0a0a 0%, rgba(10, 10, 10, 0) 18%),
-    linear-gradient(to top, #0a0a0a 0%, rgba(10, 10, 10, 0) 18%);
-  --cover-vignette:
-    linear-gradient(to top, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.26) 28%, rgba(10, 10, 10, 0) 50%),
-    linear-gradient(to right, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0) 40%);
-  --shadow-graphic: 0 18px 50px rgba(0, 0, 0, 0.55);
-  --shadow-book: 0 14px 36px rgba(0, 0, 0, 0.55);
-  --shadow-cashapp: 0 10px 30px rgba(0, 214, 50, 0.18);
-  --glow-gate: drop-shadow(0 0 10px rgba(199, 164, 117, 0.35));
+  --scrim-hero-desktop: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.9) 0%,
+    rgba(10, 10, 10, 0.64) 40%,
+    rgba(10, 10, 10, 0.2) 72%,
+    rgba(10, 10, 10, 0.1) 100%
+  );
+  --scrim-hero-phone: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.76) 0%,
+    rgba(10, 10, 10, 0.52) 48%,
+    rgba(10, 10, 10, 0.24) 76%,
+    rgba(10, 10, 10, 0.92) 100%
+  );
+  --scrim-hero-bottom: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, #0a0a0a 100%);
+
+  --shadow-book: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
 
   /* ---------- Typography Families ---------- */
-  --font-serif: Georgia, "Times New Roman", Times, serif;
   --font-display: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
+  --font-serif: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-hyper: Verdana, Tahoma, "Segoe UI", sans-serif;
-  --font-cbc-read: var(--font-display);
-  --font-cbc-ui: var(--font-sans);
   --font-greek: "GFS Didot Greek", "GFS Didot", "Cardo", Georgia, serif;
+  --font-cbc-read: var(--font-serif);
+  --font-cbc-ui: var(--font-sans);
 
-  /* ---------- Bible Archive Reader Tokens (Narrow Gate Dark Default) ---------- */
-  --cbc-bg: #0f0d0b;
-  --cbc-surface: #161310;
-  --cbc-leaf: #14110e;
-  --cbc-ink: #f3ede4;
-  --cbc-muted: #bdb1a2;
-  --cbc-faint: rgba(189, 177, 162, 0.72);
-  --cbc-accent: #c7a475;
-  --cbc-accent-soft: rgba(199, 164, 117, 0.12);
-  --cbc-accent-hover: rgba(199, 164, 117, 0.2);
-  --cbc-accent-border: rgba(199, 164, 117, 0.45);
-  --cbc-rule: rgba(199, 164, 117, 0.22);
-  --cbc-rule-strong: rgba(199, 164, 117, 0.42);
-  --cbc-control-border: rgba(199, 164, 117, 0.55);
-  --cbc-bar-bg: #0f0d0b;
-  --cbc-foot-bg: #14110e;
-  --cbc-selection: rgba(199, 164, 117, 0.28);
-  --cbc-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(199, 164, 117, 0.24);
-  --cbc-print-bg: #ffffff;
-  --cbc-print-ink: #000000;
-  --cbc-print-muted: #444444;
-  --cbc-print-rule: #bbbbbb;
-  --cbc-header-height: 52px;
-  --cbc-radius: var(--radius-sm);
-  --cbc-read-size: 20px;
-  --cbc-measure: 64ch;
-  --cbc-lh: 1.72;
+  /* ---------- Type Scale (12 / 16 / 20 / 28 / 44 / 72) ---------- */
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-28: clamp(1.375rem, 2.1vw, 1.75rem);
+  --text-36: clamp(1.625rem, 2.8vw, 2.25rem);
+  --text-44: clamp(2rem, 4vw, 2.75rem);
+  --text-72: clamp(2.65rem, 5.4vw, 4.5rem);
 
-  /* ---------- Typography Scale ---------- */
-  --text-2xs: 0.62rem;
-  --text-xs: 0.7rem;
-  --text-label: 0.74rem;
-  --text-sm: 0.8125rem;
-  --text-nav: 0.95rem;
-  --text-body: 1rem;
-  --text-lead: clamp(1.05rem, 2vw, 1.3rem);
-  --text-heading: clamp(1.375rem, 2.2vw, 1.625rem);
-  --text-scripture: clamp(1.15rem, 1.9vw, 1.5rem);
-  --text-scripture-step: clamp(1.08rem, 1.6vw, 1.3rem);
-  --text-scripture-headline: clamp(1.2rem, 2.3vw, 1.7rem);
-  --text-scripture-support: clamp(1.02rem, 1.8vw, 1.25rem);
-  --text-greek: clamp(0.95rem, 1.4vw, 1.12rem);
-  --text-page-title: clamp(2rem, 4.6vw, 3.4rem);
-  --text-subpage-title: clamp(2rem, 5vw, 3.8rem);
-  --text-step-title: clamp(1.5rem, 2.8vw, 2.1rem);
-  --text-resource-title: clamp(1.5rem, 3vw, 2rem);
-  --text-hero-mobile: clamp(2.5rem, 11vw, 3rem);
-  --text-hero-desktop: clamp(3.25rem, 5.4vw, 5.25rem);
-  --text-verse-mobile: 1.125rem;
-  --text-verse-desktop: clamp(1.25rem, 1.75vw, 1.625rem);
-  --text-banner-quote: clamp(0.82rem, 1.1vw, 1.02rem);
-  --text-sermon-title: clamp(1.1rem, 1.6vw, 1.35rem);
-  --text-contact-primary: clamp(1.45rem, 4.2vw, 2.3rem);
-  --text-contact-secondary: clamp(1.05rem, 2.4vw, 1.3rem);
-  --text-cashapp-tag: clamp(1.3rem, 3.4vw, 1.8rem);
-  --text-brand: clamp(1.05rem, 1.8vw, 1.25rem);
-  --text-path-name: clamp(1.2rem, 1.9vw, 1.5rem);
-  --text-cover-book-title: clamp(1.15rem, 2vw, 1.55rem);
-  --text-cover-book-author: clamp(0.62rem, 1vw, 0.75rem);
-
-  /* ---------- Tracking & Line Heights ---------- */
   --tracking-tight: -0.02em;
-  --tracking-subtle: 0.04em;
-  --tracking-label: 0.08em;
-  --tracking-caps: 0.14em;
-  --tracking-wide: 0.16em;
-  --tracking-wider: 0.18em;
-  --tracking-widest: 0.22em;
-  --leading-tight: 0.96;
-  --leading-heading: 1.1;
-  --leading-snug: 1.2;
-  --leading-normal: 1.4;
-  --leading-body: 1.6;
-  --leading-relaxed: 1.65;
+  --tracking-snug: -0.01em;
+  --tracking-smallcaps: 0.08em;
+  --tracking-wide: 0.14em;
 
-  /* ---------- Spacing Scale ---------- */
+  --leading-tight: 1.02;
+  --leading-heading: 1.14;
+  --leading-verse: 1.48;
+  --leading-body: 1.68;
+  --leading-greek: 1.82;
+
+  /* ---------- Spacing & Layout Measures ---------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.25rem;
   --space-6: 1.5rem;
-  --space-7: 1.75rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --space-page-top: clamp(1.6rem, 4vw, 3.2rem);
-  --space-head-bottom: clamp(1.4rem, 3.5vw, 2.4rem);
-  --space-back-top: clamp(2rem, 4vw, 3rem);
-  --space-card-pad: clamp(1.3rem, 3vw, 2.2rem);
-  --space-grid-gap: clamp(1.2rem, 2.6vw, 2rem);
-  --space-mission-gap: clamp(1.5rem, 4vw, 3.5rem);
-  --space-step-gap: clamp(1.4rem, 3vw, 2.2rem);
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-resume-top: clamp(4.5rem, 16vh, 11.5rem);
+  --space-page-top: clamp(3rem, 8vh, 6rem);
+  --space-pause: clamp(4.5rem, 10vh, 8rem);
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
-  --section-space: clamp(4rem, 8vw, 7.5rem);
 
-  /* ---------- Layout Widths & Geometry ---------- */
-  --container-max: 76rem;
-  --stage-max: 60rem;
-  --hero-max: 100rem;
-  --gospel-max: 62rem;
-  --gospel-quote-max: 46rem;
-  --contact-max: 46rem;
-  --support-max: 44rem;
-  --support-quote-max: 36rem;
+  --measure-narrow: 42.5rem;
+  --measure-prose: 62ch;
+  --measure-index: 56rem;
+  --measure-wide: 72rem;
+  --measure-banner: 80rem;
+  --measure-hero: 100rem;
+
   --border-width: 1px;
-  --border-accent-width: 2px;
-  --border-hairline: 1px;
-  --divider-width: 4.5rem;
   --radius-sm: 2px;
   --radius-pill: 999px;
   --radius-circle: 50%;
 
   /* ---------- Motion & Layering ---------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
+  --duration-fast: 140ms;
   --duration-base: 180ms;
-  --duration-slow: 220ms;
+  --duration-reveal: 520ms;
   --z-overlay: 10;
   --z-header: 20;
-  --z-skip: 30;
-  --z-bar: 40;
+  --z-drawer: 45;
+  --z-skip: 50;
+  --z-bar: 35;
   --z-progress: 60;
   --z-popover: 70;
+
+  /* ---------- Bible Archive Reader Tokens (Unified Dark Default) ---------- */
+  --cbc-bg: #0a0a0a;
+  --cbc-surface: #13110f;
+  --cbc-leaf: #110f0d;
+  --cbc-ink: #f3ede4;
+  --cbc-muted: #bdb1a2;
+  --cbc-faint: rgba(189, 177, 162, 0.72);
+  --cbc-accent: #c7a475;
+  --cbc-accent-soft: rgba(199, 164, 117, 0.14);
+  --cbc-accent-border: rgba(199, 164, 117, 0.44);
+  --cbc-rule: rgba(243, 237, 228, 0.1);
+  --cbc-rule-strong: rgba(243, 237, 228, 0.22);
+  --cbc-control-border: rgba(243, 237, 228, 0.26);
+  --cbc-bar-bg: #0a0a0a;
+  --cbc-foot-bg: #0a0a0a;
+  --cbc-selection: rgba(199, 164, 117, 0.28);
+  --cbc-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.75);
+  --cbc-print-bg: #ffffff;
+  --cbc-print-ink: #000000;
+  --cbc-print-muted: #444444;
+  --cbc-print-rule: #bbbbbb;
+  --cbc-header-height: 48px;
+  --cbc-radius: var(--radius-sm);
+  --cbc-read-size: 20px;
+  --cbc-measure: 64ch;
+  --cbc-lh: 1.72;
 }
 
-@media (min-resolution: 2dppx) {
-  :root {
-    --border-hairline: 0.5px;
-  }
-}
-
-/* Optional warm Parchment light reader mode for long-form Bible archive reading */
+/* Optional warm Parchment light reader mode for /bible/ */
 :root[data-theme="parchment"] {
+  color-scheme: light;
+  --bg-ground: #efe5d1;
+  --bg-band: #e6dac2;
+  --bg-surface: #e6dac2;
+  --bg-nav-drawer: #efe5d1;
+  --ink-primary: #241c13;
+  --ink-secondary: #5e4f3d;
+  --ink-muted: #6c5b47;
+  --ink-faint: rgba(94, 79, 61, 0.78);
+  --ink-accent: #734d20;
+  --hairline: rgba(36, 28, 19, 0.12);
+  --hairline-strong: rgba(36, 28, 19, 0.24);
+  --hairline-accent: rgba(115, 77, 32, 0.42);
   --cbc-bg: #efe5d1;
   --cbc-surface: #e6dac2;
   --cbc-leaf: #f4ecdb;
-  --cbc-ink: #261e15;
-  --cbc-muted: #615240;
-  --cbc-faint: rgba(97, 82, 64, 0.92);
+  --cbc-ink: #241c13;
+  --cbc-muted: #5e4f3d;
+  --cbc-faint: rgba(94, 79, 61, 0.9);
   --cbc-accent: #734d20;
-  --cbc-accent-soft: rgba(115, 77, 32, 0.1);
-  --cbc-accent-hover: rgba(115, 77, 32, 0.16);
+  --cbc-accent-soft: rgba(115, 77, 32, 0.12);
   --cbc-accent-border: rgba(115, 77, 32, 0.42);
-  --cbc-rule: #d5c5a6;
-  --cbc-rule-strong: rgba(38, 30, 21, 0.24);
-  --cbc-control-border: rgba(38, 30, 21, 0.48);
+  --cbc-rule: rgba(36, 28, 19, 0.12);
+  --cbc-rule-strong: rgba(36, 28, 19, 0.26);
+  --cbc-control-border: rgba(36, 28, 19, 0.42);
   --cbc-bar-bg: #efe5d1;
-  --cbc-foot-bg: #e6dac2;
+  --cbc-foot-bg: #efe5d1;
   --cbc-selection: rgba(115, 77, 32, 0.18);
-  --cbc-shadow: 0 18px 40px -18px rgba(74, 48, 18, 0.34), 0 2px 6px -2px rgba(74, 48, 18, 0.12);
+  --cbc-shadow: 0 18px 40px -18px rgba(74, 48, 18, 0.34);
 }

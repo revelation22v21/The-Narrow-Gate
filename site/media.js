@@ -1,50 +1,47 @@
-// Progressive enhancement for the homepage latest-video cover and Twitch live indicator.
-// Works cleanly on static hosts: if /api/latest is absent, the cover and playlist remain.
+// Homepage latest-sermon editorial row: plays inline via youtube-nocookie.com,
+// and upgrades from /api/latest when hosted on Cloudflare Workers.
 (function () {
   "use strict";
-  var video = document.querySelector(".video");
-  var cover = video && video.querySelector(".video-cover");
-  if (!cover) return;
+  var btn = document.getElementById("latestPlay");
+  var slot = document.getElementById("latestPlayer");
+  var titleEl = document.getElementById("latestTitle");
+  if (!btn || !slot) return;
 
-  var playlist = video.getAttribute("data-playlist");
-  var videoId = null;
+  var videoId = btn.getAttribute("data-id") || "zaT-pOHRGtQ";
+  var videoTitle = titleEl ? titleEl.textContent.trim() : "Latest sermon";
 
-  function play(event) {
-    event.preventDefault();
+  btn.addEventListener("click", function () {
+    if (!slot.hidden) {
+      slot.innerHTML = "";
+      slot.hidden = true;
+      btn.textContent = "Play";
+      btn.setAttribute("aria-expanded", "false");
+      return;
+    }
     var iframe = document.createElement("iframe");
-    iframe.src = videoId
-      ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0"
-      : "https://www.youtube-nocookie.com/embed/videoseries?list=" + playlist + "&autoplay=1";
-    iframe.title = cover.getAttribute("aria-label").replace(/^Play /, "");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+    iframe.title = videoTitle;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allowFullscreen = true;
-    cover.replaceWith(iframe);
+    slot.innerHTML = "";
+    slot.appendChild(iframe);
+    slot.hidden = false;
+    btn.textContent = "Close";
+    btn.setAttribute("aria-expanded", "true");
     iframe.focus();
-  }
-
-  cover.setAttribute("role", "button");
-  cover.removeAttribute("target");
-  cover.addEventListener("click", play);
-  cover.addEventListener("keydown", function (event) {
-    if (event.key === " ") play(event);
   });
 
   fetch("/api/latest", { headers: { Accept: "application/json" } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
-      if (!data) return;
-      var yt = data.youtube;
-      if (yt && yt.id && yt.title) {
-        videoId = yt.id;
-        cover.querySelector(".cover-title").textContent = yt.title;
-        cover.setAttribute("aria-label", "Play the latest video: " + yt.title);
+      if (!data || !data.youtube || !data.youtube.id) return;
+      videoId = data.youtube.id;
+      if (data.youtube.title && titleEl) {
+        videoTitle = data.youtube.title;
+        titleEl.textContent = data.youtube.title;
       }
-      var twitch = document.querySelector("[data-twitch-link]");
-      if (twitch && data.twitch && data.twitch.live) {
-        twitch.classList.add("is-live");
-        twitch.setAttribute("aria-label", "Live now on Twitch (riggnaros_gg, opens in a new tab)");
-      }
+      btn.setAttribute("data-id", videoId);
     })
     .catch(function () {});
 })();
