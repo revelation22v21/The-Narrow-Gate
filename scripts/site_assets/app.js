@@ -64,6 +64,9 @@
     prefs[key] = value;
     save(prefs);
     sync();
+    if (key === "theme") {
+      window.dispatchEvent(new CustomEvent("tng:theme", { detail: { theme: value } }));
+    }
   }
 
   function reset() {
@@ -74,14 +77,13 @@
     root.setAttribute("data-size", String(DEFAULT_SIZE));
     root.setAttribute("data-width", "comfortable");
     sync();
+    window.dispatchEvent(new CustomEvent("tng:theme", { detail: { theme: "dark" } }));
   }
 
-  var themeToggle = document.getElementById("themeToggle");
-  if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-      set("theme", current().theme === "parchment" ? "dark" : "parchment");
-    });
-  }
+  window.addEventListener("tng:theme", function () {
+    prefs = load();
+    sync();
+  });
 
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest("[data-set-theme],[data-set-font],[data-set-width],[data-size-step]");

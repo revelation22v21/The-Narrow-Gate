@@ -1,36 +1,33 @@
-// Homepage latest-sermon editorial row: plays inline via youtube-nocookie.com,
-// and upgrades from /api/latest when hosted on Cloudflare Workers.
+// Homepage latest-sermon video stage: swaps thumbnail into youtube-nocookie.com embed on click,
+// and optionally upgrades from /api/latest when hosted on Cloudflare Workers.
 (function () {
   "use strict";
-  var btn = document.getElementById("latestPlay");
-  var slot = document.getElementById("latestPlayer");
+  var still = document.getElementById("latestStill");
+  var thumbBtn = document.getElementById("latestThumbBtn");
+  var playBtn = document.getElementById("latestPlay");
   var titleEl = document.getElementById("latestTitle");
-  if (!btn || !slot) return;
+  var ytLink = document.getElementById("latestWatchLink");
+  if (!still || !thumbBtn) return;
 
-  var videoId = btn.getAttribute("data-id") || "zaT-pOHRGtQ";
+  var videoId = thumbBtn.getAttribute("data-id") || "zaT-pOHRGtQ";
   var videoTitle = titleEl ? titleEl.textContent.trim() : "Latest sermon";
 
-  btn.addEventListener("click", function () {
-    if (!slot.hidden) {
-      slot.innerHTML = "";
-      slot.hidden = true;
-      btn.textContent = "Play";
-      btn.setAttribute("aria-expanded", "false");
-      return;
-    }
+  function playVideo() {
+    if (still.querySelector("iframe")) return;
     var iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
     iframe.title = videoTitle;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allowFullscreen = true;
-    slot.innerHTML = "";
-    slot.appendChild(iframe);
-    slot.hidden = false;
-    btn.textContent = "Close";
-    btn.setAttribute("aria-expanded", "true");
+    still.innerHTML = "";
+    still.appendChild(iframe);
+    if (playBtn) playBtn.hidden = true;
     iframe.focus();
-  });
+  }
+
+  thumbBtn.addEventListener("click", playVideo);
+  if (playBtn) playBtn.addEventListener("click", playVideo);
 
   fetch("/api/latest", { headers: { Accept: "application/json" } })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -41,7 +38,8 @@
         videoTitle = data.youtube.title;
         titleEl.textContent = data.youtube.title;
       }
-      btn.setAttribute("data-id", videoId);
+      thumbBtn.setAttribute("data-id", videoId);
+      if (ytLink) ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
     })
     .catch(function () {});
 })();

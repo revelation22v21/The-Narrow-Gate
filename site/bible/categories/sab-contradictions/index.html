@@ -36,18 +36,24 @@
       <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
       <span class="brand-name">The Narrow Gate</span>
     </a>
-    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
-    <nav class="site-nav" id="siteNav" aria-label="Site pages">
-      <ul class="site-nav-list">
-        <li><a href="/gospel/">Gospel</a></li>
-        <li><a href="/mission/">Mission</a></li>
-        <li><a href="/sermons/">Sermons</a></li>
-        <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
-    </nav>
+    <div class="topbar-right">
+      <nav class="site-nav" id="siteNav" aria-label="Site pages">
+        <ul class="site-nav-list">
+          <li><a href="/gospel/">Gospel</a></li>
+          <li><a href="/mission/">Mission</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-switch-label">Light</span>
+      </button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    </div>
   </div>
 </header>
 <div class="cbc-bar">
@@ -60,7 +66,6 @@
       <a href="../../index.html#articles">Articles</a><a href="../../books/index.html">Books</a><a href="../../categories/index.html" aria-current="page">Themes</a><a href="../../pages/about-me/index.html">About Ben</a>
     </nav>
     <div class="reader">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Parchment light reading mode">Parchment</button>
       <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
         <div class="c-sec">

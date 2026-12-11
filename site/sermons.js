@@ -51,9 +51,10 @@
     return (
       '<article class="sermon-lead">' +
         '<div class="sermon-still">' +
-          '<button type="button" data-lead-play="' + esc(s.id) + '" data-title="' + esc(s.title || "Untitled sermon") + '" aria-label="Play sermon: ' + esc(parts.main) + '">' +
+          '<button type="button" data-lead-play="' + esc(s.id) + '" data-title="' + esc(s.title || "Untitled sermon") + '" aria-label="Play sermon video: ' + esc(parts.main) + '">' +
             '<img src="' + esc(thumb) + '" data-fallback="' + esc(fallback) + '" alt="" width="1280" height="720" decoding="async">' +
-            '<span class="sermon-play-tag">Play &middot; ' + esc(dur) + "</span>" +
+            '<span class="sermon-play-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>' +
+            '<span class="sermon-play-tag">' + esc(dur) + "</span>" +
           "</button>" +
         "</div>" +
         '<div>' +
@@ -62,7 +63,7 @@
             '<time datetime="' + esc(s.date || "") + '">' + esc(date) + "</time> &middot; " + esc(dur) +
             (parts.sub ? '<span class="sermon-lead-church">' + esc(parts.sub) + "</span>" : "") +
           "</p>" +
-          '<a class="quiet-link" href="' + esc(watch) + '" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>' +
+          '<a class="quiet-link" href="' + esc(watch) + '" target="_blank" rel="noopener">YouTube &rarr;</a>' +
         "</div>" +
       "</article>"
     );

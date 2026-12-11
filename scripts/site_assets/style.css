@@ -86,15 +86,15 @@ body.cbc-body {
 }
 
 .col {
-  max-width: 760px;
+  width: min(100%, var(--measure-wide));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
 .col-wide {
-  max-width: 1040px;
+  width: min(100%, var(--measure-wide));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
 }
 
 .eyebrow {
@@ -569,6 +569,14 @@ body.cbc-body {
   padding: clamp(2.75rem, 7vh, 4.75rem) 0 12px;
 }
 
+.cbc-meta-line {
+  margin: 0 0 12px;
+  font-family: var(--font-cbc-ui);
+  font-size: 13px;
+  color: var(--cbc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .cbc-hero-title {
   margin: 0;
   font-family: var(--font-serif);
@@ -580,19 +588,166 @@ body.cbc-body {
   text-wrap: balance;
 }
 
+.verses {
+  margin: 28px 0 0;
+  max-width: 48rem;
+}
+
+.verse {
+  margin: 0;
+}
+
+.verse blockquote {
+  margin: 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--cbc-accent-border);
+}
+
+.verse blockquote p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-28);
+  line-height: 1.44;
+  color: var(--cbc-ink);
+  text-wrap: pretty;
+}
+
+.verse .lord {
+  font-variant-caps: small-caps;
+}
+
+.verse figcaption {
+  margin-top: 10px;
+  padding-left: 22px;
+  font-family: var(--font-cbc-ui);
+  font-size: 12px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--cbc-accent);
+}
+
+.verse figcaption .tr {
+  color: var(--cbc-muted);
+  margin-left: 4px;
+}
+
 .cbc-hero .lede {
   font-family: var(--font-serif);
-  font-size: 1.125rem;
+  font-size: 1.15rem;
   line-height: 1.65;
   color: var(--cbc-muted);
-  margin: 1rem 0 0;
-  max-width: 44em;
+  margin: 24px 0 0;
+  max-width: 52rem;
   text-wrap: pretty;
 }
 
 .search {
   position: relative;
   margin-top: 28px;
+  max-width: 48rem;
+}
+
+.hints {
+  margin: 12px 0 0;
+  font-family: var(--font-cbc-ui);
+  font-size: 13px;
+  color: var(--cbc-muted);
+}
+
+.hint {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--cbc-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--cbc-accent-border);
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.start {
+  margin-top: 52px;
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+
+.sec-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--cbc-ink);
+}
+
+.sec-head p {
+  margin: 0;
+  font-family: var(--font-cbc-ui);
+  font-size: 13.5px;
+  color: var(--cbc-muted);
+}
+
+.feats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 32px;
+}
+
+.feat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 0 4px;
+  border-top: var(--border-width) solid var(--cbc-rule);
+  text-decoration: none;
+  color: var(--cbc-ink);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.feat-books {
+  font-family: var(--font-cbc-ui);
+  font-size: 12px;
+  color: var(--cbc-accent);
+}
+
+.feat-t {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.28;
+  color: var(--cbc-ink);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.feat-vs {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--cbc-muted);
+}
+
+.feat-vs .vs {
+  margin: 0 7px;
+  font-style: normal;
+  color: var(--cbc-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hint:hover { color: var(--cbc-ink); }
+  .feat:hover { border-top-color: var(--cbc-accent); }
+  .feat:hover .feat-t { color: var(--cbc-accent); }
 }
 
 .search svg,

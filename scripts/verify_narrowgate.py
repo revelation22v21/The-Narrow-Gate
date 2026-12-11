@@ -51,7 +51,6 @@ NAV_LINKS = [
     "/bible/",
     "/about/",
     "/contact/",
-    "/support/",
 ]
 
 
@@ -96,8 +95,9 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        if key not in ("home", "blog") and col.active_hrefs != [route]:
-            fail(f"{rel}: active nav {col.active_hrefs} != [{route}]")
+        expected_active = "/contact/" if key == "support" else route
+        if key not in ("home", "blog") and col.active_hrefs != [expected_active]:
+            fail(f"{rel}: active nav {col.active_hrefs} != [{expected_active}]")
         if key == "home" and ("Matthew 7:14" not in html or "Because strait is the gate" not in html):
             fail(f"{rel}: missing Matthew 7:14 hero verse")
         if key != "home" and "Matthew 7:14" in html:
@@ -258,16 +258,16 @@ def check_browser(fail, shots: Path | None) -> None:
                     if shots and tag in ("desktop", "mobile"):
                         page.screenshot(path=str(shots / f"{extra_key}-{tag}.png"), full_page=False)
 
-                # Verify Parchment light reader toggle on a Bible article at desktop width
+                # Verify site-wide Light (Parchment) / Dark toggle in top-right header
                 if tag == "desktop":
                     page.goto(f"http://127.0.0.1:{port}/bible/articles/how-did-king-josiah-die/", wait_until="networkidle")
-                    page.click("#themeToggle")
+                    page.click("#siteThemeToggle")
                     page.wait_for_timeout(150)
                     if page.evaluate("document.documentElement.getAttribute('data-theme')") != "parchment":
                         fail("bible-article@desktop: parchment theme toggle failed")
                     if shots:
                         page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
-                    page.click("#themeToggle")
+                    page.click("#siteThemeToggle")
                     page.wait_for_timeout(100)
                     if page.evaluate("document.documentElement.getAttribute('data-theme')") != "dark":
                         fail("bible-article@desktop: dark theme toggle failed")

@@ -408,6 +408,33 @@ HEAD_SCRIPT = (
     "d.classList.add('js')})();"
 )
 
+LORD = '<span class="lord">Lord</span>'
+VERSES = [
+    ("Lamentations 3:22–23", f"It is of the {LORD}’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."),
+    ("Psalm 119:160", "Thy word is true from the beginning: and every one of thy righteous judgments endureth for ever."),
+    ("Proverbs 30:5", "Every word of God is pure: he is a shield unto them that put their trust in him."),
+    ("Psalm 121:1", "I will lift up mine eyes unto the hills, from whence cometh my help."),
+    ("Psalm 19:1", "The heavens declare the glory of God; and the firmament sheweth his handywork."),
+    ("Psalm 46:1", "God is our refuge and strength, a very present help in trouble."),
+    ("Matthew 24:35", "Heaven and earth shall pass away, but my words shall not pass away."),
+]
+VERSE_SCRIPT = (
+    "(function(){var v=document.querySelectorAll('#verses .verse');"
+    "if(!v.length)return;var i=Math.floor(Math.random()*v.length);"
+    "v[0].hidden=true;v[i].hidden=false})();"
+)
+
+
+def verses_html() -> str:
+    figs = "".join(
+        f'<figure class="verse"{"" if i == 0 else " hidden"}>'
+        f'<blockquote><p>{text}</p></blockquote>'
+        f'<figcaption>{ref} <span class="tr">(KJV)</span></figcaption></figure>'
+        for i, (ref, text) in enumerate(VERSES)
+    )
+    return f'<div class="verses" id="verses">{figs}</div><script>{VERSE_SCRIPT}</script>'
+
+
 ICON_SEARCH = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
                'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')
 
@@ -427,18 +454,24 @@ def header(prefix: str, active: str) -> str:
       <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
       <span class="brand-name">The Narrow Gate</span>
     </a>
-    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
-    <nav class="site-nav" id="siteNav" aria-label="Site pages">
-      <ul class="site-nav-list">
-        <li><a href="/gospel/">Gospel</a></li>
-        <li><a href="/mission/">Mission</a></li>
-        <li><a href="/sermons/">Sermons</a></li>
-        <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
-    </nav>
+    <div class="topbar-right">
+      <nav class="site-nav" id="siteNav" aria-label="Site pages">
+        <ul class="site-nav-list">
+          <li><a href="/gospel/">Gospel</a></li>
+          <li><a href="/mission/">Mission</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-switch-label">Light</span>
+      </button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    </div>
   </div>
 </header>
 <div class="cbc-bar">
@@ -451,7 +484,6 @@ def header(prefix: str, active: str) -> str:
       {nav("articles", "index.html#articles", "Articles")}{nav("books", "books/index.html", "Books")}{nav("themes", "categories/index.html", "Themes")}{nav("about", "pages/about-me/index.html", "About Ben")}
     </nav>
     <div class="reader">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Parchment light reading mode">Parchment</button>
       <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
         <div class="c-sec">
@@ -746,24 +778,51 @@ def build_home(ctx: dict, catalog: dict) -> str:
         f'<button type="button" class="pill" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
         f'{e(label)} <span class="n">{counts[k]}</span></button>' for k, label in FILTERS)
 
+    feats = []
+    for slug in FEATURED:
+        d = ctx["articles"][slug]
+        labels = []
+        for side in d.passages:
+            first = _line(side[0][0])
+            m = BOLD_LINE.match(first)
+            labels.append(render_inline(m.group(1)) if m else "")
+        vs = '<span class="vs">/</span>'.join(f'<span class="vl">{l}</span>' for l in labels if l)
+        books = " · ".join(e(b) for b in d.entry["books"][:3])
+        feats.append(f"""<li><a class="feat" href="{p}articles/{slug}/index.html">
+  <span class="feat-books">{books}</span>
+  <span class="feat-t">{e(d.title)}</span>
+  {f'<span class="feat-vs">{vs}</span>' if vs else ''}
+  <span class="meta"><time datetime="{e(d.entry["date"])}">{e(d.entry["date_display"])}</time>{sab_badge(d.entry)}</span>
+</a></li>""")
+
     about = ctx["pages"]["about-me"]
     about_paras = [p_ for p_ in about.body.strip().split("\n\n")]
     about_html = ctx["renderer"].fragment("\n\n".join(about_paras[1:4]), p)
 
     body = f"""<div class="col">
   <section class="cbc-hero" aria-labelledby="home-title">
+    <p class="cbc-meta-line">Preserved archive · {len(arts)} articles · 2010–2016</p>
     <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
-    <p class="lede">{len(arts)} articles by {e(AUTHOR)} on alleged Bible contradictions, written between 2010 and 2016. Every word is kept as he wrote it.</p>
+    {verses_html()}
+    <p class="lede">Verse-by-verse answers to alleged Bible contradictions by {e(AUTHOR)}, preserved word for word.</p>
     <div class="search" id="searchWrap">
       <label class="sr-only" for="q">Search articles</label>
       {ICON_SEARCH}
       <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search {len(arts)} articles or verses">
       <button type="button" class="clear" id="qClear" aria-label="Clear search">×</button>
     </div>
+    <p class="hints">Try: <button type="button" class="hint" data-q="Josiah">Josiah</button> · <button type="button" class="hint" data-q="Mark 15">Mark 15</button> · <button type="button" class="hint" data-q="SAB 264">SAB 264</button></p>
+  </section>
+  <section class="start" aria-labelledby="start-title">
+    <div class="sec-head">
+      <h2 id="start-title">Start here</h2>
+      <p>Six studies that set the passages side by side.</p>
+    </div>
+    <ul class="feats">{"".join(feats)}</ul>
   </section>
   <section id="articles" class="articles" aria-labelledby="list-title">
     <div class="list-head">
-      <h2 id="list-title">Index</h2>
+      <h2 id="list-title">All articles</h2>
       <label class="sort"><span class="sr-only">Sort articles</span>
         <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A–Z</option></select>
       </label>

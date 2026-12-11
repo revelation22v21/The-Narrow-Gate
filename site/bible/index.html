@@ -37,18 +37,24 @@
       <img src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
       <span class="brand-name">The Narrow Gate</span>
     </a>
-    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
-    <nav class="site-nav" id="siteNav" aria-label="Site pages">
-      <ul class="site-nav-list">
-        <li><a href="/gospel/">Gospel</a></li>
-        <li><a href="/mission/">Mission</a></li>
-        <li><a href="/sermons/">Sermons</a></li>
-        <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
-    </nav>
+    <div class="topbar-right">
+      <nav class="site-nav" id="siteNav" aria-label="Site pages">
+        <ul class="site-nav-list">
+          <li><a href="/gospel/">Gospel</a></li>
+          <li><a href="/mission/">Mission</a></li>
+          <li><a href="/sermons/">Sermons</a></li>
+          <li><a href="/bible/" aria-current="page">Bible Archive</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-switch" id="siteThemeToggle" aria-pressed="false" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-switch-label">Light</span>
+      </button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    </div>
   </div>
 </header>
 <div class="cbc-bar">
@@ -61,7 +67,6 @@
       <a href="./index.html#articles" aria-current="page">Articles</a><a href="./books/index.html">Books</a><a href="./categories/index.html">Themes</a><a href="./pages/about-me/index.html">About Ben</a>
     </nav>
     <div class="reader">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Parchment light reading mode">Parchment</button>
       <button type="button" class="aa" id="aaBtn" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       <div class="comfort" id="comfort" role="dialog" aria-label="Reading settings">
         <div class="c-sec">
@@ -100,18 +105,58 @@
 <main id="main" class="cbc-main" tabindex="-1">
 <div class="col">
   <section class="cbc-hero" aria-labelledby="home-title">
+    <p class="cbc-meta-line">Preserved archive · 199 articles · 2010–2016</p>
     <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
-    <p class="lede">199 articles by B.J.E. (Ben) Van Noort on alleged Bible contradictions, written between 2010 and 2016. Every word is kept as he wrote it.</p>
+    <div class="verses" id="verses"><figure class="verse"><blockquote><p>It is of the <span class="lord">Lord</span>’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.</p></blockquote><figcaption>Lamentations 3:22–23 <span class="tr">(KJV)</span></figcaption></figure><figure class="verse" hidden><blockquote><p>Thy word is true from the beginning: and every one of thy righteous judgments endureth for ever.</p></blockquote><figcaption>Psalm 119:160 <span class="tr">(KJV)</span></figcaption></figure><figure class="verse" hidden><blockquote><p>Every word of God is pure: he is a shield unto them that put their trust in him.</p></blockquote><figcaption>Proverbs 30:5 <span class="tr">(KJV)</span></figcaption></figure><figure class="verse" hidden><blockquote><p>I will lift up mine eyes unto the hills, from whence cometh my help.</p></blockquote><figcaption>Psalm 121:1 <span class="tr">(KJV)</span></figcaption></figure><figure class="verse" hidden><blockquote><p>The heavens declare the glory of God; and the firmament sheweth his handywork.</p></blockquote><figcaption>Psalm 19:1 <span class="tr">(KJV)</span></figcaption></figure><figure class="verse" hidden><blockquote><p>God is our refuge and strength, a very present help in trouble.</p></blockquote><figcaption>Psalm 46:1 <span class="tr">(KJV)</span></figcaption></figure><figure class="verse" hidden><blockquote><p>Heaven and earth shall pass away, but my words shall not pass away.</p></blockquote><figcaption>Matthew 24:35 <span class="tr">(KJV)</span></figcaption></figure></div><script>(function(){var v=document.querySelectorAll('#verses .verse');if(!v.length)return;var i=Math.floor(Math.random()*v.length);v[0].hidden=true;v[i].hidden=false})();</script>
+    <p class="lede">Verse-by-verse answers to alleged Bible contradictions by B.J.E. (Ben) Van Noort, preserved word for word.</p>
     <div class="search" id="searchWrap">
       <label class="sr-only" for="q">Search articles</label>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search 199 articles or verses">
       <button type="button" class="clear" id="qClear" aria-label="Clear search">×</button>
     </div>
+    <p class="hints">Try: <button type="button" class="hint" data-q="Josiah">Josiah</button> · <button type="button" class="hint" data-q="Mark 15">Mark 15</button> · <button type="button" class="hint" data-q="SAB 264">SAB 264</button></p>
+  </section>
+  <section class="start" aria-labelledby="start-title">
+    <div class="sec-head">
+      <h2 id="start-title">Start here</h2>
+      <p>Six studies that set the passages side by side.</p>
+    </div>
+    <ul class="feats"><li><a class="feat" href="./articles/how-did-king-josiah-die/index.html">
+  <span class="feat-books">2 Kings · 2 Chronicles</span>
+  <span class="feat-t">How did king Josiah die?</span>
+  <span class="feat-vs"><span class="vl">Peacefully</span><span class="vs">/</span><span class="vl">In battle</span></span>
+  <span class="meta"><time datetime="2013-07-25">25 July 2013</time><span class="sab">SAB 264</span></span>
+</a></li><li><a class="feat" href="./articles/at-what-time-was-jesus-crucified/index.html">
+  <span class="feat-books">Matthew · Mark · Luke</span>
+  <span class="feat-t">At what time was Jesus crucified?</span>
+  <span class="feat-vs"><span class="vl">At the third hour</span><span class="vs">/</span><span class="vl">Sometime after the sixth hour</span></span>
+  <span class="meta"><time datetime="2012-08-13">13 August 2012</time><span class="sab">SAB 224</span></span>
+</a></li><li><a class="feat" href="./articles/who-tempted-david-to-number-israel/index.html">
+  <span class="feat-books">2 Samuel · 1 Kings · 1 Chronicles</span>
+  <span class="feat-t">Who tempted David to number Israel?</span>
+  <span class="feat-vs"><span class="vl">God</span><span class="vs">/</span><span class="vl">Satan</span></span>
+  <span class="meta"><time datetime="2011-08-25">25 August 2011</time><span class="sab">SAB 445</span></span>
+</a></li><li><a class="feat" href="./articles/who-killed-saul/index.html">
+  <span class="feat-books">1 Samuel · 2 Samuel · 1 Chronicles</span>
+  <span class="feat-t">Who killed Saul?</span>
+  <span class="feat-vs"><span class="vl">Saul committed suicide.</span><span class="vs">/</span><span class="vl">An Amalakite</span><span class="vs">/</span><span class="vl">Philistines</span><span class="vs">/</span><span class="vl">God</span></span>
+  <span class="meta"><time datetime="2011-09-26">26 September 2011</time><span class="sab">SAB 318</span></span>
+</a></li><li><a class="feat" href="./articles/7000-or-1700-horsemen/index.html">
+  <span class="feat-books">2 Samuel · 1 Chronicles</span>
+  <span class="feat-t">7000 or 1700 horsemen?</span>
+  <span class="feat-vs"><span class="vl">1,700 horsemen</span><span class="vs">/</span><span class="vl">7,000 horsemen</span></span>
+  <span class="meta"><time datetime="2010-01-04">04 January 2010</time><span class="sab">SAB 223</span></span>
+</a></li><li><a class="feat" href="./articles/did-jesus-preach-his-first-sermon-on-a-mountain-or-a-plain/index.html">
+  <span class="feat-books">Matthew · Luke</span>
+  <span class="feat-t">Did Jesus preach his first sermon on a mountain or a plain?</span>
+  <span class="feat-vs"><span class="vl">On a mountain top</span><span class="vs">/</span><span class="vl">On a plain</span></span>
+  <span class="meta"><time datetime="2013-05-13">13 May 2013</time><span class="sab">SAB 309</span></span>
+</a></li></ul>
   </section>
   <section id="articles" class="articles" aria-labelledby="list-title">
     <div class="list-head">
-      <h2 id="list-title">Index</h2>
+      <h2 id="list-title">All articles</h2>
       <label class="sort"><span class="sr-only">Sort articles</span>
         <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A–Z</option></select>
       </label>

@@ -12,7 +12,7 @@
 .gospel-epigraph {
   margin: var(--space-8) 0 0;
   padding: 0;
-  max-width: 46rem;
+  max-width: 54rem;
 }
 
 .gospel-epigraph p {
@@ -93,7 +93,7 @@
   margin: 0 auto;
   padding-inline: var(--gutter);
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, var(--measure-prose));
+  grid-template-columns: 5.5rem minmax(0, var(--measure-reading));
   gap: var(--space-4) var(--space-8);
   align-items: start;
 }
