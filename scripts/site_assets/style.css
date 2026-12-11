@@ -1376,6 +1376,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .empty-state a { color: var(--cbc-accent); }
 
 .cat-group { margin: 0 0 40px; }
+.cat-group:first-of-type { padding-top: var(--space-8); }
 .cat-group > .sec-sub {
   font-family: var(--font-serif);
   font-size: 1.3rem;

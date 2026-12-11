@@ -775,10 +775,8 @@ def build_home(ctx: dict, catalog: dict) -> str:
 
     body = f"""<div id="view-overview" class="col">
   <section class="cbc-hero" aria-labelledby="home-title">
-    <p class="cbc-meta-line">Preserved archive · {len(arts)} articles · 2010–2016</p>
-    <h1 class="cbc-hero-title" id="home-title">Contradicting Bible Contradictions</h1>
+    <h1 class="sr-only" id="home-title">Contradicting Bible Contradictions</h1>
     {verses_html()}
-    <p class="lede">Verse-by-verse answers to alleged Bible contradictions by {e(AUTHOR)}, preserved word for word.</p>
     <div class="search" id="searchWrap">
       <label class="sr-only" for="q">Search articles</label>
       {ICON_SEARCH}
@@ -790,7 +788,6 @@ def build_home(ctx: dict, catalog: dict) -> str:
   <section class="start" aria-labelledby="start-title">
     <div class="sec-head">
       <h2 id="start-title">Start here</h2>
-      <p>Six studies that set the passages side by side.</p>
     </div>
     <ul class="feats">{"".join(feats)}</ul>
   </section>
@@ -814,10 +811,7 @@ def build_home(ctx: dict, catalog: dict) -> str:
   </section>
 </div>
 <section class="cx-view lg" id="ledger" aria-labelledby="lg-title" hidden>
-  <div class="cx-head">
-    <h2 class="cx-title" id="lg-title">Concordance Ledger</h2>
-    <p class="cx-lede">Every study by {e(AUTHOR)}, 2010 to 2016, set like the index at the back of a book. Open a row to read its passages side by side.</p>
-  </div>
+  <h2 class="sr-only" id="lg-title">Concordance Ledger</h2>
   <div class="cx-strip" role="search">
     <label class="cx-search">
       <span class="sr-only">Search the index</span>
@@ -839,10 +833,7 @@ def build_home(ctx: dict, catalog: dict) -> str:
   <p class="cx-legend"><span class="cx-mark" aria-hidden="true">‖</span> passages set side by side · SAB is the number in the Skeptic’s Annotated Bible list he answers.</p>
 </section>
 <section class="cx-view at" id="atlas" aria-labelledby="at-title" hidden>
-  <div class="cx-head">
-    <h2 class="cx-title" id="at-title">Canon Atlas</h2>
-    <p class="cx-lede">Sixty-six books in canonical order. Each bar is the number of studies that cite the book. Choose a book or a division to list its studies.</p>
-  </div>
+  <h2 class="sr-only" id="at-title">Canon Atlas</h2>
   <figure class="at-strip" id="at-strip">
     <p class="at-readout" id="at-readout" aria-live="polite"></p>
     <div class="at-bars" id="at-bars"></div>
@@ -903,8 +894,7 @@ def build_books_index(ctx: dict, catalog: dict) -> str:
 </section>""")
     body = f"""<div class="col-wide">
   <header class="cbc-head">
-    <h1>Browse by book</h1>
-    <p>All 66 books of the Bible in canonical order, with the articles that cite each one.</p>
+    <h1 class="sr-only">Books</h1>
     <div class="books-tools">
       <div class="seg" role="group" aria-label="Testament">
         <button type="button" data-tm="all" aria-pressed="true">All <span class="n">66</span></button>
@@ -944,7 +934,7 @@ def build_book(book: dict, idx: int, ctx: dict, catalog: dict) -> str:
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{p}index.html">Archive</a></li><li><a href="../index.html">Books</a></li><li aria-current="page"><span title="{e(book["name"])}">{e(book["name"])}</span></li></ol></nav>
     <div class="eyebrow">{e(book["testament"])} · {e(book["group"])}</div>
     <h1>{e(book["name"])}</h1>
-    <p>{n} article{"s" if n != 1 else ""} discuss{"" if n != 1 else "es"} passages from {e(book["name"])}.</p>
+    <p>{n} article{"s" if n != 1 else ""}</p>
   </header>
   {listing}
   {pager}
@@ -970,10 +960,7 @@ def build_categories_index(ctx: dict, catalog: dict) -> str:
         heading = "" if g.lower() == "themes and series" else f'<h2 class="sec-sub">{e(g)}</h2>'
         secs.append(f'<section class="cat-group">{heading}<ul class="cat-grid">{"".join(items)}</ul></section>')
     body = f"""<div class="col-wide">
-  <header class="cbc-head">
-    <h1>Themes &amp; series</h1>
-    <p>The {len(catalog["categories"])} categories from the original site, including the SAB roundups and {e(AUTHOR)}’s essays on Jesus’ stenographers.</p>
-  </header>
+  <h1 class="sr-only">Themes</h1>
   {"".join(secs)}
 </div>"""
     return layout(title="Themes & series", description="The thematic series of Contradicting Bible Contradictions.",

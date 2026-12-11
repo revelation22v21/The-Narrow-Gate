@@ -902,14 +902,6 @@ button {
   padding: var(--space-page-top) var(--gutter) var(--space-20);
 }
 
-.index-intro {
-  margin: var(--space-3) 0 var(--space-12);
-  font-family: var(--font-serif);
-  font-size: var(--text-20);
-  color: var(--ink-secondary);
-  max-width: 44ch;
-}
-
 .sermon-lead {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
