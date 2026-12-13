@@ -201,6 +201,7 @@
   --space-page-top: clamp(3rem, 8vh, 6rem);
   --space-pause: clamp(4.5rem, 10vh, 8rem);
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --apologetics-choice-height: 23rem;
 
   --measure-narrow: 44rem;
   --measure-reading: 50rem;

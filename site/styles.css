@@ -218,7 +218,7 @@ button {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.site-nav-list a[aria-current="page"] {
+.site-nav-list a:is([aria-current="page"], [aria-current="location"]) {
   color: var(--ink-accent);
   font-weight: 500;
 }
@@ -1268,6 +1268,82 @@ html:has(body.page-home) {
 /* ==========================================================================
    About, Blog, 404 (Calm Single Column) & Contact/Support (Asymmetric Spread)
    ========================================================================== */
+
+.apologetics-landing {
+  width: min(100%, var(--measure-wide));
+  margin-inline: auto;
+  padding: var(--space-page-top) var(--gutter) var(--space-20);
+}
+
+.apologetics-heading {
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+.apologetics-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.apologetics-choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-block-size: var(--apologetics-choice-height);
+  padding: var(--gutter);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: var(--bg-band);
+  text-decoration: none;
+}
+
+.apologetics-choice-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-44);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--ink-primary);
+}
+
+.apologetics-choice-summary {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-16);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.apologetics-choice-action {
+  font-size: var(--text-14);
+  color: var(--ink-accent);
+}
+
+.apologetics-choice:is(:hover, :focus-visible) {
+  border-color: var(--ink-accent);
+  background: var(--bg-surface-hover);
+  text-decoration: none;
+}
+
+.apologetics-choice:is(:hover, :focus-visible) .apologetics-choice-action {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+@media (max-width: 44rem) {
+  .apologetics-choices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .apologetics-choice {
+    min-block-size: auto;
+    padding: var(--space-8) var(--space-6);
+  }
+}
 
 .narrow-col {
   width: min(100%, var(--measure-narrow));

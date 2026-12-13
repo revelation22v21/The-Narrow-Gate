@@ -3,8 +3,8 @@
 
 Checks:
   1. Style token linter passes (scripts/lint_style.py).
-  2. All 9 Narrow Gate pages exist, have valid local href/src references,
-     the shared 8-link nav, Matthew 7:14 verse strip, and Back to Home on subpages.
+  2. Narrow Gate pages exist and have valid local links, shared navigation,
+     and a link back to the homepage.
   3. site/data/sermons.json is valid and renders into /sermons/.
   4. Headless Chromium checks every page over a local HTTP server at
      desktop (1440x900) and mobile (390x844) widths for zero console/page/request errors,
@@ -39,6 +39,8 @@ PAGES = [
     ("mission", "/mission/", "mission/index.html"),
     ("blog", "/blog/", "blog/index.html"),
     ("sermons", "/sermons/", "sermons/index.html"),
+    ("apologetics", "/apologetics/", "apologetics/index.html"),
+    ("challenge", "/apologetics/challenge/", "apologetics/challenge/index.html"),
     ("bible", "/bible/", "bible/index.html"),
     ("contact", "/contact/", "contact/index.html"),
     ("support", "/support/", "support/index.html"),
@@ -47,7 +49,7 @@ PAGES = [
 NAV_LINKS = [
     "/mission/",
     "/gospel/",
-    "/bible/",
+    "/apologetics/",
     "/sermons/",
     "/about/",
     "/contact/",
@@ -73,7 +75,7 @@ class LinkCollector(HTMLParser):
             self.refs.append(("href", amap["href"]))
             if tag == "a" and self._in_site_nav:
                 self.nav_hrefs.append(amap["href"])
-                if amap.get("aria-current") == "page":
+                if amap.get("aria-current") in ("page", "location"):
                     self.active_hrefs.append(amap["href"])
         if tag in ("img", "script") and "src" in amap:
             self.refs.append(("src", amap["src"]))
@@ -95,7 +97,12 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        expected_active = "/contact/" if key == "support" else route
+        if key in ("bible", "challenge"):
+            expected_active = "/apologetics/"
+        elif key == "support":
+            expected_active = "/contact/"
+        else:
+            expected_active = route
         if key not in ("home", "blog") and col.active_hrefs != [expected_active]:
             fail(f"{rel}: active nav {col.active_hrefs} != [{expected_active}]")
         if key == "home" and ("Matthew 7:14" not in html or "Because strait is the gate" not in html):

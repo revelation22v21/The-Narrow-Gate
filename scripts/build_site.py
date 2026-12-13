@@ -463,7 +463,7 @@ def header(prefix: str, active: str) -> str:
         <ul class="site-nav-list">
           <li><a href="/mission/">Mission</a></li>
           <li><a href="/gospel/">Gospel</a></li>
-          <li><a href="/bible/" aria-current="page">Apologetics</a></li>
+          <li><a href="/apologetics/" aria-current="location">Apologetics</a></li>
           <li><a href="/sermons/">Sermons</a></li>
           <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="/about/">About</a></li>
