@@ -1266,7 +1266,7 @@ html:has(body.page-home) {
 }
 
 /* ==========================================================================
-   About, Blog, 404 (Calm Single Column) & Contact/Support (Asymmetric Spread)
+   About, Blog, 404, Contact (Calm Single Column) & Support
    ========================================================================== */
 
 .apologetics-landing {
@@ -1389,17 +1389,12 @@ html:has(body.page-home) {
 }
 
 .contact-spread {
-  width: min(100%, var(--measure-wide));
+  width: min(100%, var(--measure-narrow));
   margin: 0 auto;
   padding: clamp(5rem, 15vh, 10rem) var(--gutter) var(--space-20);
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: var(--space-12) clamp(3rem, 7vw, 6rem);
-  align-items: start;
 }
 
-.contact-primary,
-.contact-giving {
+.contact-primary {
   min-width: 0;
 }
 
@@ -1410,7 +1405,6 @@ html:has(body.page-home) {
   font-size: var(--text-44);
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-tight);
-  overflow-wrap: anywhere;
 }
 
 .contact-heading a {
@@ -1426,8 +1420,9 @@ html:has(body.page-home) {
   margin: var(--space-8) 0 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
 }
 
 .contact-channels a {
@@ -1453,11 +1448,6 @@ html:has(body.page-home) {
 .contact-channels a span {
   color: var(--ink-secondary);
   transition: color var(--duration-fast) var(--ease-out);
-}
-
-.contact-giving {
-  padding-left: clamp(2rem, 4vw, 3.5rem);
-  border-left: var(--border-width) solid var(--hairline);
 }
 
 .giving-verse {
@@ -1494,52 +1484,9 @@ html:has(body.page-home) {
   margin-left: var(--space-1);
 }
 
-.giving-link {
-  margin-top: var(--space-8);
-  min-height: 44px;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
-  text-decoration: none;
-  color: var(--ink-primary);
-}
-
-.giving-icon {
-  width: 24px;
-  height: 24px;
-  color: var(--ink-accent);
-  flex-shrink: 0;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.giving-handle {
-  font-family: var(--font-display);
-  font-size: var(--text-28);
-  line-height: 1.15;
-  border-bottom: var(--border-width) solid var(--hairline-accent);
-  padding-bottom: 0.06em;
-  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
-}
-
-.giving-via {
-  font-family: var(--font-sans);
-  font-size: var(--text-14);
-  color: var(--ink-muted);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
 @media (max-width: 820px) {
   .contact-spread {
-    grid-template-columns: 1fr;
     padding-top: var(--space-page-top);
-  }
-
-  .contact-giving {
-    padding-left: 0;
-    padding-top: var(--space-10);
-    border-left: 0;
-    border-top: var(--border-width) solid var(--hairline);
   }
 }
 
@@ -1569,8 +1516,6 @@ a:active {
 .page-ref:active,
 .contact-heading a:focus-visible,
 .contact-heading a:active,
-.giving-link:focus-visible,
-.giving-link:active,
 a.brand:focus-visible,
 a.brand:active,
 a.download-btn:focus-visible,
@@ -1580,16 +1525,14 @@ a.download-btn:active {
 
 .source-link:focus-visible,
 .page-ref:focus-visible,
-.contact-heading a:focus-visible,
-.giving-link:focus-visible .giving-handle {
+.contact-heading a:focus-visible {
   color: var(--ink-link-hover);
   border-bottom-color: var(--ink-link-hover);
 }
 
 .source-link:active,
 .page-ref:active,
-.contact-heading a:active,
-.giving-link:active .giving-handle {
+.contact-heading a:active {
   color: var(--ink-link-active);
   border-bottom-color: var(--ink-link-active);
 }
@@ -1650,7 +1593,6 @@ a.download-btn:active {
   .source-link:hover,
   .page-ref:hover,
   .contact-heading a:hover,
-  .giving-link:hover,
   a.brand:hover,
   a.download-btn:hover {
     text-decoration: none;
@@ -1658,8 +1600,7 @@ a.download-btn:active {
 
   .source-link:hover,
   .page-ref:hover,
-  .contact-heading a:hover,
-  .giving-link:hover .giving-handle {
+  .contact-heading a:hover {
     color: var(--ink-link-hover);
     border-bottom-color: var(--ink-link-hover);
   }
@@ -1695,13 +1636,8 @@ a.download-btn:active {
     text-decoration: none;
   }
 
-  .contact-channels a:hover .channel-icon,
-  .giving-link:hover .giving-icon {
+  .contact-channels a:hover .channel-icon {
     fill: var(--ink-link-hover);
-    color: var(--ink-link-hover);
-  }
-
-  .giving-link:hover .giving-via {
     color: var(--ink-link-hover);
   }
 
