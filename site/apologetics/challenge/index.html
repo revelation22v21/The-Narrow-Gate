@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Challenge the Bible — The Narrow Gate</title>
-  <meta name="description" content="Share a Bible passage, question, or objection with The Narrow Gate.">
+  <meta name="description" content="Explore the 24-layer Challenge the Bible flowchart.">
   <link rel="canonical" href="https://thenarrowgate.io/apologetics/challenge/">
   <meta name="theme-color" content="#0a0a0a">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Narrow Gate">
   <meta property="og:title" content="Challenge the Bible — The Narrow Gate">
-  <meta property="og:description" content="Share a Bible passage, question, or objection with The Narrow Gate.">
+  <meta property="og:description" content="Explore the 24-layer Challenge the Bible flowchart.">
   <meta property="og:url" content="https://thenarrowgate.io/apologetics/challenge/">
   <meta property="og:image" content="https://thenarrowgate.io/assets/share-1200x630.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,9 @@
   <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};var raw=p.theme==="candlelight"?"dark":p.theme;d.setAttribute("data-theme",raw==="dark"?"dark":"parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}</script>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/apologetics/challenge/flowchart.css">
   <script src="/nav.js" defer></script>
+  <script src="/apologetics/challenge/flowchart.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,13 +63,21 @@
     </div>
   </header>
 
-  <main id="main" class="narrow-col page-reveal">
+  <main id="main" class="narrow-col challenge-page">
     <h1 class="page-heading">Challenge the Bible</h1>
-    <div class="narrow-prose">
-      <p>Is there a passage you find difficult to reconcile or a claim about the Bible you&rsquo;d like to question? Include the book, chapter, and verse if you know them, and tell us what you find difficult.</p>
-    </div>
+    <section class="challenge-flow" aria-label="Challenge the Bible flowchart" hidden>
+      <p class="challenge-instructions">Choose a numbered box to reveal the next layer.</p>
+      <div class="challenge-toolbar">
+        <p class="challenge-status" role="status"></p>
+        <div class="challenge-controls">
+          <button type="button" id="challengeBack">Go back</button>
+          <button type="button" id="challengeReset">Start over</button>
+        </div>
+      </div>
+      <ol class="challenge-steps" role="list" aria-label="Flowchart layers"></ol>
+    </section>
+    <noscript><p class="challenge-instructions">Enable JavaScript to explore the flowchart.</p></noscript>
     <div class="narrow-links">
-      <a href="mailto:contact@thenarrowgate.io?subject=Challenge%20the%20Bible">Email your challenge &rarr;</a>
       <a href="/apologetics/">&larr; Back to Apologetics</a>
     </div>
   </main>

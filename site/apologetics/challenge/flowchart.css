@@ -1,0 +1,154 @@
+.challenge-page {
+  padding-block-start: var(--space-page-top);
+  text-align: center;
+}
+
+.challenge-instructions {
+  margin: var(--space-3) 0 var(--space-8);
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  color: var(--ink-secondary);
+}
+
+.challenge-toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-bar);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  width: min(100%, var(--measure-challenge-flow));
+  margin-inline: auto;
+  border-block-end: var(--border-width) solid var(--hairline);
+  background: var(--bg-ground);
+}
+
+.challenge-status,
+.challenge-controls {
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+}
+
+.challenge-status {
+  margin: var(--space-2) 0;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.challenge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.challenge-controls button {
+  min-block-size: var(--space-12);
+  padding-inline: var(--space-1);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink-accent);
+  cursor: pointer;
+}
+
+.challenge-controls button:disabled {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.challenge-controls button:enabled:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.challenge-steps {
+  width: min(100%, var(--measure-challenge-flow));
+  margin: var(--space-8) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challenge-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block-start: var(--space-10);
+  --challenge-parent-position: 50%;
+}
+
+.challenge-step:first-child {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-start: 0;
+}
+
+.challenge-step[data-parent="left"] {
+  --challenge-parent-position: 25%;
+}
+
+.challenge-step[data-parent="right"] {
+  --challenge-parent-position: 75%;
+}
+
+.challenge-step:not(:first-child)::before,
+.challenge-step:not(:first-child)::after,
+.challenge-step:not(:first-child) .challenge-node::before {
+  position: absolute;
+  background: var(--hairline-strong);
+  content: "";
+}
+
+.challenge-step:not(:first-child)::before {
+  inset-block-start: var(--space-5);
+  inset-inline: 25%;
+  block-size: var(--border-width);
+}
+
+.challenge-step:not(:first-child)::after {
+  inset-block-start: 0;
+  inset-inline-start: var(--challenge-parent-position);
+  block-size: var(--space-5);
+  inline-size: var(--border-width);
+}
+
+.challenge-node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--space-2);
+}
+
+.challenge-step:not(:first-child) .challenge-node::before {
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  block-size: var(--space-5);
+  inline-size: var(--border-width);
+}
+
+.challenge-node button {
+  inline-size: min(100%, var(--measure-challenge-node));
+  min-block-size: var(--space-16);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: var(--bg-band);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: var(--leading-heading);
+  overflow-wrap: anywhere;
+  scroll-margin-block: var(--space-16) var(--space-4);
+  cursor: pointer;
+}
+
+.challenge-node button:is(:hover, :focus-visible) {
+  border-color: var(--ink-accent);
+  background: var(--bg-surface-hover);
+}
+
+.challenge-node button[aria-pressed="true"] {
+  border-color: var(--ink-accent);
+  background: var(--ink-accent);
+  color: var(--ink-on-accent);
+}
