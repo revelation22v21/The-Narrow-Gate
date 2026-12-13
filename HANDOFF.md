@@ -61,7 +61,7 @@ If you are an AI agent working on this site, **follow every rule below without e
   - `site/styles.css` — Global header, hero, footer, and all subpages.
   - `site/nav.js` — Mobile drawer, Dark/Parchment toggle, and `Aa` reading-settings popover.
   - `site/sermons.js` & `site/data/sermons.json` — Sermon Archive renderer and data list.
-  - `site/media.js` — Homepage latest-sermon video player.
+  - `site/daily-verse.js` — Homepage daily KJV verse.
   - `site/bible/` — Generated *Contradicting Bible Contradictions* archive (Overview, Concordance Ledger, Canon Atlas, Study Desk, Books, Themes, About Ben).
 - `site/_redirects` — Cloudflare Pages / Netlify 301 rules redirecting former standalone archive URLs (`/articles/*`, `/books/*`, `/categories/*`, `/pages/*`) and legacy `contradictingbiblecontradictions.com` slugs (`/<slug>/`, `/category/<slug>/`) to `/bible/...`. Regenerated automatically by `scripts/build_site.py`.
 - `scripts/` — Static build, lint, and Playwright verification tools.
@@ -79,7 +79,6 @@ If you are an AI agent working on this site, **follow every rule below without e
    }
    ```
 3. Optional: save a matching 16:9 thumbnail/artwork at `site/assets/sermons/<YOUTUBE_VIDEO_ID>.jpg`. If omitted, `site/sermons.js` automatically falls back to YouTube's thumbnail.
-4. Optional: to feature the new sermon on the homepage video stage, update `data-id` and the thumbnail `<img>` on `#latestThumbBtn`, the text in `#latestTitle`, and the YouTube `href` on `#latestWatchLink` in `site/index.html`.
 
 ### B. Add a New Page
 1. Copy `site/about/index.html` into `site/<slug>/index.html`.

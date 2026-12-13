@@ -8,7 +8,7 @@ This repository holds the unified **The Narrow Gate** (`thenarrowgate.io`) stati
   - `site/tokens.css` — **Single source of truth** for every color, font (`@font-face` and `--font-*`), spacing, layout width, border, shadow, and motion token.
   - `site/styles.css` — Global header, Ascent homepage, footer, and shared subpage styles (Mission Statement, Sermon Archive, Contact, Support, About Me, Blog).
   - `site/gospel.css` — Styles specific to `/gospel/`.
-  - `site/index.html` — Homepage (Ascent hero + Latest video + minimal footer).
+  - `site/index.html` — Homepage with the Ascent hero, daily verse, and minimal footer.
   - `site/gospel/index.html` — The Gospel (1 Cor 15:3–4 pull quote, 4-step flow map with The Narrow Gate emblem, 4 step cards with KJV verses, Spurgeon *All of Grace* PDF download card).
   - `site/about/index.html` — About Me.
   - `site/mission/index.html` — Mission Statement (Matthew 28:18–20 illustration, KJV text, Scrivener's Textus Receptus 1894 Greek text).
@@ -38,7 +38,7 @@ This repository holds the unified **The Narrow Gate** (`thenarrowgate.io`) stati
 
 3. **Typography**:
    - `--font-serif` (Georgia-like editorial serif) for nav links, subpage titles, scripture blockquotes, card titles, and contact values.
-   - `--font-display` (self-hosted EB Garamond) for the Ascent homepage hero and latest-video stage.
+   - `--font-display` (self-hosted EB Garamond) for the Ascent homepage hero.
    - `--font-sans` (system UI sans) for body defaults, small-caps labels, verse references, and metadata.
    - `--font-greek` (self-hosted GFS Didot Greek) for Greek New Testament text on `/mission/`.
 

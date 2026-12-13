@@ -576,7 +576,7 @@ button {
 }
 
 /* ==========================================================================
-   Homepage (Pitch-Black Ascent Hero + Latest Sermon Video Stage)
+   Homepage (Ascent Hero and Daily Verse)
    ========================================================================== */
 
 /* The hero is full-bleed black in both themes. Paint the canvas the same
@@ -738,47 +738,6 @@ html:has(body.page-home) {
   color: var(--ink-hero-accent);
 }
 
-.home-latest {
-  max-width: min(44rem, 52vw);
-  margin-top: var(--space-8);
-  padding: 0;
-}
-
-.home-latest-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: var(--space-4);
-  padding-bottom: var(--space-3);
-  margin-bottom: var(--space-6);
-  border-bottom: var(--border-width) solid var(--hairline-hero);
-}
-
-.home-latest .sermon-still {
-  background: var(--bg-hero);
-}
-
-.home-latest .sermon-lead-title {
-  color: var(--ink-hero-primary);
-  font-size: var(--text-28);
-}
-
-.home-latest .sermon-lead-meta,
-.home-latest .quiet-link {
-  color: var(--ink-hero-secondary);
-}
-
-.latest-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--space-5) var(--space-8);
-  align-items: center;
-}
-
-.latest-stage > * {
-  min-width: 0;
-}
-
 .section-label {
   margin: 0;
   font-family: var(--font-sans);
@@ -793,13 +752,6 @@ html:has(body.page-home) {
   color: var(--ink-secondary);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
-}
-
-@media (max-width: 960px) {
-  .latest-stage {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
 }
 
 @media (max-width: 720px) {
@@ -822,15 +774,6 @@ html:has(body.page-home) {
 
   .hero-mark {
     height: clamp(3.5rem, 18vw, 4.75rem);
-  }
-
-  .home-latest {
-    max-width: none;
-    margin-top: var(--space-8);
-  }
-
-  .home-latest-head {
-    justify-content: flex-start;
   }
 }
 
@@ -1538,15 +1481,13 @@ a.download-btn:active {
 }
 
 .site-header--overlay a:focus-visible,
-.hero a:focus-visible,
-.home-latest a:focus-visible {
+.hero a:focus-visible {
   color: var(--ink-link-hover-hero);
   text-decoration-color: var(--ink-link-hover-hero);
 }
 
 .site-header--overlay a:active,
-.hero a:active,
-.home-latest a:active {
+.hero a:active {
   color: var(--ink-link-active-hero);
   text-decoration-color: var(--ink-link-active-hero);
 }
@@ -1614,8 +1555,7 @@ a.download-btn:active {
   }
 
   .site-header--overlay a:hover,
-  .hero a:hover,
-  .home-latest a:hover {
+  .hero a:hover {
     color: var(--ink-link-hover-hero);
     text-decoration-color: var(--ink-link-hover-hero);
   }
