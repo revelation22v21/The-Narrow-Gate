@@ -62,7 +62,6 @@
     image.src = url;
     image.width = 2479;
     image.height = 2399;
-    image.loading = "lazy";
     image.decoding = "async";
     image.alt = "Seven grammatical forms of peirazō, Strong’s G3985, across ten passages. The forms and passages are listed above.";
     link.append(image);
@@ -91,7 +90,15 @@
     for (const paragraph of (node.context || "").split(/\n+/).filter(Boolean)) {
       content.append(create("p", "", paragraph));
     }
-    if (node.id === "B4") content.append(wordMap());
+    if (node.id === "B4") {
+      const chartPosition = document.createComment("Greek word chart");
+      content.append(chartPosition);
+      branch.addEventListener("toggle", function showChart() {
+        if (!branch.open) return;
+        chartPosition.replaceWith(wordMap());
+        branch.removeEventListener("toggle", showChart);
+      });
+    }
     if (node.question) content.append(create("p", "argument-question", node.question));
     if (node.children.length) {
       const children = create("ul", "argument-children");
