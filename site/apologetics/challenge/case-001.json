@@ -1,0 +1,643 @@
+{
+  "project": "Challenge the Bible",
+  "case_id": "CTB-001",
+  "version": "0.2",
+  "text_basis": "NKJV references and a brief excerpt. Greek New Testament forms use Scrivener’s Textus Receptus (1894) where labeled. Psalms use the Rahlfs Septuagint where labeled.",
+  "principle": "Distinguish direct statements of Scripture from lexical evidence, contextual interpretation, philosophical assumptions, and theological inference.",
+  "root": {
+    "id": "CTB-001",
+    "kind": "challenge",
+    "title": "Could Jesus have sinned?",
+    "summary": "Does genuine temptation necessarily imply that Jesus could have yielded to sin?",
+    "scripture": [
+      "Matthew 4:1–11",
+      "Hebrews 4:15",
+      "James 1:13–15"
+    ],
+    "context": "Both positions affirm that Jesus never sinned. Peccability is the view that He could have sinned. Impeccability is the view that He could not. This case tests a claim about what was possible, while affirming the reality of His temptation and obedience.",
+    "question": "What would Scripture have to establish for one position to follow?",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Establish the shared facts",
+        "summary": "Jesus truly experienced temptation, suffering, and obedience.",
+        "scripture": [
+          "Matthew 4:1–11",
+          "Hebrews 2:17–18",
+          "Hebrews 4:14–16",
+          "Hebrews 5:8",
+          "Luke 22:42"
+        ],
+        "context": "The wilderness testing was real, and Christ was hungry. Hebrews grounds His sympathetic priesthood in what He actually experienced. In Gethsemane, His natural human aversion to suffering accompanies willing submission to the Father.",
+        "question": "What do these passages state about Jesus’ experience and His response?",
+        "children": [
+          {
+            "id": "A1",
+            "kind": "text",
+            "title": "Matthew 4:1–11 — the wilderness",
+            "summary": "The devil solicits disobedience, and Jesus refuses.",
+            "scripture": [
+              "Matthew 4:1–4",
+              "Matthew 4:5–7",
+              "Matthew 4:8–11"
+            ],
+            "context": "The aorist passive infinitive πειρασθῆναι (G3985) means to be tested or tempted. The three proposals involve bread, testing divine protection, and worship in exchange for kingdoms. Real hunger and the rightful claim to kingship are compatible with rejecting the means Satan proposes.",
+            "question": "",
+            "children": []
+          },
+          {
+            "id": "A2",
+            "kind": "text",
+            "title": "Hebrews 4:15 — sympathetic high priest",
+            "summary": "The NKJV says “tempted as we are, yet without sin.”",
+            "scripture": [
+              "Hebrews 4:14–16",
+              "Hebrews 2:18"
+            ],
+            "context": "In Scrivener’s text, πεπειρασμένον (G3985) means having been tested or tempted. The phrase καθ’ ὁμοιότητα means according to likeness, and χωρὶς ἁμαρτίας means without sin. The passage affirms real likeness and actual sinlessness. Its grammar leaves the possibility of yielding unstated. See the Greek word map for the textual variant.",
+            "question": "",
+            "children": []
+          },
+          {
+            "id": "A3",
+            "kind": "text",
+            "title": "Genuine human experience",
+            "summary": "Natural desires, suffering and willing obedience are not in dispute.",
+            "scripture": [
+              "Luke 2:52",
+              "Luke 22:42",
+              "Hebrews 2:17–18",
+              "Hebrews 5:8",
+              "Philippians 2:8"
+            ],
+            "context": "Growth, suffering, experiential obedience and a natural desire to avoid death establish authentic humanity. They do not themselves settle whether the divine Person could sin.",
+            "question": "",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Examine the scriptural evidence",
+        "summary": "Test the language of temptation, Christ’s identity, and God’s holiness.",
+        "scripture": [
+          "Matthew 4:1–11",
+          "Hebrews 4:15",
+          "James 1:13–15",
+          "John 1:1, 14",
+          "Colossians 2:9"
+        ],
+        "context": "The evidence concerns three questions. What kind of testing is in view? Who undergoes it? What does Scripture say about God’s relation to evil?",
+        "question": "",
+        "children": [
+          {
+            "id": "B",
+            "kind": "decision",
+            "title": "What does the language of temptation establish?",
+            "summary": "The same Greek word family can describe trials, tests, and enticement to evil.",
+            "scripture": [
+              "James 1:2, 11–15",
+              "Matthew 4:1",
+              "Hebrews 4:15"
+            ],
+            "context": "The setting determines the sense of πειράζω. To describe a solicitation to sin, a speaker need only identify the attempt and its purpose. The recipient’s inward response and capacity to yield are separate claims.",
+            "question": "Does the verb itself always imply inward sinful desire or the ability to yield?",
+            "children": [
+              {
+                "id": "B1",
+                "kind": "objection",
+                "title": "James 1:14 and the case for inward temptation",
+                "summary": "James describes temptation that involves a person’s own desire.",
+                "scripture": [
+                  "James 1:13–15"
+                ],
+                "context": "In James 1:14–15 a person is drawn away and enticed by their own desire. The passage traces the progression from desire to sin to death. This describes a real inward process in the context of moral responsibility. The opposing argument treats that process as a condition for genuine temptation.",
+                "question": "Does James give a universal definition, or describe how temptation leads to sin here?",
+                "children": []
+              },
+              {
+                "id": "B2",
+                "kind": "response",
+                "title": "How the grammar describes the inward process",
+                "summary": "The internal process is expressed by additional words.",
+                "scripture": [
+                  "James 1:2",
+                  "James 1:12–15",
+                  "Luke 22:15"
+                ],
+                "context": "πειράζεται (G3985) means is tempted or tested. In James 1:14, ἐπιθυμίας is the genitive singular form of ἐπιθυμία (G1939), desire. The participles ἐξελκόμενος (G1828) and δελεαζόμενος (G1185) describe being drawn away and enticed. James 1:2 and 1:12 use forms of the related noun πειρασμός (G3986) for trials or temptation. Luke 22:15 uses ἐπιθυμίᾳ, a dative form of the same noun for desire, when Jesus speaks of wanting to eat the Passover. The object and setting of a desire help determine its moral character.",
+                "question": "What would disappear from James’s description if we read only the verb πειράζεται?",
+                "children": []
+              },
+              {
+                "id": "B3",
+                "kind": "evidence",
+                "title": "Counterexamples in Scripture",
+                "summary": "Scripture uses test language for actions that do not invite moral failure.",
+                "scripture": [
+                  "Hebrews 3:9",
+                  "Acts 15:10",
+                  "Acts 5:9",
+                  "Psalm 78:41, 56 (LXX 77:41, 56)",
+                  "Matthew 4:7",
+                  "John 6:6"
+                ],
+                "context": "Hebrews 3:9 and Acts 15:10 describe people testing God. Acts 5:9 refers to testing the Spirit of the Lord. The Greek Septuagint uses ἐπείρασαν in Psalm 77:41 and 77:56, numbered Psalm 78:41 and 78:56 in the NKJV. Matthew 4:7 uses the related compound ἐκπειράζω (G1598). In John 6:6, Jesus tests Philip while already knowing what He will do. These contexts are distinct from the devil’s solicitation of Jesus. Their force is against a universal lexical claim. A narrower claim about enticement to evil still needs to be examined on its own terms.",
+                "question": "",
+                "children": []
+              },
+              {
+                "id": "B4",
+                "kind": "evidence",
+                "title": "Greek word map",
+                "summary": "The same lexical family has several grammatical forms and contextual senses.",
+                "scripture": [
+                  "Matthew 4:1",
+                  "Matthew 4:3",
+                  "Hebrews 4:15",
+                  "James 1:14",
+                  "John 6:6",
+                  "Hebrews 3:9",
+                  "Acts 15:10",
+                  "Acts 5:9",
+                  "Psalm 78:41, 56 (LXX 77:41, 56)"
+                ],
+                "context": "Forms of πειράζω (G3985)\nπειρασθῆναι means to be tempted in Matthew 4:1.\nὁ πειράζων means the tempter in Matthew 4:3. In John 6:6, πειράζων αὐτόν means testing him. A present active participle appears in both phrases.\nπεπειρασμένον means having been tempted in Hebrews 4:15 in Scrivener’s 1894 edition.\nπειράζεται means is tempted in James 1:14.\nἐπείρασαν means they tested in Hebrews 3:9 and Psalm 77:41 and 77:56 in the Septuagint. The Psalms wording is from the Greek translation.\nπειράζετε means you test in Acts 15:10.\nπειράσαι means to test in Acts 5:9.\n\nStephanus’s 1550 edition reads πεπειραμένον in Hebrews 4:15. The variant is associated with πειράω (G3987), a closely related verb. Both forms describe having undergone testing and leave the question of possible moral failure open.",
+                "question": "",
+                "children": []
+              },
+              {
+                "id": "B5",
+                "kind": "inference",
+                "title": "Interim result",
+                "summary": "Temptation alone cannot prove peccability.",
+                "scripture": [
+                  "Matthew 4:1",
+                  "Hebrews 4:15",
+                  "James 1:13–15"
+                ],
+                "context": "The verb by itself cannot establish that Jesus could sin. The more specific proposal that solicitation to evil requires a genuine possibility of yielding is a philosophical or theological premise that requires independent support.",
+                "question": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "kind": "text",
+            "title": "Christ’s divine identity and real humanity",
+            "summary": "Jesus is truly God and truly human, one Person.",
+            "scripture": [
+              "John 1:1,14",
+              "John 10:30",
+              "John 20:28",
+              "Hebrews 1:8",
+              "Colossians 2:9",
+              "Philippians 2:6–8"
+            ],
+            "context": "John identifies the Word as God and says the Word became flesh. Colossians describes the fullness of deity dwelling bodily in Christ. The hypostatic union is the doctrinal account that reads this evidence as two natures united in one Person.",
+            "question": "How does Christ’s continuing divine identity bear on the question of what He could do?",
+            "children": [
+              {
+                "id": "C1",
+                "kind": "evidence",
+                "title": "Christ’s deity",
+                "summary": "The Son is not merely a human agent.",
+                "scripture": [
+                  "John 1:1, 14",
+                  "John 10:30",
+                  "John 20:28",
+                  "John 17:5",
+                  "Hebrews 1:8",
+                  "Colossians 2:9",
+                  "Hebrews 13:8"
+                ],
+                "context": "In Colossians 2:9, πᾶν τὸ πλήρωμα τῆς θεότητος σωματικῶς refers to all the fullness of deity bodily. The noun θεότης (G2320) means deity. Hebrews 13:8 affirms Christ’s enduring sameness alongside Scripture’s testimony to His real human development.",
+                "question": "",
+                "children": []
+              },
+              {
+                "id": "C2",
+                "kind": "decision",
+                "title": "Kenosis — what did Christ empty?",
+                "summary": "The text does not say that He emptied Himself of deity or holiness.",
+                "scripture": [
+                  "Philippians 2:6–8",
+                  "John 1:14",
+                  "John 5:19",
+                  "John 17:5",
+                  "Luke 2:52",
+                  "Colossians 2:9"
+                ],
+                "context": "In Scrivener’s Greek text of Philippians 2:7, ἑαυτὸν ἐκένωσε means He emptied Himself (κενόω, G2758). The participles in μορφὴν δούλου λαβών and ἐν ὁμοιώματι ἀνθρώπων γενόμενος describe taking the form of a servant and becoming in human likeness. The grammatical object of ἐκένωσε is ἑαυτόν, Himself. Paul does not name deity, holiness, or a set of divine attributes as what was surrendered. How to understand the extent and mode of Christ’s voluntary limitations remains a theological question.",
+                "question": "What kind of self-humbling does Paul describe, and what does he leave unstated?",
+                "children": []
+              },
+              {
+                "id": "C3",
+                "kind": "objection",
+                "title": "Adam and the reality of human freedom",
+                "summary": "Unfallen humanity alone does not establish impeccability.",
+                "scripture": [
+                  "Genesis 3:1–6",
+                  "Romans 5:12–19",
+                  "1 Corinthians 15:45–47"
+                ],
+                "context": "Adam began unfallen and still sinned. That example challenges any argument for impeccability based on an unfallen human nature alone. The case for Christ’s impeccability rests on an additional premise about the one who acts in His humanity, the eternal divine Son.",
+                "question": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "D",
+            "kind": "text",
+            "title": "God’s holiness and relationship to evil",
+            "summary": "Scripture attributes unchanging righteousness and truthfulness to God.",
+            "scripture": [
+              "James 1:13",
+              "Hebrews 6:18",
+              "Titus 1:2",
+              "2 Timothy 2:13",
+              "1 John 1:5",
+              "Job 34:10",
+              "Psalm 92:15",
+              "Deuteronomy 32:4"
+            ],
+            "context": "In Scrivener’s text of James 1:13, ἀπείραστός ἐστι κακῶν describes God as not susceptible to temptation by evil. The adjective ἀπείραστος (G551) is distinct from the verbs that describe people putting God to the test. Hebrews states that it is impossible for God to lie. Second Timothy says He cannot deny Himself. The other passages identify God as wholly righteous and free from evil.",
+            "question": "Which texts state a specific inability and which describe God’s character?",
+            "children": [
+              {
+                "id": "D1",
+                "kind": "evidence",
+                "title": "Specific inability and holiness",
+                "summary": "Some passages state inability; others establish character.",
+                "scripture": [
+                  "Hebrews 6:18",
+                  "Titus 1:2",
+                  "2 Timothy 2:13",
+                  "1 John 1:5",
+                  "Job 34:10",
+                  "Psalm 92:15",
+                  "Deuteronomy 32:4"
+                ],
+                "context": "Hebrews 6:18 states the impossibility of God lying, and 2 Timothy 2:13 states that He cannot deny Himself. The broader claim that God cannot sin is a doctrinal conclusion drawn from those specific statements and from the passages that affirm His perfect holiness.",
+                "question": "",
+                "children": []
+              },
+              {
+                "id": "D2",
+                "kind": "evidence",
+                "title": "Christ’s actual sinlessness",
+                "summary": "All sides accept that Christ never sinned.",
+                "scripture": [
+                  "1 John 3:5",
+                  "John 14:30",
+                  "Hebrews 7:26–27",
+                  "Hebrews 4:15",
+                  "2 Corinthians 5:21"
+                ],
+                "context": "The texts describe Christ as without sin and holy, and show that Satan has no claim on Him. From His actual sinlessness alone, it does not follow that sin was impossible. That inference draws on Christ’s divine identity and what Scripture says about God’s holiness.",
+                "question": "",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "Test the premises",
+        "summary": "Separate what the texts support from claims that need more evidence.",
+        "scripture": [
+          "Matthew 4:1–11",
+          "Hebrews 4:14–16",
+          "James 1:13–15",
+          "Hebrews 6:18"
+        ],
+        "context": "A conclusion about what Christ could have done depends on more than the report of what He did. Examine each premise before treating it as established.",
+        "question": "Which premises are stated in Scripture, which lack support from the cited texts, and which are disputed?",
+        "children": [
+          {
+            "id": "P-SUPPORTED",
+            "kind": "evidence",
+            "title": "Supported by the texts",
+            "summary": "Jesus became human, was genuinely tempted, and lived without sin.",
+            "scripture": [
+              "John 1:1, 14",
+              "Hebrews 2:17–18",
+              "Hebrews 4:15",
+              "Hebrews 6:18",
+              "2 Timothy 2:13"
+            ],
+            "context": "The texts affirm that the divine Word became flesh, that Jesus suffered when tempted and remained without sin, and that God cannot lie or deny Himself. Those statements give both sides a common starting point.",
+            "question": "",
+            "children": []
+          },
+          {
+            "id": "P-UNSUPPORTED",
+            "kind": "inference",
+            "title": "Unsupported by the cited texts",
+            "summary": "Neither the temptation verb nor the narrative establishes a universal rule about possible failure.",
+            "scripture": [
+              "Matthew 4:1–11",
+              "James 1:13–15",
+              "Acts 15:10",
+              "John 6:6"
+            ],
+            "context": "The lexical examples count against a universal rule that testing always implies an ability to sin. The wilderness account identifies a real solicitation. It does not tell us what would be possible under a different outcome, and James describes the involvement of desire in his immediate context.",
+            "question": "",
+            "children": []
+          },
+          {
+            "id": "P-CONTESTED",
+            "kind": "decision",
+            "title": "Contested theological and philosophical premises",
+            "summary": "The debate turns on Christ’s identity, essential holiness, and the meaning of free obedience.",
+            "scripture": [
+              "Philippians 2:6–8",
+              "Colossians 2:9",
+              "Luke 22:42",
+              "John 10:18",
+              "2 Timothy 2:13"
+            ],
+            "context": "Impeccability draws an inference from the one acting Person and God’s essential holiness. The strongest case for peccability asks whether genuine human obedience needs an available alternative and how the Son’s human will relates to His divine identity. Scripture informs those judgments. A complete account of freedom is a philosophical and theological task.",
+            "question": "Does voluntary obedience require the ability to choose evil, or is willing action sufficient?",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Hear the strongest objections",
+        "summary": "Consider the strongest reasons to connect real temptation or obedience with possible sin.",
+        "scripture": [
+          "Hebrews 2:18",
+          "Hebrews 4:15",
+          "Hebrews 5:8",
+          "Luke 22:42",
+          "John 10:18"
+        ],
+        "context": "Any response must make room for the pressure Jesus experienced, the freedom of His obedience, and the weight of His sacrifice. Read each objection on its own terms before opening its response.",
+        "question": "What does each objection establish, and what additional premise would it need?",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "objection",
+            "title": "Does temptation like ours require susceptibility to sin?",
+            "summary": "Hebrews makes Christ’s experienced suffering and sympathy central.",
+            "scripture": [
+              "Hebrews 2:18",
+              "Hebrews 4:15",
+              "Hebrews 5:8"
+            ],
+            "context": "If yielding was impossible, the objection asks whether Jesus faced the same kind of moral pressure that makes Him a sympathetic high priest. A satisfactory response must explain how the ordeal was fully real in His humanity.",
+            "question": "",
+            "children": [
+              {
+                "id": "E1-R",
+                "kind": "response",
+                "title": "Response",
+                "summary": "Real suffering and sympathy can be affirmed without inferring possible sin.",
+                "scripture": [
+                  "Hebrews 2:18",
+                  "Hebrews 4:15",
+                  "Hebrews 5:8"
+                ],
+                "context": "Hebrews shows Jesus sharing our weakness and suffering under testing. It also marks His sinlessness. Genuine pressure and human desire need not make moral failure possible. The passage leaves that possibility unstated while requiring an account of genuine human temptation.",
+                "question": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "E2",
+            "kind": "objection",
+            "title": "Does meaningful obedience require the ability to disobey?",
+            "summary": "Scripture presents Jesus’ obedience and sacrifice as voluntary.",
+            "scripture": [
+              "Luke 22:42",
+              "John 10:18",
+              "Philippians 2:8",
+              "Hebrews 5:8",
+              "Titus 1:2"
+            ],
+            "context": "Christ submits to the Father’s will and lays down His life willingly. The objection says a choice without an available contrary action cannot count as genuinely free obedience.",
+            "question": "",
+            "children": [
+              {
+                "id": "E2-R",
+                "kind": "response",
+                "title": "Response",
+                "summary": "Willing obedience and coercion are different.",
+                "scripture": [
+                  "Luke 22:42",
+                  "John 10:18",
+                  "Philippians 2:8",
+                  "Hebrews 5:8",
+                  "Titus 1:2"
+                ],
+                "context": "The claim that freedom always requires alternative possibilities is disputed. A person can act willingly in accordance with their nature. God’s inability to lie does not render His truthfulness meaningless. That example challenges the proposed definition of freedom without settling every question about Christ’s human will.",
+                "question": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "E3",
+            "kind": "objection",
+            "title": "Why would Satan try if success was impossible?",
+            "summary": "Matthew presents a deliberate attempt to entice Christ to disobey.",
+            "scripture": [
+              "Matthew 4:1–11",
+              "Revelation 20:7–10"
+            ],
+            "context": "The devil’s repeated proposals invite the question of why he would make the attempt if he had no prospect of success. The narrative clearly depicts a real adversarial purpose.",
+            "question": "",
+            "children": [
+              {
+                "id": "E3-R",
+                "kind": "response",
+                "title": "Response",
+                "summary": "The existence of an attempt does not establish that it can succeed.",
+                "scripture": [
+                  "Matthew 4:1–11",
+                  "Revelation 20:7–10"
+                ],
+                "context": "Matthew does not disclose Satan’s complete knowledge or reasoning. Revelation depicts further rebellion whose defeat is foretold. It illustrates the distinction between opposition and success, while leaving Satan’s motives in the wilderness undisclosed.",
+                "question": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "E4",
+            "kind": "objection",
+            "title": "Would the impossibility of sin undermine the sacrifice?",
+            "summary": "Christ’s obedience and voluntary suffering are essential to the atonement.",
+            "scripture": [
+              "Isaiah 53:5–6",
+              "John 10:18",
+              "2 Corinthians 5:21",
+              "1 Peter 1:19–20",
+              "Acts 2:23",
+              "Hebrews 7:26–27"
+            ],
+            "context": "The objection asks whether His sacrifice loses its cost or meaning if failure was impossible. It rightly presses the reality of His willingness to suffer and bear sin’s consequences.",
+            "question": "",
+            "children": [
+              {
+                "id": "E4-R",
+                "kind": "response",
+                "title": "Response",
+                "summary": "A foreordained sacrifice can still be willingly offered and genuinely suffered.",
+                "scripture": [
+                  "Isaiah 53:5–6",
+                  "John 10:18",
+                  "2 Corinthians 5:21",
+                  "1 Peter 1:19–20",
+                  "Acts 2:23",
+                  "Hebrews 7:26–27"
+                ],
+                "context": "Scripture presents Christ as the unblemished sacrifice who bears sin’s consequences. It presents His suffering as real and His death as foreordained. The cited texts do not make possible moral failure a condition of the sacrifice’s efficacy.",
+                "question": "Which passage makes possible failure a requirement for atonement?",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Reconcile the texts",
+        "summary": "Read God’s holiness and Christ’s experience of temptation together.",
+        "scripture": [
+          "James 1:13",
+          "Hebrews 2:17–18",
+          "Hebrews 4:14–16",
+          "John 1:14",
+          "Colossians 2:9"
+        ],
+        "context": "James and Hebrews address distinct questions. James denies that evil can entice God and rejects God as the source of enticement. Hebrews affirms what the incarnate Son experienced while remaining without sin. Taken together with John and Colossians, these texts supply the grounds for an account that affirms genuine testing and abiding divine holiness.",
+        "question": "How can these passages describe real testing and still affirm God’s relation to evil?",
+        "children": [
+          {
+            "id": "R1",
+            "kind": "evidence",
+            "title": "Distinguish testing God from God being enticed by evil",
+            "summary": "The action directed toward God differs from susceptibility to evil.",
+            "scripture": [
+              "James 1:13",
+              "Hebrews 3:9",
+              "Acts 15:10"
+            ],
+            "context": "People can put God to the test, as Hebrews and Acts say. James speaks of God’s relation to evil and denies that God entices anyone to it. The texts can describe others making an attempt without attributing a sinful inclination to God.",
+            "question": "",
+            "children": []
+          },
+          {
+            "id": "R2",
+            "kind": "inference",
+            "title": "Affirm what the incarnate Son experienced",
+            "summary": "The same Son is divine and can truly suffer and obey in His humanity.",
+            "scripture": [
+              "John 1:1, 14",
+              "Colossians 2:9",
+              "Hebrews 2:17–18",
+              "Hebrews 4:15",
+              "Luke 22:42"
+            ],
+            "context": "The wilderness and Gethsemane give content to His genuine human experience. The one-Person account affirms that the Son Himself acts and suffers in His humanity. It also retains His divine identity and holiness.",
+            "question": "",
+            "children": []
+          },
+          {
+            "id": "R3",
+            "kind": "decision",
+            "title": "Identify the point still in dispute",
+            "summary": "Reconciliation establishes coherence. The claim about possible sin still needs a theological inference.",
+            "scripture": [
+              "Hebrews 4:15",
+              "James 1:13",
+              "2 Timothy 2:13"
+            ],
+            "context": "The texts can be read together without denying either Christ’s temptation or His sinlessness. To conclude that sin was impossible, the argument must also connect the holiness of the divine Son to the actions of the Person who underwent the test.",
+            "question": "What connects God’s essential holiness to the choices of the incarnate Son?",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "summary": "Impeccability is the theological conclusion favored by this reading.",
+        "scripture": [
+          "John 1:1,14",
+          "Colossians 2:9",
+          "Hebrews 4:15",
+          "James 1:13",
+          "2 Timothy 2:13"
+        ],
+        "context": "The argument has four premises. (1) God cannot act contrary to His essential holiness. (2) Jesus is the divine Son incarnate. (3) He remains divine, and His divine and human natures are united in the one acting Person. (4) Genuine temptation can be experienced without possible moral failure. On those premises, Christ could experience real temptation yet could not sin. The Greek evidence rules out a necessary implication from the word itself. It does not prove every claim in premise 4. The decisive theological inference connects premises 1 and 3. This conclusion is a synthesis of the cited texts and theological premises, as no single verse states the conclusion in these terms.",
+        "question": "If the divine Son could sin, how would that be consistent with His essential holiness?",
+        "children": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Greek Hebrews 4:15 — Scrivener 1894",
+      "url": "https://cnbible.com/tr94/hebrews/4.htm"
+    },
+    {
+      "label": "Greek textual comparison (Hebrews 4:15)",
+      "url": "https://biblehub.com/texts/hebrews/4-15.htm"
+    },
+    {
+      "label": "James 1:12–15 — Scrivener 1894",
+      "url": "https://biblehub.com/tr94t/james/1.htm"
+    },
+    {
+      "label": "Philippians 2:7 — Greek text",
+      "url": "https://biblehub.com/text/philippians/2-7.htm"
+    },
+    {
+      "label": "Psalm 77:41 and 77:56 in the Rahlfs Septuagint",
+      "url": "https://openscriptorium.org/rahlfs-lxx/psalms-lxx/77"
+    },
+    {
+      "label": "Strong’s G3985",
+      "url": "https://www.blueletterbible.org/lexicon/g3985/nkjv/mgnt/0-1/"
+    },
+    {
+      "label": "Optional opposing theological reading: Charles Hodge",
+      "url": "https://ccel.org/ccel/hodge/theology2/theology2.iv.iv.ii.html"
+    },
+    {
+      "label": "Optional supporting theological reading: John Walvoord",
+      "url": "https://bible.org/seriespage/person-and-work-christ-%E2%80%94-part-vii-impeccability-christ"
+    },
+    {
+      "label": "Matthew 4:3 and the Greek form for the tempter",
+      "url": "https://biblehub.com/text/matthew/4-3.htm"
+    },
+    {
+      "label": "John 6:6 and the Greek phrase for testing him",
+      "url": "https://biblehub.com/text/john/6-6.htm"
+    },
+    {
+      "label": "Luke 22:15 and the Greek expression for desire",
+      "url": "https://biblehub.com/text/luke/22-15.htm"
+    },
+    {
+      "label": "Hebrews 3:9 in Scrivener’s 1894 Greek text",
+      "url": "https://biblehub.com/tr94/hebrews/3.htm"
+    }
+  ]
+}
