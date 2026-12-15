@@ -1334,6 +1334,7 @@ html:has(body.page-home) {
 }
 
 .case-index {
+  width: min(100%, var(--measure-wide));
   padding-block-start: var(--space-page-top);
 }
 
@@ -1346,13 +1347,30 @@ html:has(body.page-home) {
 }
 
 .case-list .apologetics-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--case-art-width);
+  grid-template-rows: 1fr auto;
+  block-size: 100%;
   min-block-size: 0;
   padding: var(--space-6);
-  gap: var(--space-5);
+  gap: var(--space-4);
+}
+
+.case-art {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .case-list .apologetics-choice-title {
   font-size: var(--text-36);
+}
+
+@media (min-width: 56rem) {
+  .case-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .case-number {
