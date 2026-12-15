@@ -1,0 +1,177 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-006",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament references link to Scrivener’s Greek Textus Receptus (1894), and Old Testament references link to the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-006",
+    "kind": "challenge",
+    "title": "Should the longer reading of 1 John 5:7–8 be included?",
+    "summary": "Should the longer reading of 1 John 5:7–8 be included?",
+    "scripture": [
+      "1 John 5:5–13",
+      "1 John 4:1–15",
+      "Matthew 28:18–20"
+    ],
+    "context": "Compare the KJV reading with the shorter Greek reading and trace the manuscript and printed evidence.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Define the reading under review",
+        "scripture": [
+          "1 John 5:5–13"
+        ],
+        "context": "The KJV and Scrivener’s printed Greek text contain the words naming the Father, the Word, and the Holy Ghost as witnesses in heaven, along with wording that identifies witnesses on earth. The shorter Greek reading moves directly from the three witnesses to the Spirit, the water, and the blood.",
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Follow the witnesses in context",
+        "scripture": [
+          "1 John 5:5–13",
+          "1 John 1:1–3",
+          "1 John 4:9–15"
+        ],
+        "context": "John argues that Jesus is the Son of God and that God has given testimony concerning him. Read the witness sequence in both forms before evaluating its transmission.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "The wording in Scrivener’s edition",
+            "scripture": [
+              "1 John 5:6–8"
+            ],
+            "context": "The KJV names the heavenly witnesses as “the Father, the Word, and the Holy Ghost” and says that they are one. It then lists the Spirit, the water, and the blood as witnesses in earth. The shorter Greek reading names three witnesses, the Spirit, the water, and the blood, and says that they agree. The difference concerns the whole heavenly witness clause and the wording that distinguishes the earthly witnesses.",
+            "children": [],
+            "forms_caption": "Key clauses in Scrivener’s Greek text",
+            "forms": [
+              {
+                "greek": "ἐν τῷ οὐρανῷ",
+                "gloss": "in heaven",
+                "scripture": [
+                  "1 John 5:7"
+                ]
+              },
+              {
+                "greek": "ἐν τῇ γῇ",
+                "gloss": "in earth",
+                "scripture": [
+                  "1 John 5:8"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "Early Greek and Latin evidence",
+            "scripture": [
+              "1 John 5:7–8"
+            ],
+            "context": "Early Greek witnesses such as Sinaiticus and Vaticanus have the shorter reading. A clear early Latin witness to the heavenly testimony is found in Priscillian. Latin citations and manuscripts vary in wording. A theological allusion, a marginal note, and a statement in a manuscript’s main text each supply different kinds of evidence.",
+            "children": []
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Later Greek manuscript and printed evidence",
+            "scripture": [
+              "1 John 5:7–8"
+            ],
+            "context": "The longer form appears in some later Greek witnesses. Greek-Latin MS 629 is an important early example of the expansion in the main text, conventionally dated to the late medieval period, with variation in wording. Other witnesses have later marginal additions. Erasmus omitted the expansion in his first two editions and printed it in 1522. It entered the printed tradition used by the KJV translators.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "Weigh the types of evidence",
+        "scripture": [
+          "1 John 5:6–9"
+        ],
+        "context": "Compare date, wording, language, and placement before counting witnesses. The date of a codex does not automatically date a note added in its margin. Likewise a printed edition documents editorial reception, distinct from the date of a handwritten witness.",
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Test the best arguments for both readings",
+        "scripture": [
+          "1 John 5:6–9"
+        ],
+        "context": "The question is which reading best accounts for the surviving evidence and the passage’s flow.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "response",
+            "title": "The case for inclusion",
+            "scripture": [
+              "1 John 5:6–8",
+              "1 John 5:9–12"
+            ],
+            "context": "The Latin tradition shows the longer reading has a history earlier than Erasmus. Advocates argue that the heavenly witnesses fit the testimony theme and may explain why masculine forms refer to witnesses designated by neuter nouns. That grammatical observation deserves examination, including the possibility that the witnesses are personified.",
+            "children": []
+          },
+          {
+            "id": "E2",
+            "kind": "objection",
+            "title": "The case for the shorter reading",
+            "scripture": [
+              "1 John 5:6–13"
+            ],
+            "context": "The shorter reading has much earlier and broader Greek manuscript support. It also follows verse 6 with the Spirit, water, and blood directly. The earlier Latin evidence explains a path by which a theological expansion could circulate. To argue an early Greek original was widely lost requires an account of the long Greek gap.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Separate the text question from the doctrine question",
+        "scripture": [
+          "Matthew 28:18–20",
+          "John 1:1–3",
+          "John 14:16–17",
+          "1 John 5:9–13"
+        ],
+        "context": "The historical question is what John wrote at this point. A doctrinal argument about Father, Son, and Spirit draws on the wider scriptural evidence. Reading John’s purpose in verses 9–13 helps keep the focus on God’s testimony concerning his Son.",
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "scripture": [
+          "1 John 5:5–13"
+        ],
+        "context": "The surviving evidence favors the shorter form as the earlier recoverable Greek reading. The longer form remains part of the KJV and the printed Greek edition paired with it here. Its Latin reception and later Greek witnesses deserve clear attribution wherever it is discussed.",
+        "children": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Codex Sinaiticus · Digital manuscript",
+      "url": "https://codexsinaiticus.org/en/manuscript.aspx"
+    },
+    {
+      "label": "Gregory-Aland 629 · Vatican Library",
+      "url": "https://digi.vatlib.it/view/MSS_Ott.gr.298"
+    },
+    {
+      "label": "Richard G. Reeve · The Johannine Comma and its witnesses",
+      "url": "https://andrews.elsevierpure.com/ws/portalfiles/portal/39958356/The%20Johannine%20Comma%20%281%20John%205_7_8%29_%20The%20Status%20of%20Its%20Textual%20His.pdf"
+    },
+    {
+      "label": "Scrivener’s 1894 Greek text · 1 John 5",
+      "url": "https://biblehub.com/tr94/1_john/5.htm"
+    },
+    {
+      "label": "KU Leuven · Studies of the Greek-Latin manuscript GA 629",
+      "url": "https://theo.kuleuven.be/en/research/research_units/ru_bible/lemma/ga-629-paper-abstracts"
+    }
+  ]
+}

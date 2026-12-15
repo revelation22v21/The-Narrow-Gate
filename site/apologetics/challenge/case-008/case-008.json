@@ -1,0 +1,210 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-008",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament references link to Scrivener’s Greek Textus Receptus (1894), and Old Testament references link to the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-008",
+    "kind": "challenge",
+    "title": "How did the New Testament canon come to be recognized?",
+    "summary": "How did the New Testament canon come to be recognized?",
+    "scripture": [
+      "Colossians 4:15–16",
+      "1 Thessalonians 5:25–28",
+      "2 Peter 3:15–16",
+      "2 Timothy 3:14–17"
+    ],
+    "context": "Trace the movement from circulating apostolic writings to early collections, disputed books, and formal lists.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Define recognition, collection, and canon",
+        "scripture": [
+          "Luke 1:1–4",
+          "John 20:30–31",
+          "2 Timothy 3:14–17"
+        ],
+        "context": "A writing’s composition, its circulation among churches, its use as authoritative Scripture, and its inclusion in a formal list are distinct events. A dated witness can establish one or more of those steps. The earliest surviving record may come later than the practice it records.",
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Trace the surviving evidence",
+        "scripture": [
+          "Colossians 4:15–16",
+          "1 Thessalonians 5:27",
+          "2 Peter 3:15–16"
+        ],
+        "context": "Begin with evidence internal to the New Testament and then follow dated witnesses to reception.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "Letters read publicly and shared",
+            "scripture": [
+              "Colossians 4:15–16",
+              "1 Thessalonians 5:25–28",
+              "Revelation 1:1–4",
+              "2 Peter 3:15–16"
+            ],
+            "context": "Paul instructs churches to read and exchange correspondence. Revelation anticipates public reading, and Second Peter speaks of Paul’s letters alongside the other Scriptures. These texts witness to early circulation and authority beyond the original recipient. They supply no complete table of contents.",
+            "children": []
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "Irenaeus and the four Gospels",
+            "scripture": [
+              "Luke 1:1–4",
+              "John 20:30–31"
+            ],
+            "context": "In the late second century Irenaeus explicitly defends a fourfold Gospel collection in Against Heresies III.11. His testimony gives a point by which Matthew, Mark, Luke, and John were jointly defended. The evidence for this collection answers a more limited question than the status of every later New Testament book.",
+            "children": []
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Eusebius records agreement and disagreement",
+            "scripture": [],
+            "context": "In Church History III.25, early in the fourth century, Eusebius summarizes received, disputed, and other writings. James, Jude, Second Peter, and Second and Third John appear among books disputed yet known and received by many. His treatment of Revelation records divided opinion. His account preserves evidence of real regional and historical variation.",
+            "children": []
+          },
+          {
+            "id": "S4",
+            "kind": "evidence",
+            "title": "Athanasius identifies the 27 books in 367",
+            "scripture": [],
+            "context": "Festal Letter 39 lists the same 27 New Testament books in use today. Athanasius also distinguishes works he recommends for reading, including the Shepherd, from books in the canon. The letter shows how one influential bishop marked that boundary in the fourth century.",
+            "children": []
+          },
+          {
+            "id": "S5",
+            "kind": "evidence",
+            "title": "African councils and lists for public reading",
+            "scripture": [],
+            "context": "Canon 24 in the African Code preserved with Carthage 419 sets out the books to be read as divine Scripture. The New Testament list corresponds to the 27 books. The canon documents a regional ecclesiastical decision about church use, alongside the earlier evidence from Alexandria and other settings.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "What criteria can the evidence sustain?",
+        "scripture": [
+          "Acts 2:42",
+          "1 Corinthians 15:1–11",
+          "Galatians 1:6–9"
+        ],
+        "context": "Apostolic origin or connection, agreement with the received gospel, and broad church use help explain how books were evaluated. Read them as historical considerations supported in differing ways by the sources. Quoting a work, reading it as edification, and treating it as Scripture carry different evidentiary weight.",
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Test common claims about the canon",
+        "scripture": [
+          "Jude 1:14–15",
+          "Acts 17:28",
+          "2 Peter 3:15–16"
+        ],
+        "context": "Ask whether each claim concerns the church’s historical role, a particular dated list, or the grounds of a book’s authority.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "contested",
+            "title": "Did a single council create the list?",
+            "scripture": [],
+            "context": "Early circulation and four-Gospel reception precede the fourth-century lists. Later bishops and regional councils played a real role in recording and consolidating what churches received. The evidence points to a developing recognition process. The surviving creed and canons of Nicaea address other questions, and a canon-list claim requires specific documentary evidence.",
+            "children": []
+          },
+          {
+            "id": "E2",
+            "kind": "objection",
+            "title": "Does quoting a work confer canonical status?",
+            "scripture": [
+              "Jude 1:14–15",
+              "Acts 17:22–31"
+            ],
+            "context": "Jude’s use of an Enochic prophecy shows that the passage can be invoked in an apostolic argument. Paul also quotes poets in Athens. The fact of quotation bears on the use of the quoted material. Claims about the status of an entire work need separate evidence.",
+            "children": []
+          },
+          {
+            "id": "E3",
+            "kind": "contested",
+            "title": "What about books that were disputed?",
+            "scripture": [
+              "James 1:1",
+              "2 Peter 1:1",
+              "Jude 1:1–4",
+              "Revelation 1:1–4"
+            ],
+            "context": "Use one of Eusebius’s disputed books and compare its treatment with the list in Festal Letter 39. For Revelation, examine both reception and hesitation. The timeline can show disagreement about particular works while recognizing earlier agreement on a broader core.",
+            "children": []
+          },
+          {
+            "id": "E4",
+            "kind": "contested",
+            "title": "Does recognition settle the larger authority question?",
+            "scripture": [
+              "2 Thessalonians 2:13–15",
+              "2 Timothy 3:14–17"
+            ],
+            "context": "The Catholic Catechism describes the church discerning the canon through apostolic tradition. A Protestant recognition account also acknowledges the historical role of churches and locates the writings’ authority in their divine source. The historical evidence shows churches receiving and listing books. Arguments about which authority can bind the church require a further theological case.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Keep historical and theological questions distinct",
+        "scripture": [
+          "2 Timothy 3:14–17",
+          "2 Peter 3:15–16"
+        ],
+        "context": "The historical evidence tells when and where writers and churches attest a collection. The theological question asks what makes a writing Scripture and how the church knows it. A case for the church recognizing authority and a case emphasizing its authority to define the list can draw on the same evidence while making different further claims.",
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "scripture": [
+          "Colossians 4:16",
+          "2 Peter 3:15–16"
+        ],
+        "context": "The surviving evidence supports a sequence of apostolic writings circulating, a widely received core developing early, disputes persisting around some books, and explicit lists documenting the eventual 27-book collection. The chronology gives good grounds for distinguishing the recognition of the books from their original writing and use.",
+        "children": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Irenaeus · Against Heresies III.11",
+      "url": "https://www.newadvent.org/fathers/0103311.htm"
+    },
+    {
+      "label": "Eusebius · Church History III.25",
+      "url": "https://www.newadvent.org/fathers/250103.htm#Chapter25"
+    },
+    {
+      "label": "Athanasius · Festal Letter 39",
+      "url": "https://www.newadvent.org/fathers/2806039.htm"
+    },
+    {
+      "label": "Eusebius · Letter on the Council of Nicaea",
+      "url": "https://www.newadvent.org/fathers/2804.htm"
+    },
+    {
+      "label": "African Code · Carthage 419, Canon 24",
+      "url": "https://www.newadvent.org/fathers/3816.htm"
+    },
+    {
+      "label": "Catechism of the Catholic Church · The canon of Scripture",
+      "url": "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_3/iv_the_canon_of_scripture.html"
+    }
+  ]
+}

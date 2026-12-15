@@ -33,8 +33,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CASE_LIST_ROUTE = "/apologetics/challenge/"
-CASE_001_ROUTE = CASE_LIST_ROUTE + "case-001/"
-CASE_002_ROUTE = CASE_LIST_ROUTE + "case-002/"
+CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 9)}
+CASE_001_ROUTE = CASE_ROUTES["case-001"]
 
 PAGES = [
     ("home", "/", "index.html"),
@@ -45,8 +45,7 @@ PAGES = [
     ("sermons", "/sermons/", "sermons/index.html"),
     ("apologetics", "/apologetics/", "apologetics/index.html"),
     ("case-list", CASE_LIST_ROUTE, "apologetics/challenge/index.html"),
-    ("case-001", CASE_001_ROUTE, "apologetics/challenge/case-001/index.html"),
-    ("case-002", CASE_002_ROUTE, "apologetics/challenge/case-002/index.html"),
+    *((key, route, f"apologetics/challenge/{key}/index.html") for key, route in CASE_ROUTES.items()),
     ("bible", "/bible/", "bible/index.html"),
     ("contact", "/contact/", "contact/index.html"),
     ("support", "/support/", "support/index.html"),
@@ -118,7 +117,7 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        if key in ("bible", "case-list", "case-001", "case-002"):
+        if key in ("bible", "case-list") or key in CASE_ROUTES:
             expected_active = "/apologetics/"
         elif key == "support":
             expected_active = "/contact/"
@@ -281,12 +280,11 @@ def check_browser(fail, shots: Path | None) -> None:
 
                     if key == "case-list":
                         cards = page.get_by_role("list", name="Cases").get_by_role("link")
-                        if not cards.count() or cards.first.get_attribute("href") != CASE_001_ROUTE:
-                            fail(f"{key}@{tag}: Case 001 is missing as the first case")
-                        if cards.count() < 2 or cards.nth(1).get_attribute("href") != CASE_002_ROUTE:
-                            fail(f"{key}@{tag}: Case 002 is missing as the second case")
+                        hrefs = cards.evaluate_all("links => links.map(link => link.getAttribute('href'))")
+                        if hrefs != list(CASE_ROUTES.values()):
+                            fail(f"{key}@{tag}: case cards are missing or out of order")
 
-                    if key in ("case-001", "case-002") and not page.locator(f".argument-flow #case-ctb-{key[-3:]}").count():
+                    if key in CASE_ROUTES and not page.locator(f".argument-flow #case-ctb-{key[-3:]}").count():
                         fail(f"{key}@{tag}: the correct flowchart did not render")
 
                     if key == "sermons":

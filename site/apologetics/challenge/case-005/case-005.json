@@ -1,0 +1,186 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-005",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament references link to Scrivener’s Greek Textus Receptus (1894), and Old Testament references link to the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-005",
+    "kind": "challenge",
+    "title": "When are believers gathered relative to the tribulation?",
+    "summary": "When are believers gathered relative to the tribulation?",
+    "scripture": [
+      "Matthew 24:15–31",
+      "Mark 13:19–27",
+      "1 Thessalonians 4:13–18",
+      "2 Thessalonians 2:1–8"
+    ],
+    "context": "Compare the timing, audience, and imagery of the gathering passages across pre-, mid-, and post-tribulation readings.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Establish the shared events",
+        "scripture": [
+          "1 Thessalonians 4:13–18",
+          "1 Corinthians 15:50–58",
+          "Matthew 24:29–31"
+        ],
+        "context": "Paul comforts believers about those who have died by describing the Lord’s descent, their resurrection, and the meeting of the living and risen with the Lord. Matthew describes the Son of man coming and sending angels to gather the elect. The question is how these descriptions relate in time.",
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Compare the gathering accounts",
+        "scripture": [
+          "Matthew 24:15–35",
+          "Mark 13:14–31",
+          "1 Thessalonians 4:13–18"
+        ],
+        "context": "Distinguish a passage that explicitly places its gathering after tribulation from a passage that primarily answers a pastoral question about the dead.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "Matthew and Mark · Audience and sequence",
+            "scripture": [
+              "Matthew 24:1–3",
+              "Matthew 24:15–31",
+              "Mark 13:14–27",
+              "Daniel 9:24–27"
+            ],
+            "context": "Jesus begins with the temple and later warns those in Judea to flee. Matthew places the Son of man’s visible coming and gathering after the tribulation described. Judea and Daniel make the Jewish setting important. Identifying the elect in this scene as a group distinct from the church is an additional interpretive step.",
+            "children": []
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "Paul · Resurrection and meeting the Lord",
+            "scripture": [
+              "1 Thessalonians 4:13–18",
+              "1 Thessalonians 5:1–11",
+              "1 Corinthians 15:51–54"
+            ],
+            "context": "The resurrection is central to Paul’s consolation. His description shares coming and trumpet imagery with the Gospel accounts. The word translated “caught up” describes the action, while the timing relative to the tribulation must be inferred across passages.",
+            "children": [],
+            "forms_caption": "Gathering language in Paul",
+            "forms": [
+              {
+                "greek": "ἁρπαγησόμεθα",
+                "gloss": "we shall be caught up",
+                "scripture": [
+                  "1 Thessalonians 4:17"
+                ]
+              },
+              {
+                "greek": "ἐπισυναγωγῆς",
+                "gloss": "gathering together",
+                "scripture": [
+                  "2 Thessalonians 2:1"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Second Thessalonians · The coming and our gathering",
+            "scripture": [
+              "2 Thessalonians 1:6–10",
+              "2 Thessalonians 2:1–8"
+            ],
+            "context": "Paul discusses the coming of Christ and our gathering to him while correcting alarm about the day of Christ. He names the falling away and disclosure of the man of sin in the argument. A key question is how closely the sequence of the day governs the gathering mentioned at the opening.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "Test the timeline assumptions",
+        "scripture": [
+          "Daniel 9:24–27",
+          "1 Thessalonians 5:1–11",
+          "Revelation 7:9–17"
+        ],
+        "context": "A seven-year schema depends on how Daniel’s final week is interpreted and placed. A midpoint gathering needs a separate argument connecting that division to the gathering itself. Distinguish persecution from divine wrath and establish the identity of each audience from the text.",
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Compare the three readings",
+        "scripture": [
+          "Revelation 3:7–13",
+          "Matthew 24:21–31",
+          "1 Thessalonians 5:9–11"
+        ],
+        "context": "Each reading explains some features directly and relies on additional judgments about audience, wrath, or sequence.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "response",
+            "title": "Pre-tribulation · A distinct gathering before the trial",
+            "scripture": [
+              "Revelation 3:10",
+              "1 Thessalonians 4:16–18",
+              "1 Thessalonians 5:9–11"
+            ],
+            "context": "This view appeals to being kept from the hour of trial, exemption from wrath, and an expectation of Christ’s coming. It reads Matthew 24 as a later gathering in a different setting. The pressure points are how Revelation’s promise to Philadelphia applies to the wider church and whether exemption from wrath requires removal before the whole period.",
+            "children": []
+          },
+          {
+            "id": "E2",
+            "kind": "contested",
+            "title": "Mid-tribulation · A gathering at the midpoint",
+            "scripture": [
+              "Daniel 9:27",
+              "Revelation 11:15–19",
+              "1 Corinthians 15:51–52"
+            ],
+            "context": "Some mid-tribulation arguments connect Daniel’s divided week with the trumpet language in Paul and Revelation. Identify what warrants treating Paul’s last trumpet as the seventh trumpet in Revelation. The shared image provides a comparison, while placing both in one sequence requires more.",
+            "children": []
+          },
+          {
+            "id": "E3",
+            "kind": "response",
+            "title": "Post-tribulation · One public coming and gathering",
+            "scripture": [
+              "Matthew 24:29–31",
+              "Mark 13:24–27",
+              "2 Thessalonians 2:1–8"
+            ],
+            "context": "This view reads the shared motifs of coming, clouds, trumpet, and gathering together and gives weight to Matthew’s explicit sequence. It must explain protection from wrath and show why differences between the accounts suit complementary descriptions of the same event.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Separate explicit sequence from synthesis",
+        "scripture": [
+          "Matthew 24:29–36",
+          "1 Thessalonians 4:13–18",
+          "2 Thessalonians 2:1–8",
+          "Revelation 7:13–17"
+        ],
+        "context": "Matthew provides the clearest sequence for the gathering it describes. Paul provides the clearest account of the resurrection and meeting. The key inference is whether both describe one event. Try the identification in both directions and assess how much the remaining assumptions explain.",
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "scripture": [
+          "Matthew 24:29–31",
+          "1 Thessalonians 4:16–18",
+          "2 Thessalonians 2:1–3"
+        ],
+        "context": "If Matthew and Paul describe the same gathering, Matthew’s wording strongly favors a gathering after that tribulation. A two-event reading needs a textual reason to distinguish them. The shared promise remains Christ’s return, the resurrection of his people, and their being with him.",
+        "children": []
+      }
+    ]
+  },
+  "sources": []
+}
