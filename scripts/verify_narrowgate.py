@@ -32,6 +32,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
+CASE_LIST_ROUTE = "/apologetics/challenge/"
+CASE_001_ROUTE = CASE_LIST_ROUTE + "case-001/"
 
 PAGES = [
     ("home", "/", "index.html"),
@@ -41,7 +43,8 @@ PAGES = [
     ("blog", "/blog/", "blog/index.html"),
     ("sermons", "/sermons/", "sermons/index.html"),
     ("apologetics", "/apologetics/", "apologetics/index.html"),
-    ("challenge", "/apologetics/challenge/", "apologetics/challenge/index.html"),
+    ("case-list", CASE_LIST_ROUTE, "apologetics/challenge/index.html"),
+    ("case-001", CASE_001_ROUTE, "apologetics/challenge/case-001/index.html"),
     ("bible", "/bible/", "bible/index.html"),
     ("contact", "/contact/", "contact/index.html"),
     ("support", "/support/", "support/index.html"),
@@ -113,7 +116,7 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        if key in ("bible", "challenge"):
+        if key in ("bible", "case-list", "case-001"):
             expected_active = "/apologetics/"
         elif key == "support":
             expected_active = "/contact/"
@@ -274,7 +277,12 @@ def check_browser(fail, shots: Path | None) -> None:
                     if broken_imgs:
                         fail(f"{key}@{tag}: broken images {broken_imgs}")
 
-                    if key == "challenge" and not page.locator(".argument-flow > li").count():
+                    if key == "case-list":
+                        cards = page.get_by_role("list", name="Cases").get_by_role("link")
+                        if not cards.count() or cards.first.get_attribute("href") != CASE_001_ROUTE:
+                            fail(f"{key}@{tag}: Case 001 is missing as the first case")
+
+                    if key == "case-001" and not page.locator(".argument-flow > li").count():
                         fail(f"{key}@{tag}: Case 001 flowchart did not render")
 
                     if key == "sermons":
@@ -340,12 +348,16 @@ def check_browser(fail, shots: Path | None) -> None:
                     if shots:
                         page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
 
+                    page.goto(f"http://127.0.0.1:{port}{CASE_LIST_ROUTE}#case-b4", wait_until="networkidle")
+                    if not page.url.endswith(f"{CASE_001_ROUTE}#case-b4") or not page.locator("#case-b4[open]").count():
+                        fail("case-001@desktop: legacy bookmark did not open the Greek word map")
+
                     failed_case = ctx.new_page()
                     failed_case.route("**/case-001.json", lambda route: route.fulfill(status=503))
-                    failed_case.goto(f"http://127.0.0.1:{port}/apologetics/challenge/", wait_until="networkidle")
+                    failed_case.goto(f"http://127.0.0.1:{port}{CASE_001_ROUTE}", wait_until="networkidle")
                     if "The flowchart could not load." not in failed_case.locator(".case-status").inner_text():
-                        fail("challenge@desktop: missing message when Case 001 data fails to load")
-                    check_rendered_json_links(failed_case, "challenge@desktop with unavailable data", fail)
+                        fail("case-001@desktop: missing message when Case 001 data fails to load")
+                    check_rendered_json_links(failed_case, "case-001@desktop with unavailable data", fail)
                     failed_case.close()
 
                 ctx.close()

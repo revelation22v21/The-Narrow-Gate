@@ -1333,6 +1333,37 @@ html:has(body.page-home) {
   padding: var(--space-resume-top) var(--gutter) var(--space-20);
 }
 
+.case-index {
+  padding-block-start: var(--space-page-top);
+}
+
+.case-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-list .apologetics-choice {
+  min-block-size: 0;
+  padding: var(--space-6);
+  gap: var(--space-5);
+}
+
+.case-list .apologetics-choice-title {
+  font-size: var(--text-36);
+}
+
+.case-number {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  letter-spacing: var(--tracking-smallcaps);
+  text-transform: uppercase;
+  color: var(--ink-accent);
+}
+
 .narrow-prose {
   margin: var(--space-6) 0 0;
   font-family: var(--font-serif);
