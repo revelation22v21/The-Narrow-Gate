@@ -1,0 +1,733 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-002",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament passages are paired with Scrivener’s Greek Textus Receptus (1894), and Old Testament passages with the Hebrew Westminster Leningrad Codex. The Greek and Hebrew tables show selected forms for the passages under discussion.",
+  "principle": "Distinguish what each passage states from the theological conclusions drawn from it.",
+  "root": {
+    "id": "CTB-002",
+    "kind": "challenge",
+    "title": "Can a truly saved person lose salvation?",
+    "summary": "Does God preserve everyone he has truly saved through faith in Christ to the end?",
+    "scripture": [
+      "John 6:37–40",
+      "John 10:27–30",
+      "Romans 8:28–39",
+      "Hebrews 6:4–12",
+      "Hebrews 10:10–14"
+    ],
+    "context": "Eternal security asks about the final salvation of a person who has genuinely been born again. The case weighs Christ’s promises, the Spirit’s work, and the strongest warnings about falling away.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Establish the shared facts",
+        "summary": "Salvation begins with God’s grace. Scripture also calls believers to continue in faith and repentance.",
+        "scripture": [
+          "Ephesians 2:1–10",
+          "Titus 3:3–7"
+        ],
+        "context": "The central dispute concerns whether a person who has truly received saving life can finally repudiate Christ and perish. Several passages also address different outcomes, including chastening, loss of reward, and exclusion from a covenant community.",
+        "children": [
+          {
+            "id": "A1",
+            "kind": "text",
+            "title": "Grace, faith, and good works",
+            "summary": "Good works have a place in the life grace creates.",
+            "scripture": [
+              "Ephesians 2:8–10",
+              "Titus 2:11–14",
+              "Romans 6:1–4",
+              "James 2:14–26"
+            ],
+            "context": "Paul identifies grace as the source of salvation, received through faith, and describes good works as God’s purpose for those created in Christ. Romans 6 treats union with Christ as a summons to new life. James asks what kind of faith can save and brings its character into view through its fruits.",
+            "children": []
+          },
+          {
+            "id": "A2",
+            "kind": "text",
+            "title": "A saved person can still sin",
+            "summary": "Christ provides advocacy, correction, and restoration for his people.",
+            "scripture": [
+              "1 John 1:8–2:2",
+              "Galatians 5:13–26",
+              "Luke 22:31–34",
+              "John 21:15–19",
+              "Hebrews 12:5–11",
+              "Hebrews 12:1–4"
+            ],
+            "context": "John writes so believers will avoid sin and points those who do sin to Christ as their advocate. Galatians describes an ongoing struggle between flesh and Spirit. Peter’s denial was serious and Christ prayed for him, anticipated his return, and commissioned him again. Hebrews describes painful discipline as part of being treated as children.",
+            "children": []
+          },
+          {
+            "id": "A3",
+            "kind": "text",
+            "title": "Profession, participation, and saving faith",
+            "summary": "Visible discipleship and striking experiences can coexist with a heart Christ knows to be unbelieving.",
+            "scripture": [
+              "Matthew 7:15–23",
+              "John 2:23–25",
+              "John 6:60–71",
+              "1 John 2:18–27"
+            ],
+            "context": "Jesus distinguishes people’s claims and works from knowing them. John describes some initial belief in response to signs while Jesus knows what is in people. In John 6, many disciples depart and Jesus identifies unbelief. First John connects a specific departure and denial of the Son with a prior lack of belonging. These examples give a category to test in each warning passage.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Verses affirming eternal security",
+        "summary": "The affirming passages ground assurance in Christ’s keeping, the Spirit’s seal, and God’s covenant work.",
+        "scripture": [
+          "John 10:27–30",
+          "Romans 8:28–39",
+          "Ephesians 1:13–14",
+          "Hebrews 10:10–18",
+          "Ezekiel 36:22–32"
+        ],
+        "context": "Read each promise with its audience and stated outcome. The case for security is cumulative.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "John 5 and 6 · Life now and resurrection at the last day",
+            "summary": "In John 5:24 the believer has everlasting life and “is passed from death unto life.” Jesus promises to raise those given to him in John 6.",
+            "scripture": [
+              "John 5:19–29",
+              "John 6:26–45",
+              "John 6:60–71",
+              "Isaiah 54:10–14"
+            ],
+            "context": "After feeding the crowd, Jesus redirects their hunger to himself as the bread of life. Coming and believing are paired in John 6:35. The Father gives and draws, and the Son promises to lose none of what the Father has given him. Isaiah’s promise about the Lord teaching restored Zion supplies the background to John 6:45.\n\nIn John 5:24, ἔχει speaks of present possession and μεταβέβηκεν describes an accomplished passage with a present result. The larger assurance rests on the promise itself and its context. The verb forms identify what has happened for the believer, while the debate about later apostasy draws on the rest of the discourse.",
+            "children": []
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "John 10 · Christ knows and keeps his sheep",
+            "summary": "Jesus gives the sheep eternal life and says “they shall never perish.”",
+            "scripture": [
+              "John 10:22–30",
+              "John 6:37–40"
+            ],
+            "context": "At the Feast of Dedication Jesus answers people who are challenging his identity. His sheep hear his voice and follow him. He knows them, gives them life, and places their safety in his hand and his Father’s hand.\n\nThe promise that the sheep will never perish and the promise against snatching are separate clauses. The first bears directly on the final outcome. The remaining question is whether hearing and following describe sheep Christ will preserve or name a relationship that can end.",
+            "children": [],
+            "forms_caption": "Two clauses in John 10:28",
+            "forms": [
+              {
+                "greek": "οὐ μὴ ἀπόλωνται εἰς τὸν αἰῶνα",
+                "gloss": "they shall never perish",
+                "scripture": [
+                  "John 10:28"
+                ]
+              },
+              {
+                "greek": "οὐχ ἁρπάσει τις",
+                "gloss": "no one will seize or snatch",
+                "scripture": [
+                  "John 10:28–29"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Romans 8 · Justified, glorified, and held in Christ’s love",
+            "summary": "The people Paul describes as justified are also described as glorified.",
+            "scripture": [
+              "Romans 8:12–17",
+              "Romans 8:28–39",
+              "Psalm 44:20–26"
+            ],
+            "context": "Romans 8 follows those called according to God’s purpose through justification to glorification. The closing questions appeal to God’s verdict and to Christ’s death, resurrection, and intercession. Paul quotes Psalm 44 about suffering for God’s sake. His list includes present and future threats and embraces the created order. The chapter also describes those led by the Spirit and speaks of putting sinful deeds to death.",
+            "children": []
+          },
+          {
+            "id": "S4",
+            "kind": "evidence",
+            "title": "Ephesians 1 and 4 · The Spirit seals believers",
+            "summary": "The Spirit is God’s pledge of the inheritance, and Ephesians ties the seal to the day of redemption.",
+            "scripture": [
+              "Ephesians 1:3–14",
+              "Ephesians 4:25–32",
+              "2 Corinthians 1:18–22",
+              "2 Corinthians 5:1–5"
+            ],
+            "context": "The readers heard the gospel, believed, and were sealed. Paul calls the Spirit the earnest of their inheritance. Ephesians 4 addresses the conduct of those same people, urging them to avoid grieving the Spirit by whom they are sealed. This argument rests on the giver, the pledge, and its stated destination. A verb tense or a modern analogy about breaking a seal gives no independent proof of the disputed outcome.",
+            "children": [],
+            "forms_caption": "The seal and the pledge in Ephesians 1:13–14",
+            "forms": [
+              {
+                "greek": "ἐσφραγίσθητε",
+                "gloss": "ye were sealed, an aorist passive",
+                "scripture": [
+                  "Ephesians 1:13"
+                ]
+              },
+              {
+                "greek": "ἀρραβών",
+                "gloss": "earnest, a pledge or down payment",
+                "scripture": [
+                  "Ephesians 1:14",
+                  "2 Corinthians 1:22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S5",
+            "kind": "evidence",
+            "title": "Hebrews 7 and 10 · Christ’s sacrifice and priesthood endure",
+            "summary": "A permanent priest intercedes continually, and a single offering secures lasting access.",
+            "scripture": [
+              "Hebrews 7:23–28",
+              "Hebrews 10:10–25",
+              "Jeremiah 31:31–34"
+            ],
+            "context": "Hebrews contrasts many mortal priests and repeated offerings with Christ’s enduring priesthood and finished offering. Hebrews 10:14 says he “hath perfected for ever them that are sanctified.” The chapter describes enduring sacrificial cleansing and access to God. It then calls the hearers to draw near and hold fast because the one who promised is faithful. This is the strongest setting for the question whether the benefits of the finished sacrifice can fail for someone truly sanctified by it.",
+            "children": []
+          },
+          {
+            "id": "S6",
+            "kind": "evidence",
+            "title": "Ezekiel and Jeremiah · A new heart and covenant faithfulness",
+            "summary": "God promises cleansing, a new heart, and his Spirit’s work in obedience.",
+            "scripture": [
+              "Ezekiel 36:22–32",
+              "Ezekiel 11:17–20",
+              "Jeremiah 31:31–34",
+              "Jeremiah 32:36–41",
+              "Hebrews 8:6–13"
+            ],
+            "context": "Ezekiel addresses Israel’s restoration for the sake of the Lord’s name. God promises to gather, cleanse, and put his Spirit within his people, causing them to walk in his ways. Jeremiah’s covenant promises join forgiveness and a law written within the people. Hebrews applies Jeremiah 31 in explaining the new covenant. The restoration setting matters when drawing an inference about the final destiny of an individual believer.",
+            "children": [],
+            "forms_caption": "A new heart and a new spirit in Ezekiel 36:26",
+            "forms": [
+              {
+                "hebrew": "לֵב חָדָשׁ",
+                "gloss": "a new heart",
+                "scripture": [
+                  "Ezekiel 36:26"
+                ]
+              },
+              {
+                "hebrew": "רוּחַ חֲדָשָׁה",
+                "gloss": "a new spirit",
+                "scripture": [
+                  "Ezekiel 36:26–27"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S7",
+            "kind": "evidence",
+            "title": "God completes and guards his work",
+            "summary": "God’s faithfulness gives believers reason for confidence as they await Christ.",
+            "scripture": [
+              "Philippians 1:3–11",
+              "1 Peter 1:3–9",
+              "1 Thessalonians 5:23–24",
+              "2 Timothy 1:8–14",
+          "Jude 1:20–25",
+              "Philippians 2:12–13",
+              "1 Corinthians 1:4–9"
+            ],
+            "context": "Paul’s confidence in Philippians grows out of the church’s participation in the gospel and looks to the day of Jesus Christ. First Peter pairs a reserved inheritance with God’s power guarding believers through faith as they suffer. Jude calls believers to keep themselves in God’s love and praises the one able to keep them from falling. Read the promises and their calls to faith side by side.",
+            "children": []
+          },
+          {
+            "id": "S8",
+            "kind": "evidence",
+            "title": "First John · You may know that you have eternal life",
+            "summary": "God’s testimony locates life in his Son and grounds present assurance.",
+            "scripture": [
+              "1 John 2:18–27",
+              "1 John 5:4–13",
+              "1 John 5:18–21"
+            ],
+            "context": "John writes to people who believe in the name of the Son of God so they may know that they have eternal life. The letter also calls its readers to abide in what they heard and identifies Christ-denying teachers who left the community. Assurance looks to God’s testimony about the Son. The letter also gives readers ways to recognize allegiance to the Son.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "Test the premises",
+        "summary": "Ask who is in view, what outcome the passage names, and what must be inferred.",
+        "scripture": [
+          "John 10:26–30",
+          "Ephesians 1:13–14",
+          "Hebrews 3:12–14",
+          "Hebrews 6:4–12"
+        ],
+        "context": "The conclusion about loss of salvation requires evidence that the person previously had saving life and that the threatened outcome is final condemnation. A promise of security has to be applied to the people it actually describes.",
+        "children": [
+          {
+            "id": "P1",
+            "kind": "supported",
+            "title": "God is the keeper and giver",
+            "summary": "The main assurance texts repeatedly appeal to the action of God and Christ.",
+            "scripture": [
+              "John 6:37–40",
+              "Romans 8:31–39",
+              "1 Peter 1:3–9"
+            ],
+            "context": "Christ’s intercession and future resurrection give the security reading a positive case independent of any explanation of the warnings.",
+            "children": []
+          },
+          {
+            "id": "P2",
+            "kind": "unsupported",
+            "title": "Can a profession establish regeneration?",
+            "summary": "A profession or temporary reception leaves the question of saving faith open.",
+            "scripture": [
+              "Matthew 7:21–23",
+              "Luke 8:11–15",
+              "1 John 2:18–27"
+            ],
+            "context": "First John identifies a particular departure from apostolic confession and fellowship. Matthew 7 and Luke 8 supply further examples of appearances that need to be tested. Apply the distinction in context, with care about claiming to know a person’s final state.",
+            "children": []
+          },
+          {
+            "id": "P3",
+            "kind": "contested",
+            "title": "What does continuing faith establish?",
+            "summary": "Both readings take perseverance seriously. They differ on how preservation and continuing faith are related.",
+            "scripture": [
+              "Hebrews 3:6–14",
+              "Colossians 1:21–23",
+              "1 Peter 1:3–9"
+            ],
+            "context": "On a perseverance reading, continuing faith is the fruit and means of God’s preservation. On a conditional reading, God supplies saving grace and the call to continue remains a condition a person can finally reject. In Hebrews 3:14 the perfect γεγόναμεν describes becoming partakers of Christ and stands beside a condition about holding firm. Both the grammar and the wilderness context deserve attention.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Warning passages and replies",
+        "summary": "Read the warnings at their full strength alongside the promises.",
+        "scripture": [
+          "Hebrews 6:4–12",
+          "Hebrews 10:19–39",
+          "John 15:1–11",
+          "2 Peter 2:17–22"
+        ],
+        "context": "Each branch traces the warning in context, explains the case against eternal security, and tests the reply against the language of the passage.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "objection",
+            "title": "Hebrews 6:4–12 · Falling away and impossible renewal",
+            "summary": "“It is impossible” governs the warning about renewal to repentance. Who are the people described?",
+            "scripture": [
+              "Hebrews 5:11–6:12",
+              "Hebrews 6:13–20"
+            ],
+            "context": "The writer urges maturity and describes people once enlightened who tasted the heavenly gift and became partakers of the Holy Ghost. Their falling away is linked to crucifying the Son of God afresh and exposing him to shame. The passage then pictures land receiving rain and producing either useful plants or thorns, and expresses confidence in better things for the readers.",
+            "children": [
+              {
+                "id": "E1A",
+                "kind": "evidence",
+                "title": "What the Greek wording establishes",
+                "summary": "The experience described is substantial, and the impossibility is stated plainly.",
+                "scripture": [
+                  "Hebrews 6:4–6",
+                  "Hebrews 2:9",
+                  "Hebrews 3:1–14",
+                  "Hebrews 6:18"
+                ],
+                "context": "In the Greek, παραπεσόντας is an aorist participle alongside the preceding participles for enlightenment, tasting and participation. The KJV uses an English conditional to express the sequence. That wording supplies no proof that falling away is counterfactual. Hebrews 2:9 uses the same verb for Christ tasting death, so the force of tasting has to be determined from context. Hebrews 6:18 uses ἀδύνατον for the impossibility of God lying, a nearby reason to take the term seriously.",
+                "children": [],
+                "forms_caption": "Falling away, participation, and renewal in Hebrews 6",
+                "forms": [
+                  {
+                    "greek": "μετόχους",
+                    "gloss": "partakers or sharers",
+                    "scripture": [
+                      "Hebrews 6:4",
+                      "Hebrews 3:14"
+                    ]
+                  },
+                  {
+                    "greek": "παραπεσόντας",
+                    "gloss": "having fallen away, an aorist participle",
+                    "scripture": [
+                      "Hebrews 6:6"
+                    ]
+                  },
+                  {
+                    "greek": "ἀδύνατον",
+                    "gloss": "impossible",
+                    "scripture": [
+                      "Hebrews 6:4",
+                      "Hebrews 6:18"
+                    ]
+                  },
+                  {
+                    "greek": "πάλιν ἀνακαινίζειν εἰς μετάνοιαν",
+                    "gloss": "to renew again unto repentance",
+                    "scripture": [
+                      "Hebrews 6:6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "E1B",
+                "kind": "response",
+                "title": "Eternal-security reading · Privilege and regeneration",
+                "summary": "The same rain produces different fruit. Verse 9 gives a reason to distinguish real spiritual privilege from saving participation.",
+                "scripture": [
+                  "Hebrews 6:4–12",
+                  "Matthew 7:21–23",
+                  "1 John 2:18–27"
+                ],
+                "context": "This reading takes the experiences seriously as blessings people share in the covenant community. The differing yields of the land and the author’s reference to things that accompany salvation give a contextual basis for distinguishing those blessings from regeneration. The pressure point is the strength of the Holy Ghost participation and renewal language. Verse 9 favors the distinction on this reading and still leaves room for a pastoral contrast between apostates and the readers.",
+                "children": []
+              },
+              {
+                "id": "E1C",
+                "kind": "objection",
+                "title": "Conditional-security reading · The scope of impossible renewal",
+                "summary": "If these people were regenerate, this warning describes an apostasy from which renewal is impossible.",
+                "scripture": [
+                  "Hebrews 6:4–8",
+                  "Hebrews 10:26–31",
+                  "Luke 22:31–34",
+                  "John 21:15–19"
+                ],
+                "context": "This reading takes the descriptions as saving participation and the repudiation of Christ as decisive. The implication challenges a cycle of losing and regaining salvation through ordinary sins and renewed repentance. It also leaves conditional accounts of irreversible apostasy logically possible. Peter’s restoration shows why the scope matters. The text describes a particular repudiation of Christ and its stated consequence. Some readers connect the impossibility to the continuing repudiation described by the present participles. That observation leaves a later restoration unestablished.",
+                "children": []
+              },
+              {
+                "id": "E1D",
+                "kind": "contested",
+                "title": "Can the warning itself preserve believers?",
+                "summary": "Hebrews uses both warning and assurance to call its hearers to diligence.",
+                "scripture": [
+                  "Hebrews 6:9–12",
+                  "Hebrews 6:17–20",
+                  "Hebrews 10:35–39"
+                ],
+                "context": "A warning can name a real danger and function as one way God keeps believers holding fast. The author follows the warning with confidence, an exhortation to diligence, and the oath that anchors hope. A purely hypothetical reading carries the burden of explaining the participles and the severity of the image. The passage also leaves disagreement over whether the people described were previously regenerate.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "E2",
+            "kind": "objection",
+            "title": "Hebrews 10:26–39 · Wilful sin and covenant blood",
+            "summary": "The objection centers on the person said to have been sanctified by covenant blood.",
+            "scripture": [
+              "Hebrews 10:10–14",
+              "Hebrews 10:19–39",
+              "Numbers 15:27–31"
+            ],
+            "context": "The exhortation to draw near and hold fast follows the announcement of Christ’s sufficient offering. Verse 29 explains the wilful sin in terms of trampling the Son, profaning his blood and insulting the Spirit of grace. The rejection is especially severe because Christ is the only sacrifice. The author ends by contrasting drawing back with faith and by expressing confidence in the hearers.",
+            "children": [
+              {
+                "id": "E2A",
+                "kind": "response",
+                "title": "What does “he was sanctified” mean here?",
+                "summary": "The crucial question is whether covenant consecration in verse 29 denotes saving union.",
+                "scripture": [
+                  "Hebrews 10:10–14",
+                  "Hebrews 10:26–31",
+                  "Hebrews 10:35–39"
+                ],
+                "context": "A security reading understands sanctification in this warning as a real setting apart within the covenant community. The rival reading hears personal sanctification like the sanctification described earlier in the chapter and presses the same word against that distinction. The statement that there remains no sacrifice gives the danger its force on either reading. Explain the difference in use from the context rather than assuming it from the doctrine.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "E3",
+            "kind": "objection",
+            "title": "John 15:1–11 · The branches and the vine",
+            "summary": "Jesus warns that branches “in me” can be taken away. He calls his disciples to abide and bear fruit.",
+            "scripture": [
+              "John 13:10–11",
+              "John 13:21–30",
+              "John 15:1–11",
+              "1 John 2:18–27"
+            ],
+            "context": "The conditional reading presses the force of belonging to the vine and the result of being cast into the fire. The security reply reads the vine image in the setting of discipleship, where visible attachment and lasting fruit can diverge. Judas, who has already left the room, illustrates that category from the preceding discourse. The vine passage itself leaves the fruitless branches unnamed. The strength of “in me” is the point the reply must address.",
+            "children": []
+          },
+          {
+            "id": "E4",
+            "kind": "objection",
+            "title": "2 Peter 2:17–22 · Escape and renewed entanglement",
+            "summary": "Peter describes a real escape through knowledge of Christ and a worse return to corruption.",
+            "scripture": [
+              "2 Peter 1:2–11",
+              "2 Peter 2:1–3",
+              "2 Peter 2:17–22"
+            ],
+            "context": "The setting is a warning about false teachers offering liberty while serving corruption. The conditional reading argues that escape and knowledge sound like saving experience. The security reply points to the dog and sow whose return reveals a continuity of disposition, and reads the escape as substantial reform or participation. The proverb supports that reading without identifying every prior spiritual state, and the word for knowledge also has strong uses elsewhere in the letter.",
+            "children": []
+          },
+          {
+            "id": "E5",
+            "kind": "objection",
+            "title": "Romans 11:11–24 · Standing by faith and being cut off",
+            "summary": "Gentile branches stand by faith and face removal if they fail to continue in God’s goodness.",
+            "scripture": [
+              "Romans 9:1–8",
+              "Romans 11:11–24",
+              "Romans 11:25–32"
+            ],
+            "context": "Paul addresses Gentiles tempted to boast over unbelieving Israel. The olive tree concerns participation in the people and promises of God. Natural branches can be grafted in again if they do not remain in unbelief. That community and covenant setting supports the reply that removal by itself leaves prior individual regeneration unsettled. The conditional argument still has the force of the warning addressed to people who currently stand by faith.",
+            "children": []
+          },
+          {
+            "id": "E6",
+            "kind": "objection",
+            "title": "Galatians 5:1–6 · Fallen from grace",
+            "summary": "Paul warns people seeking justification by the law that they have fallen from grace.",
+            "scripture": [
+              "Galatians 2:15–21",
+              "Galatians 3:1–5",
+              "Galatians 5:1–6",
+              "Galatians 5:13–26"
+            ],
+            "context": "The dispute concerns circumcision as a requirement for right standing with God. Receiving it on those terms obliges a person to the whole law and abandons reliance on Christ as the ground of justification. The wording about severance gives the conditional reading its force. The security reply sees Paul exposing a shift in the ground a person relies on, while the letter also places Christian freedom in the service of love and life by the Spirit.",
+            "children": []
+          },
+          {
+            "id": "E7",
+            "kind": "objection",
+            "title": "Endurance and faith that lasts",
+            "summary": "The warnings about holding fast belong beside the promises of keeping.",
+            "scripture": [
+              "Hebrews 3:7–19",
+              "Psalm 95:7–11",
+              "Colossians 1:19–23",
+              "Matthew 24:4–14",
+              "Luke 8:11–15",
+              "1 Corinthians 15:1–4",
+              "Matthew 13:18–23"
+            ],
+            "context": "Hebrews draws on the wilderness generation and its unbelief. Colossians links final presentation to continuing in faith. Matthew 24 places endurance amid persecution and deception in Jesus’ prophetic discourse, where the scope of salvation should be argued from context. Luke describes people who believe for a time, have no root, and fall away under testing. These passages support the necessity of persevering faith. The dispute is whether continuing faith is the fruit of God’s keeping or a relationship a regenerate person can finally abandon.",
+            "children": []
+          },
+          {
+            "id": "E8",
+            "kind": "objection",
+            "title": "Castaway, discipline, and loss of reward",
+            "summary": "The New Testament names distinct outcomes for different kinds of failure.",
+            "scripture": [
+              "1 Corinthians 3:5–17",
+              "1 Corinthians 9:19–10:13",
+              "1 Corinthians 11:27–32",
+              "2 Corinthians 5:9–10",
+              "Romans 14:10–12"
+            ],
+            "context": "Paul calls himself to discipline in the context of a race, preaching, and an incorruptible crown. The word ἀδόκιμος describes being disapproved or failing a test. The wilderness warning in the next chapter keeps the danger serious. The builder in 1 Corinthians 3 can suffer loss and still be saved, and 1 Corinthians 11 explicitly distinguishes chastening from condemnation with the world. Those texts establish the distinctions without assigning every warning to the same outcome.",
+            "children": []
+          },
+          {
+            "id": "E9",
+            "kind": "objection",
+            "title": "Ezekiel 18 · The righteous person who turns away",
+            "summary": "Ezekiel’s warning about turning and dying is personal and morally serious.",
+            "scripture": [
+              "Ezekiel 18:1–4",
+              "Ezekiel 18:19–32",
+              "Ezekiel 36:22–28"
+            ],
+            "context": "Israel’s proverb about parents and children prompts a teaching on individual responsibility before God. The chapter speaks of the righteous turning to iniquity and the wicked turning and living. The historical setting is covenant accountability and judgment. An argument about losing New Testament regeneration must establish that Ezekiel’s description of righteousness and death carries those specific meanings here.",
+            "children": []
+          },
+          {
+            "id": "E10",
+            "kind": "objection",
+            "title": "Shipwreck, denial, and the falling away",
+            "summary": "These passages name serious departures and call hearers to faithfulness.",
+            "scripture": [
+              "1 Timothy 1:18–20",
+              "1 Timothy 4:1–5",
+              "2 Timothy 2:8–19",
+              "2 Thessalonians 2:1–4",
+              "Revelation 2:8–11"
+            ],
+            "context": "First Timothy says some made shipwreck concerning faith and speaks of later departures. Second Timothy puts Christ’s faithfulness alongside the warning that he will deny those who deny him. Second Thessalonians describes the falling away in a passage about the day of Christ. Revelation calls a persecuted church to faithfulness even to death. These texts give real reasons to heed the warnings. The previous saving state of the people involved must be established separately.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Reconcile the texts",
+        "summary": "Keep assurance, perseverance, discipline, and apostasy in view together.",
+        "scripture": [
+          "Hebrews 6:4–20",
+          "Hebrews 10:14–39",
+          "John 10:27–30",
+          "1 John 2:18–27"
+        ],
+        "context": "Hebrews itself gives a severe warning and a firm anchor of hope in the same chapter. It sets Christ’s effective sacrifice and the warning against rejecting that sacrifice in the same argument. There is room to ask what kind of experience precedes a departure and what outcome follows it.",
+        "children": [
+          {
+            "id": "R1",
+            "kind": "response",
+            "title": "How warnings work with God’s promises",
+            "summary": "God’s promise supports the duty to hold fast and encourage one another.",
+            "scripture": [
+              "Hebrews 3:12–14",
+              "Hebrews 6:9–20",
+              "Hebrews 10:23–25",
+              "Jude 1:20–25",
+              "Philippians 2:12–13"
+            ],
+            "context": "Hebrews appeals to God’s faithfulness as the reason to hold fast and gather. It instructs believers to exhort one another so people are kept from hardening. The preservation reading takes the warnings as part of the way God sustains faith. The conditional reading agrees on the need for exhortation and treats wilful abandonment as an outcome possible for a true believer.",
+            "children": []
+          },
+          {
+            "id": "R2",
+            "kind": "decision",
+            "title": "Do the named examples establish loss of salvation?",
+            "summary": "In each example ask what Scripture establishes about prior faith and the final outcome.",
+            "scripture": [
+              "John 6:64–71",
+              "John 17:11–12",
+              "Acts 8:9–24",
+              "1 Timothy 1:18–20",
+              "2 Timothy 4:6–18",
+              "Acts 5:1–11"
+            ],
+            "children": [
+              {
+                "id": "R2A",
+                "kind": "evidence",
+                "title": "Judas and Peter",
+                "summary": "Judas’s apostolic office and Peter’s restoration illustrate different questions.",
+                "scripture": [
+                  "John 6:64–71",
+                  "John 13:10–11",
+                  "John 17:11–12",
+                  "Luke 22:31–34",
+                  "John 21:15–19"
+                ],
+                "context": "John places Judas among the Twelve, describes him with the unbelief and betrayal in view, and identifies him as the son of perdition. The scope of Jesus’ reference to those given to him in John 17 is disputed and has to be tracked alongside the apostolic group in John 6. Peter seriously denied Christ. Christ prayed for him and restored him. His story shows that a grave fall can be followed by restoration.",
+                "children": []
+              },
+              {
+                "id": "R2B",
+                "kind": "contested",
+                "title": "Simon, Demas, and other named examples",
+                "summary": "The accounts narrate belief, desertion, discipline or judgment with varying detail about final destiny.",
+                "scripture": [
+                  "Acts 8:13–24",
+                  "2 Timothy 4:9–10",
+                  "1 Timothy 1:18–20",
+                  "Acts 5:1–11",
+                  "1 Corinthians 11:30–32"
+                ],
+                "context": "Acts says Simon believed and was baptized. Peter tells him his heart is wrong and urges repentance. Paul says Demas loved the present world and deserted him. Hymenaeus and Alexander are handed over to learn a lesson. Ananias and Sapphira die under judgment. Each account establishes a serious event. None explicitly states both prior regeneration and final condemnation.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "R3",
+            "kind": "response",
+            "title": "Why judgment and repentance still matter",
+            "summary": "Justification by grace and accountability for a life lived before Christ belong in one account.",
+            "scripture": [
+              "Romans 3:21–26",
+              "Titus 3:3–8",
+              "1 John 1:8–2:2",
+              "1 Corinthians 3:10–15",
+              "2 Corinthians 5:9–10"
+            ],
+            "context": "Paul grounds right standing in grace and also expects believers to appear before Christ’s judgment seat. First Corinthians 3 gives a specific example of work tested and reward lost even though the builder is saved. First John calls for confession and points to Christ’s advocacy. Together these passages explain how a believer can be accountable for sin while depending on Christ for justification.",
+            "children": []
+          },
+          {
+            "id": "R4",
+            "kind": "inference",
+            "title": "An illustration of real exposure and belonging",
+            "summary": "Consider someone who audits a class. The lectures and discussion are real experiences, while enrollment is a separate question.",
+            "scripture": [
+              "Hebrews 6:4–9",
+              "1 John 2:18–27"
+            ],
+            "context": "The illustration shows how substantial participation and a particular status can come apart. Hebrews and First John still have to establish whether that distinction applies to the people they describe.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "summary": "Taken together, the promises give the stronger case for God preserving those he has truly saved.",
+        "scripture": [
+          "John 6:37–40",
+          "John 10:27–30",
+          "Romans 8:28–39",
+          "Ephesians 1:13–14",
+          "Hebrews 10:11–25",
+          "Hebrews 6:4–12"
+        ],
+        "context": "The case rests on Christ’s promise to lose none and raise them, the Father’s purpose, the Spirit’s pledge of the inheritance, and the lasting efficacy of Christ’s sacrifice. The warning passages are part of the argument because they expose false confidence, call believers to hold fast, and show the gravity of turning from Christ. Hebrews 6 remains the sharpest test. Its language makes both the prior participation and the prospect of impossible renewal matters to take seriously.",
+        "children": [
+          {
+            "id": "F1",
+            "kind": "supported",
+            "title": "Where to ground assurance",
+            "summary": "Look to Christ’s promise and work, and continue trusting him.",
+            "scripture": [
+              "John 5:24",
+              "Romans 8:31–39",
+              "1 John 5:9–13",
+              "Hebrews 10:19–25"
+            ],
+            "context": "The New Testament directs assurance to God’s testimony about his Son. Its calls to repentance, confession, love, and endurance belong with that testimony.",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "King James Version",
+      "url": "https://www.biblegateway.com/versions/King-James-Version-KJV-Bible/"
+    },
+    {
+      "label": "Scrivener’s 1894 Greek New Testament",
+      "url": "https://github.com/byztxt/greektext-scrivener"
+    },
+    {
+      "label": "Westminster Leningrad Codex and Hebrew morphology",
+      "url": "https://github.com/openscriptures/morphhb"
+    },
+    {
+      "label": "Hebrews 6 in Scrivener’s Greek text",
+      "url": "https://biblehub.com/tr94/hebrews/6.htm"
+    },
+    {
+      "label": "Hebrews 10 in Scrivener’s Greek text",
+      "url": "https://biblehub.com/tr94/hebrews/10.htm"
+    },
+    {
+      "label": "Perseverance reading · Canons of Dort, Fifth Main Point",
+      "url": "https://www.crcna.org/welcome/beliefs/confessions/canons-dort"
+    },
+    {
+      "label": "Conditional-security reading · Security in Christ",
+      "url": "https://evangelicalarminians.org/the-facts-of-salvation-s-security-in-christ/"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CASE_LIST_ROUTE = "/apologetics/challenge/"
 CASE_001_ROUTE = CASE_LIST_ROUTE + "case-001/"
+CASE_002_ROUTE = CASE_LIST_ROUTE + "case-002/"
 
 PAGES = [
     ("home", "/", "index.html"),
@@ -45,6 +46,7 @@ PAGES = [
     ("apologetics", "/apologetics/", "apologetics/index.html"),
     ("case-list", CASE_LIST_ROUTE, "apologetics/challenge/index.html"),
     ("case-001", CASE_001_ROUTE, "apologetics/challenge/case-001/index.html"),
+    ("case-002", CASE_002_ROUTE, "apologetics/challenge/case-002/index.html"),
     ("bible", "/bible/", "bible/index.html"),
     ("contact", "/contact/", "contact/index.html"),
     ("support", "/support/", "support/index.html"),
@@ -116,7 +118,7 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        if key in ("bible", "case-list", "case-001"):
+        if key in ("bible", "case-list", "case-001", "case-002"):
             expected_active = "/apologetics/"
         elif key == "support":
             expected_active = "/contact/"
@@ -281,9 +283,11 @@ def check_browser(fail, shots: Path | None) -> None:
                         cards = page.get_by_role("list", name="Cases").get_by_role("link")
                         if not cards.count() or cards.first.get_attribute("href") != CASE_001_ROUTE:
                             fail(f"{key}@{tag}: Case 001 is missing as the first case")
+                        if cards.count() < 2 or cards.nth(1).get_attribute("href") != CASE_002_ROUTE:
+                            fail(f"{key}@{tag}: Case 002 is missing as the second case")
 
-                    if key == "case-001" and not page.locator(".argument-flow > li").count():
-                        fail(f"{key}@{tag}: Case 001 flowchart did not render")
+                    if key in ("case-001", "case-002") and not page.locator(f".argument-flow #case-ctb-{key[-3:]}").count():
+                        fail(f"{key}@{tag}: the correct flowchart did not render")
 
                     if key == "sermons":
                         expected_sermons = len(

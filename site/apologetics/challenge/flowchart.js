@@ -6,7 +6,6 @@ import { readingLinks } from "/scripture.js";
   const argumentFlow = document.querySelector(".argument-flow");
   const status = document.querySelector(".case-status");
   const sources = document.querySelector(".case-sources");
-  const caseUrl = new URL("./case-001.json", import.meta.url);
   const kindLabels = {
     challenge: "Challenge",
     text: "Scriptural premise",
@@ -51,14 +50,15 @@ import { readingLinks } from "/scripture.js";
     return list;
   }
 
-  function wordMap(forms) {
+  function wordMap(forms, caption) {
     const figure = create("figure", "word-map");
-    figure.append(create("figcaption", "", "Seven forms of πειράζω (Strong’s G3985)"));
+    figure.append(create("figcaption", "", caption));
     const entries = create("dl");
     for (const form of forms) {
       const row = create("div");
-      const word = create("span", "", form.greek);
-      word.lang = "grc";
+      const word = create("span", "", form.hebrew ?? form.greek);
+      word.lang = form.hebrew ? "he" : "grc";
+      if (form.hebrew) word.dir = "rtl";
       const term = create("dt");
       term.append(word, " · " + form.gloss);
       const examples = create("dd");
@@ -91,7 +91,7 @@ import { readingLinks } from "/scripture.js";
     for (const paragraph of (node.context || "").split(/\n+/).filter(Boolean)) {
       content.append(create("p", "", paragraph));
     }
-    if (node.forms?.length) content.append(wordMap(node.forms));
+    if (node.forms?.length) content.append(wordMap(node.forms, node.forms_caption ?? node.title));
     if (node.question) content.append(create("p", "argument-question", node.question));
     if (node.children.length) {
       const children = create("ul", "argument-children");
@@ -149,8 +149,8 @@ import { readingLinks } from "/scripture.js";
   });
 
   window.addEventListener("hashchange", () => revealNode(location.hash, false));
-  status.textContent = "Loading Case 001…";
-  fetch(caseUrl)
+  status.textContent = "Loading flowchart…";
+  fetch(argumentFlow.dataset.caseSource)
     .then((response) => {
       if (!response.ok) throw new Error("Could not load the case");
       return response.json();
