@@ -1,0 +1,95 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-002",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament passages are paired with Scrivener’s Greek Textus Receptus (1894), and Old Testament passages with the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-002",
+    "kind": "challenge",
+    "title": "Central claim",
+    "summary": "The question and main passages are pending.",
+    "scripture": [],
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Establish the shared facts",
+        "summary": "Identify what the passages say and what both readings can agree on.",
+        "scripture": [],
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Examine the scriptural evidence",
+        "scripture": [],
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "Original language",
+            "summary": "Read the KJV alongside the Greek or Hebrew and examine words that affect the argument.",
+            "scripture": [],
+            "children": []
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "Immediate context",
+            "summary": "Read the surrounding passage and identify what the author is addressing.",
+            "scripture": [],
+            "children": []
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Cross-references",
+            "summary": "Compare passages that address the same question.",
+            "scripture": [],
+            "children": []
+          },
+          {
+            "id": "S4",
+            "kind": "inference",
+            "title": "Doctrinal implications",
+            "summary": "Identify which conclusions follow from the passages and which require further premises.",
+            "scripture": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "Test the premises",
+        "summary": "Mark each premise as supported, unsupported, or contested by the evidence.",
+        "scripture": [],
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Hear the strongest objections",
+        "summary": "Consider the strongest case for each reading and what remains difficult after the replies.",
+        "scripture": [],
+        "children": []
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Reconcile the texts",
+        "summary": "Check whether an interpretation accounts for all the relevant passages in context.",
+        "scripture": [],
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "summary": "State what Scripture establishes and which questions remain open.",
+        "scripture": [],
+        "children": []
+      }
+    ]
+  },
+  "sources": []
+}
