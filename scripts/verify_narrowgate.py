@@ -355,7 +355,10 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail("case-001@desktop: legacy bookmark did not open the Greek word map")
 
                     failed_case = ctx.new_page()
-                    failed_case.route("**/case-001.json", lambda route: route.fulfill(status=503))
+                    failed_case.route(
+                        lambda url: urlsplit(url).path == f"{CASE_LIST_ROUTE}case-001.json",
+                        lambda route: route.fulfill(status=503),
+                    )
                     failed_case.goto(f"http://127.0.0.1:{port}{CASE_001_ROUTE}", wait_until="networkidle")
                     if "The flowchart could not load." not in failed_case.locator(".case-status").inner_text():
                         fail("case-001@desktop: missing message when Case 001 data fails to load")
