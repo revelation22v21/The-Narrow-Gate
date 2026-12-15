@@ -218,16 +218,31 @@
   margin: var(--space-4) 0;
 }
 
-.word-map img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border: var(--border-width) solid var(--hairline-strong);
+.word-map > dl {
+  margin: var(--space-2) 0 0;
+}
+
+.word-map dl > div {
+  padding-block: var(--space-2);
+  border-block-start: var(--border-width) solid var(--hairline);
+}
+
+.word-map dt {
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.word-map dd {
+  margin-inline: 0;
+}
+
+.word-map .scripture-links {
+  margin-block-end: 0;
 }
 
 .word-map figcaption {
-  margin-block-start: var(--space-2);
   font-size: var(--text-14);
+  font-weight: 600;
 }
 
 .case-sources {

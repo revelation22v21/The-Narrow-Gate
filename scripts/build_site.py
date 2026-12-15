@@ -91,6 +91,19 @@ class Doc:
         return self.meta["title"]
 
 
+def published_body(slug: str, text: str) -> str:
+    """Keep the recovered source and use the site's reading editions in its presentation."""
+    if slug == "who-wrote-the-second-law-ten-commandments":
+        main, omitted, _ = text.partition("\n**Additionally**")
+        if omitted:
+            return (main.rstrip() + "\n\n**Editorial note**\n\n"
+                    "The original appendix compared several translations. "
+                    "The passages cited below provide the KJV and Hebrew readings.\n")
+    if slug == "where-did-king-josiah-die":
+        return re.sub(r'\[a\]\(http://www\.biblegateway\.com/[^)]+\)', 'a', text, count=1)
+    return text
+
+
 def load_docs(catalog: dict) -> tuple[dict[str, Doc], dict[str, Doc]]:
     out = {}
     for kind, entries in (("article", catalog["articles"]), ("page", catalog["pages"])):
@@ -100,7 +113,8 @@ def load_docs(catalog: dict) -> tuple[dict[str, Doc], dict[str, Doc]]:
             m = FRONTMATTER.match(text)
             if not m:
                 raise SystemExit(f"{entry['file']}: missing frontmatter")
-            docs[entry["slug"]] = Doc(entry["slug"], kind, yaml.safe_load(m.group(1)), m.group(2), entry)
+            body = published_body(entry["slug"], m.group(2))
+            docs[entry["slug"]] = Doc(entry["slug"], kind, yaml.safe_load(m.group(1)), body, entry)
         out[kind] = docs
     return out["article"], out["page"]
 
@@ -1020,7 +1034,7 @@ def build_404() -> str:
 
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> int:

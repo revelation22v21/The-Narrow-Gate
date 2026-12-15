@@ -1,10 +1,12 @@
+import { readingLinks } from "/scripture.js";
+
 (() => {
   "use strict";
 
   const argumentFlow = document.querySelector(".argument-flow");
   const status = document.querySelector(".case-status");
   const sources = document.querySelector(".case-sources");
-  const caseUrl = new URL("./case-001.json", document.currentScript.src);
+  const caseUrl = new URL("./case-001.json", import.meta.url);
   const kindLabels = {
     challenge: "Challenge",
     text: "Scriptural premise",
@@ -40,32 +42,31 @@
   function passageLinks(references) {
     const list = create("ul", "scripture-links");
     list.setAttribute("role", "list");
-    list.setAttribute("aria-label", "Scripture references in the New King James Version");
+    list.setAttribute("aria-label", "Scripture references in KJV and the original languages");
     for (const reference of references) {
-      const passage = reference.replace(/\s*\(LXX[^)]*\)/g, "").replace(/–/g, "-");
-      const url = new URL("https://www.biblegateway.com/passage/");
-      url.searchParams.set("search", passage);
-      url.searchParams.set("version", "NKJV");
       const entry = create("li");
-      entry.append(sourceLink(reference, url));
+      entry.append(readingLinks(reference));
       list.append(entry);
     }
     return list;
   }
 
-  function wordMap() {
+  function wordMap(forms) {
     const figure = create("figure", "word-map");
-    const url = new URL("./peirazo-word-chart.png", caseUrl);
-    const link = sourceLink("", url);
-    link.setAttribute("aria-label", "Open the full-size Greek word chart");
-    const image = create("img");
-    image.src = url;
-    image.width = 2479;
-    image.height = 2399;
-    image.decoding = "async";
-    image.alt = "Seven grammatical forms of peirazō, Strong’s G3985, across ten passages. The forms and passages are listed above.";
-    link.append(image);
-    figure.append(link, create("figcaption", "", "Each equal section represents one grammatical form."));
+    figure.append(create("figcaption", "", "Seven forms of πειράζω (Strong’s G3985)"));
+    const entries = create("dl");
+    for (const form of forms) {
+      const row = create("div");
+      const word = create("span", "", form.greek);
+      word.lang = "grc";
+      const term = create("dt");
+      term.append(word, " · " + form.gloss);
+      const examples = create("dd");
+      examples.append(passageLinks(form.scripture));
+      row.append(term, examples);
+      entries.append(row);
+    }
+    figure.append(entries);
     return figure;
   }
 
@@ -90,15 +91,7 @@
     for (const paragraph of (node.context || "").split(/\n+/).filter(Boolean)) {
       content.append(create("p", "", paragraph));
     }
-    if (node.id === "B4") {
-      const chartPosition = document.createComment("Greek word chart");
-      content.append(chartPosition);
-      branch.addEventListener("toggle", function showChart() {
-        if (!branch.open) return;
-        chartPosition.replaceWith(wordMap());
-        branch.removeEventListener("toggle", showChart);
-      });
-    }
+    if (node.forms?.length) content.append(wordMap(node.forms));
     if (node.question) content.append(create("p", "argument-question", node.question));
     if (node.children.length) {
       const children = create("ul", "argument-children");

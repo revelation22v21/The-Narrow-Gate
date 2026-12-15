@@ -26,6 +26,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
+from build_site import published_body
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
@@ -107,7 +108,7 @@ def main() -> int:
                 continue
             m = FRONTMATTER.match((CONTENT / entry["file"]).read_text(encoding="utf-8"))
             yaml.safe_load(m.group(1))
-            body = m.group(2)
+            body = published_body(entry["slug"], m.group(2))
             page = BeautifulSoup(out.read_text(encoding="utf-8"), "html.parser")
             checked += 1
             chars += len(squash(BeautifulSoup(MD.render(body), "html.parser").get_text()))
