@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Advanced Bible Questions &amp; Topics — The Narrow Gate</title>
-  <meta name="description" content="Could Jesus have sinned? Follow the Scripture, Greek word study, and opposing arguments in Case 001 of Advanced Bible Questions &amp; Topics.">
+  <meta name="description" content="Browse Advanced Bible Questions &amp; Topics case studies, starting with Case 001: Could Jesus have sinned?">
   <link rel="canonical" href="https://thenarrowgate.io/apologetics/challenge/">
   <meta name="theme-color" content="#0a0a0a">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Narrow Gate">
   <meta property="og:title" content="Advanced Bible Questions &amp; Topics — The Narrow Gate">
-  <meta property="og:description" content="Could Jesus have sinned? Follow the Scripture, Greek word study, and opposing arguments in Case 001 of Advanced Bible Questions &amp; Topics.">
+  <meta property="og:description" content="Browse Advanced Bible Questions &amp; Topics case studies, starting with Case 001: Could Jesus have sinned?">
   <meta property="og:url" content="https://thenarrowgate.io/apologetics/challenge/">
   <meta property="og:image" content="https://thenarrowgate.io/assets/share-1200x630.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,12 +23,16 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
+  <script>
+    // Forward bookmarks for flowchart stages from before the case list was added.
+    if (location.hash.startsWith("#case-")) {
+      location.replace("/apologetics/challenge/case-001/" + location.search + location.hash);
+    }
+  </script>
   <script>try{var d=document.documentElement,p=JSON.parse(localStorage.getItem("cbc-reader")||"{}")||{};var raw=p.theme==="candlelight"?"dark":p.theme;d.setAttribute("data-theme",raw==="dark"?"dark":"parchment");if(p.font)d.setAttribute("data-font",p.font);if(p.size>=0&&p.size<=4)d.setAttribute("data-size",String(p.size));if(p.width)d.setAttribute("data-width",p.width);}catch(e){}</script>
   <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/apologetics/challenge/flowchart.css">
   <script src="/nav.js" defer></script>
-  <script type="module" src="/apologetics/challenge/flowchart.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,21 +67,20 @@
     </div>
   </header>
 
-  <main id="main" class="narrow-col challenge-page">
-    <header class="case-heading">
-      <h1 class="page-heading">Advanced Bible Questions &amp; Topics</h1>
-      <p class="case-number">Case 001</p>
-      <h2>Could Jesus have sinned?</h2>
-      <p class="case-instructions">Open a stage to examine the Scripture, follow a branch, or compare an objection and its reply.</p>
-    </header>
-    <p class="case-status" role="status"></p>
-    <ol class="argument-flow" role="list" aria-label="Case 001 argument flowchart"></ol>
-    <details class="case-sources" hidden>
-      <summary>Text editions and further reading</summary>
-      <p class="case-text-basis"></p>
-      <ul class="case-source-links"></ul>
-    </details>
-    <noscript><p>Enable JavaScript to open the flowchart.</p></noscript>
+  <main id="main" class="narrow-col case-index">
+    <h1 class="page-heading apologetics-heading">Advanced Bible Questions &amp; Topics</h1>
+    <ul class="case-list" role="list" aria-label="Cases">
+      <li>
+        <a class="apologetics-choice" href="/apologetics/challenge/case-001/" aria-labelledby="question-001-number question-001-title" aria-describedby="question-001-summary">
+          <div>
+            <p class="case-number" id="question-001-number">Case 001</p>
+            <h2 class="apologetics-choice-title" id="question-001-title">Could Jesus have sinned?</h2>
+            <p class="apologetics-choice-summary" id="question-001-summary">Examine Jesus&rsquo; temptation through Scripture, Greek word study, and opposing arguments.</p>
+          </div>
+          <span class="apologetics-choice-action">Open flowchart <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </li>
+    </ul>
     <div class="narrow-links">
       <a href="/apologetics/">&larr; Back to Apologetics</a>
     </div>
