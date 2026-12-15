@@ -157,8 +157,6 @@ import { readingLinks } from "/scripture.js";
     })
     .then(drawCase)
     .catch(() => {
-      const link = create("a", "", "Read the Case 001 source data.");
-      link.href = caseUrl;
-      status.replaceChildren("The flowchart could not load. ", link);
+      status.textContent = "The flowchart could not load. Reload the page to try again.";
     });
 })();

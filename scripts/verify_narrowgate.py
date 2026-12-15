@@ -9,6 +9,7 @@ Checks:
   4. Headless Chromium checks every page over a local HTTP server at
      desktop (1440x900) and mobile (390x844) widths for zero console/page/request errors,
      zero horizontal overflow, loaded images, and optional screenshot capture.
+  5. Static HTML and rendered pages have no clickable JSON file links.
 
 Usage:
     /usr/bin/python3 scripts/verify_narrowgate.py [--shots DIR]
@@ -56,6 +57,10 @@ NAV_LINKS = [
 ]
 
 
+def is_json_link(url: str) -> bool:
+    return unquote(urlsplit(url).path).rstrip("/").lower().endswith(".json")
+
+
 class LinkCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
@@ -63,6 +68,7 @@ class LinkCollector(HTMLParser):
         self.ids: set[str] = set()
         self.nav_hrefs: list[str] = []
         self.active_hrefs: list[str] = []
+        self.json_links: list[str] = []
         self._in_site_nav = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -71,6 +77,8 @@ class LinkCollector(HTMLParser):
             self.ids.add(amap["id"])
         if tag == "nav" and "site-nav" in amap.get("class", "").split():
             self._in_site_nav = True
+        if tag in ("a", "area") and is_json_link(amap.get("href", "")):
+            self.json_links.append(amap["href"])
         if tag in ("a", "link") and "href" in amap:
             self.refs.append(("href", amap["href"]))
             if tag == "a" and self._in_site_nav:
@@ -83,6 +91,14 @@ class LinkCollector(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "nav" and self._in_site_nav:
             self._in_site_nav = False
+
+
+def check_static_json_links(fail) -> None:
+    for path in sorted(SITE.rglob("*.html")):
+        col = LinkCollector()
+        col.feed(path.read_text(encoding="utf-8"))
+        for url in col.json_links:
+            fail(f"{path.relative_to(SITE)}: clickable JSON file link '{url}'")
 
 
 def check_static_structure(fail) -> None:
@@ -178,6 +194,13 @@ def chrome_path() -> str | None:
     return hits[-1] if hits else None
 
 
+def check_rendered_json_links(page, label: str, fail) -> None:
+    hrefs = page.locator("a[href], area[href]").evaluate_all("links => links.map(link => link.getAttribute('href'))")
+    for url in hrefs:
+        if is_json_link(url):
+            fail(f"{label}: clickable JSON file link '{url}'")
+
+
 def check_browser(fail, shots: Path | None) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -237,6 +260,7 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail(f"{key}@{tag}: HTTP status {resp.status if resp else 'none'}")
                         continue
                     page.wait_for_timeout(150)
+                    check_rendered_json_links(page, f"{key}@{tag}", fail)
 
                     over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     if over > 0:
@@ -249,6 +273,9 @@ def check_browser(fail, shots: Path | None) -> None:
                     )
                     if broken_imgs:
                         fail(f"{key}@{tag}: broken images {broken_imgs}")
+
+                    if key == "challenge" and not page.locator(".argument-flow > li").count():
+                        fail(f"{key}@{tag}: Case 001 flowchart did not render")
 
                     if key == "sermons":
                         expected_sermons = len(
@@ -286,6 +313,7 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail(f"{extra_key}@{tag}: HTTP status {resp.status if resp else 'none'}")
                         continue
                     page.wait_for_timeout(150)
+                    check_rendered_json_links(page, f"{extra_key}@{tag}", fail)
                     over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     if over > 0:
                         fail(f"{extra_key}@{tag}: horizontal overflow {over}px")
@@ -312,6 +340,14 @@ def check_browser(fail, shots: Path | None) -> None:
                     if shots:
                         page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
 
+                    failed_case = ctx.new_page()
+                    failed_case.route("**/case-001.json", lambda route: route.fulfill(status=503))
+                    failed_case.goto(f"http://127.0.0.1:{port}/apologetics/challenge/", wait_until="networkidle")
+                    if "The flowchart could not load." not in failed_case.locator(".case-status").inner_text():
+                        fail("challenge@desktop: missing message when Case 001 data fails to load")
+                    check_rendered_json_links(failed_case, "challenge@desktop with unavailable data", fail)
+                    failed_case.close()
+
                 ctx.close()
             browser.close()
     finally:
@@ -336,6 +372,7 @@ def main() -> int:
 
     # 2. Static structure & links
     check_static_structure(fail)
+    check_static_json_links(fail)
 
     # 3. Headless browser checks at desktop (1440px) & mobile (390px)
     shots = Path(args.shots) if args.shots else None
