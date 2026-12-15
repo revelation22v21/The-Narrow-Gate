@@ -1,0 +1,183 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-007",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament references link to Scrivener’s Greek Textus Receptus (1894), and Old Testament references link to the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-007",
+    "kind": "challenge",
+    "title": "Do Adam’s descendants inherit guilt for his sin?",
+    "summary": "Do Adam’s descendants inherit guilt for his sin?",
+    "scripture": [
+      "Genesis 3:16–24",
+      "Romans 5:12–21",
+      "Psalm 51:1–6",
+      "Ezekiel 18:19–32"
+    ],
+    "context": "Compare Adam’s effect on humanity with the passages on personal responsibility before God.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Define the claims",
+        "scripture": [
+          "Genesis 3:16–24",
+          "Romans 5:12–21",
+          "1 Corinthians 15:20–23"
+        ],
+        "context": "Inherited mortality, a disposition toward sin, personal wrongdoing, and guilt accounted through Adam are distinct claims. The case asks which consequences the texts establish and which conclusions depend on how Adam represents humanity.",
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Read the central passages in context",
+        "scripture": [
+          "Romans 5:12–21",
+          "Psalm 51:1–6",
+          "Ezekiel 18:19–32"
+        ],
+        "context": "The passages address different questions about humanity, confession, and individual accountability. Compare the scope of each.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "Adam and Christ · The argument in Romans",
+            "scripture": [
+              "Romans 5:12–21",
+              "Romans 6:1–11",
+              "1 Corinthians 15:20–23"
+            ],
+            "context": "Paul pairs Adam’s trespass with Christ’s righteous act. Death spreads, condemnation is connected to one offence, and many are constituted sinners by one man’s disobedience. The reigning contrast between Adam and Christ supplies stronger grounds for a representative reading than death language alone. First Corinthians draws the Adam and Christ parallel in the context of bodily resurrection.",
+            "children": [],
+            "forms_caption": "Key phrases in Romans 5",
+            "forms": [
+              {
+                "greek": "ἐφ’ ᾧ πάντες ἥμαρτον",
+                "gloss": "for that all have sinned in the KJV",
+                "scripture": [
+                  "Romans 5:12"
+                ]
+              },
+              {
+                "greek": "κατάκριμα",
+                "gloss": "condemnation",
+                "scripture": [
+                  "Romans 5:16",
+                  "Romans 5:18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "David’s confession in Psalm 51",
+            "scripture": [
+              "Psalm 51:1–6",
+              "Psalm 51:7–12"
+            ],
+            "context": "David confesses his own wrongdoing and uses language that reaches back to conception and birth. That supports reading sin here as deep-seated. The poetry does not spell out a mechanism by which Adam’s individual act is charged to David. The argument requires distinguishing the description of a sinful condition from a legal account of its origin.",
+            "children": [],
+            "forms_caption": "The Hebrew wording of Psalm 51:5",
+            "forms": [
+              {
+                "hebrew": "בְּעָוֹן חוֹלָלְתִּי",
+                "gloss": "I was shapen in iniquity",
+                "scripture": [
+                  "Psalm 51:5"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Ezekiel and Deuteronomy · Personal accountability",
+            "scripture": [
+              "Deuteronomy 24:16",
+              "2 Kings 14:5–6",
+              "Ezekiel 18:1–20",
+              "Jeremiah 31:29–34"
+            ],
+            "context": "Deuteronomy prohibits putting children to death for their parents’ offences, and Kings narrates an application of the law. Ezekiel rejects the proverb by which the people assigned responsibility backward and calls the individual to repent. Jeremiah pairs a similar proverb with individual responsibility in a restoration context.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "What does ‘for that all have sinned’ explain?",
+        "scripture": [
+          "Romans 5:12–14",
+          "Romans 5:18–19",
+          "Romans 3:21–26"
+        ],
+        "context": "Romans 5:12 in the KJV names the sin of all. The Greek phrase is commonly taken causally, while the exact relation of universal sin to Adam’s act is debated. Verses 18–19 return explicitly to what the one act does for the many. A reading has to explain the paragraph, including Paul’s observation about those whose sin differed from Adam’s.",
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Test the main explanations",
+        "scripture": [
+          "Romans 5:12–21",
+          "Ezekiel 18:19–23",
+          "Psalm 51:5"
+        ],
+        "context": "The pressure points are Paul’s language of condemnation and Ezekiel’s explicit language about bearing iniquity.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "response",
+            "title": "Representative guilt and corruption",
+            "scripture": [
+              "Romans 5:15–19",
+              "1 Corinthians 15:21–22"
+            ],
+            "context": "This reading sees Adam’s act bringing condemnation to those he represents and sees Christ as the head of a new humanity. It needs to explain how representative judgment fits with Ezekiel’s prohibition of treating a son as guilty for his father’s own offences.",
+            "children": []
+          },
+          {
+            "id": "E2",
+            "kind": "response",
+            "title": "Inherited consequences with personal accountability",
+            "scripture": [
+              "Romans 5:12–14",
+              "Ezekiel 18:19–23",
+              "Deuteronomy 24:16"
+            ],
+            "context": "This reading sees Adam introducing death and a disordered human condition, with individuals accountable for their own sin. It gives full weight to Ezekiel. Its hardest task is accounting for the one offence and condemnation in Romans 5:16–19 in terms stronger than mere imitation.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Compare scope before drawing conclusions",
+        "scripture": [
+          "Romans 5:18–21",
+          "Ezekiel 18:19–32",
+          "Romans 3:23–26"
+        ],
+        "context": "Ezekiel directly addresses accountability for parent and child. Romans directly addresses the historical and representative effects of Adam and Christ. Compare their questions before applying either passage to infants or constructing a complete account of imputation.",
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "scripture": [
+          "Romans 5:12–21",
+          "Ezekiel 18:20",
+          "1 Corinthians 15:20–23"
+        ],
+        "context": "Adam’s fall brings death to humanity, the many are implicated in his disobedience, and Scripture holds people accountable for their own sin. Whether Romans also establishes inherited legal guilt turns on the nature of the condemnation Paul attributes to Adam. Ezekiel and Psalm 51 contribute evidence within their own distinct settings.",
+        "children": []
+      }
+    ]
+  },
+  "sources": []
+}

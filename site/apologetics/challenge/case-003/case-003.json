@@ -1,0 +1,193 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-003",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament references link to Scrivener’s Greek Textus Receptus (1894), and Old Testament references link to the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-003",
+    "kind": "challenge",
+    "title": "Is water baptism required for salvation?",
+    "summary": "Is water baptism required for salvation?",
+    "scripture": [
+      "Acts 2:37–42",
+      "Acts 10:43–48",
+      "1 Peter 3:18–22",
+      "Ephesians 2:4–10"
+    ],
+    "context": "Examine how Scripture connects baptism with forgiveness, faith, and Christ’s saving work.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Establish the shared facts",
+        "scripture": [
+          "Matthew 28:18–20",
+          "Acts 8:35–39",
+          "Romans 6:1–11"
+        ],
+        "context": "Jesus commands baptism in the making of disciples. Acts portrays people responding to the gospel by being baptized. Paul connects baptism with Christ’s death and risen life. The dispute concerns how this act relates to receiving forgiveness.",
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Read the passages that link baptism with salvation",
+        "scripture": [
+          "Acts 2:37–42",
+          "Acts 22:12–16",
+          "1 Peter 3:18–22"
+        ],
+        "context": "Take the connection in these passages seriously and examine how each writer describes it.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "Pentecost · Repentance and remission of sins",
+            "scripture": [
+              "Acts 2:22–41",
+              "Acts 3:17–21"
+            ],
+            "context": "Peter’s hearers have been confronted with the crucifixion and exaltation of Jesus. He calls them to repent and be baptized in Jesus’ name and speaks of forgiveness and the Spirit. In Acts 3 he again connects repentance to sins being blotted out. Compare the two calls without assuming either speech lists every element of conversion.",
+            "children": [],
+            "forms_caption": "Words in Acts 2:38",
+            "forms": [
+              {
+                "greek": "μετανοήσατε",
+                "gloss": "repent, a plural command",
+                "scripture": [
+                  "Acts 2:38"
+                ]
+              },
+              {
+                "greek": "βαπτισθήτω",
+                "gloss": "let each be baptized, a singular command",
+                "scripture": [
+                  "Acts 2:38"
+                ]
+              },
+              {
+                "greek": "εἰς ἄφεσιν ἁμαρτιῶν",
+                "gloss": "unto remission of sins",
+                "scripture": [
+                  "Acts 2:38",
+                  "Matthew 26:28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "Saul · Washing and calling on the Lord",
+            "scripture": [
+              "Acts 9:10–19",
+              "Acts 22:6–16",
+              "Romans 10:9–13"
+            ],
+            "context": "Ananias joins baptism, washing away sins, and calling on the Lord. Paul’s account gives readers a concrete conversion rather than an abstract sequence. Ask how the outward washing expresses the appeal to Christ and why Luke brings both into the same sentence.",
+            "children": []
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Peter · The flood, conscience, and resurrection",
+            "scripture": [
+              "Genesis 7:17–24",
+              "1 Peter 3:18–22"
+            ],
+            "context": "Peter explicitly says baptism saves in the context of Noah’s household and Christ’s resurrection. He excludes physical removal of dirt from the saving action and speaks of the conscience toward God. The resurrection clause locates the efficacy in what God has done through Christ.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "What does the language establish?",
+        "scripture": [
+          "Acts 2:38",
+          "Matthew 26:28",
+          "1 Peter 3:21"
+        ],
+        "context": "The singular command to be baptized among plural hearers fits the instruction to each person. The shift in grammatical number alone gives little warrant for breaking the connection to forgiveness. Likewise the expression translated “for the remission of sins” should be weighed in its sentence and alongside its use in Matthew 26:28.",
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Test the strongest objections",
+        "scripture": [
+          "Acts 10:34–48",
+          "Ephesians 2:4–10",
+          "Luke 23:39–43"
+        ],
+        "context": "Compare the explicit baptism texts with clear accounts of grace, faith, and the gift of the Spirit.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "objection",
+            "title": "Cornelius receives the Spirit before baptism",
+            "scripture": [
+              "Acts 10:34–48",
+              "Acts 11:15–18",
+              "Acts 15:7–11"
+            ],
+            "context": "Peter announces remission through believing. The Spirit falls while he is speaking and he then commands water baptism. In Acts 15 he connects the Gentiles’ purification with faith. This is strong evidence against making the prior application of water indispensable to God’s acceptance. Baptism still follows as an apostolic command.",
+            "children": []
+          },
+          {
+            "id": "E2",
+            "kind": "contested",
+            "title": "The thief and the ordinary pattern",
+            "scripture": [
+              "Luke 23:39–43",
+              "Matthew 28:18–20",
+              "Acts 16:25–34"
+            ],
+            "context": "Jesus promises paradise to the thief, with no baptism recorded in the scene. The circumstances precede the risen Christ’s commission and are extraordinary. The example shows Christ’s authority to save and should be weighed alongside the post-resurrection pattern of converts believing and receiving baptism.",
+            "children": []
+          },
+          {
+            "id": "E3",
+            "kind": "response",
+            "title": "Grace, faith, and the act Christ commands",
+            "scripture": [
+              "Ephesians 2:4–10",
+              "1 Corinthians 1:14–17",
+              "1 John 1:7–9",
+              "Titus 3:4–7"
+            ],
+            "context": "The saving ground is Christ’s work and the initiative is God’s mercy. A baptismal reading can understand the rite as a means through which God acts. A faith-centered reading understands it as the appointed public expression of trust. Paul’s distinction between preaching and baptizing and John’s language about Christ’s blood give the second reading specific evidence.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Hold the commands and promises together",
+        "scripture": [
+          "Acts 2:41–42",
+          "Acts 10:44–48",
+          "Colossians 2:11–13",
+          "Galatians 3:26–29"
+        ],
+        "context": "The ordinary apostolic pattern joins faith, baptism, and entry into the community. Colossians speaks of being raised with Christ through faith in God’s operation. Cornelius shows that God’s saving action and the administration of the rite can be distinguished even where both occur in the same conversion account.",
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "scripture": [
+          "Acts 10:43–48",
+          "Acts 15:7–11",
+          "1 Peter 3:21"
+        ],
+        "context": "The evidence favors receiving forgiveness through Christ by faith and treating baptism as Christ’s binding response for disciples. The language of Acts 2 and 1 Peter 3 calls for a robust account of what baptism means. Cornelius sets a limit on claims that God can give saving grace only after water baptism.",
+        "children": []
+      }
+    ]
+  },
+  "sources": []
+}

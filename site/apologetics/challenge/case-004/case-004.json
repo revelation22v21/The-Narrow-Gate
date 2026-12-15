@@ -1,0 +1,157 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-004",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). New Testament references link to Scrivener’s Greek Textus Receptus (1894), and Old Testament references link to the Hebrew Westminster Leningrad Codex.",
+  "root": {
+    "id": "CTB-004",
+    "kind": "challenge",
+    "title": "Did Jesus and Paul preach different gospels?",
+    "summary": "Did Jesus and Paul preach different gospels?",
+    "scripture": [
+      "Matthew 4:17–23",
+      "Acts 20:20–25",
+      "Galatians 1:6–12",
+      "1 Corinthians 15:1–8"
+    ],
+    "context": "Compare the kingdom, grace, and the apostolic proclamation of Jesus’ death and resurrection.",
+    "children": [
+      {
+        "id": "A",
+        "kind": "text",
+        "title": "Establish the shared facts",
+        "scripture": [
+          "Mark 1:14–15",
+          "Luke 24:44–49",
+          "Acts 17:2–3"
+        ],
+        "context": "Jesus announces God’s kingdom during his earthly ministry. After the resurrection he commissions witness to his death and rising and to repentance and remission in his name. Paul explains Jesus as the Christ who suffered and rose.",
+        "children": []
+      },
+      {
+        "id": "S",
+        "kind": "evidence",
+        "title": "Compare what each proclamation says",
+        "scripture": [
+          "Matthew 4:17–23",
+          "Acts 20:20–25",
+          "1 Corinthians 15:1–8"
+        ],
+        "context": "Track the event announced, the hearers addressed, and the response called for.",
+        "children": [
+          {
+            "id": "S1",
+            "kind": "evidence",
+            "title": "Jesus · The kingdom draws near",
+            "scripture": [
+              "Matthew 4:12–25",
+              "Mark 1:14–15",
+              "Matthew 16:20–23"
+            ],
+            "context": "The proclamation identifies the arrival of God’s reign and summons repentance and belief. The disciples themselves struggle when Jesus begins explicitly teaching his coming death and resurrection. Historical progress explains why an early summary of the message contains fewer details than an apostolic summary after Easter.",
+            "children": []
+          },
+          {
+            "id": "S2",
+            "kind": "evidence",
+            "title": "Paul · Grace and the kingdom in one ministry",
+            "scripture": [
+              "Acts 20:20–27",
+              "Acts 28:23–31",
+              "1 Corinthians 15:1–8"
+            ],
+            "context": "Paul calls his ministry the gospel of God’s grace in Acts 20:24 and describes the same audience as people among whom he preached the kingdom in the next verse. Acts closes with him preaching the kingdom and teaching about Jesus. First Corinthians supplies the death, burial, resurrection, and witnesses as the core received tradition.",
+            "children": []
+          },
+          {
+            "id": "S3",
+            "kind": "evidence",
+            "title": "Peter and the apostolic witnesses",
+            "scripture": [
+              "Acts 2:22–41",
+              "Acts 10:34–48",
+              "Acts 15:7–11",
+              "1 Corinthians 15:9–11"
+            ],
+            "context": "Peter proclaims the crucified and risen Lord, forgiveness through his name, and a response of faith and repentance. Paul describes agreement in the proclaimed resurrection. Acts 15 presents Peter affirming salvation through the grace of the Lord Jesus.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "P",
+        "kind": "decision",
+        "title": "What counts as a different gospel?",
+        "scripture": [
+          "Galatians 1:6–12",
+          "Galatians 2:1–10",
+          "Romans 1:1–6"
+        ],
+        "context": "A different emphasis, historical stage, or audience can be shown directly. To establish a different way of salvation requires evidence that the promised saving ground or necessary response changes. Paul’s warning in Galatians supplies a test for that stronger claim.",
+        "children": []
+      },
+      {
+        "id": "E",
+        "kind": "decision",
+        "title": "Test the competing readings",
+        "scripture": [
+          "Galatians 2:7–10",
+          "Matthew 24:9–14",
+          "Revelation 14:6–7"
+        ],
+        "context": "The separate commissions in Galatians and the descriptions of the message in prophetic settings are the strongest places to test whether the distinctions go beyond audience and emphasis.",
+        "children": [
+          {
+            "id": "E1",
+            "kind": "objection",
+            "title": "The circumcision and uncircumcision",
+            "scripture": [
+              "Galatians 2:1–10",
+              "Acts 15:7–11"
+            ],
+            "context": "The KJV distinguishes the gospel of the uncircumcision from that of the circumcision. The immediate next verse parallels this with the apostleships to the groups. The right hands of fellowship and Peter’s appeal to the same grace support distinct missions with shared saving content.",
+            "children": []
+          },
+          {
+            "id": "E2",
+            "kind": "contested",
+            "title": "Kingdom, grace, and the everlasting gospel",
+            "scripture": [
+              "Matthew 24:9–14",
+              "Revelation 14:6–13",
+              "Acts 20:24–25",
+              "Revelation 5:9–10"
+            ],
+            "context": "Revelation’s angel calls the nations to fear and worship the Creator in an hour of judgment. Matthew speaks of kingdom proclamation to all nations. A dispensational reading may emphasize differing situations and responsibilities. The inference that people receive salvation on another basis needs further evidence. Revelation also associates redemption and kingdom with the Lamb’s blood.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "inference",
+        "title": "Read the progression across the resurrection",
+        "scripture": [
+          "Luke 24:25–49",
+          "Romans 1:1–6",
+          "1 Peter 1:10–12"
+        ],
+        "context": "The risen Jesus explains how the earlier promises lead to his suffering, glory, and gospel to the nations. Paul describes the gospel as promised beforehand and concerning God’s Son. The distinction between promise and accomplished event explains real development in what the messengers could announce.",
+        "children": []
+      },
+      {
+        "id": "F",
+        "kind": "inference",
+        "title": "Draw a qualified conclusion",
+        "scripture": [
+          "Acts 20:20–27",
+          "1 Corinthians 15:1–11",
+          "Galatians 1:6–9"
+        ],
+        "context": "The passages give stronger support to a shared saving message with differing audiences and stages of revelation. Keep the specific emphases of the kingdom proclamation, the apostolic missions, and the call in Revelation as part of that account.",
+        "children": []
+      }
+    ]
+  },
+  "sources": []
+}
