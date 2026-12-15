@@ -1285,6 +1285,13 @@ html:has(body.page-home) {
   color: var(--ink-primary);
 }
 
+.apologetics-choice-art {
+  display: block;
+  inline-size: min(100%, var(--apologetics-art-width));
+  block-size: auto;
+  margin: var(--space-4) auto 0;
+}
+
 .apologetics-choice-summary {
   margin: var(--space-4) 0 0;
   font-size: var(--text-16);
