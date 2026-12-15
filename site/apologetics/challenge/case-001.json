@@ -1,8 +1,8 @@
 {
-  "project": "Challenge the Bible",
+  "project": "Advanced Bible Questions & Topics",
   "case_id": "CTB-001",
   "version": "0.2",
-  "text_basis": "NKJV references and a brief excerpt. Greek New Testament forms use Scrivener’s Textus Receptus (1894) where labeled. Psalms use the Rahlfs Septuagint where labeled.",
+  "text_basis": "English Scripture uses the King James Version (KJV). Greek New Testament references link to Scrivener’s Textus Receptus (1894). Old Testament references link to the Masoretic text in the Westminster Leningrad Codex. The Greek Septuagint is cited where the argument explicitly compares the Greek Psalms.",
   "principle": "Distinguish direct statements of Scripture from lexical evidence, contextual interpretation, philosophical assumptions, and theological inference.",
   "root": {
     "id": "CTB-001",
@@ -50,7 +50,7 @@
             "id": "A2",
             "kind": "text",
             "title": "Hebrews 4:15 — sympathetic high priest",
-            "summary": "The NKJV says “tempted as we are, yet without sin.”",
+            "summary": "The KJV describes Christ as “tempted like as we are, yet without sin.”",
             "scripture": [
               "Hebrews 4:14–16",
               "Hebrews 2:18"
@@ -144,7 +144,7 @@
                   "Matthew 4:7",
                   "John 6:6"
                 ],
-                "context": "Hebrews 3:9 and Acts 15:10 describe people testing God. Acts 5:9 refers to testing the Spirit of the Lord. The Greek Septuagint uses ἐπείρασαν in Psalm 77:41 and 77:56, numbered Psalm 78:41 and 78:56 in the NKJV. Matthew 4:7 uses the related compound ἐκπειράζω (G1598). In John 6:6, Jesus tests Philip while already knowing what He will do. These contexts are distinct from the devil’s solicitation of Jesus. Their force is against a universal lexical claim. A narrower claim about enticement to evil still needs to be examined on its own terms.",
+                "context": "Hebrews 3:9 and Acts 15:10 describe people testing God. Acts 5:9 refers to testing the Spirit of the Lord. The Greek Septuagint uses ἐπείρασαν in Psalm 77:41 and 77:56, numbered Psalm 78:41 and 78:56 in the KJV and the Hebrew text. Matthew 4:7 uses the related compound ἐκπειράζω (G1598). In John 6:6, Jesus tests Philip while already knowing what He will do. These contexts are distinct from the devil’s solicitation of Jesus. Their force is against a universal lexical claim. A narrower claim about enticement to evil still needs to be examined on its own terms.",
                 "question": "",
                 "children": []
               },
@@ -164,9 +164,62 @@
                   "Acts 5:9",
                   "Psalm 78:41, 56 (LXX 77:41, 56)"
                 ],
-                "context": "Forms of πειράζω (G3985)\nπειρασθῆναι means to be tempted in Matthew 4:1.\nὁ πειράζων means the tempter in Matthew 4:3. In John 6:6, πειράζων αὐτόν means testing him. A present active participle appears in both phrases.\nπεπειρασμένον means having been tempted in Hebrews 4:15 in Scrivener’s 1894 edition.\nπειράζεται means is tempted in James 1:14.\nἐπείρασαν means they tested in Hebrews 3:9 and Psalm 77:41 and 77:56 in the Septuagint. The Psalms wording is from the Greek translation.\nπειράζετε means you test in Acts 15:10.\nπειράσαι means to test in Acts 5:9.\n\nStephanus’s 1550 edition reads πεπειραμένον in Hebrews 4:15. The variant is associated with πειράω (G3987), a closely related verb. Both forms describe having undergone testing and leave the question of possible moral failure open.",
+                "context": "The present participle identifies the tempter in Matthew 4:3 and describes Jesus testing Philip in John 6:6. The Greek Psalms use ἐπείρασαν in Septuagint Psalm 77:41 and 77:56. The matching verses are Psalm 78:41 and 78:56 in the Hebrew text and KJV.\n\nStephanus’s 1550 edition reads πεπειραμένον in Hebrews 4:15. The variant is associated with πειράω (G3987), a closely related verb. Both forms describe having undergone testing and leave the question of possible moral failure open.",
                 "question": "",
-                "children": []
+                "children": [],
+                "forms": [
+                  {
+                    "greek": "πειρασθῆναι",
+                    "gloss": "to be tempted",
+                    "scripture": [
+                      "Matthew 4:1"
+                    ]
+                  },
+                  {
+                    "greek": "πειράζων",
+                    "gloss": "the tempter / testing",
+                    "scripture": [
+                      "Matthew 4:3",
+                      "John 6:6"
+                    ]
+                  },
+                  {
+                    "greek": "πεπειρασμένον",
+                    "gloss": "having been tempted",
+                    "scripture": [
+                      "Hebrews 4:15"
+                    ]
+                  },
+                  {
+                    "greek": "πειράζεται",
+                    "gloss": "is tempted",
+                    "scripture": [
+                      "James 1:14"
+                    ]
+                  },
+                  {
+                    "greek": "ἐπείρασαν",
+                    "gloss": "they tested",
+                    "scripture": [
+                      "Hebrews 3:9",
+                      "Psalm 78:41,56"
+                    ]
+                  },
+                  {
+                    "greek": "πειράζετε",
+                    "gloss": "you test",
+                    "scripture": [
+                      "Acts 15:10"
+                    ]
+                  },
+                  {
+                    "greek": "πειράσαι",
+                    "gloss": "to test",
+                    "scripture": [
+                      "Acts 5:9"
+                    ]
+                  }
+                ]
               },
               {
                 "id": "B5",
@@ -613,7 +666,7 @@
     },
     {
       "label": "Strong’s G3985",
-      "url": "https://www.blueletterbible.org/lexicon/g3985/nkjv/mgnt/0-1/"
+      "url": "https://www.blueletterbible.org/lexicon/g3985/kjv/tr/0-1/"
     },
     {
       "label": "Optional opposing theological reading: Charles Hodge",

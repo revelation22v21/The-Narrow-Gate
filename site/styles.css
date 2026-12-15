@@ -847,6 +847,38 @@ html:has(body.page-home) {
   transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
 }
 
+.scripture-original a,
+.scripture-pair a {
+  color: inherit;
+}
+
+.original-reading {
+  margin-block-start: var(--space-3);
+  font-size: var(--text-15);
+}
+
+.original-reading summary {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.original-reading p {
+  margin-block: var(--space-2) 0;
+  font-size: var(--text-20);
+  line-height: var(--leading-verse);
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant: normal;
+}
+
+.original-reading p[lang="grc"] {
+  font-family: var(--font-greek);
+}
+
+.hero .original-reading {
+  color: var(--ink-hero-primary);
+}
+
 .verse-citation .source-link,
 .mission-greek-source .source-link {
   border-bottom-color: var(--hairline);
@@ -1251,6 +1283,13 @@ html:has(body.page-home) {
   text-wrap: balance;
   overflow-wrap: anywhere;
   color: var(--ink-primary);
+}
+
+.apologetics-choice-art {
+  display: block;
+  inline-size: min(100%, var(--apologetics-art-width));
+  block-size: auto;
+  margin: var(--space-4) auto 0;
 }
 
 .apologetics-choice-summary {

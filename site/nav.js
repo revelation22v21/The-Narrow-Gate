@@ -284,3 +284,7 @@
     if (ev.target.closest("a")) setOpen(false, false);
   });
 })();
+
+if (document.querySelector('a[href*="biblegateway.com/passage/"], .cited-list')) {
+  import("/scripture.js").then(({ enhanceScripture }) => enhanceScripture()).catch(() => {});
+}
