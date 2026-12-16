@@ -92,6 +92,7 @@
   /* ---------- Palette (Obsidian, Warm Cream, Muted Stone, Sole Gold Accent) ---------- */
   --bg-ground: #0a0a0a;
   --bg-hero: #000000;
+  --bg-daily-verse: rgba(0, 0, 0, 0.58);
   --bg-nav-drawer: #0a0a0a;
   --bg-band: #110f0d;
   --bg-surface: #161310;
