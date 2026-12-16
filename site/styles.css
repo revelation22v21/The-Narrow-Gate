@@ -683,21 +683,23 @@ html:has(body.page-home) {
 }
 
 .hero-block {
-  max-width: 48rem;
+  --hero-mark-height: clamp(4.75rem, 8.4vw, 7.75rem);
+  --hero-lockup-gap: var(--space-5);
+  width: min(100%, var(--measure-daily-verse));
+  container-type: inline-size;
 }
 
 .hero-lockup {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-5);
-  max-width: 100%;
+  gap: var(--hero-lockup-gap);
 }
 
 .hero-mark {
   flex: 0 0 auto;
   width: auto;
   max-width: none;
-  height: clamp(4.75rem, 8.4vw, 7.75rem);
+  height: var(--hero-mark-height);
 }
 
 .hero-title {
@@ -706,11 +708,12 @@ html:has(body.page-home) {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--text-72);
+  /* Fit the Garamond title into the panel width beside the 134:424 mark. */
+  font-size: calc((100cqw - var(--hero-lockup-gap) - var(--hero-mark-height) * 134 / 424) / 6.53);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--ink-hero-primary);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .hero-verse {
@@ -749,7 +752,6 @@ html:has(body.page-home) {
 }
 
 .daily-verse {
-  max-width: 34rem;
   margin-top: var(--space-6);
   padding: var(--space-3) var(--space-4);
   border: var(--border-width) solid var(--hairline-hero);
@@ -823,20 +825,17 @@ html:has(body.page-home) {
 
   .hero-content {
     padding-top: var(--space-4);
+    padding-inline: clamp(var(--space-3), 4vw, var(--gutter));
   }
 
-  .hero-mark {
-    height: clamp(3.5rem, 18vw, 4.75rem);
+  .hero-block {
+    --hero-mark-height: clamp(3.5rem, 18vw, 4.75rem);
   }
 }
 
 @media (max-width: 380px) {
-  .hero-lockup {
-    gap: var(--space-3);
-  }
-
-  .hero-title {
-    font-size: clamp(2.2rem, 10.6vw, 2.45rem);
+  .hero-block {
+    --hero-lockup-gap: var(--space-3);
   }
 }
 

@@ -5,6 +5,7 @@
   const intro = document.getElementById("homeIntro");
   const launch = document.getElementById("playHomeIntro");
   const artwork = document.querySelector(".hero-art");
+  const homepageVerse = document.querySelector(".hero > .hero-verse");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   if (typeof intro?.showModal !== "function" || !launch || !artwork) {
     root.removeAttribute("data-intro-pending");
@@ -48,6 +49,8 @@
   };
   const fadeAt = 9.55;
   const finishAt = 10.4;
+  const matthewAt = 7.25;
+  const matthewFlightDuration = (fadeAt - matthewAt) * 1000;
   const clamp = n => Math.max(0, Math.min(1, n));
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = (from, to, time) => {
@@ -75,6 +78,7 @@
 
   let width, height, span, center, horizon, ground, landing;
   let start, frame, timeout, returnFocus;
+  let floatingVerse, matthewFlight;
   let currentCaption = -1;
 
   function resize() {
@@ -111,6 +115,7 @@
       path: [threshold, ...guide.steps.map(map)],
       pathWidth: art.width * guide.pathWidth,
     };
+    if (floatingVerse) positionMatthew(performance.now());
   }
 
   function glow(x, y, radiusX, radiusY, tint, opacity) {
@@ -317,10 +322,48 @@
     ctx.restore();
   }
 
+  function positionMatthew(now) {
+    matthewFlight?.cancel();
+    const target = homepageVerse.getBoundingClientRect();
+    const copy = floatingVerse.getBoundingClientRect();
+    const words = floatingVerse.firstElementChild.getBoundingClientRect();
+    const x = target.left - copy.left;
+    const y = target.top - copy.top;
+    const from = canvas.getBoundingClientRect().top + height * 0.69 - words.top - words.height / 2;
+    matthewFlight = floatingVerse.animate([
+      { opacity: 0, transform: `translate(${x}px, ${from}px) scale(0.94)`, easing: "ease-out" },
+      { opacity: 1, transform: `translate(${x}px, ${from - 12}px) scale(0.97)`, offset: 0.32, easing: "cubic-bezier(0.4, 0, 0.24, 1)" },
+      { opacity: 1, transform: `translate(${x}px, ${y}px) scale(1)` },
+    ], { duration: matthewFlightDuration, fill: "both" });
+    matthewFlight.pause();
+    matthewFlight.currentTime = clamp((now - start - matthewAt * 1000) / matthewFlightDuration) * matthewFlightDuration;
+  }
+
+  function floatMatthew(time, now) {
+    if (!homepageVerse || time < matthewAt) return;
+    if (!floatingVerse) {
+      // Keep the real verse and its links in the page. The animated copy is visual only.
+      floatingVerse = document.createElement("blockquote");
+      floatingVerse.className = "hero-verse home-intro-matthew";
+      floatingVerse.setAttribute("aria-hidden", "true");
+      floatingVerse.inert = true;
+      for (const line of homepageVerse.querySelectorAll(":scope > p, :scope > footer")) {
+        floatingVerse.append(line.cloneNode(true));
+      }
+      intro.append(floatingVerse);
+      positionMatthew(now);
+    }
+    matthewFlight.currentTime = clamp((time - matthewAt) * 1000 / matthewFlightDuration) * matthewFlightDuration;
+  }
+
   function finish(focusContent = false) {
     if (!intro.open) return;
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
+    matthewFlight?.cancel();
+    floatingVerse?.remove();
+    matthewFlight = floatingVerse = null;
+    root.setAttribute("data-intro-complete", "");
     intro.close();
     intro.removeAttribute("data-ending");
     updateCaptions(0);
@@ -356,6 +399,7 @@
     if (time >= 7.15) gate(time);
     if (time >= 8.3) revealArtwork(time);
     updateCaptions(time);
+    floatMatthew(time, now);
     frame = requestAnimationFrame(draw);
   }
 
