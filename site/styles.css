@@ -761,11 +761,9 @@ html:has(body.page-home) {
 .daily-verse::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--space-6)) calc(-1 * var(--space-8));
   z-index: -1;
   background: var(--bg-daily-verse);
-  mask-image: var(--mask-daily-verse);
-  mask-composite: intersect;
   pointer-events: none;
 }
 
