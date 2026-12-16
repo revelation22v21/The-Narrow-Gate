@@ -131,7 +131,7 @@
   --intro-amber: #d99852;
   --intro-light: #fff1d0;
   --intro-clear: rgba(0, 0, 0, 0);
-  --bg-intro-button: radial-gradient(ellipse, rgba(16, 11, 6, 0.88) 15%, rgba(16, 11, 6, 0.72) 46%, rgba(16, 11, 6, 0) 78%);
+  --bg-intro-button: radial-gradient(ellipse, rgba(16, 11, 6, 0.67), rgba(16, 11, 6, 0.44) 35%, rgba(16, 11, 6, 0.14) 61%, rgba(16, 11, 6, 0) 80%);
 
   /* ---------- Hairlines & Scrims (8-12% warm white) ---------- */
   --hairline: rgba(243, 237, 228, 0.11);
