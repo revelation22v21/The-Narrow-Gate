@@ -3,8 +3,12 @@
 
   const root = document.documentElement;
   const intro = document.getElementById("homeIntro");
+  const launch = document.getElementById("playHomeIntro");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!root.hasAttribute("data-intro-pending") || !intro || reducedMotion.matches) return;
+  if (typeof intro?.showModal !== "function" || !launch) {
+    root.removeAttribute("data-intro-pending");
+    return;
+  }
 
   const canvas = intro.querySelector("canvas");
   const ctx = canvas.getContext("2d", { alpha: false });
@@ -56,11 +60,11 @@
   }));
 
   let width, height, span, center, horizon, ground;
-  let frame, timeout, currentCaption = -1;
-  const listeners = new AbortController();
-  const options = { signal: listeners.signal };
+  let start, frame, timeout, returnFocus;
+  let currentCaption = -1;
 
   function resize() {
+    if (!intro.open) return;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
@@ -261,11 +265,18 @@
   }
 
   function finish(focusContent = false) {
+    if (!intro.open) return;
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
-    listeners.abort();
-    if (intro.open) intro.close();
-    if (focusContent) document.getElementById("main").focus({ preventScroll: true });
+    intro.close();
+    intro.removeAttribute("data-ending");
+    updateCaptions(0);
+    if (returnFocus) {
+      returnFocus.focus({ preventScroll: true });
+      returnFocus = null;
+    } else if (focusContent) {
+      document.getElementById("main").focus({ preventScroll: true });
+    }
   }
 
   function updateCaptions(time) {
@@ -276,14 +287,13 @@
     currentCaption = next;
   }
 
-  const start = performance.now();
   function draw(now) {
     const time = (now - start) / 1000;
     if (time >= finishAt) {
       finish();
       return;
     }
-    if (time >= fadeAt) intro.setAttribute("data-ending", "");
+    if (time >= fadeAt && !reducedMotion.matches) intro.setAttribute("data-ending", "");
 
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
@@ -295,21 +305,30 @@
     frame = requestAnimationFrame(draw);
   }
 
-  intro.showModal();
-  resize();
-  ctx.fillStyle = black;
-  ctx.fillRect(0, 0, width, height);
+  function play(initiator = null) {
+    if (intro.open) return;
+    returnFocus = initiator;
+    intro.showModal();
+    resize();
+    ctx.fillStyle = black;
+    ctx.fillRect(0, 0, width, height);
+    start = performance.now();
+    timeout = setTimeout(() => finish(), (finishAt + 0.3) * 1000);
+    frame = requestAnimationFrame(draw);
+  }
+
+  launch.addEventListener("click", () => play(launch));
+  launch.hidden = false;
+  if (root.hasAttribute("data-intro-pending") && !reducedMotion.matches) play();
   root.removeAttribute("data-intro-pending");
-  intro.querySelector("button").addEventListener("click", () => finish(true), options);
+  intro.querySelector("button").addEventListener("click", () => finish(true));
   intro.addEventListener("cancel", event => {
     event.preventDefault();
     finish(true);
-  }, options);
-  window.addEventListener("resize", resize, options);
-  window.addEventListener("pagehide", () => finish(), options);
+  });
+  window.addEventListener("resize", resize);
+  window.addEventListener("pagehide", () => finish());
   reducedMotion.addEventListener("change", event => {
     if (event.matches) finish();
-  }, options);
-  timeout = setTimeout(() => finish(), (finishAt + 0.3) * 1000);
-  frame = requestAnimationFrame(draw);
+  });
 })();
