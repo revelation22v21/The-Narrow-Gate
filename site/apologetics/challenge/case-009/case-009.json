@@ -1,0 +1,947 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-009",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version (KJV). Old Testament references link to the Hebrew Westminster Leningrad Codex, and New Testament references link to Scrivener’s Greek Textus Receptus (1894). The linked study notes discuss Hebrew grammar, cosmology, and philosophy.",
+  "conclusion_id": "009-verdict",
+  "root": {
+    "id": "CTB-009",
+    "kind": "challenge",
+    "title": "Does the universe point to an intelligent Creator?",
+    "scripture": [
+      "Genesis 1:1",
+      "John 1:1–3",
+      "Romans 1:19–20"
+    ],
+    "context": "Genesis begins with God creating. This case asks what Scripture teaches about creation without prior material and what reason and observation contribute to the case for God. Follow the branches to compare intelligent design with a non-intelligent arrangement at the ultimate level.",
+    "children": [
+      {
+        "id": "009-binary",
+        "kind": "decision",
+        "title": "Define the two ultimate explanations",
+        "scripture": [
+          "Romans 1:19–20",
+          "Acts 17:24–28"
+        ],
+        "context": "The question concerns the ultimate source of contingent reality and its order. Let P mean that intelligent agency ultimately accounts for the existence and basic order of the cosmos. In classical logic, P or ¬P exhausts the possibilities. Either intentional agency is ultimately explanatory or the ultimate account includes no such agency. The law classifies the answers. Evidence decides which answer merits belief.",
+        "children": [
+          {
+            "id": "009-design",
+            "kind": "inference",
+            "title": "Intelligent design",
+            "scripture": [
+              "Psalm 104:24",
+              "Colossians 1:16–17"
+            ],
+            "context": "A rational source intentionally brings about or grounds the world and its order. This includes creation through regular natural processes. A law-governed world can be an expression of agency even when laws and secondary causes account fully for the events under study. The Christian candidate is a self-existent Creator whose wisdom and purposes explain why such a world exists.",
+            "children": []
+          },
+          {
+            "id": "009-unintended",
+            "kind": "contested",
+            "title": "Non-intelligent arrangement",
+            "scripture": [],
+            "context": "The ultimate story ends in impersonal necessity, contingent brute facts, physical dynamics, probabilistic variation, or some combination. This branch need not claim everything happened randomly or that absolute nothing produced a universe. Lawful self-organization and chance operating under laws both belong here when the laws and their reality have no ultimate intentional ground.",
+            "children": []
+          },
+          {
+            "id": "009-unknown",
+            "kind": "response",
+            "title": "How does “I don’t know” fit?",
+            "scripture": [
+              "Proverbs 18:13",
+              "1 Thessalonians 5:21"
+            ],
+            "context": "Suspension of judgment is a reasonable response to evidence someone finds inconclusive. It describes the investigator’s confidence. It supplies no originating cause and adds no third truth condition to P or ¬P. A person who goes further and positively asserts that the universe is eternal, necessary, or undesigned has advanced a claim that can be examined. The theist bears the corresponding burden for asserting design.",
+            "children": []
+          },
+          {
+            "id": "009-models",
+            "kind": "decision",
+            "title": "Classify mechanisms by what ultimately explains them",
+            "scripture": [],
+            "context": "Evolution, cosmic inflation, a bounce, and a multiverse are proposals about processes or structure. Any could in principle operate within a world intentionally created, or within an unintended ultimate order. A designer inside a simulation might explain that simulation while an impersonal reality explains the designer. Follow the explanation all the way back to the ultimate level before deciding which side it belongs on.",
+            "children": []
+          }
+        ],
+        "question": "What evidence positively favors intentional agency, and what would count against it?",
+        "reading": [
+          "logic",
+          "cosmological"
+        ]
+      },
+      {
+        "id": "009-scripture",
+        "kind": "text",
+        "title": "Read Genesis 1:1 and define creation ex nihilo",
+        "scripture": [
+          "Genesis 1:1",
+          "Genesis 1:2",
+          "Genesis 1:3",
+          "Genesis 2:1–3"
+        ],
+        "context": "Genesis names God as Creator and portrays the earth being formed and filled by his command. Creation ex nihilo adds a claim about the source of creation. God gives created reality its existence without using independent, preexistent material. God is the acting cause. The phrase “out of nothing” denies a material cause. It gives nothing no agency or power.",
+        "children": [
+          {
+            "id": "009-hebrew",
+            "kind": "text",
+            "title": "What does the Hebrew opening establish?",
+            "scripture": [
+              "Genesis 1:1",
+              "Genesis 1:2",
+              "Genesis 1:3",
+              "Genesis 1:21",
+              "Genesis 1:26–27"
+            ],
+            "context": "The KJV reads verse 1 as a complete statement. God creates “the heaven and the earth,” a pair that naturally expresses the created whole. Verse 2 describes an unformed, unfilled earth and the waters. Verse 3 begins the sequence of divine commands. Some interpreters take the first clause as temporal, with the narrative beginning when God begins to create. That reading leaves the prior status of matter outside these opening lines. Both grammatical readings give divine agency the decisive role.\nThe verb bārāʾ identifies God’s creative act. In Genesis 1 it also appears for living creatures and humanity. The verb alone does not specify what materials were used in any particular act. The case for creation without preexistent matter rests on the scope of God’s creative work and the rest of Scripture.",
+            "children": [],
+            "forms_caption": "Key Hebrew expressions in the opening account",
+            "forms": [
+              {
+                "hebrew": "בְּרֵאשִׁית",
+                "gloss": "bĕrēʾšît · in the beginning",
+                "scripture": [
+                  "Genesis 1:1"
+                ]
+              },
+              {
+                "hebrew": "בָּרָא",
+                "gloss": "bārāʾ · created",
+                "scripture": [
+                  "Genesis 1:1",
+                  "Genesis 1:21",
+                  "Genesis 1:27"
+                ]
+              },
+              {
+                "hebrew": "תֹהוּ וָבֹהוּ",
+                "gloss": "tōhû wābōhû · without form, and void",
+                "scripture": [
+                  "Genesis 1:2"
+                ]
+              }
+            ],
+            "reading": [
+              "hebrew",
+              "masoretic"
+            ]
+          },
+          {
+            "id": "009-formation",
+            "kind": "response",
+            "title": "Do the waters or the dust imply eternal matter?",
+            "scripture": [
+              "Genesis 1:2",
+              "Genesis 1:6–10",
+              "Genesis 2:4–7",
+              "Psalm 33:6–9"
+            ],
+            "context": "Genesis describes God ordering waters and forming humanity from dust. Those acts involve material present within the narrative. Its presence at a stage in the story supplies no reason to treat it as eternally independent of God. Genesis 2 focuses on the man, the garden, and the human vocation. Forming Adam from dust is compatible with God ultimately creating and sustaining the dust itself.",
+            "children": []
+          },
+          {
+            "id": "009-canon",
+            "kind": "text",
+            "title": "Follow the claim through the rest of Scripture",
+            "scripture": [
+              "Nehemiah 9:6",
+              "Isaiah 44:24",
+              "John 1:1–3",
+              "Colossians 1:16–17",
+              "Hebrews 11:3",
+              "Revelation 4:11"
+            ],
+            "context": "Nehemiah includes the heavens, the earth, the seas, and all their host in the LORD’s work. Isaiah’s Creator acts alone. John distinguishes the Word, who already was, from everything that came into being through him. Colossians includes visible and invisible things and gives Christ a sustaining role. Taken together, those passages leave no independent created material outside God’s creative work.\nHebrews 11:3 says the things seen were not made of things that appear. It supports the contrast between visible creation and its unseen source. The wording on its own leaves open more than the full canonical claim. Revelation 4:11 locates creation in God’s will.",
+            "children": []
+          },
+          {
+            "id": "009-abraham",
+            "kind": "text",
+            "title": "Read Romans 4:17 in Abraham’s context",
+            "scripture": [
+              "Genesis 17:4–6",
+              "Romans 4:17–22"
+            ],
+            "context": "Paul applies God’s life-giving authority to the promise of descendants when Abraham and Sarah had no natural grounds for expecting them. God speaks of what does not yet exist with the certainty of his promise. The passage corroborates God’s authority over life and existence within Paul’s argument about faith. Genesis, John, and Colossians carry the wider claim about the material origin of the cosmos.",
+            "children": []
+          },
+          {
+            "id": "009-time",
+            "kind": "contested",
+            "title": "Does creation require a moment before time?",
+            "scripture": [
+              "Psalm 90:2",
+              "John 17:5",
+              "2 Timothy 1:9",
+              "Colossians 1:17"
+            ],
+            "context": "If physical time belongs to created reality, God’s priority can be explanatory without an earlier physical clock reading. Psalm 90 and John 17 distinguish God’s eternal life from the world’s existence. Christians have debated exactly how God relates to created time. The case depends on divine priority and independence, which can be assessed separately from a detailed model of divine timelessness. Aquinas also distinguished creation from the question of whether reason alone can establish a first temporal moment.",
+            "children": [],
+            "reading": [
+              "eternity"
+            ]
+          }
+        ],
+        "question": "If the text identifies the Creator, what independent reasons are there to expect a Creator at all?"
+      },
+      {
+        "id": "009-foundation",
+        "kind": "decision",
+        "title": "Trace the causes to an uncaused ground",
+        "scripture": [
+          "Psalm 90:2",
+          "Acts 17:24–28",
+          "Colossians 1:17"
+        ],
+        "context": "Start with dependent things. They exist, have limited powers, and could have been different. The contingency argument asks whether a totality of derivative realities can be the ultimate explanation of its own existence. The case defends a self-existent ground and argues that a regress of merely borrowed existence never supplies such a ground. The temporal beginning argument supplies a separate route.",
+        "children": [
+          {
+            "id": "009-regress",
+            "kind": "inference",
+            "title": "Why a regress of derived causes leaves a debt",
+            "scripture": [],
+            "context": "A chain of instruments can pass along power each receives. Adding more instruments only extends the transmission. The illustration targets a series ordered by dependence here and now, such as a hand moving a stick that moves a stone. If every member acts only through power received from another, multiplying dependent members leaves unanswered what ultimately gives the series any power at all. The argument turns on actual dependency in the series.\nAn opponent can grant local explanations and deny that the collection needs a further one. Press the distinction between an explanation of each member by another member and an explanation for the existence and derivative character of the whole order. If all the proposed answers presuppose that order, it has yet to be grounded.",
+            "children": [
+              {
+                "id": "009-dependence-premises",
+                "kind": "inference",
+                "title": "Put the grounding argument in premises",
+                "scripture": [],
+                "context": "Premise 1. Contingent reality exists.\nPremise 2. A fully contingent order calls for an ultimate explanation of why any such order exists. This is the relevant application of a principle of sufficient reason.\nPremise 3. An explanation composed entirely of facts that depend on that order presupposes the very existence to be explained. A closed circle has the same problem.\nConclusion. If these premises hold, the ultimate explanation rests in something independent of the contingent order. The burden then shifts to the positive comparison between intelligent agency and an impersonal foundation. A critic can reject Premise 2 by accepting brute contingency, or challenge Premise 3 by defending an infinite grounding structure. Mere length of the chain is not a reply to either premise.",
+                "children": [],
+                "reading": [
+                  "cosmological"
+                ]
+              }
+            ],
+            "reading": [
+              "cosmological",
+              "aquinas"
+            ]
+          },
+          {
+            "id": "009-mover",
+            "kind": "inference",
+            "title": "The unmoved mover and the uncaused cause",
+            "scripture": [
+              "Acts 17:24–25",
+              "Hebrews 1:3"
+            ],
+            "context": "Aquinas’s First Way concerns change, where something potential becomes actual through an actual cause. His Second Way concerns a hierarchy of efficient causes. Both reach for an underived source in the relevant order. A first sustaining cause need not be the oldest physical object or an event located before other events. Classical theism identifies the underived ground with God and understands created causes as genuine agents with powers they receive.",
+            "children": [],
+            "reading": [
+              "aquinas",
+              "cosmological"
+            ]
+          },
+          {
+            "id": "009-temporal",
+            "kind": "contested",
+            "title": "Could the past contain infinitely many events?",
+            "scripture": [],
+            "context": "The temporal argument claims that a succession of actual events cannot have an infinite past and concludes that a universe which began requires a cause. Its defenders argue that successive addition never produces an actual infinite. A critic replies that a beginningless sequence has no first instant from which to begin adding, and every individual past interval can be finite. Counting back without a first number supplies a coherent mathematical picture. Whether that picture can be physically realized is a further question.\nEven granting a beginningless timeline, the sustaining-cause argument stands or falls on dependence. Duration by itself grants nothing independence. The thermodynamic branch tests the physical proposal separately.",
+            "children": [],
+            "reading": [
+              "cosmological",
+              "eternity"
+            ]
+          },
+          {
+            "id": "009-creator-cause",
+            "kind": "response",
+            "title": "Who caused God, and could matter be necessary?",
+            "scripture": [
+              "Psalm 90:2",
+              "Acts 17:24–25"
+            ],
+            "context": "The stated principles apply to whatever begins or exists dependently. Applying those principles to a proposed necessary ground would first require a reason to classify it as beginning or dependent. The same standard applies to matter. An opponent may propose a necessary physical foundation. Calling an observed physical state old or redescribing it as eternal supplies neither a proof of necessity nor an explanation for why its laws could not have been otherwise. The burden on both sides is to defend underived existence and then account for the world that follows from it.",
+            "children": [],
+            "reading": [
+              "cosmological"
+            ]
+          },
+          {
+            "id": "009-cause-to-mind",
+            "kind": "decision",
+            "title": "Does a first foundation have to be intelligent?",
+            "scripture": [],
+            "context": "An underived cause or ground is the immediate conclusion of the causal reasoning. This leaves an inference still to make. Impersonal necessity and intentional agency are competing accounts of that ground. An agent can have reasons for a specific contingent outcome among alternatives. An impersonal account can instead propose deeper necessities, a selection process, or a brute result. Compare their explanatory reach using the conditions for a universe, its intelligibility, and the rational and moral life it contains.",
+            "children": [],
+            "reading": [
+              "cosmological",
+              "fine-tuning"
+            ]
+          }
+        ],
+        "question": "If the foundation is impersonal, what explains why it has the power and structure to produce this particular kind of world?"
+      },
+      {
+        "id": "009-thermodynamics",
+        "kind": "evidence",
+        "title": "Test nothing, energy conservation, and entropy",
+        "scripture": [
+          "Genesis 1:1",
+          "Hebrews 11:3"
+        ],
+        "context": "Separate three questions. Can absolute nothing cause anything? Can familiar energy conservation be applied to the origin of spacetime? Could an isolated, perpetually dissipating cosmos have an infinite past and still exhibit useful gradients now? The first is a metaphysical question. The other two depend on the domain and assumptions of the physical model.",
+        "children": [
+          {
+            "id": "009-nothing",
+            "kind": "response",
+            "title": "Absolute nothing supplies no mechanism",
+            "scripture": [
+              "John 1:1–3"
+            ],
+            "context": "Absolute nothing lacks matter, fields, spacetime, laws operating on a state, and causal powers. A spontaneous event still needs a domain in which spontaneity and physical probabilities are defined. If a proposal invokes a vacuum, quantum theory, a boundary prescription, or a prior state, ask what those ingredients mean and why the proposal applies. Calling this “nothing” may be shorthand for the absence of classical space or matter. The mathematical and physical assumptions of the proposal still need to be examined.\nThe Christian account has a cause, God, and says no independent materials preceded creation. The alternative claim that absolute nothing produced everything unaided offers neither a cause nor a substrate. The other non-intelligent alternatives remain available for separate examination.",
+            "children": [
+              {
+                "id": "009-quantum-cause",
+                "kind": "response",
+                "title": "Does quantum indeterminacy remove the need for a ground?",
+                "scripture": [],
+                "context": "A theory can give probabilities for an event without specifying a prior condition that uniquely determines its outcome. Interpretations disagree about how to understand quantum causation. Indeterminacy within a mathematical and experimental framework presupposes the framework and supplies no experiment in which all reality arose from its total absence. Quantum theory can challenge a claim that every event must have a deterministic trigger. It leaves the wider question of what grounds the physical order available for argument.",
+                "children": [],
+                "reading": [
+                  "tunneling",
+                  "cosmological"
+                ]
+              }
+            ],
+            "reading": [
+              "tunneling",
+              "cosmological"
+            ]
+          },
+          {
+            "id": "009-energy",
+            "kind": "response",
+            "title": "The first law and the limits of an energy ledger",
+            "scripture": [],
+            "context": "At ordinary scales, the first law tracks energy changes due to transfers of heat and work. In general relativity energy and momentum obey a local conservation equation. A changing spacetime does not in general supply a single, globally conserved energy for the whole universe. Applying the familiar closed-system ledger to the existence of spacetime therefore requires more argument. Conservation within a physical model cannot establish that the model’s energy or spacetime always existed.\nA claimed ordinary physical appearance of matter or energy from no antecedent, within the scope of a conservation law, faces a real problem. Divine creation is a claim about the dependence of the entire physical domain. The first law supplies no measurement of an act of creation and cannot be used as a laboratory proof for either ultimate explanation.",
+            "children": [],
+            "reading": [
+              "energy"
+            ]
+          },
+          {
+            "id": "009-entropy-order",
+            "kind": "response",
+            "title": "Do stars and life violate the second law?",
+            "scripture": [
+              "Psalm 104:19–24"
+            ],
+            "context": "The second law concerns total entropy in an isolated system, or entropy accounting for a subsystem and its surroundings. Local organization can increase while the total entropy increases. The Earth receives relatively concentrated solar radiation and emits more dispersed infrared radiation. Stars can form as gravity concentrates matter and energy is radiated away. A smooth early distribution can be low in gravitational entropy because gravity opens more configurations, including black holes.\nThe observable universe is about 13.8 billion years old in standard cosmology. The fact that it still forms structures after billions of years does not refute that age. A proposed trillions-of-years-old prior phase needs thermodynamic accounting for its specific history. There is no universal stopwatch on how rapidly every system reaches equilibrium.",
+            "children": [],
+            "reading": [
+              "entropy",
+              "big-bang",
+              "past"
+            ]
+          },
+          {
+            "id": "009-entropy-regress",
+            "kind": "inference",
+            "title": "The stronger entropy argument against an eternal past",
+            "scripture": [],
+            "context": "A finite isolated system with a finite entropy ceiling tends toward equilibrium as dissipation consumes usable thermodynamic gradients. If the same irreversible regime had been running without beginning, ask why we still observe gradients that do work and a consistent direction of entropy increase. A schematic version makes the assumptions explicit. If entropy has a lower bound and its average rate of increase stayed bounded away from zero arbitrarily far into the past, then looking far enough back would force entropy below that bound. The second law alone supplies no uniform positive rate and no global cosmological ceiling.\nA bounce, changing accessible volume, fluctuation, or proposed entropy reset might alter those assumptions. A cyclic model must show what happens to entropy between cycles and why the mechanism works. The force of this argument is against an unexplained perpetual dissipating regime. It motivates deeper explanation of our thermodynamic history.",
+            "children": [],
+            "reading": [
+              "entropy",
+              "past"
+            ]
+          },
+          {
+            "id": "009-low-entropy",
+            "kind": "decision",
+            "title": "Why did the universe start so far from equilibrium?",
+            "scripture": [
+              "Jeremiah 33:25",
+              "Colossians 1:16–17"
+            ],
+            "context": "A low-entropy boundary condition is a standard way to account for the observed arrow of time. Laws that describe subsequent evolution do not by themselves give a reason for that boundary condition. The early universe was hot and nearly uniform, yet comparatively low in gravitational entropy. Free-energy gradients and later structure make sustained complex activity possible.\nA proposed natural explanation can appeal to deeper dynamics, a special boundary condition, or a larger ensemble. Compare whether that proposal independently explains the asymmetry, moves the special condition to an earlier state, or leaves it brute. A Creator who intends embodied rational life has a reason to bring about an ordered world with usable energy. That supports the design comparison without claiming that the second law uniquely predicts God.",
+            "children": [],
+            "reading": [
+              "past",
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-big-bang",
+            "kind": "contested",
+            "title": "Does the Big Bang establish absolute creation?",
+            "scripture": [],
+            "context": "Expansion, the microwave background, and the early thermal history support a hot dense early cosmos. They do not directly observe an act of creation. The Borde–Guth–Vilenkin result says that under its positive average expansion condition, certain past-directed geodesics cannot be extended indefinitely within that spacetime. It calls for a past boundary or further physics in the covered models. It does not rule out every past-eternal proposal, identify the boundary with absolute nothing, or name its cause.\nA physical history can carry the account much earlier and still leave the question of why any physical history exists. The sustaining argument is independent of identifying the first measurable instant.",
+            "children": [],
+            "reading": [
+              "big-bang",
+              "bvg",
+              "cosmological"
+            ]
+          }
+        ],
+        "question": "Does the best non-intelligent model explain the physical starting conditions, or leave them as unexplained inputs?"
+      },
+      {
+        "id": "009-order",
+        "kind": "evidence",
+        "title": "Compare fine-tuning, laws, logic, and truth",
+        "scripture": [
+          "Psalm 19:1–4",
+          "Jeremiah 33:25",
+          "John 1:1–3",
+          "Romans 1:19–20"
+        ],
+        "context": "A universe that supports long-lived structures, energy gradients, chemistry, observers, and successful reasoning supplies a joint pattern to explain. The case asks whether that pattern is more at home under intentional order or an ultimate arrangement without intention. Look for independent consequences of each hypothesis and give weight to findings they did not have to assume.",
+        "children": [
+          {
+            "id": "009-finetuning",
+            "kind": "evidence",
+            "title": "What does fine-tuning mean here?",
+            "scripture": [],
+            "context": "In current models, changing certain physical parameters or initial conditions changes the possibility of stable structures. For example, vacuum energy can affect whether matter has time to clump into galaxies. The argument concerns such sensitivities and their combination with an intelligible, stable order. An exact universe is always highly specific after the fact. The relevant feature is an independently important range, such as one permitting complex embodied observers.\nSensitivity studies involve assumptions about which parameters can vary and what happens when several vary together. Without a justified space of possibilities and probability measure, a small-looking region does not establish numerical odds or statistical impossibility.",
+            "children": [],
+            "reading": [
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-purposeful-selection",
+            "kind": "inference",
+            "title": "Would a Creator have a reason to choose this kind of world?",
+            "scripture": [
+              "Genesis 1:26–31",
+              "Isaiah 45:18"
+            ],
+            "context": "A creator could choose many different worlds. The useful design hypothesis specifies an independently motivated intention, such as making embodied agents able to learn, act, and relate in a stable public world. Such a purpose favors a life-permitting range without requiring these exact constants. The opposing question is equally demanding. What gives the impersonal process a reason or tendency to land in that range? An unspecified creator who could intend anything predicts little, just as an unspecified physical mechanism that can produce anything predicts little.",
+            "children": [],
+            "reading": [
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-selection",
+            "kind": "objection",
+            "title": "Observers can only find themselves somewhere observable",
+            "scripture": [],
+            "context": "Observer selection correctly conditions what anyone could observe. If many worlds with varying conditions exist, observers will be found among the habitable outcomes. That can reduce surprise under a specified multiverse. It leaves work for the proposal to do. Identify a mechanism generating the relevant variety, an independently defensible way to weight outcomes, and what the model would expect a typical observer to see. Compare that explanatory package with a purposive account. Mere possibility of other worlds supplies no distribution.",
+            "children": [],
+            "reading": [
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-laws",
+            "kind": "inference",
+            "title": "Why does mathematics describe physical reality so well?",
+            "scripture": [
+              "Psalm 104:24",
+              "Jeremiah 33:25",
+              "Proverbs 3:19–20"
+            ],
+            "context": "Science succeeds because mathematical descriptions of structure, symmetry, and change travel far beyond the cases used to discover them. On a design account, a rational Creator can explain why public laws are stable and intelligible to minds in that world. On an impersonal account, regularities may be basic, the result of deeper symmetries, or features inferred by selecting successful models. Model selection explains why researchers keep useful equations. The deeper question is why such compact models keep working in new domains.\nDescribing a law as a summary, a governing constraint, or a feature of physical dispositions raises different philosophical commitments. A written equation alone supplies no source for the reality it describes.",
+            "children": [],
+            "reading": [
+              "mathematics",
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-reason",
+            "kind": "inference",
+            "title": "What grounds our trust in logic and truth?",
+            "scripture": [
+              "John 1:1–5",
+              "John 17:17",
+              "Romans 12:2"
+            ],
+            "context": "The discussion already relies on truth beyond preference, valid inference, and minds capable of correcting error. Ask how each worldview accounts jointly for those norms and the reliable use of reason. Christian theism expects intelligibility and rational creatures because the Word grounds creation. A naturalist can appeal to selection for accurate representations, reliable cognitive mechanisms, and error correction. Those mechanisms can explain much practical reliability. The further question is why truth, rather than merely useful behavior, has normative authority over what we ought to believe.\nPhysical causes of a belief and reasons that justify it answer distinct questions. The existence of causal origins for beliefs therefore leaves room for knowledge on either side. A stronger transcendental claim that only God can ground logic needs a separate defense against alternatives such as realism about logical truths.",
+            "children": [],
+            "reading": [
+              "logic",
+              "mathematics"
+            ]
+          }
+        ],
+        "question": "Which account explains why the same world is life-permitting, stable, and knowable?"
+      },
+      {
+        "id": "009-life",
+        "kind": "evidence",
+        "title": "Examine life, mind, and agency",
+        "scripture": [
+          "Genesis 1:20–27",
+          "Genesis 2:7",
+          "Acts 17:25",
+          "John 1:4"
+        ],
+        "context": "Origin and development are distinct levels. The first life, the subsequent history of life, and the emergence of conscious rational beings are related questions with different evidence. A Christian explanation treats the living God as the source of created life and mind. The comparison improves when the non-intelligent alternative is allowed to offer its actual mechanisms.",
+        "children": [
+          {
+            "id": "009-biogenesis",
+            "kind": "evidence",
+            "title": "Life comes from life in ordinary observed reproduction",
+            "scripture": [
+              "Genesis 1:11–12",
+              "Genesis 1:21–25",
+              "Acts 17:25"
+            ],
+            "context": "In ordinary biological reproduction, new organisms arise from living antecedents. Experiments against routine spontaneous generation addressed familiar conditions. The first origin of life is a separate question about different conditions and much earlier chemistry. The observed pattern gives a positive analogy for life deriving ultimately from a living source. By itself it supplies no universal experimental verdict on every prebiotic environment or proof that a divine act is the only possible account.",
+            "children": [],
+            "reading": [
+              "life"
+            ]
+          },
+          {
+            "id": "009-abiogenesis",
+            "kind": "response",
+            "title": "Abiogenesis and evolution address different questions",
+            "scripture": [],
+            "context": "Evolution concerns heritable change in populations once systems can replicate with variation. Abiogenesis research seeks steps by which nonliving chemistry could become such a system. The existence of nonliving precursors and self-assembling compartments is evidence for individual mechanisms. It leaves open how a self-maintaining system capable of sustained heredity emerged through a complete early-Earth pathway. Good research here can narrow the gap. A full account would explain a mechanism within a world whose chemistry and conditions are themselves part of the wider design comparison.",
+            "children": [],
+            "reading": [
+              "life"
+            ]
+          },
+          {
+            "id": "009-consciousness",
+            "kind": "decision",
+            "title": "How does a world contain first-person experience?",
+            "scripture": [
+              "Genesis 1:26–27",
+              "Genesis 2:7"
+            ],
+            "context": "We can trace neural processes and behavior, yet experience has a first-person character. Pain hurts, colours appear a certain way, and thoughts refer to things beyond their electrical implementation. Physicalists can argue that consciousness is identical with or realized by organized brain processes. Other approaches put experience or mental properties deeper in nature. A theistic picture places mind at the foundation and therefore gives reason to expect minded creatures, while each view still owes an account of how finite minds depend on embodied processes. This is a philosophical comparison alongside the neuroscience.",
+            "children": [],
+            "reading": [
+              "consciousness"
+            ]
+          },
+          {
+            "id": "009-persons",
+            "kind": "inference",
+            "title": "Persons can understand and choose ends",
+            "scripture": [
+              "Genesis 1:26–28",
+              "Psalm 8:3–6",
+              "Acts 17:26–28"
+            ],
+            "context": "A person can act because an end is good, a claim is true, or another person deserves care. A non-intelligent account may give functional and developmental explanations for these abilities. The theistic case adds why persons and rational ends matter in a created order. The biblical image of God gives created people a distinctive standing and vocation. This branch adds evidence about explanatory depth and overlaps with the branches on reason and moral obligation.",
+            "children": []
+          }
+        ],
+        "question": "Would a world with life, experience, and rational agents be more expected if its ultimate source were itself living and intelligent?"
+      },
+      {
+        "id": "009-value",
+        "kind": "evidence",
+        "title": "Test morality, conscience, purpose, and beauty",
+        "scripture": [
+          "Genesis 1:26–31",
+          "Psalm 19:1",
+          "Romans 2:14–16",
+          "Acts 17:26–28"
+        ],
+        "context": "Ask why human life includes obligations we experience as binding, persons we value for their own sake, and goods that seem worth pursuing beyond immediate survival. A complete account should explain both our experience of those goods and any objective authority they have.",
+        "children": [
+          {
+            "id": "009-morality",
+            "kind": "inference",
+            "title": "Would cruelty remain wrong if everyone approved?",
+            "scripture": [
+              "Genesis 1:27",
+              "Genesis 9:6",
+              "Micah 6:8"
+            ],
+            "context": "Consider the deliberate torture of an innocent person for amusement. If every society approved it, would that make it morally right? If the answer is no, you have identified a candidate objective moral truth. Consensus and moral outrage can be evidence about what people recognize. The grounding question concerns what makes the act wrong even when no one recognizes it. Christianity connects the inviolable dignity of persons to the image of God and the authority of moral obligations to the goodness of their Creator.",
+            "children": [],
+            "reading": [
+              "morality"
+            ]
+          },
+          {
+            "id": "009-conscience",
+            "kind": "text",
+            "title": "Conscience as witness and its limits",
+            "scripture": [
+              "Romans 2:14–16",
+              "1 Timothy 4:1–2",
+              "1 Corinthians 8:7–12"
+            ],
+            "context": "In Romans 2, Gentiles without the written law still exhibit moral awareness and accuse or defend themselves. Conscience bears witness. Scripture also recognizes consciences that are weak or seared. Social learning and evolutionary cooperation can explain some patterns of moral judgment. Knowing how a judgment arose leaves its truth a separate matter. The biblical account expects substantial shared awareness and allows distortion, which fits both conviction and disagreement.",
+            "children": [],
+            "reading": [
+              "morality"
+            ]
+          },
+          {
+            "id": "009-realism",
+            "kind": "objection",
+            "title": "Can an impersonal world have objective moral truths?",
+            "scripture": [],
+            "context": "Secular moral realism offers serious alternatives. A naturalist can ground moral facts in facts about flourishing, harms, or reasons. A non-naturalist can take irreducible moral truths as fundamental. The design argument asks what turns those facts into obligations with authority even over someone who stands to benefit by ignoring them. Theistic grounding locates both objective goodness and personal accountability in one source. The comparison depends on argument about normativity and personal dignity. Human kindness and principled conduct are found among people who disagree about God.",
+            "children": [],
+            "reading": [
+              "morality"
+            ]
+          },
+          {
+            "id": "009-euthyphro",
+            "kind": "response",
+            "title": "Is goodness arbitrary or external to God?",
+            "scripture": [
+              "Genesis 18:25",
+              "Deuteronomy 32:4",
+              "1 John 4:8–10"
+            ],
+            "context": "The classical Christian reply grounds moral goodness in God’s necessarily good character and understands his commands as expressions of that character. A tyrant’s command would not become good just by being commanded. A standard external to God is unnecessary on this account. The critic may ask how that account avoids defining goodness circularly and how disagreement about divine commands is resolved. Show its explanatory content by connecting God’s justice, love, and truthfulness to concrete duties toward persons.",
+            "children": [],
+            "reading": [
+              "morality"
+            ]
+          },
+          {
+            "id": "009-purpose",
+            "kind": "inference",
+            "title": "Distinguish chosen projects from ultimate purpose",
+            "scripture": [
+              "Genesis 1:28",
+              "Ecclesiastes 12:13–14",
+              "Acts 17:26–28",
+              "Ephesians 2:8–10"
+            ],
+            "context": "Human beings can form real relationships, set goals, and pursue valuable work across worldviews. The design case makes the further claim that our existence has an intended end given by our source. Genesis presents a vocation within creation, and Acts relates human life to seeking God. An impersonal order can support locally chosen ends and objective values on some accounts. Whether it can give human existence an ultimate intention is precisely the binary question.",
+            "children": []
+          },
+          {
+            "id": "009-beauty",
+            "kind": "inference",
+            "title": "Why is creation beautiful as well as useful?",
+            "scripture": [
+              "Genesis 1:31",
+              "Psalm 19:1–4",
+              "Psalm 104:24"
+            ],
+            "context": "Some forms of beauty fit evolved preferences for symmetry, habitat, or social connection. We also find beauty in distant galaxies and elegant equations, beyond any immediate survival payoff. Creation as the work of a wise and generous God makes that breadth of beauty coherent with order and purpose. Treat this as a supporting clue whose force comes from its place in the wider comparison. A preference or powerful feeling alone cannot settle the origin of the cosmos.",
+            "children": []
+          }
+        ],
+        "question": "Which framework unifies objective obligation, dignity, purpose, and beauty with the sort of world we already observe?"
+      },
+      {
+        "id": "009-objections",
+        "kind": "decision",
+        "title": "Give the two explanations their strongest hearing",
+        "scripture": [
+          "Proverbs 18:17",
+          "1 Peter 3:15–16"
+        ],
+        "context": "Compare positive explanatory power and live objections on both sides. An argument survives scrutiny when its conclusions improve as assumptions become more explicit. Count real tensions against the side they challenge and compare alternatives using the same standards.",
+        "children": [
+          {
+            "id": "009-necessity",
+            "kind": "objection",
+            "title": "Could the laws and initial state be necessary or brute?",
+            "scripture": [],
+            "context": "A finished physical theory might show that apparently adjustable quantities derive from deeper constraints. Such a theory would reduce one fine-tuning claim and deserves credit for testable consequences. Physical necessity within a theory still permits the question of why that theory describes anything actual. A brute fact account simply accepts a law, cosmos, or initial condition with no deeper explanation. It is a possible stopping point if one rejects a sufficient-reason demand. The comparison asks whether accepting independent brute facts costs more explanatory power than grounding contingent features in one self-existent source.",
+            "children": [],
+            "reading": [
+              "cosmological",
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-nature",
+            "kind": "response",
+            "title": "Would a complete physical mechanism displace the Creator?",
+            "scripture": [
+              "Psalm 104:10–24",
+              "Acts 17:24–28"
+            ],
+            "context": "A physical account describes how events arise given a world with certain structures and powers. Christian creation addresses the existence and dependence of that world. The explanatory levels can coexist, so one should pursue better physical accounts in earnest. A specific empirical claim for design can still lose support when a predictively successful mechanism answers that claim. The enduring case appeals to the positive fit of contingent existence, order, reason, and value with a rational source.",
+            "children": [],
+            "reading": [
+              "cosmological",
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-simplicity",
+            "kind": "objection",
+            "title": "Does positing God add more mystery than it explains?",
+            "scripture": [],
+            "context": "A designer could be a complicated, contingent entity that simply moves the puzzle upstream. The classical claim is more specific. A self-existent Creator has underived rational agency and does not depend on assembled parts or a prior environment to exercise it. That claim needs philosophical defense, and the skeptic is entitled to ask whether its attributes cohere. The proposed explanatory gain is one source for several kinds of facts. An impersonal theory may also achieve unification. Compare the assumptions each requires and the independent reasons for them, rather than counting the number of named entities.",
+            "children": [],
+            "reading": [
+              "cosmological",
+              "fine-tuning"
+            ]
+          },
+          {
+            "id": "009-evil",
+            "kind": "objection",
+            "title": "What about suffering, waste, and apparent bad design?",
+            "scripture": [
+              "Genesis 3:16–19",
+              "Job 38:1–7",
+              "Romans 8:18–23"
+            ],
+            "context": "A good and powerful Creator faces the serious question of why the world includes severe suffering and apparently needless loss. Moral agency and regular physical laws explain why some dangers can accompany meaningful life. They leave difficult cases, including suffering that arises apart from human choice. The biblical account includes creation’s goodness, its present groaning, God’s concern for sufferers, and promised restoration. These convictions offer a framework for suffering while the reason for particular events often remains inaccessible. An impersonal universe expects no universal moral purpose behind suffering, and that contrast matters when the question turns from agency in general to the goodness of the Creator.",
+            "children": [],
+            "reading": [
+              "evil"
+            ]
+          },
+          {
+            "id": "009-hiddenness",
+            "kind": "contested",
+            "title": "If God wants to be known, why is sincere doubt possible?",
+            "scripture": [
+              "Acts 17:27–31",
+              "John 20:30–31"
+            ],
+            "context": "A skeptic can reasonably ask why the evidence is still disputed and why sincere seekers differ. Christianity answers in part that God invites persons to seek him and makes public claims subject to testimony and examination. Traditions differ on how fully those claims address non-resistant unbelief. The honest task is to name the evidence, distinguish what it supports, and treat the doubt itself as a serious challenge to any account of divine purposes. Accuracy and patience matter more here than pressing someone to profess certainty.",
+            "children": [],
+            "reading": [
+              "hiddenness"
+            ]
+          },
+          {
+            "id": "009-gap-check",
+            "kind": "decision",
+            "title": "Which claims should we retire in debate?",
+            "scripture": [],
+            "context": "Retire claims that conservation proves eternity, that existing order refutes billions of years, that a theological reading of bārāʾ alone settles material origins, and that an atheist cannot be moral or rational. They are easy to challenge and the case can stand without them. Ask instead what is doing the explaining at the ultimate level, whether it has independent support, and how it accounts for the whole body of evidence.",
+            "children": [],
+            "reading": [
+              "entropy",
+              "hebrew",
+              "morality"
+            ]
+          }
+        ],
+        "question": "After the strongest objections are heard, what explanatory ground remains, and which view makes the better sense of it?"
+      },
+      {
+        "id": "009-wager",
+        "kind": "decision",
+        "title": "Consider Pascal’s Wager after the evidence",
+        "scripture": [
+          "Mark 8:36–37",
+          "Acts 17:30–31",
+          "Hebrews 11:6"
+        ],
+        "context": "Pascal’s Wager asks what it is reasonable to do when certainty is unavailable and the consequences could be profound. If God and eternal life are live possibilities, an honest inquiry has significant stakes. The wager gives a practical reason to confront the question. The earlier branches supply the evidence for deciding what is true.",
+        "children": [
+          {
+            "id": "009-wager-stakes",
+            "kind": "inference",
+            "title": "What is at stake while we suspend judgment?",
+            "scripture": [
+              "Mark 8:36–37",
+              "John 3:16–18"
+            ],
+            "context": "Pascal contrasts finite costs with the possibility of an eternal good. Even before confidence is settled, choices about how to spend time and what to investigate have practical effects. A low-cost first step is to examine the claims, read the primary texts, and seek God honestly. Christianity entails real commitments and costs, which an honest account of the wager should include.",
+            "children": [],
+            "reading": [
+              "pascal"
+            ]
+          },
+          {
+            "id": "009-wager-limits",
+            "kind": "objection",
+            "title": "Do competing religions and infinite payoffs change the wager?",
+            "scripture": [],
+            "context": "Yes. Competing religions can frame different outcomes, and infinite payoffs complicate expected-value comparisons. The wager alone cannot select Christianity, assign probabilities, or make a person believe by an act of will. The specific claims about the Creator and Jesus must be weighed on their own evidence. The durable practical point is to take a high-stakes live question seriously while keeping the search accountable to truth.",
+            "children": [],
+            "reading": [
+              "pascal"
+            ]
+          },
+          {
+            "id": "009-wager-faith",
+            "kind": "text",
+            "title": "Move from a wager to honest inquiry and faith",
+            "scripture": [
+              "John 20:30–31",
+              "Acts 17:11",
+              "Ephesians 2:8–10"
+            ],
+            "context": "Christian faith is trust in God, and salvation is God’s gift by grace through faith. Pretending to believe for a reward defeats the purpose. Read John’s claims about who Jesus is, examine the testimony about his resurrection, and weigh the case for the God who is said to have acted. A Creator capable of communicating makes revelation a fitting possibility. Whether a particular revelation is genuine is a further evidential question.",
+            "children": []
+          }
+        ],
+        "question": "If the question matters this much, what does honest investigation require of you now?"
+      },
+      {
+        "id": "009-verdict",
+        "kind": "inference",
+        "title": "Final comparison · Intelligent design or non-intelligent arrangement?",
+        "scripture": [
+          "Genesis 1:1",
+          "John 1:1–4",
+          "Colossians 1:16–17",
+          "Acts 17:24–31",
+          "Revelation 4:11"
+        ],
+        "context": "The Law of Excluded Middle has kept the question fixed. Intelligent agency ultimately accounts for the cosmos and its basic order, or it does not. The arguments have tested how well each account explains the same world. My judgment in this case is that the eternal, intelligent God revealed in Scripture is the strongest overall explanation. An uncaused rational Creator accounts for dependent existence and gives a common reason for an intelligible order, a life-permitting beginning, rational persons, and objective moral responsibility. This is a cumulative inference to the best explanation. The stated physical and philosophical limits remain part of the reasoning.",
+        "children": [
+          {
+            "id": "009-verdict-design",
+            "kind": "supported",
+            "title": "Option 1 · The Creator gives a unified account",
+            "scripture": [
+              "Psalm 33:6–9",
+              "Isaiah 44:24",
+              "John 1:3",
+              "Colossians 1:16–17"
+            ],
+            "context": "A self-existent Creator supplies an ultimate ground for derivative causes. Intentional creation explains why an otherwise contingent world might have stable, intelligible laws and conditions suited to persons. A living and good Creator gives a common ground for life, rationality, moral obligation, and purpose. The explanatory gain is that those features belong to one account rather than requiring a separate ultimate premise for every branch. Evil and hiddenness are real costs this view must reckon with. God’s identity and character are further specified by the biblical claims about Christ.",
+            "children": []
+          },
+          {
+            "id": "009-verdict-impersonal",
+            "kind": "contested",
+            "title": "Option 2 · Ask where the impersonal account ends",
+            "scripture": [],
+            "context": "The best impersonal account may combine a necessary physical structure, lawful development, observer selection, evolved cognition, and moral realism. These are substantive explanations deserving fair evaluation one at a time. The remaining comparison concerns their common ground. What explains why that structure exists, has its special thermodynamic history, and makes both rational knowledge and objective obligations possible? Any element left brute should be named and weighed. The analysis favors theism because it gives these features a common explanation.",
+            "children": [],
+            "reading": [
+              "cosmological",
+              "fine-tuning",
+              "morality"
+            ]
+          },
+          {
+            "id": "009-verdict-logic",
+            "kind": "decision",
+            "title": "Weigh the whole case without double-counting",
+            "scripture": [],
+            "context": "Start with existence and dependence. Then weigh the boundary conditions and lawlike order, the emergence of knowers, and moral and personal reality. Some clues are related. Fine-tuning and observer-permitting entropy belong partly to the same physical story. Conscience and moral awareness overlap. Treat their coherence as significant without multiplying them as if they were independent statistics. Give each rival its strongest coherent version and allow contrary evidence to lower confidence. The conclusion is comparative and can be argued over point by point.",
+            "children": [],
+            "reading": [
+              "fine-tuning",
+              "cosmological"
+            ]
+          },
+          {
+            "id": "009-verdict-christ",
+            "kind": "text",
+            "title": "From a Creator to the God revealed in Christ",
+            "scripture": [
+              "John 1:1–14",
+              "John 20:30–31",
+              "Acts 17:30–31",
+              "1 Corinthians 15:3–8"
+            ],
+            "context": "The generic design claim leaves room for deism and other forms of theism. Genesis identifies the Creator of all. John identifies the Word through whom everything came into being with the one who became flesh. Acts 17 moves from the Creator to the appointed judge and to the resurrection. First Corinthians records the resurrection proclamation and names witnesses. This gives a definite historical and theological claim to investigate. The cosmos provides a reason to take the possibility of revelation seriously, and the gospel gives the Christian claim its specific content.",
+            "children": []
+          }
+        ],
+        "question": "Which ultimate account makes the best sense of the world you are already reasoning, judging, and living in?"
+      }
+    ],
+    "summary": "Does the existence and order of the universe point to an intelligent Creator?"
+  },
+  "sources": [
+    {
+      "id": "hebrew",
+      "label": "Bible.org study notes · Genesis 1:1–3 Hebrew syntax",
+      "url": "https://classic.net.bible.org/verse.php?book=Gen&chapter=1&verse=1"
+    },
+    {
+      "id": "masoretic",
+      "label": "Sefaria · Genesis 1 Masoretic Hebrew text",
+      "url": "https://www.sefaria.org/Genesis.1.1?lang=he"
+    },
+    {
+      "id": "logic",
+      "label": "Stanford Encyclopedia of Philosophy · Classical logic",
+      "url": "https://plato.stanford.edu/entries/logic-classical/"
+    },
+    {
+      "id": "cosmological",
+      "label": "Stanford Encyclopedia of Philosophy · Cosmological arguments and objections",
+      "url": "https://plato.stanford.edu/entries/cosmological-argument/"
+    },
+    {
+      "id": "aquinas",
+      "label": "Thomas Aquinas · First and Second Ways",
+      "url": "https://www.newadvent.org/summa/1002.htm#article3"
+    },
+    {
+      "id": "eternity",
+      "label": "Thomas Aquinas · Creation and the beginning of duration",
+      "url": "https://www.newadvent.org/summa/1046.htm"
+    },
+    {
+      "id": "big-bang",
+      "label": "NASA · What observations tell us about the Big Bang",
+      "url": "https://science.nasa.gov/mission/webb/big-bang-q-and-a/"
+    },
+    {
+      "id": "bvg",
+      "label": "Borde, Guth and Vilenkin · Inflationary spacetimes are not past-complete",
+      "url": "https://arxiv.org/abs/gr-qc/0110012"
+    },
+    {
+      "id": "energy",
+      "label": "Sean Carroll · General relativity and energy conservation in an expanding universe",
+      "url": "https://pierre.ag.gerard.web.ulb.be/textbooks/books/Carroll_GR.pdf#page=133"
+    },
+    {
+      "id": "entropy",
+      "label": "OpenStax · The second law and local decreases in entropy",
+      "url": "https://openstax.org/books/physics/pages/12-3-second-law-of-thermodynamics-entropy"
+    },
+    {
+      "id": "past",
+      "label": "Stanford Encyclopedia of Philosophy · Thermodynamic asymmetry and the Past Hypothesis",
+      "url": "https://plato.stanford.edu/entries/time-thermo/"
+    },
+    {
+      "id": "tunneling",
+      "label": "Alexander Vilenkin · Creation of universes from nothing",
+      "url": "https://www.sciencedirect.com/science/article/pii/0370269382908668"
+    },
+    {
+      "id": "fine-tuning",
+      "label": "Stanford Encyclopedia of Philosophy · Fine-tuning, design, and selection effects",
+      "url": "https://plato.stanford.edu/entries/fine-tuning/"
+    },
+    {
+      "id": "mathematics",
+      "label": "Eugene Wigner · The unreasonable effectiveness of mathematics",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/cpa.3160130102"
+    },
+    {
+      "id": "life",
+      "label": "NASA Astrobiology · How did life first emerge on Earth?",
+      "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/how-did-life-first-emerge-on-earth/"
+    },
+    {
+      "id": "consciousness",
+      "label": "Stanford Encyclopedia of Philosophy · Consciousness and the explanatory gap",
+      "url": "https://plato.stanford.edu/entries/consciousness/"
+    },
+    {
+      "id": "morality",
+      "label": "Stanford Encyclopedia of Philosophy · Moral arguments for God",
+      "url": "https://plato.stanford.edu/entries/moral-arguments-god/"
+    },
+    {
+      "id": "evil",
+      "label": "Stanford Encyclopedia of Philosophy · The problem of evil",
+      "url": "https://plato.stanford.edu/entries/evil/"
+    },
+    {
+      "id": "hiddenness",
+      "label": "Stanford Encyclopedia of Philosophy · Divine hiddenness",
+      "url": "https://plato.stanford.edu/entries/divine-hiddenness/"
+    },
+    {
+      "id": "pascal",
+      "label": "Stanford Encyclopedia of Philosophy · Pascal’s Wager and its objections",
+      "url": "https://plato.stanford.edu/entries/pascal-wager/"
+    }
+  ]
+}

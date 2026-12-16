@@ -33,7 +33,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CASE_LIST_ROUTE = "/apologetics/challenge/"
-CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 9)}
+CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 10)}
 CASE_001_ROUTE = CASE_ROUTES["case-001"]
 
 PAGES = [
