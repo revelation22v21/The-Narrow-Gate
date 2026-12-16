@@ -590,6 +590,7 @@ html:has(body.page-home) {
 }
 
 .hero {
+  --hero-stage-height: max(100svh, 42rem);
   position: relative;
   min-height: 100svh;
   display: flex;
@@ -599,6 +600,38 @@ html:has(body.page-home) {
   background: var(--bg-hero);
 }
 
+.hero-stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--hero-stage-height);
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-art {
+  --hero-artwork: landscape;
+  --hero-art-width: max(100cqw, calc(100cqh * 16 / 9));
+  --hero-art-height: max(100cqh, calc(100cqw * 9 / 16));
+  --hero-art-x: 0.62;
+  --hero-art-y: 0.5;
+  --hero-intro-x: 79.7%;
+  --hero-intro-y: 66.1%;
+  position: absolute;
+  left: calc((100cqw - var(--hero-art-width)) * var(--hero-art-x));
+  top: calc((100cqh - var(--hero-art-height)) * var(--hero-art-y));
+  width: var(--hero-art-width);
+  height: var(--hero-art-height);
+}
+
+.hero-art .home-intro-launch {
+  position: absolute;
+  left: var(--hero-intro-x);
+  top: var(--hero-intro-y);
+  translate: -50% -50%;
+  z-index: 2;
+}
+
 .hero-media {
   position: absolute;
   inset: 0;
@@ -606,21 +639,21 @@ html:has(body.page-home) {
 }
 
 .hero-media img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 62% 50%;
   opacity: 0.86;
 }
 
-.hero-media::before {
+.hero-stage::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--scrim-hero-desktop);
+  z-index: 1;
 }
 
-.hero-media::after {
+.hero-stage::after {
   content: "";
   position: absolute;
   left: 0;
@@ -628,6 +661,7 @@ html:has(body.page-home) {
   bottom: 0;
   height: 36vh;
   background: var(--scrim-hero-bottom);
+  z-index: 1;
 }
 
 .hero-content {
@@ -636,6 +670,16 @@ html:has(body.page-home) {
   width: min(100%, var(--measure-wide));
   margin: 0 auto;
   padding: var(--space-8) var(--gutter) var(--space-12);
+}
+
+.hero-content,
+.hero-verse {
+  pointer-events: none;
+}
+
+.hero-block > *,
+.hero-verse > * {
+  pointer-events: auto;
 }
 
 .hero-block {
@@ -755,22 +799,30 @@ html:has(body.page-home) {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-@media (max-width: 720px) {
-  .hero-media img {
-    object-position: 50% 62%;
+@media (max-width: 720px), (max-aspect-ratio: 9/10) {
+  .hero-art {
+    --hero-artwork: portrait;
+    --hero-art-width: max(100cqw, calc(100cqh * 6 / 13));
+    --hero-art-height: max(100cqh, calc(100cqw * 13 / 6));
+    --hero-art-x: 0.5;
+    --hero-art-y: 0.62;
+    --hero-intro-x: 53.4%;
+    --hero-intro-y: 49.4%;
   }
 
-  .hero-media::before {
+  .hero-stage::before {
     background: var(--scrim-hero-phone);
   }
 
   .hero-verse {
+    /* Leave the portrait doorway clear above the title and verse panel. */
+    min-height: max(0px, calc(var(--hero-stage-height) * 0.62 - max(var(--hero-stage-height), 100vw * 13 / 6) * 0.095));
     padding-top: 6rem;
     text-align: left;
   }
 
   .hero-content {
-    padding-top: var(--space-6);
+    padding-top: var(--space-4);
   }
 
   .hero-mark {

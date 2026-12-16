@@ -4,14 +4,15 @@
   const root = document.documentElement;
   const intro = document.getElementById("homeIntro");
   const launch = document.getElementById("playHomeIntro");
+  const artwork = document.querySelector(".hero-art");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  if (typeof intro?.showModal !== "function" || !launch) {
+  if (typeof intro?.showModal !== "function" || !launch || !artwork) {
     root.removeAttribute("data-intro-pending");
     return;
   }
 
   const canvas = intro.querySelector("canvas");
-  const ctx = canvas.getContext("2d", { alpha: false });
+  const ctx = canvas.getContext("2d");
   if (!ctx) {
     root.removeAttribute("data-intro-pending");
     return;
@@ -32,6 +33,19 @@
     { from: 4.35, until: 6.75 },
   ];
   const captions = [...intro.querySelectorAll(".home-intro-caption")];
+  // Door corners and stair centerlines measured in the uncropped hero images.
+  const landmarks = {
+    landscape: {
+      door: [[0.743, 0.311], [0.827, 0.281], [0.826, 0.696], [0.743, 0.707]],
+      steps: [[0.748, 0.758], [0.662, 0.872], [0.512, 1.025]],
+      pathWidth: 0.24,
+    },
+    portrait: {
+      door: [[0.475, 0.369], [0.585, 0.366], [0.589, 0.522], [0.476, 0.525]],
+      steps: [[0.626, 0.657], [0.495, 0.852], [0.344, 1.03]],
+      pathWidth: 0.52,
+    },
+  };
   const fadeAt = 9.55;
   const finishAt = 10.4;
   const clamp = n => Math.max(0, Math.min(1, n));
@@ -59,7 +73,7 @@
     delay: random() * 0.85,
   }));
 
-  let width, height, span, center, horizon, ground;
+  let width, height, span, center, horizon, ground, landing;
   let start, frame, timeout, returnFocus;
   let currentCaption = -1;
 
@@ -79,6 +93,24 @@
     ground.addColorStop(0, water);
     ground.addColorStop(0.45, night);
     ground.addColorStop(1, black);
+
+    const art = artwork.getBoundingClientRect();
+    const frame = canvas.getBoundingClientRect();
+    const variant = getComputedStyle(artwork).getPropertyValue("--hero-artwork").trim();
+    const guide = landmarks[variant] ?? landmarks.landscape;
+    const map = ([x, y]) => [art.left - frame.left + x * art.width, art.top - frame.top + y * art.height];
+    const door = guide.door.map(map);
+    const threshold = [(door[2][0] + door[3][0]) / 2, (door[2][1] + door[3][1]) / 2];
+    const lintel = [(door[0][0] + door[1][0]) / 2, (door[0][1] + door[1][1]) / 2];
+    landing = {
+      door,
+      threshold,
+      lintel,
+      doorWidth: door[2][0] - door[3][0],
+      doorHeight: threshold[1] - lintel[1],
+      path: [threshold, ...guide.steps.map(map)],
+      pathWidth: art.width * guide.pathWidth,
+    };
   }
 
   function glow(x, y, radiusX, radiusY, tint, opacity) {
@@ -162,18 +194,23 @@
     ctx.globalAlpha = 1;
   }
 
-  function pathX(depth) {
-    return center + Math.sin(depth * 5.7) * span * 0.31 * depth;
-  }
-
-  function pathY(depth) {
-    return horizon + height * 0.63 * depth ** 1.65;
+  function pathPoint(depth) {
+    const [a, b, c, d] = landing.path;
+    const back = 1 - depth;
+    const startWeight = back ** 3;
+    const upperWeight = 3 * back ** 2 * depth;
+    const lowerWeight = 3 * back * depth ** 2;
+    const endWeight = depth ** 3;
+    return [
+      a[0] * startWeight + b[0] * upperWeight + c[0] * lowerWeight + d[0] * endWeight,
+      a[1] * startWeight + b[1] * upperWeight + c[1] * lowerWeight + d[1] * endWeight,
+    ];
   }
 
   function stars(time) {
     const skyIn = ease(5.85, 8.55, time);
     if (!skyIn) return;
-    glow(center, horizon, width * 0.7, height * 0.63, night, skyIn * 0.72);
+    glow(landing.threshold[0], landing.threshold[1], width * 0.7, height * 0.63, night, skyIn * 0.72);
     for (const star of sky) {
       const flicker = 0.77 + 0.23 * Math.sin(star.phase + time * 2.1);
       const size = 0.7 + star.size * star.size * 1.8;
@@ -190,7 +227,8 @@
       ctx.beginPath();
       for (let row = 0; row <= 48; row++) {
         const depth = row / 48;
-        ctx.lineTo(pathX(depth) + (thread - 2) * span * 0.071 * depth, pathY(depth));
+        const [x, y] = pathPoint(depth);
+        ctx.lineTo(x + (thread - 2) * landing.pathWidth * 0.18 * depth, y);
       }
       ctx.stroke();
     }
@@ -208,8 +246,9 @@
       const dustY = height * (0.39 + grain.depth * 0.27 + grain.spread * drift * 0.72);
       const travel = Math.max(0, time - 7.85) * (0.035 + grain.drift * 0.067);
       const depth = (grain.depth + travel) % 1;
-      const starX = pathX(depth) + grain.spread * span * (0.026 + 0.52 * depth ** 1.4);
-      const starY = pathY(depth) + grain.origin * height * 0.064 * depth;
+      const [pathX, pathY] = pathPoint(depth);
+      const starX = pathX + grain.spread * (landing.doorWidth * 0.48 + landing.pathWidth * depth ** 1.35);
+      const starY = pathY + grain.origin * height * 0.048 * depth;
       const pixel = mix(2.6 + grain.size * grain.size * 4.1, 0.9 + grain.size * 2.8 * depth, gather);
       const shimmer = 0.82 + 0.18 * Math.sin(time * 3.1 + grain.drift * 45);
       const x = mix(dustX, starX, gather);
@@ -222,46 +261,60 @@
     ctx.globalAlpha = 1;
   }
 
-  function arch(y, halfWidth, tall) {
+  function traceDoor(spread = 1) {
+    const [x, y] = landing.threshold;
     ctx.beginPath();
-    ctx.moveTo(center - halfWidth, y);
-    ctx.lineTo(center - halfWidth, y - tall * 0.58);
-    ctx.quadraticCurveTo(center - halfWidth, y - tall * 0.85, center, y - tall);
-    ctx.quadraticCurveTo(center + halfWidth, y - tall * 0.85, center + halfWidth, y - tall * 0.58);
-    ctx.lineTo(center + halfWidth, y);
+    for (const [cornerX, cornerY] of landing.door) {
+      ctx.lineTo(mix(x, cornerX, spread), mix(y, cornerY, 1 + (spread - 1) * 0.28));
+    }
+    ctx.closePath();
   }
 
   function gate(time) {
     const revealed = ease(7.15, 8.8, time);
     if (!revealed) return;
-    const approach = ease(8.45, finishAt, time);
-    const tall = Math.min(height * 0.32, span * 0.34) * mix(0.53, 1.2, approach);
-    const base = horizon + tall * 0.12;
-    const opening = tall * 0.117;
-    glow(center, base - tall * 0.45, tall * 1.9, tall * 1.35, amber, revealed * (0.24 + 0.39 * approach));
-    glow(center, base + tall * 0.04, tall * 1.34, tall * 0.22, ivory, revealed * 0.46);
+    const { threshold: [x, base], lintel: [, top], doorWidth, doorHeight } = landing;
+    const brightness = revealed * (1 - ease(8.4, 9.6, time) * 0.58);
+    glow(x, mix(top, base, 0.45), doorWidth * 2.5, doorHeight * 0.94, amber, brightness * 0.52);
+    glow(x, base, doorWidth * 1.8, doorHeight * 0.2, ivory, brightness * 0.42);
 
     ctx.strokeStyle = ivory;
     for (let echo = 3; echo >= 0; echo--) {
-      ctx.globalAlpha = revealed * (0.48 - echo * 0.12);
+      ctx.globalAlpha = brightness * (0.38 - echo * 0.087);
       ctx.lineWidth = 1;
-      arch(base, opening * (1.8 + echo * 0.5), tall * (1.07 + echo * 0.04));
+      traceDoor(1.15 + echo * 0.24);
       ctx.stroke();
     }
 
-    const threshold = ctx.createLinearGradient(0, base - tall, 0, base);
+    const threshold = ctx.createLinearGradient(0, top, 0, base);
     threshold.addColorStop(0, ivory);
     threshold.addColorStop(0.77, amber);
     threshold.addColorStop(1, ivory);
-    ctx.globalAlpha = revealed;
+    ctx.globalAlpha = brightness;
     ctx.fillStyle = threshold;
     ctx.lineWidth = 1.4;
-    arch(base, opening, tall);
-    ctx.closePath();
+    traceDoor();
     ctx.fill();
     ctx.stroke();
     ctx.globalAlpha = 1;
-    glow(center, base - tall * 0.12, opening * 3.1, tall * 0.83, ivory, revealed * (0.39 + approach * 0.16));
+    glow(x, base - doorHeight * 0.12, doorWidth * 0.8, doorHeight * 0.75, ivory, brightness * 0.32);
+  }
+
+  function revealArtwork(time) {
+    const doorReveal = ease(8.3, 9.55, time);
+    const pathReveal = ease(8.65, 9.65, time);
+    const { threshold: [x, base], lintel: [, top], doorWidth, doorHeight, pathWidth } = landing;
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    glow(x, (base + top) / 2, doorWidth * mix(0.7, 3.4, doorReveal),
+      doorHeight * mix(0.55, 1.48, doorReveal), black, doorReveal * 0.96);
+    for (let step = 0; step <= 5; step++) {
+      const depth = step / 5;
+      const [stepX, stepY] = pathPoint(depth);
+      glow(stepX, stepY, doorWidth * 0.8 + depth * pathWidth * 0.85,
+        doorHeight * 0.47, black, pathReveal * 0.62);
+    }
+    ctx.restore();
   }
 
   function finish(focusContent = false) {
@@ -293,7 +346,7 @@
       finish();
       return;
     }
-    if (time >= fadeAt && !reducedMotion.matches) intro.setAttribute("data-ending", "");
+    if (time >= fadeAt && !intro.hasAttribute("data-ending")) intro.setAttribute("data-ending", "");
 
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
@@ -301,6 +354,7 @@
     if (time >= 5.85) stars(time);
     if (time >= 5.25) particles(time);
     if (time >= 7.15) gate(time);
+    if (time >= 8.3) revealArtwork(time);
     updateCaptions(time);
     frame = requestAnimationFrame(draw);
   }
