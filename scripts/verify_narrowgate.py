@@ -35,6 +35,11 @@ SITE = ROOT / "site"
 CASE_LIST_ROUTE = "/apologetics/challenge/"
 CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 10)}
 CASE_001_ROUTE = CASE_ROUTES["case-001"]
+CASE_009_ROUTE = CASE_ROUTES["case-009"]
+MOVED_CASES = {
+    "case-001": ("009", "Genesis 1:1 and Creation ex Nihilo"),
+    "case-009": ("001", "Could Jesus have sinned?"),
+}
 
 PAGES = [
     ("home", "/", "index.html"),
@@ -283,9 +288,19 @@ def check_browser(fail, shots: Path | None) -> None:
                         hrefs = cards.evaluate_all("links => links.map(link => link.getAttribute('href'))")
                         if hrefs != list(CASE_ROUTES.values()):
                             fail(f"{key}@{tag}: case cards are missing or out of order")
+                        for slot, (original_number, title) in MOVED_CASES.items():
+                            card = cards.and_(page.locator(f'a[href="{CASE_ROUTES[slot]}"]'))
+                            if card.get_by_role("heading", name=title, exact=True).count() != 1:
+                                fail(f"{key}@{tag}: {slot} is missing its topic")
+                            if not card.locator(f'img[src="/assets/case-sketches/case-{original_number}.png"]').count():
+                                fail(f"{key}@{tag}: {slot} is missing its topic artwork")
 
-                    if key in CASE_ROUTES and not page.locator(f".argument-flow #case-ctb-{key[-3:]}").count():
-                        fail(f"{key}@{tag}: the correct flowchart did not render")
+                    if key in CASE_ROUTES:
+                        original_number, title = MOVED_CASES.get(key, (key[-3:], None))
+                        if not page.locator(f".argument-flow #case-ctb-{original_number}").count():
+                            fail(f"{key}@{tag}: the correct flowchart did not render")
+                        if title and page.get_by_role("heading", level=1, name=title, exact=True).count() != 1:
+                            fail(f"{key}@{tag}: case page title does not match its topic")
 
                     if key == "sermons":
                         expected_sermons = len(
@@ -350,19 +365,25 @@ def check_browser(fail, shots: Path | None) -> None:
                     if shots:
                         page.screenshot(path=str(shots / "bible-article-parchment-desktop.png"), full_page=False)
 
-                    page.goto(f"http://127.0.0.1:{port}{CASE_LIST_ROUTE}#case-b4", wait_until="networkidle")
-                    if not page.url.endswith(f"{CASE_001_ROUTE}#case-b4") or not page.locator("#case-b4[open]").count():
-                        fail("case-001@desktop: legacy bookmark did not open the Greek word map")
+                    for old_route, new_route, fragment in (
+                        (CASE_LIST_ROUTE, CASE_009_ROUTE, "case-b4"),
+                        (CASE_001_ROUTE, CASE_009_ROUTE, "case-b4"),
+                        (CASE_009_ROUTE, CASE_001_ROUTE, "case-009-quantum-cause"),
+                    ):
+                        page.goto(f"http://127.0.0.1:{port}{old_route}?bookmark=1#{fragment}", wait_until="networkidle")
+                        page.wait_for_url(f"http://127.0.0.1:{port}{new_route}?bookmark=1#{fragment}", wait_until="networkidle")
+                        if not page.locator(f"#{fragment}[open]").count():
+                            fail(f"{old_route}#{fragment}: bookmark did not open the relocated argument")
 
                     failed_case = ctx.new_page()
                     failed_case.route(
                         lambda url: urlsplit(url).path == f"{CASE_LIST_ROUTE}case-001.json",
                         lambda route: route.fulfill(status=503),
                     )
-                    failed_case.goto(f"http://127.0.0.1:{port}{CASE_001_ROUTE}", wait_until="networkidle")
+                    failed_case.goto(f"http://127.0.0.1:{port}{CASE_009_ROUTE}", wait_until="networkidle")
                     if "The flowchart could not load." not in failed_case.locator(".case-status").inner_text():
-                        fail("case-001@desktop: missing message when Case 001 data fails to load")
-                    check_rendered_json_links(failed_case, "case-001@desktop with unavailable data", fail)
+                        fail("case-009@desktop: missing message when Case 009 data fails to load")
+                    check_rendered_json_links(failed_case, "case-009@desktop with unavailable data", fail)
                     failed_case.close()
 
                 ctx.close()
