@@ -39,10 +39,10 @@
         imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/tokens.css?v=genesis-intro-2">
   <link rel="stylesheet" href="/styles.css?v=genesis-intro-2">
-  <link rel="stylesheet" href="/home-intro.css">
+  <link rel="stylesheet" href="/home-intro.css?v=replay-1">
   <script src="/nav.js" defer></script>
   <script src="/daily-verse.js" defer></script>
-  <script src="/home-intro.js" defer></script>
+  <script src="/home-intro.js?v=replay-1" defer></script>
 </head>
 <body class="page-home">
   <dialog class="home-intro" id="homeIntro" aria-label="Genesis 1:1–3 opening animation">
@@ -128,6 +128,7 @@
             <img class="hero-mark" src="/assets/mark-flat-transparent.svg" width="134" height="424" alt="">
             <h1 id="hero-title" class="hero-title">The Narrow Gate</h1>
           </div>
+          <button class="home-intro-launch" id="playHomeIntro" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">▶</span> Intro</button>
           <aside class="daily-verse" aria-label="Daily verse" data-parallel-verse>
             <p class="daily-verse-date"><time id="dailyDate" datetime="2026-12-11">December 11, 2026</time></p>
             <p class="daily-verse-text" id="dailyText">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</p>
