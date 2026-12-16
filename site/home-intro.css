@@ -1,0 +1,111 @@
+:root[data-intro-pending] body {
+  background: var(--bg-hero);
+}
+
+:root[data-intro-pending] body > :not(.home-intro) {
+  visibility: hidden;
+}
+
+.home-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--bg-hero);
+  color: var(--ink-hero-primary);
+  color-scheme: dark;
+  transition: opacity var(--duration-intro-fade) ease-in-out;
+}
+
+.home-intro::backdrop {
+  background: var(--intro-clear);
+}
+
+.home-intro[data-ending] {
+  opacity: 0;
+}
+
+.home-intro-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-intro-captions {
+  position: absolute;
+  inset-inline: var(--gutter);
+  bottom: max(17%, calc(env(safe-area-inset-bottom) + var(--space-16)));
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.home-intro-caption {
+  grid-area: 1 / 1;
+  max-inline-size: 28ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-36);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+  text-shadow: 0 2px 12px var(--bg-hero), 0 0 32px var(--bg-hero);
+  animation: home-intro-control var(--duration-reveal) both;
+}
+
+.home-intro-caption cite {
+  display: block;
+  margin-block-end: var(--space-3);
+  font: normal var(--text-12) var(--font-sans);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-hero-accent);
+}
+
+.home-intro-caption [lang="he"] {
+  display: block;
+  margin-block-start: var(--space-2);
+  color: var(--ink-hero-muted);
+  font-size: var(--text-20);
+  line-height: var(--leading-verse);
+}
+
+.home-intro-skip {
+  position: absolute;
+  right: max(var(--gutter), env(safe-area-inset-right));
+  bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-hero);
+  color: var(--ink-hero-primary);
+  border: var(--border-width) solid var(--hairline-hero);
+  border-radius: var(--radius-sm);
+  font: var(--text-14) var(--font-sans);
+  cursor: pointer;
+  animation: home-intro-control var(--duration-reveal) 360ms both;
+}
+
+.home-intro-skip:is(:hover, :focus-visible) {
+  border-color: var(--ink-hero-accent);
+}
+
+@keyframes home-intro-control {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  :root[data-intro-pending] body > :not(.home-intro) {
+    visibility: visible;
+  }
+
+  .home-intro {
+    display: none;
+  }
+}

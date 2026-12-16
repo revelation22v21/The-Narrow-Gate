@@ -714,7 +714,7 @@ html:has(body.page-home) {
 .daily-verse-date {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--text-12);
+  font-size: var(--text-15);
   font-variant-caps: all-small-caps;
   letter-spacing: var(--tracking-smallcaps);
   color: var(--ink-hero-accent);
@@ -724,7 +724,7 @@ html:has(body.page-home) {
   margin: var(--space-2) 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--text-16);
+  font-size: var(--text-28);
   line-height: 1.45;
   color: var(--ink-hero-primary);
 }
@@ -732,7 +732,7 @@ html:has(body.page-home) {
 .daily-verse-ref {
   margin: var(--space-2) 0 0;
   font-family: var(--font-sans);
-  font-size: var(--text-12);
+  font-size: var(--text-15);
   font-variant-caps: all-small-caps;
   letter-spacing: var(--tracking-smallcaps);
   color: var(--ink-hero-accent);
@@ -877,6 +877,14 @@ html:has(body.page-home) {
 
 .hero .original-reading {
   color: var(--ink-hero-primary);
+}
+
+.daily-verse .original-reading {
+  font-size: var(--text-20);
+}
+
+.daily-verse .original-reading p {
+  font-size: var(--text-36);
 }
 
 .verse-citation .source-link,
