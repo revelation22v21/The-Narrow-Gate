@@ -120,7 +120,7 @@
 }
 
 :root:has(.home-intro[open]) .home-intro-launch {
-  visibility: hidden;
+  opacity: 0;
 }
 
 .home-intro-skip {
