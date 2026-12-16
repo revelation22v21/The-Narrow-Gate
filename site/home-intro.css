@@ -115,13 +115,13 @@
 }
 
 .home-intro-launch {
-  min-inline-size: var(--space-16);
-  min-block-size: var(--space-12);
+  min-inline-size: var(--space-20);
+  min-block-size: var(--space-16);
   padding: 0;
   background: var(--bg-intro-button);
   border: 0;
   color: var(--ink-link-hover-hero);
-  font: 600 var(--text-16) / var(--leading-verse) var(--font-serif);
+  font: 600 calc(var(--text-16) * 2) / var(--leading-verse) var(--font-serif);
   letter-spacing: var(--tracking-smallcaps);
   text-shadow: 0 1px 5px var(--bg-hero);
   cursor: pointer;

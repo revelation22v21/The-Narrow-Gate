@@ -752,10 +752,21 @@ html:has(body.page-home) {
 }
 
 .daily-verse {
+  position: relative;
+  isolation: isolate;
   margin-top: var(--space-6);
   padding: var(--space-3) var(--space-4);
-  border: var(--border-width) solid var(--hairline-hero);
+}
+
+.daily-verse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--bg-daily-verse);
+  mask-image: var(--mask-daily-verse);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
 .daily-verse-date {
