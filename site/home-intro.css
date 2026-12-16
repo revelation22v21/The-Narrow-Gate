@@ -6,6 +6,18 @@
   visibility: hidden;
 }
 
+:root:has(.home-intro[open]) {
+  overflow: hidden;
+}
+
+:root:has(.home-intro[open]:not([data-ending])) :is(.site-header, .hero-verse, .hero-content, .site-footer) {
+  visibility: hidden;
+}
+
+:root:has(.home-intro[open][data-ending]) :is(.site-header, .hero-verse, .hero-content, .site-footer) {
+  animation: home-intro-control var(--duration-intro-fade) ease-in-out both;
+}
+
 .home-intro {
   position: fixed;
   inset: 0;
@@ -17,7 +29,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: var(--bg-hero);
+  background: var(--intro-clear);
   color: var(--ink-hero-primary);
   color-scheme: dark;
   transition: opacity var(--duration-intro-fade) ease-in-out;
@@ -76,7 +88,6 @@
   line-height: var(--leading-verse);
 }
 
-.home-intro-launch,
 .home-intro-skip {
   min-block-size: 44px;
   padding: var(--space-2) var(--space-4);
@@ -89,13 +100,27 @@
 }
 
 .home-intro-launch {
-  margin-block-start: var(--space-3);
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  background: var(--intro-clear);
+  border: 0;
+  color: var(--ink-hero-primary);
+  font: var(--text-14) var(--font-sans);
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .home-intro-launch span {
-  margin-inline-end: var(--space-1);
-  color: var(--ink-hero-accent);
-  font-size: var(--text-12);
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg-play-chip);
+  border: var(--border-width) solid var(--hairline-hero);
+  border-radius: var(--radius-sm);
+}
+
+:root:has(.home-intro[open]) .home-intro-launch {
+  visibility: hidden;
 }
 
 .home-intro-skip {
@@ -105,7 +130,7 @@
   animation: home-intro-control var(--duration-reveal) 360ms both;
 }
 
-.home-intro-launch:is(:hover, :focus-visible),
+.home-intro-launch:is(:hover, :focus-visible) span,
 .home-intro-skip:is(:hover, :focus-visible) {
   border-color: var(--ink-hero-accent);
 }
@@ -115,9 +140,30 @@
   to { opacity: 1; }
 }
 
+@media (max-width: 720px), (max-aspect-ratio: 9/10) {
+  .home-intro-launch {
+    font-size: var(--text-12);
+  }
+
+  .home-intro-launch span {
+    padding-inline: var(--space-1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce), print {
   :root[data-intro-pending] body > :not(.home-intro) {
     visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A visitor who starts playback still gets the doorway dissolve. */
+  .home-intro[data-ending] {
+    transition-duration: var(--duration-intro-fade) !important;
+  }
+
+  :root:has(.home-intro[open][data-ending]) :is(.site-header, .hero-verse, .hero-content, .site-footer) {
+    animation-duration: var(--duration-intro-fade) !important;
   }
 }
 
