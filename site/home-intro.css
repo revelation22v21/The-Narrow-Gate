@@ -23,6 +23,9 @@
 }
 
 .home-intro {
+  --intro-verse-size: min(calc(var(--text-28) * 2), 12svh);
+  --intro-reference-size: min(calc(var(--text-12) * 2), 5svh);
+  --intro-hebrew-size: min(calc(var(--text-20) * 2), 8svh);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -55,21 +58,22 @@
 
 .home-intro-captions {
   position: absolute;
-  inset-inline: var(--gutter);
-  bottom: max(17%, calc(env(safe-area-inset-bottom) + var(--space-16)));
+  inset: 0 var(--gutter);
   display: grid;
-  justify-items: center;
+  place-items: center;
   text-align: center;
   pointer-events: none;
 }
 
 .home-intro-caption {
+  position: relative;
+  isolation: isolate;
   grid-area: 1 / 1;
-  max-inline-size: 28ch;
+  max-inline-size: min(100%, 28ch);
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: var(--text-28);
+  font-size: var(--intro-verse-size);
   line-height: var(--leading-verse);
   hanging-punctuation: first;
   text-wrap: balance;
@@ -77,10 +81,18 @@
   animation: home-intro-control var(--duration-reveal) both;
 }
 
+.home-intro-caption::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-10)) calc(-1 * var(--space-8));
+  z-index: -1;
+  background: var(--scrim-intro-text);
+}
+
 .home-intro-caption cite {
   display: block;
   margin-block-end: var(--space-3);
-  font: normal var(--text-12) var(--font-sans);
+  font: normal var(--intro-reference-size) var(--font-sans);
   font-variant-caps: all-small-caps;
   letter-spacing: var(--tracking-wide);
   color: var(--ink-hero-accent);
@@ -91,7 +103,7 @@
   margin-block-start: var(--space-2);
   color: var(--ink-hero-muted);
   font-style: normal;
-  font-size: var(--text-20);
+  font-size: var(--intro-hebrew-size);
   line-height: var(--leading-verse);
 }
 
@@ -100,7 +112,7 @@
   inset: 0 0 auto;
   opacity: 0;
   pointer-events: none;
-  transform-origin: top center;
+  text-shadow: 0 2px 12px var(--bg-hero), 0 0 32px var(--bg-hero);
 }
 
 .home-intro-skip {
@@ -151,6 +163,14 @@
 @keyframes home-intro-control {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@media (max-width: 600px) and (max-height: 500px) {
+  .home-intro {
+    --intro-verse-size: min(calc(var(--text-28) * 2), 9svh);
+    --intro-reference-size: min(calc(var(--text-12) * 2), 4.6svh);
+    --intro-hebrew-size: min(calc(var(--text-20) * 2), 7.8svh);
+  }
 }
 
 @media (prefers-reduced-motion: reduce), print {

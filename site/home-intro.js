@@ -81,7 +81,8 @@
 
   let width, height, span, center, landing;
   let start, frame, timeout, returnFocus;
-  let floatingVerse, matthewFlight;
+  let floatingVerse;
+  let matthewFlights = [];
   let currentCaption = -1;
 
   function resize() {
@@ -105,7 +106,6 @@
     const threshold = [(door[2][0] + door[3][0]) / 2, (door[2][1] + door[3][1]) / 2];
     const lintel = [(door[0][0] + door[1][0]) / 2, (door[0][1] + door[1][1]) / 2];
     landing = {
-      door,
       threshold,
       lintel,
       doorWidth: door[2][0] - door[3][0],
@@ -116,13 +116,13 @@
     if (floatingVerse) positionMatthew(performance.now());
   }
 
-  function glow(x, y, radiusX, radiusY, tint, opacity) {
+  function glow(x, y, radiusX, radiusY, tint, opacity, core = 0) {
     if (opacity <= 0) return;
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(radiusX, radiusY);
     const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-    gradient.addColorStop(0, tint);
+    gradient.addColorStop(core, tint);
     gradient.addColorStop(1, clear);
     ctx.globalAlpha = opacity;
     ctx.fillStyle = gradient;
@@ -263,43 +263,17 @@
     ctx.globalAlpha = 1;
   }
 
-  function traceDoor(spread = 1) {
-    const [x, y] = landing.threshold;
-    ctx.beginPath();
-    for (const [cornerX, cornerY] of landing.door) {
-      ctx.lineTo(mix(x, cornerX, spread), mix(y, cornerY, 1 + (spread - 1) * 0.28));
-    }
-    ctx.closePath();
-  }
-
   function gate(time) {
-    const revealed = ease(7.15, 8.8, time);
+    const revealed = ease(7.15, 8.5, time);
     if (!revealed) return;
     const { threshold: [x, base], lintel: [, top], doorWidth, doorHeight } = landing;
-    const brightness = revealed * (1 - ease(8.4, 9.6, time) * 0.58);
-    glow(x, mix(top, base, 0.45), doorWidth * 2.5, doorHeight * 0.94, amber, brightness * 0.52);
-    glow(x, base, doorWidth * 1.8, doorHeight * 0.2, ivory, brightness * 0.42);
-
-    ctx.strokeStyle = ivory;
-    for (let echo = 3; echo >= 0; echo--) {
-      ctx.globalAlpha = brightness * (0.38 - echo * 0.087);
-      ctx.lineWidth = 1;
-      traceDoor(1.15 + echo * 0.24);
-      ctx.stroke();
-    }
-
-    const threshold = ctx.createLinearGradient(0, top, 0, base);
-    threshold.addColorStop(0, ivory);
-    threshold.addColorStop(0.77, amber);
-    threshold.addColorStop(1, ivory);
-    ctx.globalAlpha = brightness;
-    ctx.fillStyle = threshold;
-    ctx.lineWidth = 1.4;
-    traceDoor();
-    ctx.fill();
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    glow(x, base - doorHeight * 0.12, doorWidth * 0.8, doorHeight * 0.75, ivory, brightness * 0.32);
+    const middle = (base + top) / 2;
+    glow(x, middle, doorWidth * 2.7, doorHeight * 1.03, amber, revealed * 0.26);
+    // Reveal the same stone doorway that will be visible when the intro closes.
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    glow(x, middle, doorWidth * 2.2, doorHeight * 0.98, black, revealed, 0.58);
+    ctx.restore();
   }
 
   function revealArtwork(time) {
@@ -319,21 +293,42 @@
     ctx.restore();
   }
 
+  function verseFlight(element, keyframes) {
+    const flight = element.animate(keyframes, { duration: matthewFlightDuration, fill: "both" });
+    flight.pause();
+    flight.currentTime = 0;
+    return flight;
+  }
+
+  function advanceMatthew(time) {
+    const elapsed = clamp((time - matthewAt) * 1000 / matthewFlightDuration) * matthewFlightDuration;
+    for (const flight of matthewFlights) flight.currentTime = elapsed;
+  }
+
   function positionMatthew(now) {
-    matthewFlight?.cancel();
+    for (const flight of matthewFlights) flight.cancel();
     const target = homepageVerse.getBoundingClientRect();
     const copy = floatingVerse.getBoundingClientRect();
-    const words = floatingVerse.firstElementChild.getBoundingClientRect();
+    const words = floatingVerse.querySelector("p");
+    const reference = floatingVerse.querySelector("footer");
+    const finalAlign = getComputedStyle(homepageVerse).textAlign;
+    const settle = "cubic-bezier(0.4, 0, 0.24, 1)";
+    const resizeText = (element, large) => verseFlight(element, [
+      { fontSize: large },
+      { fontSize: large, offset: 0.38, easing: settle },
+      { fontSize: getComputedStyle(element).fontSize },
+    ]);
+    matthewFlights = [resizeText(words, "var(--intro-verse-size)"), resizeText(reference, "var(--intro-reference-size)")];
+    const groupMiddle = (words.getBoundingClientRect().top + reference.getBoundingClientRect().bottom) / 2;
+    const from = canvas.getBoundingClientRect().top + height / 2 - groupMiddle;
     const x = target.left - copy.left;
-    const y = target.top - copy.top;
-    const from = canvas.getBoundingClientRect().top + height * 0.69 - words.top - words.height / 2;
-    matthewFlight = floatingVerse.animate([
-      { opacity: 0, transform: `translate(${x}px, ${from}px) scale(0.94)`, easing: "ease-out" },
-      { opacity: 1, transform: `translate(${x}px, ${from - 12}px) scale(0.97)`, offset: 0.32, easing: "cubic-bezier(0.4, 0, 0.24, 1)" },
-      { opacity: 1, transform: `translate(${x}px, ${y}px) scale(1)` },
-    ], { duration: matthewFlightDuration, fill: "both" });
-    matthewFlight.pause();
-    matthewFlight.currentTime = clamp((now - start - matthewAt * 1000) / matthewFlightDuration) * matthewFlightDuration;
+    matthewFlights.push(verseFlight(floatingVerse, [
+      { opacity: 0, textAlign: "center", transform: `translate(${x}px, ${from + 10}px)`, easing: "ease-out" },
+      { opacity: 1, textAlign: "center", transform: `translate(${x}px, ${from}px)`, offset: 0.38, easing: settle },
+      { textAlign: "center", offset: 0.77 },
+      { opacity: 1, textAlign: finalAlign, transform: `translate(${x}px, ${target.top - copy.top}px)` },
+    ]));
+    advanceMatthew((now - start) / 1000);
   }
 
   function floatMatthew(time, now) {
@@ -350,16 +345,17 @@
       intro.append(floatingVerse);
       positionMatthew(now);
     }
-    matthewFlight.currentTime = clamp((time - matthewAt) * 1000 / matthewFlightDuration) * matthewFlightDuration;
+    advanceMatthew(time);
   }
 
   function finish(focusContent = false) {
     if (!intro.open) return;
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
-    matthewFlight?.cancel();
+    for (const flight of matthewFlights) flight.cancel();
     floatingVerse?.remove();
-    matthewFlight = floatingVerse = null;
+    matthewFlights = [];
+    floatingVerse = null;
     root.setAttribute("data-intro-complete", "");
     intro.close();
     intro.removeAttribute("data-ending");
