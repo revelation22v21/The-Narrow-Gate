@@ -92,6 +92,7 @@
   /* ---------- Palette (Obsidian, Warm Cream, Muted Stone, Sole Gold Accent) ---------- */
   --bg-ground: #0a0a0a;
   --bg-hero: #000000;
+  --bg-daily-verse: rgba(0, 0, 0, 0.58);
   --bg-nav-drawer: #0a0a0a;
   --bg-band: #110f0d;
   --bg-surface: #161310;
@@ -122,6 +123,14 @@
   --ink-book-cover: #1e1812;
   --ink-book-author: rgba(30, 24, 18, 0.76);
   --ink-selection-bg: rgba(208, 174, 125, 0.28);
+
+  /* ---------- Genesis Intro ---------- */
+  --intro-night: #0c1729;
+  --intro-water: #263852;
+  --intro-mist: #637b98;
+  --intro-amber: #d99852;
+  --intro-light: #fff1d0;
+  --intro-clear: rgba(0, 0, 0, 0);
 
   /* ---------- Hairlines & Scrims (8-12% warm white) ---------- */
   --hairline: rgba(243, 237, 228, 0.11);
@@ -220,6 +229,7 @@
   --duration-fast: 110ms;
   --duration-base: 140ms;
   --duration-reveal: 220ms;
+  --duration-intro-fade: 850ms;
   --z-overlay: 10;
   --z-bar: 15;
   --z-header: 20;
