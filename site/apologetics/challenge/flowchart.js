@@ -70,7 +70,7 @@ import { readingLinks } from "/scripture.js";
     return figure;
   }
 
-  function drawNode(node, stage) {
+  function drawNode(node, guide, stage) {
     const item = create("li");
     const branch = create("details", stage ? "argument-node argument-stage" : "argument-node");
     branch.id = nodeId(node.id);
@@ -93,17 +93,36 @@ import { readingLinks } from "/scripture.js";
     }
     if (node.forms?.length) content.append(wordMap(node.forms, node.forms_caption ?? node.title));
     if (node.question) content.append(create("p", "argument-question", node.question));
+    if (node.reading?.length) {
+      const reading = create("ul", "case-source-links");
+      reading.setAttribute("aria-label", "Sources for this argument");
+      for (const id of node.reading) {
+        const source = guide.sources.get(id);
+        if (!source) continue;
+        const entry = create("li");
+        entry.append(sourceLink(source.label, source.url));
+        reading.append(entry);
+      }
+      if (reading.childElementCount) content.append(reading);
+    }
     if (node.children.length) {
       const children = create("ul", "argument-children");
       children.setAttribute("role", "list");
       children.setAttribute("aria-label", "Argument branches");
-      for (const child of node.children) children.append(drawNode(child));
+      for (const child of node.children) children.append(drawNode(child, guide));
       content.append(children);
     }
     if (stage?.next) {
       const next = create("a", "argument-next", "Next · " + stage.next.title);
       next.href = "#" + nodeId(stage.next.id);
       content.append(next);
+      if (guide.conclusion && stage.next.id !== guide.conclusion.id) {
+        const shortcut = create("div");
+        const compare = create("a", "argument-next", "Jump to the final comparison");
+        compare.href = "#" + nodeId(guide.conclusion.id);
+        shortcut.append(compare);
+        content.append(shortcut);
+      }
     }
 
     branch.append(toggle, content);
@@ -124,7 +143,11 @@ import { readingLinks } from "/scripture.js";
 
   function drawCase(data) {
     const stages = [{ ...data.root, children: [] }, ...data.root.children];
-    argumentFlow.replaceChildren(...stages.map((node, index) => drawNode(node, {
+    const guide = {
+      sources: new Map(data.sources.filter(source => source.id).map(source => [source.id, source])),
+      conclusion: stages.find(node => node.id === data.conclusion_id)
+    };
+    argumentFlow.replaceChildren(...stages.map((node, index) => drawNode(node, guide, {
       number: index + 1,
       next: stages[index + 1]
     })));
