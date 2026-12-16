@@ -28,6 +28,9 @@
   const amber = token("--intro-amber");
   const ivory = token("--intro-light");
   const clear = token("--intro-clear");
+  const darkSea = { src: "/assets/genesis-intro-deep.jpg", image: null, readyAt: null };
+  const dawnSea = { src: "/assets/genesis-intro-dawn.jpg", image: null, readyAt: null };
+  const seaHorizon = 0.455;
   const captionCues = [
     { from: 0.35, until: 2.25 },
     { from: 2.25, until: 4.35 },
@@ -76,7 +79,7 @@
     delay: random() * 0.85,
   }));
 
-  let width, height, span, center, horizon, ground, landing;
+  let width, height, span, center, landing;
   let start, frame, timeout, returnFocus;
   let floatingVerse, matthewFlight;
   let currentCaption = -1;
@@ -92,11 +95,6 @@
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     span = Math.min(width, height * 1.3);
     center = width / 2;
-    horizon = height * 0.49;
-    ground = ctx.createLinearGradient(0, horizon, 0, height);
-    ground.addColorStop(0, water);
-    ground.addColorStop(0.45, night);
-    ground.addColorStop(1, black);
 
     const art = artwork.getBoundingClientRect();
     const frame = canvas.getBoundingClientRect();
@@ -132,70 +130,69 @@
     ctx.restore();
   }
 
-  function creation(time) {
-    const deep = ease(0.45, 2.35, time);
-    const firstLight = ease(4.15, 5.25, time);
-    const dissolve = 1 - ease(5.65, 7.2, time);
-    const rim = ease(0.3, 1.25, time) * (1 - ease(1.65, 2.65, time));
-    const sourceY = height * 0.38;
+  function loadSeaImage(plate, priority) {
+    if (plate.image) return;
+    const image = new Image();
+    image.fetchPriority = priority;
+    plate.image = image;
+    image.src = plate.src;
+    image.decode().then(() => {
+      plate.readyAt = performance.now();
+    }, () => {
+      plate.image = null;
+    });
+  }
 
-    glow(center, horizon, width * 0.64, height * 0.48, water, (0.22 + 0.35 * deep) * dissolve * ease(0.3, 1.4, time));
-    glow(center, horizon * 0.9, span * 0.4, height * 0.38, night, 0.72 * rim);
-    if (rim > 0) {
-      ctx.globalAlpha = rim;
-      ctx.fillStyle = black;
-      ctx.beginPath();
-      ctx.arc(center, horizon + span * 0.19, span * 0.28, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = mist;
-      ctx.globalAlpha = rim * 0.42;
-      ctx.beginPath();
-      ctx.arc(center, horizon + span * 0.19, span * 0.28, Math.PI * 1.06, Math.PI * 1.94);
-      ctx.stroke();
+  function seaBand(plate, alpha, sourceY, sourceHeight, x, y, bandWidth, bandHeight) {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(plate.image, 0, sourceY, plate.image.naturalWidth, sourceHeight,
+      x, y, bandWidth, bandHeight);
+  }
+
+  function creation(time, now) {
+    const exposure = ease(0.3, 1.85, time) * (1 - ease(5.65, 7.2, time));
+    const firstLight = ease(4.15, 5.21, time);
+    const horizon = height * seaHorizon;
+    const darkness = darkSea.readyAt === null ? 0 : ease(darkSea.readyAt, darkSea.readyAt + 300, now);
+    const dawn = dawnSea.readyAt === null ? 0 : ease(dawnSea.readyAt, dawnSea.readyAt + 300, now);
+    const image = darkness > 0 ? darkSea.image : dawn > 0 ? dawnSea.image : null;
+    if (!image) {
+      glow(center, horizon, width * 0.58, height * 0.25, water, exposure * 0.25);
+      glow(center, height * 0.397, span * 0.24, height * 0.13, amber, exposure * firstLight * 0.58);
+      return;
     }
 
-    const surface = (deep * 0.72 + rim * 0.16) * dissolve;
-    ctx.globalAlpha = surface;
-    ctx.fillStyle = ground;
-    ctx.fillRect(0, horizon, width, height - horizon);
-    ctx.lineWidth = 1;
-    for (let row = 1; row <= 38; row++) {
-      const depth = (row / 38) ** 1.8;
-      const y = horizon + depth * height * 0.55;
-      const swell = 1 + depth * height * 0.036;
-      ctx.globalAlpha = surface * (0.12 + (Math.sin(row * 7.3) + 1) * 0.13);
-      ctx.strokeStyle = row % 4 === 0 ? mist : water;
-      ctx.beginPath();
-      for (let step = 0; step <= 32; step++) {
-        const x = width * step / 32;
-        const wave = Math.sin(step * 0.52 + row * 0.75 + time * 1.7) +
-          0.38 * Math.sin(step * 1.24 - row * 0.38 - time * 1.1);
-        ctx.lineTo(x, y + wave * swell);
-      }
-      ctx.stroke();
+    const scale = 1.06 * Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const imageWidth = image.naturalWidth * scale;
+    const sky = image.naturalHeight * seaHorizon;
+    const sea = image.naturalHeight - sky;
+    const left = (width - imageWidth) / 2 + Math.sin(time * 0.62) * span * 0.004;
+    const top = horizon - sky * scale;
+    seaBand(darkSea, darkness, 0, sky, left, top, imageWidth, horizon - top);
+    seaBand(dawnSea, dawn * firstLight, 0, sky, left, top, imageWidth, horizon - top);
+
+    // Keep the horizon still while the foreground swells move and catch the dawn light.
+    const rows = 48;
+    const snap = y => Math.round(y * canvas.height / height) * height / canvas.height;
+    const swellY = depth => snap(horizon + sea * scale * depth + height * depth ** 1.6 * (
+      Math.sin(depth * 10.5 - time * 1.85) * 0.015 + Math.sin(depth * 19.3 - time * 2.45) * 0.004
+    ));
+    let y = snap(horizon);
+    for (let row = 0; row < rows; row++) {
+      const depth = row / rows;
+      const nextY = swellY((row + 1) / rows);
+      const x = left + Math.sin(depth * 11.6 - time * 1.4) * span * depth * 0.011;
+      const sourceY = sky + depth * sea;
+      const glint = dawn * ease(4.16 + depth * 0.26, 5.23 + depth * 0.24, time);
+      seaBand(darkSea, darkness, sourceY, sea / rows, x, y, imageWidth, nextY - y);
+      seaBand(dawnSea, glint, sourceY, sea / rows, x, y, imageWidth, nextY - y);
+      y = nextY;
     }
 
-    ctx.globalAlpha = 1;
-    const breath = deep * (1 - firstLight) * dissolve;
-    glow(center + Math.sin(time * 1.3) * width * 0.18, horizon - height * 0.024,
-      width * 0.55, height * 0.054, mist, breath * 0.27);
-
-    if (!firstLight) return;
-    const light = firstLight * dissolve;
-    glow(center, sourceY, span * 0.79, height * 0.48, amber, light * 0.57);
-    glow(center, sourceY, span * 0.49, height * 0.075, ivory, light * 0.78);
-    glow(center, sourceY, span * 0.083, span * 0.073, ivory, light * 0.95);
-    glow(center, horizon + height * 0.12, span * 0.15, height * 0.26, amber, light * 0.52);
-    ctx.fillStyle = ivory;
-    for (let row = 0; row < 24; row++) {
-      const depth = (row / 24) ** 1.45;
-      const ripple = Math.sin(row * 7.1 + time * 5);
-      const reflectionWidth = span * (0.018 + depth * 0.14) * (0.55 + 0.44 * Math.abs(ripple));
-      ctx.globalAlpha = light * (1 - depth) * (0.1 + Math.abs(ripple) * 0.45);
-      ctx.fillRect(center - reflectionWidth / 2 + ripple * depth * span * 0.032,
-        horizon + height * depth * 0.45, reflectionWidth, 1 + depth);
-    }
+    ctx.globalAlpha = 1 - exposure;
+    ctx.fillStyle = black;
+    ctx.fillRect(0, 0, width, height);
     ctx.globalAlpha = 1;
   }
 
@@ -393,7 +390,7 @@
 
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
-    if (time >= 0.3 && time < 7.2) creation(time);
+    if (time >= 0.3 && time < 7.2) creation(time, now);
     if (time >= 5.85) stars(time);
     if (time >= 5.25) particles(time);
     if (time >= 7.15) gate(time);
@@ -405,6 +402,8 @@
 
   function play(initiator = null) {
     if (intro.open) return;
+    loadSeaImage(darkSea, "high");
+    loadSeaImage(dawnSea, "auto");
     returnFocus = initiator;
     intro.showModal();
     resize();

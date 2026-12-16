@@ -92,7 +92,13 @@
   /* ---------- Palette (Obsidian, Warm Cream, Muted Stone, Sole Gold Accent) ---------- */
   --bg-ground: #0a0a0a;
   --bg-hero: #000000;
-  --bg-daily-verse: rgba(0, 0, 0, 0.58);
+  --bg-daily-verse:
+    radial-gradient(ellipse at 25% 21%, rgba(160, 117, 71, 0.22), transparent 62%),
+    radial-gradient(ellipse at 77% 81%, rgba(135, 93, 53, 0.15), transparent 65%),
+    linear-gradient(108deg, rgba(56, 39, 27, 0.94), rgba(72, 51, 31, 0.9) 48%, rgba(41, 29, 20, 0.94));
+  --mask-daily-verse:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 11%, #000 89%, transparent);
   --bg-nav-drawer: #0a0a0a;
   --bg-band: #110f0d;
   --bg-surface: #161310;
