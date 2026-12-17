@@ -36,7 +36,7 @@
   const spiritMist = { src: "/assets/genesis-spirit-mist.png", image: null, readyAt: null };
   const dawnSea = { src: "/assets/genesis-dawn-sunrise.jpg", image: null, readyAt: null };
   const seaHorizon = 0.455;
-  const readingHold = 4.4;
+  const readingHold = 2.7;
   const captionCues = [
     { from: 0.35, until: 2.25 },
     { from: 2.25, until: 4.35 + readingHold },
@@ -264,7 +264,8 @@
     if (!opacity) return;
 
     const elapsed = time - from;
-    const distance = spiritOrbit.length * (elapsed - 0.62) / 4.85;
+    const lapDuration = until - from - 1.3;
+    const distance = spiritOrbit.length * (elapsed - 0.62) / lapDuration;
     const length = Math.min(250, span * 0.33, spiritOrbit.length * 0.14);
 
     ctx.save();
