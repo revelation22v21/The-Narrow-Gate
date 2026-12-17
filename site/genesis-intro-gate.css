@@ -161,6 +161,14 @@
   pointer-events: none;
 }
 
+.home-intro-launch-label:lang(grc) {
+  padding-inline: var(--space-2);
+  font-family: var(--font-greek);
+  font-size: clamp(var(--text-16), 1.55vw, calc(var(--text-16) * 1.5));
+  font-style: normal;
+  white-space: nowrap;
+}
+
 :root:has(.home-intro[open]) .home-intro-launch {
   opacity: 0;
 }

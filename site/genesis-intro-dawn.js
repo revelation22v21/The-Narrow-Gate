@@ -183,8 +183,8 @@
     };
   }
 
-  function drawSpiritWake(elapsed, now, opacity) {
-    if (spiritWake.readyAt === null) return;
+  function drawSpiritWake(elapsed, now, opacity, descent) {
+    if (!opacity || spiritWake.readyAt === null) return;
     const loaded = ease(spiritWake.readyAt, spiritWake.readyAt + 300, now);
     // Vapor rolls off both sides of the orb and fans outward as it disperses.
     const samples = 13;
@@ -200,15 +200,18 @@
         const turn = emitted * 4.2 + age * 6.5 + side * 1.6;
         const roll = Math.sin(turn);
         const spread = 0.2 + age * (0.31 + 0.12 * roll);
-        const length = source.diameter * (1.02 + 0.53 * age + 0.14 * Math.cos(turn));
+        const length = source.diameter * (1.02 + 0.53 * age + 0.14 * Math.cos(turn) + 0.46 * descent);
         const thickness = source.diameter * (0.57 + 0.72 * age + 0.1 * roll);
+        const floatingY = source.y - source.diameter * age * 0.13;
+        const surfaceY = Math.max(floatingY + height * 0.085, height * (0.74 + age * 0.1));
 
         ctx.save();
-        ctx.translate(source.x, source.y - source.diameter * age * 0.13);
+        ctx.translate(source.x + descent * width * (0.035 + age * 0.04), mix(floatingY, surfaceY, descent));
+        ctx.scale(1 + 0.22 * descent, 1 - 0.62 * descent);
         ctx.rotate(angle);
         ctx.translate(-source.diameter * (0.13 + age * (0.16 + 0.12 * roll)),
           source.diameter * (side * spread + 0.16 * age * Math.sin(turn * 1.4)));
-        ctx.rotate(Math.PI + side * (0.36 + 0.68 * age) * Math.cos(turn) + 0.21 * age * roll);
+        ctx.rotate(Math.PI + (side * (0.36 + 0.68 * age) * Math.cos(turn) + 0.21 * age * roll) * (1 - descent * 0.78));
         ctx.globalAlpha = density * (0.88 + 0.12 * roll) * (side ? 0.88 : 0.58);
         ctx.drawImage(spiritWake.image, -length / 2, -thickness / 2, length, thickness);
         ctx.restore();
@@ -217,22 +220,35 @@
   }
 
   function hoverOverWaters(time, now, exposure) {
-    if (spiritOrb.readyAt === null || currentCaption !== 1) return;
+    if (spiritOrb.readyAt === null) return;
     const { from, until } = captionCues[1];
     const appearing = ease(from + 0.18, from + 0.85, time);
     const departing = 1 - ease(until - 0.65, until, time);
     const loaded = ease(spiritOrb.readyAt, spiritOrb.readyAt + 350, now);
-    const opacity = appearing * departing * loaded * exposure;
-    if (!opacity) return;
+    const presence = appearing * loaded * exposure;
+    const opacity = presence * departing;
+    const vapor = presence * (1 - ease(until - 0.12, until + 1.4, time));
+    if (!opacity && !vapor) return;
 
     const elapsed = time - from;
+    const releaseAt = until - 0.48;
+    const releasedFor = Math.max(0, time - releaseAt);
+    // Once the orb fades, its wake coasts briefly before spreading over the waves.
+    const wakeTime = elapsed - releasedFor + 0.32 * (1 - Math.exp(-releasedFor / 0.32));
+    const descent = ease(releaseAt, until + 1.25, time);
+
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    drawSpiritWake(wakeTime, now, vapor, descent);
+    ctx.restore();
+    if (!opacity) return;
+
     const { x, y, diameter, depth } = spiritPosition(elapsed);
     const air = Math.sin(elapsed * 2.7);
     const veil = 0.8 + 0.2 * depth;
 
     ctx.save();
     ctx.globalCompositeOperation = "screen";
-    drawSpiritWake(elapsed, now, opacity);
     const waterGlowY = Math.max(height * (seaHorizon + 0.05), y + diameter * 0.57);
     glow(x, waterGlowY, diameter * 0.82, diameter * 0.24, mist, opacity * 0.18);
     glow(x, y, diameter * 0.8, diameter * 0.8, mist, opacity * 0.26 * veil);
