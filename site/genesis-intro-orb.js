@@ -14,8 +14,6 @@
 
   const canvas = intro.querySelector("canvas");
   const ctx = canvas.getContext("2d");
-  const mistBuffer = document.createElement("canvas");
-  const mistCtx = mistBuffer.getContext("2d");
   const trail = document.querySelector(".hero-stair-particles");
   const trailCtx = trail?.getContext("2d");
   if (!ctx) {
@@ -33,7 +31,8 @@
   const ivory = token("--intro-light");
   const clear = token("--intro-clear");
   const darkSea = { src: "/assets/genesis-intro-deep.jpg", image: null, readyAt: null };
-  const spiritMist = { src: "/assets/genesis-spirit-mist.png", image: null, readyAt: null };
+  const spiritOrb = { src: "/assets/genesis-spirit-orb.png", image: null, readyAt: null };
+  const spiritWake = { src: "/assets/genesis-spirit-mist.png", image: null, readyAt: null };
   const dawnSea = { src: "/assets/genesis-dawn-sunrise.jpg", image: null, readyAt: null };
   const seaHorizon = 0.455;
   const readingHold = 2.7;
@@ -42,6 +41,7 @@
     { from: 2.25, until: 4.35 + readingHold },
     { from: 4.35 + readingHold, until: 6.75 + readingHold },
   ];
+  const spiritLap = captionCues[1].until - captionCues[1].from - 1.3;
   const captions = [...intro.querySelectorAll(".home-intro-caption")];
   // Door corners and stair centerlines measured in the uncropped hero images.
   const landmarks = {
@@ -92,7 +92,6 @@
   let floatingVerse;
   let matthewFlights = [];
   let currentCaption = -1;
-  let spiritOrbit;
   let trailLanding;
   let trailFrame = 0;
   let lastTrailFrame = 0;
@@ -133,7 +132,6 @@
     span = Math.min(width, height * 1.3);
     center = width / 2;
     landing = measureLanding(box);
-    if (currentCaption === 1) spiritOrbit = measureSpiritOrbit();
     if (floatingVerse) positionMatthew(performance.now());
   }
 
@@ -171,113 +169,84 @@
       x, y, bandWidth, bandHeight);
   }
 
-  function mistRibbon(x, y, length, angle, time, opacity) {
-    const image = spiritMist.image;
-    const sections = 20;
-    const bufferWidth = Math.max(sections, Math.min(840, Math.ceil(span)));
-    const thickness = bufferWidth * image.naturalHeight / image.naturalWidth;
-    const bufferHeight = Math.ceil(thickness * 2);
-    // Warp on an integer grid, then rotate the assembled mist as a single image.
-    if (mistBuffer.width !== bufferWidth || mistBuffer.height !== bufferHeight) {
-      mistBuffer.width = bufferWidth;
-      mistBuffer.height = bufferHeight;
-    }
-    mistCtx.clearRect(0, 0, bufferWidth, bufferHeight);
-    const bend = u => thickness * (
-      0.28 * Math.sin(u * 7.6 - time * 2.25) + 0.1 * Math.sin(u * 14 + time * 1.35)
-    ) * Math.sin(Math.PI * u);
-    const sourceScale = image.naturalWidth / bufferWidth;
-    let start = 0;
-    let leading = bend(0);
-    for (let section = 1; section <= sections; section++) {
-      const end = Math.round(section * bufferWidth / sections);
-      const band = end - start;
-      const trailing = bend(end / bufferWidth);
-      mistCtx.setTransform(1, (trailing - leading) / band, 0, 1, start, (bufferHeight - thickness) / 2 + leading);
-      mistCtx.drawImage(image, start * sourceScale, 0, band * sourceScale, image.naturalHeight,
-        0, 0, band, thickness);
-      start = end;
-      leading = trailing;
-    }
-    mistCtx.resetTransform();
-
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.globalAlpha = opacity;
-    const ribbonHeight = length * bufferHeight / bufferWidth;
-    ctx.drawImage(mistBuffer, -length * 0.5, -ribbonHeight * 0.5, length, ribbonHeight);
-    ctx.restore();
+  function spiritPosition(elapsed) {
+    const angle = (elapsed - 0.62) * Math.PI * 2 / spiritLap;
+    const across = Math.sin(angle);
+    const depth = Math.cos(angle);
+    const diameter = Math.min(270, span * 0.34, height * 0.45);
+    const reach = Math.min(width * 0.32, span * 0.41);
+    return {
+      x: center - reach * across + width * 0.015 * Math.sin(2 * angle + 0.5),
+      y: height * (0.52 + 0.205 * depth - 0.048 * across + 0.012 * Math.sin(elapsed * 2.7)),
+      diameter: diameter * (0.86 + 0.14 * depth + 0.025 * Math.sin(elapsed * 2.7)),
+      depth,
+    };
   }
 
-  function measureSpiritOrbit() {
-    const frameBox = canvas.getBoundingClientRect();
-    const caption = captions[1].getBoundingClientRect();
-    const edge = Math.min(18, width * 0.024);
-    const sideGap = Math.min(36, width * 0.055);
-    const verticalGap = Math.min(35, height * 0.055);
-    const left = Math.max(edge, caption.left - frameBox.left - sideGap);
-    const right = Math.min(width - edge, caption.right - frameBox.left + sideGap);
-    const top = Math.max(edge, caption.top - frameBox.top - verticalGap);
-    const bottom = Math.min(height - edge, caption.bottom - frameBox.top + verticalGap);
-    const radius = Math.min(70, (right - left) * 0.145, (bottom - top) * 0.18);
-    const first = [(left + right) / 2, bottom];
-    const points = [first];
-    const corners = [
-      [left + radius, bottom - radius], [left + radius, top + radius],
-      [right - radius, top + radius], [right - radius, bottom - radius],
-    ];
-    for (const [index, [x, y]] of corners.entries()) {
-      for (let step = 0; step <= 12; step++) {
-        const angle = (1 + index + step / 12) * Math.PI / 2;
-        points.push([x + Math.cos(angle) * radius, y + Math.sin(angle) * radius]);
+  function drawSpiritWake(elapsed, now, opacity) {
+    if (spiritWake.readyAt === null) return;
+    const loaded = ease(spiritWake.readyAt, spiritWake.readyAt + 300, now);
+    // Vapor rolls off both sides of the orb and fans outward as it disperses.
+    const samples = 13;
+    for (let index = samples - 1; index >= 0; index--) {
+      const age = index / samples;
+      const emitted = elapsed - age * 0.83;
+      const density = opacity * loaded * 0.26 * (1 - age) ** 1.35 * ease(0.12, 0.68, emitted);
+      if (!density) continue;
+      const source = spiritPosition(emitted);
+      const ahead = spiritPosition(emitted + 0.025);
+      const angle = Math.atan2(ahead.y - source.y, ahead.x - source.x);
+      for (const side of [-1, 0, 1]) {
+        const turn = emitted * 4.2 + age * 6.5 + side * 1.6;
+        const roll = Math.sin(turn);
+        const spread = 0.2 + age * (0.31 + 0.12 * roll);
+        const length = source.diameter * (1.02 + 0.53 * age + 0.14 * Math.cos(turn));
+        const thickness = source.diameter * (0.57 + 0.72 * age + 0.1 * roll);
+
+        ctx.save();
+        ctx.translate(source.x, source.y - source.diameter * age * 0.13);
+        ctx.rotate(angle);
+        ctx.translate(-source.diameter * (0.13 + age * (0.16 + 0.12 * roll)),
+          source.diameter * (side * spread + 0.16 * age * Math.sin(turn * 1.4)));
+        ctx.rotate(Math.PI + side * (0.36 + 0.68 * age) * Math.cos(turn) + 0.21 * age * roll);
+        ctx.globalAlpha = density * (0.88 + 0.12 * roll) * (side ? 0.88 : 0.58);
+        ctx.drawImage(spiritWake.image, -length / 2, -thickness / 2, length, thickness);
+        ctx.restore();
       }
     }
-    points.push(first);
-
-    // Measure the loop by distance so the mist doesn't speed up along its sides.
-    let length = 0;
-    const segments = points.slice(1).map(([x, y], index) => {
-      const [fromX, fromY] = points[index];
-      const start = length;
-      length += Math.hypot(x - fromX, y - fromY);
-      return { fromX, fromY, x, y, start, end: length };
-    });
-    return { length, segments };
-  }
-
-  function spiritOrbitPoint(distance) {
-    const { length, segments } = spiritOrbit;
-    const offset = ((distance % length) + length) % length;
-    const segment = segments.find(segment => offset < segment.end);
-    const progress = (offset - segment.start) / (segment.end - segment.start);
-    return [mix(segment.fromX, segment.x, progress), mix(segment.fromY, segment.y, progress)];
   }
 
   function hoverOverWaters(time, now, exposure) {
-    if (!mistCtx || spiritMist.readyAt === null || !spiritOrbit) return;
+    if (spiritOrb.readyAt === null || currentCaption !== 1) return;
     const { from, until } = captionCues[1];
     const appearing = ease(from + 0.18, from + 0.85, time);
     const departing = 1 - ease(until - 0.65, until, time);
-    const loaded = ease(spiritMist.readyAt, spiritMist.readyAt + 350, now);
+    const loaded = ease(spiritOrb.readyAt, spiritOrb.readyAt + 350, now);
     const opacity = appearing * departing * loaded * exposure;
     if (!opacity) return;
 
     const elapsed = time - from;
-    const lapDuration = until - from - 1.3;
-    const distance = spiritOrbit.length * (elapsed - 0.62) / lapDuration;
-    const length = Math.min(250, span * 0.33, spiritOrbit.length * 0.14);
+    const { x, y, diameter, depth } = spiritPosition(elapsed);
+    const air = Math.sin(elapsed * 2.7);
+    const veil = 0.8 + 0.2 * depth;
 
     ctx.save();
     ctx.globalCompositeOperation = "screen";
-    for (let wisp = 2; wisp >= 0; wisp--) {
-      const position = distance - length * 0.57 * wisp;
-      const [x, y] = spiritOrbitPoint(position);
-      const [backX, backY] = spiritOrbitPoint(position - length * 0.08);
-      const [aheadX, aheadY] = spiritOrbitPoint(position + length * 0.08);
-      const angle = Math.atan2(aheadY - backY, aheadX - backX);
-      mistRibbon(x, y, length * (1 - wisp * 0.14), angle, elapsed - wisp * 0.38, opacity * (0.84 - wisp * 0.25));
-    }
+    drawSpiritWake(elapsed, now, opacity);
+    const waterGlowY = Math.max(height * (seaHorizon + 0.05), y + diameter * 0.57);
+    glow(x, waterGlowY, diameter * 0.82, diameter * 0.24, mist, opacity * 0.18);
+    glow(x, y, diameter * 0.8, diameter * 0.8, mist, opacity * 0.26 * veil);
+
+    // Rotate the inner cloud and the outer vapor in different directions.
+    ctx.translate(x, y);
+    ctx.rotate(-elapsed * 0.39);
+    ctx.globalAlpha = opacity * 0.19 * veil;
+    const outer = diameter * (1.12 + 0.03 * air);
+    ctx.drawImage(spiritOrb.image, -outer / 2, -outer / 2, outer, outer);
+    ctx.rotate(elapsed * 1.04 + 0.08 * air);
+    ctx.scale(1 + 0.022 * air, 1 - 0.022 * air);
+    ctx.globalAlpha = opacity * 0.82 * veil;
+    ctx.drawImage(spiritOrb.image, -diameter / 2, -diameter / 2, diameter, diameter);
     ctx.restore();
   }
 
@@ -389,7 +358,7 @@
 
   function paintParticle(context, grain, time, x, y, pixel, opacity, snap) {
     const shimmer = 0.82 + 0.18 * Math.sin(time * 3.1 + grain.drift * 45);
-    context.globalAlpha = opacity * shimmer * (0.32 + 0.68 * grain.size);
+    context.globalAlpha = clamp(opacity * shimmer * (0.32 + 0.68 * grain.size));
     context.fillStyle = grain.size > 0.55 ? ivory : grain.size > 0.22 ? amber : mist;
     context.fillRect(Math.round(x / snap) * snap, Math.round(y / snap) * snap, pixel, pixel);
   }
@@ -415,7 +384,7 @@
       const twinkle = grain.size > 0.62
         ? 1 + 0.28 * (Math.sin(phase + trailTime * speed) - Math.sin(phase))
         : 1;
-      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle, 0.25);
+      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle * 1.18, 0.25);
     }
     trailCtx.globalAlpha = 1;
   }
@@ -574,7 +543,6 @@
     if (currentCaption !== -1) captions[currentCaption].hidden = true;
     if (next !== -1) captions[next].hidden = false;
     currentCaption = next;
-    spiritOrbit = next === 1 ? measureSpiritOrbit() : null;
   }
 
   function draw(now) {
@@ -609,7 +577,8 @@
   function play(initiator = null) {
     if (intro.open) return;
     loadPlate(darkSea, "high");
-    loadPlate(spiritMist, "auto");
+    loadPlate(spiritOrb, "auto");
+    loadPlate(spiritWake, "auto");
     loadPlate(dawnSea, "auto");
     returnFocus = initiator;
     intro.showModal();
@@ -655,12 +624,6 @@
     syncTrailMotion();
   });
   document.addEventListener("visibilitychange", syncTrailMotion);
-  if (typeof ResizeObserver === "function") {
-    const observer = new ResizeObserver(() => {
-      if (currentCaption === 1) spiritOrbit = measureSpiritOrbit();
-    });
-    observer.observe(captions[1]);
-  }
   if (trail && typeof IntersectionObserver === "function") {
     const observer = new IntersectionObserver(([entry]) => {
       trailInView = entry.isIntersecting;

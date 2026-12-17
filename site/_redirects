@@ -1,9 +1,10 @@
 # Compatibility for cached copies of the homepage.
 /home-intro.css /genesis-intro.css 200
-/home-intro.js /genesis-intro-orbit.js 200
-/genesis-intro.js /genesis-intro-orbit.js 200
-/genesis-intro-motion.js /genesis-intro-orbit.js 200
-/genesis-intro-drift.js /genesis-intro-orbit.js 200
+/home-intro.js /genesis-intro-orb.js 200
+/genesis-intro.js /genesis-intro-orb.js 200
+/genesis-intro-motion.js /genesis-intro-orb.js 200
+/genesis-intro-drift.js /genesis-intro-orb.js 200
+/genesis-intro-orbit.js /genesis-intro-orb.js 200
 
 # Former standalone archive canonical paths -> /bible/ (Cloudflare Pages / Netlify)
 /articles/* /bible/articles/:splat 301
