@@ -186,26 +186,33 @@
   function drawSpiritWake(elapsed, now, opacity) {
     if (spiritWake.readyAt === null) return;
     const loaded = ease(spiritWake.readyAt, spiritWake.readyAt + 300, now);
-    // Older vapor drifts farther from the flight path, spreads out, and fades.
-    const wisps = 19;
-    for (let index = wisps - 1; index >= 1; index--) {
-      const age = index / wisps;
-      const emitted = elapsed - age * 0.94;
-      const density = opacity * loaded * 0.34 * (1 - age) ** 1.65 * ease(0.12, 0.68, emitted);
+    // Vapor rolls off both sides of the orb and fans outward as it disperses.
+    const samples = 13;
+    for (let index = samples - 1; index >= 0; index--) {
+      const age = index / samples;
+      const emitted = elapsed - age * 0.83;
+      const density = opacity * loaded * 0.26 * (1 - age) ** 1.35 * ease(0.12, 0.68, emitted);
       if (!density) continue;
       const source = spiritPosition(emitted);
       const ahead = spiritPosition(emitted + 0.025);
       const angle = Math.atan2(ahead.y - source.y, ahead.x - source.x);
-      const curl = Math.sin(emitted * 5.3 + age * 6.2) * age * 0.28;
-      const length = source.diameter * (0.58 + 0.47 * age);
-      const thickness = source.diameter * (0.25 + 0.3 * age);
-      ctx.save();
-      ctx.translate(source.x, source.y - source.diameter * age * 0.16);
-      ctx.rotate(angle + Math.PI + curl);
-      ctx.translate(0, source.diameter * curl * 0.62);
-      ctx.globalAlpha = density;
-      ctx.drawImage(spiritWake.image, -length / 2, -thickness / 2, length, thickness);
-      ctx.restore();
+      for (const side of [-1, 0, 1]) {
+        const turn = emitted * 4.2 + age * 6.5 + side * 1.6;
+        const roll = Math.sin(turn);
+        const spread = 0.2 + age * (0.31 + 0.12 * roll);
+        const length = source.diameter * (1.02 + 0.53 * age + 0.14 * Math.cos(turn));
+        const thickness = source.diameter * (0.57 + 0.72 * age + 0.1 * roll);
+
+        ctx.save();
+        ctx.translate(source.x, source.y - source.diameter * age * 0.13);
+        ctx.rotate(angle);
+        ctx.translate(-source.diameter * (0.13 + age * (0.16 + 0.12 * roll)),
+          source.diameter * (side * spread + 0.16 * age * Math.sin(turn * 1.4)));
+        ctx.rotate(Math.PI + side * (0.36 + 0.68 * age) * Math.cos(turn) + 0.21 * age * roll);
+        ctx.globalAlpha = density * (0.88 + 0.12 * roll) * (side ? 0.88 : 0.58);
+        ctx.drawImage(spiritWake.image, -length / 2, -thickness / 2, length, thickness);
+        ctx.restore();
+      }
     }
   }
 
