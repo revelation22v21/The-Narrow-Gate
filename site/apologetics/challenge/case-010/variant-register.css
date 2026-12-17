@@ -1,0 +1,63 @@
+.variant-register-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.variant-register-controls > div {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+}
+
+.variant-register-controls select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font: inherit;
+}
+
+.variant-register-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.variant-register-list > li {
+  padding-block: var(--space-3);
+  border-block-start: var(--border-width) solid var(--hairline);
+}
+
+.variant-register-list dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.variant-register-list dt,
+.variant-register-list dd {
+  margin: 0;
+}
+
+.variant-register-list dt {
+  font-weight: 600;
+}
+
+.variant-register-list dd p {
+  margin: var(--space-1) 0 0;
+}
+
+@media (max-width: 560px) {
+  .variant-register-controls:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

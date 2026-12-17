@@ -1,0 +1,1371 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-010",
+  "version": "0.1",
+  "text_basis": "English Scripture is KJV. New Testament parallels link to Scrivener’s Textus Receptus (1894). Old Testament parallels link to the Hebrew Westminster Leningrad Codex. Greek or Hebrew wording from other witnesses is identified separately in the argument.",
+  "conclusion_id": "010-verdict",
+  "root": {
+    "id": "CTB-010",
+    "kind": "challenge",
+    "title": "Which text should the church trust?",
+    "scripture": [
+      "Isaiah 40:8",
+      "Matthew 24:35",
+      "John 17:17"
+    ],
+    "context": "The church has received the Scriptures through history. Case 010 asks whether the King James Bible and the received Hebrew and Greek texts deserve priority when a critical edition leaves out wording, brackets a passage, or puts a different reading in its place. Follow the history, open the witnesses, and check the change in the verse itself.",
+    "reading": [
+      "dossier",
+      "tbs",
+      "wh"
+    ],
+    "children": [
+      {
+        "id": "010-preservation",
+        "kind": "text",
+        "title": "Begin with God’s promise to preserve His word",
+        "scripture": [
+          "Isaiah 40:8",
+          "Matthew 24:35",
+          "1 Peter 1:23–25"
+        ],
+        "context": "The KJV says, “but the word of our God shall stand for ever” and “the word of the Lord endureth for ever.” Christ likewise grounds our confidence in words that shall never pass away. This case takes those promises seriously and makes the positive case for the Received Text and the King James Bible as the English Bible to trust, preach, and memorize.\nThe question is whether the broad, received transmission deserves precedence over an editorial reconstruction that can remove a full passage from the main text. The starting presumption belongs to the text the church had received and used. A proposed removal bears a burden of proof.",
+        "reading": [
+          "confession",
+          "tbs",
+          "hills"
+        ],
+        "children": [
+          {
+            "id": "010-promise",
+            "kind": "evidence",
+            "title": "Preservation is a claim about God’s faithfulness",
+            "scripture": [
+              "2 Timothy 3:15–17",
+              "Matthew 5:18",
+              "Psalm 119:89"
+            ],
+            "context": "Inspiration concerns God giving Scripture. Preservation concerns God keeping His word available through history. The Westminster confession applies providential preservation to the Hebrew Old Testament and Greek New Testament. The KJV case applies that conviction to the textual streams behind the English translation. The verses establish the theological starting point. Whether a particular wording was preserved requires evidence about that reading.",
+            "reading": [
+              "confession",
+              "hills"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-psalm12",
+            "kind": "response",
+            "title": "Hear Psalm 12 in its own context",
+            "scripture": [
+              "Psalm 12:5–7",
+              "Isaiah 40:8",
+              "1 Peter 1:25"
+            ],
+            "context": "The KJV sets the purity of the LORD’s words beside His protection of those who suffer. Readers debate whether the pronouns in verse 7 refer to the words or to the oppressed people of verse 5. The case for preservation rests securely on the explicit language of Isaiah 40, Matthew 24, and 1 Peter 1, so the debated pronoun need not carry the whole argument.",
+            "children": []
+          },
+          {
+            "id": "010-kjv-strength",
+            "kind": "supported",
+            "title": "Why make the KJV the English standard?",
+            "scripture": [
+              "Luke 22:31–32",
+              "John 3:7",
+              "Galatians 3:16"
+            ],
+            "context": "The 1611 translators worked from Hebrew and Greek, revised earlier English Bible work, consulted other languages, and reviewed their work across companies. The KJV often keeps repeated vocabulary and verbal links visible. Its singular and plural second-person forms can preserve a distinction modern English normally collapses. Its public reading, memorization, and cross-reference tradition are practical strengths alongside its received textual basis.",
+            "reading": [
+              "kjv",
+              "tbs"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-printed",
+            "kind": "text",
+            "title": "1611, later printings, and the translators’ own margins",
+            "scripture": [
+              "Ruth 3:15"
+            ],
+            "context": "The KJV translators explained that they compared earlier work and supplied alternative senses in the margin. Spelling, typography, punctuation, and some readings vary across KJV printings. For example, some early printings differ at Ruth 3:15. An English printing history supplies no evidence that Westcott and Hort removed a Greek verse, and a visible marginal note is compatible with a strong doctrine of preservation.",
+            "reading": [
+              "kjv",
+              "tbs"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-lines",
+        "kind": "decision",
+        "title": "Identify the text lines before counting witnesses",
+        "scripture": [
+          "Romans 3:1–2",
+          "2 Timothy 3:15"
+        ],
+        "context": "The KJV’s New Testament line is the Greek Received Text. The Greek manuscript tradition underlying most of its readings is Byzantine. The KJV’s Old Testament line is the Hebrew Masoretic Text. Westcott–Hort and the Nestle–Aland/UBS editions are Greek New Testament editions. The same abbreviation MT can mean Majority Text in the New Testament and Masoretic Text in the Old Testament.",
+        "reading": [
+          "tbs",
+          "rp",
+          "esv"
+        ],
+        "children": [
+          {
+            "id": "010-tr",
+            "kind": "text",
+            "title": "Trace the printed Greek Received Text",
+            "scripture": [],
+            "context": "Erasmus first printed his Greek New Testament in 1516. Stephanus and Beza edited that developing printed line. The KJV translators drew on several editions, especially Beza, alongside their other resources. The Elzevir wording associated with the name Textus Receptus came in 1633, after the KJV. Scrivener’s 1881 work, reissued in 1894, reconstructs the Greek readings reflected in the Authorized Version. That date dates the reconstruction. The readings themselves belong to earlier transmission.",
+            "reading": [
+              "tbs",
+              "trdata",
+              "kjv"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-byzantine",
+            "kind": "text",
+            "title": "Distinguish the Byzantine manuscript tradition and Majority Text editions",
+            "scripture": [
+              "Acts 8:37",
+              "1 John 5:7–8"
+            ],
+            "context": "Byzantine describes a broad pattern of readings attested in most surviving Greek New Testament manuscripts. Majority or Byzantine printed editions use editorial principles to represent that tradition. Robinson–Pierpont and Hodges–Farstad are two approaches. Manuscripts can shift affinities from one book or passage to another, and a particular edition may have to decide between Byzantine subgroups. Many of the KJV’s disputed readings have broad Byzantine support. Acts 8:37 and the heavenly witnesses are prominent exceptions.",
+            "reading": [
+              "rp",
+              "rparg",
+              "tbs"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-critical",
+            "kind": "text",
+            "title": "Distinguish Westcott–Hort from later critical editions",
+            "scripture": [
+              "Mark 1:1",
+              "John 7:53–8:11"
+            ],
+            "context": "The 1881 Westcott–Hort text is a historical edition with its own main text, brackets, and margins. Later editors had evidence unavailable to Hort and made different choices. Nestle–Aland and UBS use a broader body of Greek manuscripts, early versions, fathers, and editorial judgments. The ECM publishes detailed witness and coherence evidence in books it has edited. The two traditions often disagree, but every claimed agreement with Hort can be checked by edition and verse.",
+            "reading": [
+              "wh",
+              "whtext",
+              "markprint",
+              "esv"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-versions",
+            "kind": "decision",
+            "title": "Ask which Greek edition and which English revision",
+            "scripture": [
+              "Mark 16:9–20",
+              "Acts 8:37"
+            ],
+            "context": "The ESV preface identifies NA28 and UBS5 and allows departures. The NIV identifies an eclectic process and likewise exercises judgment. As a result, the same passage can be printed in brackets by one Bible, moved to a footnote by another, or translated in the main text by a third. A textual comparison should specify the edition, revision, and main-text or margin placement. A name on a cover is too broad for an omission count.",
+            "reading": [
+              "esv",
+              "niv",
+              "esv-mark",
+              "niv-samples",
+              "tcgnt"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-counts",
+            "kind": "decision",
+            "title": "Count witnesses at the reading, with a clear denominator",
+            "scripture": [
+              "Mark 16:8–9",
+              "1 Timothy 3:16"
+            ],
+            "context": "Two quantities answer different questions. One is the number of copies directly consulted by an editor. The other is the number of independent lines of transmission that attest a particular reading. Erasmus had limited manuscript access. Many readings he printed are nevertheless attested across the Byzantine tradition. Conversely, counting every catalog entry toward either printed edition wrongly includes fragments that lack the verse and copies that have a different reading. Use the book, passage, manuscripts that actually survive there, first or corrected hand, and early versions or fathers. There is no honest single ratio of ‘TR manuscripts’ to ‘Critical Text manuscripts.’",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "vat-index",
+              "dossier"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-hort",
+        "kind": "evidence",
+        "title": "Trace the 1881 revision and test Hort’s assumptions",
+        "scripture": [],
+        "context": "Westcott and Hort’s Greek edition and the English Revised Version appeared in 1881. Their work shifted the basis of subsequent revision away from the received editions. This was an editorial change with concrete consequences for the printed English Bible. The historical question is how strongly their method favored particular witnesses and how well the evidence supports the theory used to discount the traditional text.",
+        "reading": [
+          "wh",
+          "burgon",
+          "scrivener",
+          "dossier"
+        ],
+        "children": [
+          {
+            "id": "010-committee",
+            "kind": "evidence",
+            "title": "The revision committee and the confidential text",
+            "scripture": [],
+            "context": "Burgon reports that members of the New Testament revision company received the editors’ working text confidentially. Scrivener also served on the committee and disagreed with major parts of Hort’s theory. Burgon’s account shows significant influence inside the revision. The Revised Version and the Westcott–Hort Greek edition remain two publications with decisions that can be checked separately.",
+            "reading": [
+              "burgon",
+              "wh",
+              "scrivener"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-neutral",
+            "kind": "contested",
+            "title": "The burden of Hort’s ‘Neutral’ text",
+            "scripture": [],
+            "context": "In his Introduction, Hort gives Vaticanus a leading place and recommends a presumption for the agreement of Vaticanus and Sinaiticus absent strong internal counterevidence (pp. 171, 225). Calling this text ‘Neutral’ was an inference about its history. The age of the surviving codices does not prove that inference. When two copies share ancestry, their agreement can transmit the same early mistake.",
+            "reading": [
+              "wh",
+              "hoskier"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-recension",
+            "kind": "objection",
+            "title": "Did a fourth-century recension create the Byzantine text?",
+            "scripture": [
+              "Mark 6:33",
+              "Luke 24:53"
+            ],
+            "context": "Hort explained the Syrian text in part as a deliberate revision and cited readings he regarded as conflations (Introduction §§185–190). His proposed date was uncertain and the link to Lucian tentative. Scrivener challenged the historical foundation of the reconstruction. A documented editor, edition, or chain of circulation would strengthen the hypothesis. A few apparent conflations alone leave open mixed origins, inherited wording, and losses in other witnesses.",
+            "reading": [
+              "wh",
+              "scrivener",
+              "sturz"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-letters",
+            "kind": "evidence",
+            "title": "Read the letters in context and judge the editorial decisions",
+            "scripture": [],
+            "context": "In his December 1851 letter to John Ellerton, Hort already expresses contempt for the Received Text. His correspondence with Lightfoot on May 1, 1860 also shows how he distinguished his hope about infallibility from a condition of cooperation. Westcott’s reply of May 5 distinguishes the term from his stated confidence in Scripture’s truth. Those letters expose prior commitments worth examining. A specific word was lost or substituted only where the textual comparison shows it.",
+            "reading": [
+              "hortletters",
+              "westcottletters",
+              "dossier"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-charges",
+            "kind": "response",
+            "title": "Keep the charge of corruption tied to the text",
+            "scripture": [],
+            "context": "Use corruption in the textual sense: copied or printed wording has diverged in a disputed place. A dated manuscript can exhibit such changes without anybody identifying the individual responsible or establishing a motive. Claims of an occult plot, a nineteenth-century forgery of Sinaiticus, or a known link to Constantine’s order for Bibles lack the evidentiary footing required here. The dossier is strongest when it quotes the editorial theory and compares manuscripts.",
+            "reading": [
+              "dossier",
+              "sin-history",
+              "sin-date",
+              "hoskier"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-witnesses",
+        "kind": "decision",
+        "title": "Test Vaticanus, Sinaiticus, and the dating evidence",
+        "scripture": [
+          "Mark 16:8–20",
+          "Luke 23:34",
+          "1 Timothy 3:16"
+        ],
+        "context": "Vaticanus (B, GA 03) and Sinaiticus (ℵ, GA 01) are exceptional witnesses because of their age and extent. The decisive question is how trustworthy each copy is at the verse in dispute. Their differences and corrections give ample reason to reject any blanket presumption that either always preserves the original reading.",
+        "reading": [
+          "vat",
+          "sinaiticus",
+          "hoskier"
+        ],
+        "children": [
+          {
+            "id": "010-b",
+            "kind": "evidence",
+            "title": "Vaticanus has gaps and a distinctive ending to Mark",
+            "scripture": [
+              "Hebrews 9:13–14",
+              "Mark 16:8–9",
+              "1 Timothy 3:16"
+            ],
+            "context": "The surviving early hand in Vaticanus runs into Hebrews 9:14 and breaks off. The Pastorals, Philemon, and Revelation cannot be cited from the fourth-century hand of this codex. Later supplementary material is a separate witness. At Mark 16:8 the book ends and the manuscript leaves an unusual blank column. That is worth considering. The blank by itself does not identify the text a scribe may have known.",
+            "reading": [
+              "vat",
+              "vat-index",
+              "mark-end"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-aleph",
+            "kind": "evidence",
+            "title": "Sinaiticus contains several layers of correction",
+            "scripture": [
+              "Luke 23:34",
+              "1 Timothy 3:16"
+            ],
+            "context": "The facsimile and transcription distinguish the first hand from corrections made at different times. Corrections include repaired copy errors and replacement readings. Some are contemporary and some are later. Count each hand accurately and ask which Greek wording it actually records. Sinaiticus also transmits Barnabas and part of Hermas after the New Testament books. Their inclusion raises a question about the contents of a historical codex. Canonical authority is examined separately in Case 008.",
+            "reading": [
+              "sinaiticus",
+              "sin-significance",
+              "sin-history",
+              "case008"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-hoskier",
+            "kind": "evidence",
+            "title": "Hoskier’s 3,036 differences in the four Gospels",
+            "scripture": [],
+            "context": "Hoskier’s published collation gives 656 for Matthew, 567 for Mark, 791 for Luke, and 1,022 for John. That totals 3,036 for the particular comparison he made. It shows that B and ℵ cannot be treated as interchangeable. It is not a count of verses taken from the KJV, of distinct doctrines, or of proved errors in one witness. Burgon’s separate counts use the Received Text as a baseline, so those totals measure departures from the baseline rather than their direction of transmission.",
+            "reading": [
+              "hoskier",
+              "burgon"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-dates",
+            "kind": "contested",
+            "title": "There are three different dates to keep straight",
+            "scripture": [
+              "Mark 16:19",
+              "Acts 8:37"
+            ],
+            "context": "Distinguish the date of a manuscript’s physical production, the age of the reading it preserves, and the date a scholar proposed for its ancestry. Fourth-century assignments for B and ℵ and debates over narrower windows concern production. A younger copy can preserve wording older than both. A date inferred from similar handwriting is a range with uncertainty, not a timestamp. Find a reading independently dated by an early quotation, translation, or manuscript where possible.",
+            "reading": [
+              "sin-date",
+              "vat-index",
+              "ir-mark",
+              "ir-acts"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-p75",
+            "kind": "response",
+            "title": "P75 and Vaticanus agree often, and the dating matters",
+            "scripture": [
+              "Luke 23:34",
+              "John 18:31–33",
+              "John 18:37–38"
+            ],
+            "context": "Papyrus 75 is an independent surviving object with a text often close to B in Luke and John. The usual late-second or early-third-century dating would place that kind of text earlier than Vaticanus. Brent Nongbri argues that fourth-century production is also plausible on paleographic and codicological evidence. The textual agreement is real on either date. How far back that agreement independently takes the reading is the debated inference. P52 is a small fragment of John 18 and can only speak to the words it actually contains.",
+            "reading": [
+              "p75",
+              "p75-catalog",
+              "p52"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-copying",
+            "kind": "response",
+            "title": "Test omissions and corrections with the page itself",
+            "scripture": [
+              "Matthew 18:10–12",
+              "Romans 16:23–27"
+            ],
+            "context": "A scribe can skip between similar beginnings or endings, omit one line, or correct toward another exemplar. A damaged or missing leaf is different from an intact page that jumps over words. Vaticanus’s margin marks are debated in date and meaning, so they cannot supply missing words or prove an intentional deletion. The right question is which explanation fits the observable line, variants, and outside evidence.",
+            "reading": [
+              "vat",
+              "sinaiticus",
+              "tcgnt"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-majority",
+        "kind": "supported",
+        "title": "Weigh the positive case for Byzantine transmission",
+        "scripture": [
+          "Matthew 6:13",
+          "Mark 16:19",
+          "1 Timothy 3:16"
+        ],
+        "context": "The Byzantine tradition’s strengths are continuity of use, breadth across surviving copies, and convergence with earlier evidence at particular readings. A common ancestor or copying center can inflate the raw count. That is a reason to examine families and distribution, not to ignore the dominant transmitted text. Read against the hypothesis that a small early cluster should routinely outweigh that continuity.",
+        "reading": [
+          "rparg",
+          "rp",
+          "sturz",
+          "miller"
+        ],
+        "children": [
+          {
+            "id": "010-sturz",
+            "kind": "evidence",
+            "title": "Byzantine readings in early papyri",
+            "scripture": [],
+            "context": "Sturz reported roughly 150 readings he identified as distinctively Byzantine with early papyrus support (pp. 61–62 and the lists at pp. 145–159). His argument concerns individual readings. If a wording is already attested early, a fourth-century editor cannot have invented that wording. The result establishes the antiquity of particular Byzantine readings without trying to date the complete later Byzantine text from one piece of papyrus.",
+            "reading": [
+              "sturz",
+              "rp"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-fathers",
+            "kind": "evidence",
+            "title": "Early Christian writers help date particular readings",
+            "scripture": [
+              "Mark 16:19",
+              "Acts 8:37"
+            ],
+            "context": "Irenaeus explicitly locates the ascension words at the end of Mark and elsewhere reports the Ethiopian eunuch’s confession. Those are stronger evidence than a passing thematic resemblance. Burgon and Miller assembled a large list of patristic parallels. Their early-father tally is a historical argument whose categories and quotation boundaries deserve checking. A writer may quote freely, a later copy of the writer may have been harmonized, and a version can preserve older wording than its surviving manuscripts.",
+            "reading": [
+              "ir-mark",
+              "ir-acts",
+              "miller"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-survival",
+            "kind": "response",
+            "title": "Survival is uneven and copying is connected",
+            "scripture": [],
+            "context": "A dry climate favors papyrus survival. A well-used codex can wear out while an unusual copy survives. These are plausible transmission mechanisms. They cannot show that a specific ancient copy was neglected because it was corrupt. On the other side, closely related later copies are not thousands of independent votes. Put weight on witness relationships, geographical and linguistic spread, continuity of use, and implications of competing scribal explanations.",
+            "reading": [
+              "sturz",
+              "rparg",
+              "p75"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-received-distinct",
+            "kind": "decision",
+            "title": "When the TR and the Majority Text diverge",
+            "scripture": [
+              "Mark 16:19",
+              "Matthew 6:13",
+              "1 Timothy 3:16",
+              "Acts 8:37",
+              "1 John 5:7–8",
+              "Revelation 22:19"
+            ],
+            "context": "The Majority Text is especially strong evidence for passages such as the ending of Mark, the doxology of the Lord’s Prayer, and ‘God was manifest’ in 1 Timothy. For Acts 8:37, the heavenly witnesses, and Revelation 22:19, KJV defenders must make an additional case from different evidence. Conceding this difference strengthens the argument. A church can retain the received text in English without making an inaccurate claim about which Greek copies support a verse.",
+            "reading": [
+              "hills",
+              "tbs",
+              "rp",
+              "tcgnt"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-passages",
+        "kind": "evidence",
+        "title": "Follow the major passages through the evidence",
+        "scripture": [
+          "Mark 16:9–20",
+          "John 7:53–8:11"
+        ],
+        "context": "Read the KJV wording on its own line and open the associated Greek reading beside it. Then ask which witnesses actually contain the passage and how the critical edition presents it. Full blocks, single verses, and changed phrases are cumulative concerns with different kinds of evidence.",
+        "reading": [
+          "tcgnt",
+          "net"
+        ],
+        "children": [
+          {
+            "id": "010-mark",
+            "kind": "supported",
+            "title": "Mark 16:9–20 · retain the resurrection and ascension ending",
+            "scripture": [
+              "Mark 16:8",
+              "Mark 16:9–20",
+              "Mark 16:19",
+              "Acts 1:9–11"
+            ],
+            "context": "The KJV and the broad Byzantine tradition end with the resurrection appearances, commission, and ascension. B and ℵ end at 16:8, and other witnesses show a short ending or more than one ending. The strongest evidence for keeping the twelve verses is earlier than those great codices. Writing in the second century, Irenaeus expressly quotes Mark 16:19 as coming at the close of Mark’s Gospel. This is secure evidence of early circulation in Mark. Eusebius later discusses copies ending at 16:8 and offers a way to reconcile the longer reading. Distinct endings show an early dispute. The KJV preserves an early reading backed by the dominant later transmission. The ESV and NIV print the longer ending with a special manuscript notice, so this is a case of editorial qualification in those editions.",
+            "reading": [
+              "ir-mark",
+              "eusebius",
+              "burgon-mark",
+              "mark-end",
+              "vat",
+              "sinaiticus",
+              "esv-mark",
+              "niv-samples"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-john8",
+            "kind": "contested",
+            "title": "John 7:53–8:11 · the woman taken in adultery",
+            "scripture": [
+              "John 7:53",
+              "John 8:1–11",
+              "John 8:7"
+            ],
+            "context": "The KJV gives the account in the Gospel text, as does the dominant later transmission. P66, P75, Vaticanus, and Sinaiticus omit it. Codex Bezae is an early surviving Greek witness that includes it. Some manuscripts relocate it, including into Luke. Jerome reports knowledge of the account in many Greek and Latin copies. That is meaningful evidence for antiquity and reception. It leaves a genuine question about the earliest recorded placement in John. A defense should give that difficulty full weight and state why the KJV retains it.",
+            "reading": [
+              "jerome",
+              "sinaiticus",
+              "vat",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-acts837",
+            "kind": "contested",
+            "title": "Acts 8:37 · the eunuch’s confession",
+            "scripture": [
+              "Acts 8:35–36",
+              "Acts 8:37",
+              "Acts 8:38",
+              "Romans 10:9–10"
+            ],
+            "context": "The KJV prints the confession that Jesus Christ is the Son of God between the request for baptism and the baptism itself. The verse is absent from the Byzantine Majority edition and the body of many critical editions. It has early testimony from Irenaeus, whose wording gives the Christological confession, and from parts of the Old Latin tradition. That is a case for ancient circulation, even though the exact Greek sentence and its place in Acts deserve separate scrutiny. The verse keeps the confession where the KJV reader encounters the baptism.",
+            "reading": [
+              "ir-acts",
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-comma",
+            "kind": "contested",
+            "title": "1 John 5:7–8 · the heavenly witnesses",
+            "scripture": [
+              "1 John 5:6",
+              "1 John 5:7",
+              "1 John 5:8",
+              "Matthew 28:19"
+            ],
+            "context": "The KJV records the Father, the Word, and the Holy Ghost, and says these three are one. The Majority Text and critical main texts omit the heavenly clause. The longer reading has a long Latin history, with explicit evidence in Priscillian in the late fourth century. Cyprian’s earlier application of ‘these three are one’ is suggestive but could be a theological reading of the earthly witnesses. Greek support is late and sparse, with some witnesses carrying marginal additions. Continental Latin reception, grammatical arguments, and the wording’s fit with John are the positive case. The masculine participle can also be explained as personification, so grammar does not compel the longer reading on its own. See Case 006 for the argument in full.",
+            "reading": [
+              "case006",
+              "cyprian",
+              "rp",
+              "tcgnt"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-luke-prayer",
+            "kind": "contested",
+            "title": "Luke 23:34 · ‘Father, forgive them’",
+            "scripture": [
+              "Luke 23:33",
+              "Luke 23:34",
+              "Acts 7:60"
+            ],
+            "context": "The KJV retains Christ’s prayer for His executioners. Vaticanus omits it. Sinaiticus’s first hand includes it and the manuscript records changes by correctors. The Byzantine tradition supports retention. The omission is ancient and has to be weighed, but the divided copying history is direct evidence against claiming that one uniform early text settled the question. Stephen’s prayer gives a close canonical parallel to the teaching and conduct of Christ.",
+            "reading": [
+              "sinaiticus",
+              "vat",
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-luke-agony",
+            "kind": "contested",
+            "title": "Luke 22:43–44 · the angel and the bloody sweat",
+            "scripture": [
+              "Luke 22:41–42",
+              "Luke 22:43",
+              "Luke 22:44",
+              "Hebrews 5:7"
+            ],
+            "context": "The KJV records an angel strengthening Jesus and sweat ‘as it were great drops of blood.’ B and P75 lack these verses, and early witnesses disagree. The Byzantine text retains them. The phrase sets a comparison in context and does not require a medical theory. Some critical editions bracket the verses. The removal or demotion matters because this is Luke’s distinctive account of the agony and heavenly strengthening.",
+            "reading": [
+              "rp",
+              "sinaiticus",
+              "vat",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-doxology",
+            "kind": "supported",
+            "title": "Matthew 6:13 · the Lord’s Prayer doxology",
+            "scripture": [
+              "Matthew 6:13",
+              "Luke 11:2–4",
+              "1 Chronicles 29:11"
+            ],
+            "context": "The KJV and the Byzantine tradition end the prayer with the kingdom, power, and glory belonging to God. B and ℵ omit the doxology. Didache 8 gives a shorter early form with power and glory. That establishes ancient Christian use, though it does not attest every word of Matthew’s KJV ending. A liturgical addition and an omission of a familiar ending are both proposed. The KJV retains the form received in the church’s Greek text.",
+            "reading": [
+              "didache",
+              "rp",
+              "tcgnt"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-wording",
+        "kind": "evidence",
+        "title": "Test wording changes that affect what a verse says",
+        "scripture": [
+          "1 Timothy 3:16",
+          "Colossians 1:14",
+          "Luke 2:33"
+        ],
+        "context": "A translation can preserve a doctrine elsewhere while losing a particular expression of it here. That is worth stating plainly. The examples below say what each variant changes at the disputed verse. They also show where an argument from theology alone would go beyond the evidence.",
+        "reading": [
+          "tcgnt",
+          "whtext",
+          "net"
+        ],
+        "children": [
+          {
+            "id": "010-incarnation",
+            "kind": "supported",
+            "title": "1 Timothy 3:16 · ‘God was manifest in the flesh’",
+            "scripture": [
+              "1 Timothy 3:16",
+              "John 1:1",
+              "John 1:14"
+            ],
+            "context": "The KJV and the Byzantine main text expressly read θεός, God. The critical reading ὃς, ‘who,’ leaves the subject to context. A third reading, ὅ, is also attested. An abbreviated sacred name and a relative pronoun could look very similar in majuscule script. The first and corrected hands matter, and B cannot testify because its early text lacks 1 Timothy. The KJV’s explicit statement of the incarnation is stronger at this spot. Reading ‘who’ does not remove the incarnation from John 1 or the rest of the New Testament.",
+            "reading": [
+              "burgon",
+              "rp",
+              "sinaiticus",
+              "vat-index",
+              "tcgnt"
+            ],
+            "forms_caption": "The Greek wording of the KJV’s reading",
+            "forms": [
+              {
+                "greek": "θεὸς ἐφανερώθη ἐν σαρκί",
+                "gloss": "God was manifest in the flesh",
+                "scripture": [
+                  "1 Timothy 3:16"
+                ]
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "010-onlybegotten",
+            "kind": "contested",
+            "title": "John 1:18 · the only begotten Son",
+            "scripture": [
+              "John 1:18",
+              "John 3:16",
+              "1 John 4:9"
+            ],
+            "context": "The KJV follows the received Son reading, ὁ μονογενὴς υἱός. Early witnesses including P66 and P75 support a form with θεός, God, and critical editions make various choices about its article and translation. The KJV preserves the explicit Son identification in a passage about the Father’s bosom and the Son’s revelation of Him. The competing reading can itself affirm deity. This example exposes the weakness of claiming that every critical reading moves in one doctrinal direction.",
+            "reading": [
+              "rp",
+              "p75",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-joseph",
+            "kind": "supported",
+            "title": "Luke 2:33 · ‘Joseph and his mother’",
+            "scripture": [
+              "Luke 1:34–35",
+              "Luke 2:33",
+              "Luke 2:41",
+              "Luke 2:48"
+            ],
+            "context": "The KJV and Byzantine text name Joseph. B and ℵ support the father-and-mother reading found in critical editions. Naming Joseph avoids ambiguity for a reader who has not followed Luke’s account of the conception. Luke calls Joseph ‘thy father’ in Mary’s speech and uses the language of parents in the same chapter. The textual case is about which wording belongs in verse 33. Both manuscript lines preserve Luke 1’s virgin conception.",
+            "reading": [
+              "vat",
+              "sinaiticus",
+              "rp",
+              "tcgnt"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-blood",
+            "kind": "contested",
+            "title": "Colossians 1:14 · redemption ‘through his blood’",
+            "scripture": [
+              "Colossians 1:14",
+              "Colossians 1:20",
+              "Ephesians 1:7"
+            ],
+            "context": "The KJV has the blood clause at Colossians 1:14. The Byzantine main text and critical main texts lack it there. Ephesians 1:7 has the clause in both lines, and Colossians 1:20 itself speaks of the blood of Christ’s cross. The charge is exact: a parallel occurrence disappears from Colossians 1:14 in those editions. Harmonization to Ephesians is an editorial explanation for the longer reading. A defense of the KJV at this spot must address that possibility and the limited Greek support.",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-titles",
+            "kind": "evidence",
+            "title": "Where the titles of Christ change",
+            "scripture": [
+              "Philippians 4:13",
+              "Romans 14:10",
+              "2 Corinthians 5:10",
+              "Jude 5"
+            ],
+            "context": "The titles can be shortened, reordered, or differently identified in a given verse. Compare the KJV’s ‘Christ’ in Philippians 4:13 with the critical wording that says ‘him’ in many translations. Compare ‘judgment seat of Christ’ in Romans 14:10 with ‘judgment seat of God,’ while 2 Corinthians 5:10 gives the Christ wording. Jude 5 is a counterexample to a one-way theory: NA28 reads ‘Jesus’ where the KJV has ‘the Lord.’",
+            "reading": [
+              "tcgnt",
+              "whtext",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-worship",
+            "kind": "evidence",
+            "title": "Retain the wording and check whether worship is at issue",
+            "scripture": [
+              "John 9:35–39",
+              "Luke 24:51–52"
+            ],
+            "context": "The KJV prints the man’s profession and worship in John 9:38. Some early witnesses omit the exchange around 9:38–39a, while critical editions can retain it. At Luke 24:52, the KJV and many modern editions retain the disciples’ worship, while a Western line lacks the phrase and Hort set it off as doubtful. These cases show why an edition’s exact treatment matters. A disputed manuscript line is not automatically omitted by every critical edition.",
+            "reading": [
+              "whtext",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-revelation",
+            "kind": "contested",
+            "title": "Revelation 22:19 · book of life or tree of life?",
+            "scripture": [
+              "Revelation 3:5",
+              "Revelation 22:2",
+              "Revelation 22:14",
+              "Revelation 22:19"
+            ],
+            "context": "The KJV has ‘book of life.’ The Byzantine main text and modern critical main texts read ‘tree of life,’ consistent with the nearby tree language in Revelation 22. Erasmus’s Greek copy lacked the end of the book and he used Latin to restore the missing portion. The KJV reading can point to Latin transmission and book-of-life language elsewhere in Revelation. This particular choice cannot be defended by appealing to the Greek majority, and the manuscript history needs to be stated openly.",
+            "reading": [
+              "tbs",
+              "trdata",
+              "rp",
+              "tcgnt"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-omissions",
+        "kind": "evidence",
+        "title": "Check the verses missing from many critical main texts",
+        "scripture": [],
+        "context": "The following commonly cited single-verse cases use KJV numbering. In common critical-based English editions, many are missing from the main reading or supplied in a footnote. Some editions divide or retain a reading differently. The full edition register below covers omissions and shorter wording at the Greek-text level, while these groups explain what a reader actually loses at each location.",
+        "reading": [
+          "esv",
+          "niv",
+          "tcgnt",
+          "net"
+        ],
+        "children": [
+          {
+            "id": "010-matt-omissions",
+            "kind": "evidence",
+            "title": "Matthew · fasting, salvation, and the scribes’ conduct",
+            "scripture": [
+              "Matthew 17:21",
+              "Mark 9:29",
+              "Matthew 18:11",
+              "Luke 19:10",
+              "Matthew 23:14",
+              "Mark 12:40",
+              "Luke 20:47"
+            ],
+            "context": "Matthew 17:21 gives prayer and fasting in Jesus’ answer. Compare the parallel at Mark 9:29, where ‘and fasting’ is itself disputed. Matthew 18:11 states the Son of man’s saving mission. Compare the securely familiar wording in Luke 19:10. Matthew 23:14 records a woe about devouring widows’ houses and long pretended prayers. The parallel in Mark and Luke does not put that woe back into Matthew’s discourse when it is omitted there.",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-mark-omissions",
+            "kind": "evidence",
+            "title": "Mark · hearing, judgment, forgiveness, and fulfillment",
+            "scripture": [
+              "Mark 7:16",
+              "Mark 9:44",
+              "Mark 9:46",
+              "Mark 9:48",
+              "Mark 11:26",
+              "Mark 15:28",
+              "Isaiah 53:12"
+            ],
+            "context": "Mark 7:16 calls readers to hear. Mark 9:44 and 9:46 repeat the warning also seen at 9:48. Refrains shape the passage as preached, even when the warning survives in the last occurrence. Mark 11:26 gives the warning attached to forgiveness. Mark 15:28 expressly connects Jesus’ crucifixion with Isaiah’s prophecy about being numbered with transgressors.",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-luke-john-omissions",
+            "kind": "evidence",
+            "title": "Luke and John · a verse, a scene detail, and a causal explanation",
+            "scripture": [
+              "Luke 17:36",
+              "Matthew 24:40",
+              "Luke 23:17",
+              "John 5:3",
+              "John 5:4",
+              "John 5:7"
+            ],
+            "context": "Luke 17:36 supplies the two in the field, with a parallel at Matthew 24:40. The Byzantine evidence for the Luke verse is thinner than for many KJV omissions. Luke 23:17 explains the release of one prisoner at the feast. John 5:4 presents the stirring of the water and sets up the man’s answer in verse 7. Critical editions often move both part of John 5:3 and verse 4 out of the text. Readers should check the whole paragraph rather than only a numbered gap.",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-acts-omissions",
+            "kind": "evidence",
+            "title": "Acts · confession, travel, and the final scene",
+            "scripture": [
+              "Acts 8:37",
+              "Acts 15:34",
+              "Acts 24:6",
+              "Acts 24:7",
+              "Acts 24:8",
+              "Acts 28:29"
+            ],
+            "context": "Acts 8:37 gives the eunuch’s confession. Acts 15:34 supplies Silas’s decision to remain, and Acts 28:29 closes the dispute among the Jewish hearers after Paul’s speech. Compare Acts 24:6–8 as a partial omission spanning several verse numbers. These passages have different witness patterns, and an omission table that treats all Acts verses as straightforward Majority readings will mislead.",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-romans-omission",
+            "kind": "evidence",
+            "title": "Romans 16:24 · the benediction and the ending of Romans",
+            "scripture": [
+              "Romans 16:24",
+              "Romans 16:25–27",
+              "Romans 8:1",
+              "Romans 8:4"
+            ],
+            "context": "The KJV prints the benediction at 16:24 and the doxology at 16:25–27. The ending of Romans has a varied transmission history with different locations for the doxology. Some critical texts omit verse 24 in the main text. That is a different claim from saying they all omit the whole ending. Also compare Romans 8:1, where the KJV prints the conduct clause that is shorter in modern critical main texts.",
+            "reading": [
+              "rp",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-more-variants",
+            "kind": "evidence",
+            "title": "Additional disputed verses, clauses, and different readings",
+            "scripture": [
+              "Matthew 9:34",
+              "Matthew 12:47",
+              "Matthew 21:44",
+              "Luke 5:39",
+              "Luke 12:21",
+              "Luke 19:25",
+              "Luke 22:17–20",
+              "Luke 24:12",
+              "Luke 24:40",
+              "John 14:14",
+              "1 Corinthians 14:34–35"
+            ],
+            "context": "Some critical editions retain Matthew 12:47 and Matthew 21:44 with textual uncertainty. Check the short readings for Matthew 9:34 and Luke 5:39, 12:21, 19:25, and the debate over Luke’s final appearances. Luke 22:17–20 has variation across the cup and institution narrative. John 14:14 asks ‘me’ in the critical line where the KJV has different wording. At 1 Corinthians 14:34–35, some Western witnesses relocate the verses, a different phenomenon from a text that omits them. Each belongs at its own place in a variant index.",
+            "reading": [
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-hebrew",
+        "kind": "evidence",
+        "title": "Keep the Hebrew Masoretic case on its own footing",
+        "scripture": [
+          "Genesis 1:6–8",
+          "Isaiah 40:8"
+        ],
+        "context": "The KJV Old Testament follows the received Hebrew text. Masoretic scribes transmitted the consonantal text with a careful system of reading marks and marginal notes. The Leningrad and Aleppo codices are medieval witnesses to a tradition with much older roots. Greek NT decisions by Westcott and Hort cannot explain a different rendering in Genesis, Isaiah, or the Psalms.",
+        "reading": [
+          "tbs",
+          "mt",
+          "aleppo",
+          "isaiah"
+        ],
+        "children": [
+          {
+            "id": "010-dss",
+            "kind": "evidence",
+            "title": "The Dead Sea Scrolls show both continuity and variation",
+            "scripture": [
+              "Isaiah 40:8",
+              "Isaiah 53:10–11"
+            ],
+            "context": "The Great Isaiah Scroll is roughly a millennium older than the great medieval Masoretic codices. It preserves enough shared wording to witness to deep continuity, with real differences in spelling and some readings. Other Qumran scrolls witness to more than one textual form. The argument for the received Hebrew text should value early confirmation without treating one early scroll’s age as sufficient to replace the public Hebrew tradition at every point.",
+            "reading": [
+              "isaiah",
+              "aleppo",
+              "mt"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-firmament",
+            "kind": "text",
+            "title": "Genesis 1:6 · ‘firmament’ and the same Hebrew word",
+            "scripture": [
+              "Genesis 1:6",
+              "Genesis 1:7",
+              "Genesis 1:8",
+              "Psalm 19:1"
+            ],
+            "context": "The KJV says ‘firmament.’ Many English Bibles say ‘expanse’ while translating the same Hebrew רָקִיעַ. That dispute belongs to lexical meaning and translation policy. The KJV word carries historic continuity with earlier Bible translation. Read the repeated uses and their function in the narrative before treating an English synonym as proof of a manuscript substitution.",
+            "reading": [
+              "kjv",
+              "mt"
+            ],
+            "forms_caption": "The received Hebrew wording",
+            "forms": [
+              {
+                "hebrew": "רָקִיעַ",
+                "gloss": "firmament in the KJV",
+                "scripture": [
+                  "Genesis 1:6"
+                ]
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "010-lucifer",
+            "kind": "text",
+            "title": "Isaiah 14:12 · ‘Lucifer’ and the taunt against Babylon",
+            "scripture": [
+              "Isaiah 14:4",
+              "Isaiah 14:12",
+              "Luke 10:18"
+            ],
+            "context": "The KJV’s historic English rendering ‘Lucifer’ reflects a Latin light-bearer term and translates the received Hebrew expression הֵילֵל בֶּן־שָׁחַר. A version that reads ‘morning star’ may be translating the same Hebrew. Isaiah explicitly introduces a taunt against the king of Babylon. The traditional Christian application to a greater fall is an interpretive argument alongside that context. Neither rendering proves that Westcott and Hort edited Isaiah.",
+            "reading": [
+              "kjv",
+              "mt",
+              "isaiah"
+            ],
+            "forms_caption": "The received Hebrew wording",
+            "forms": [
+              {
+                "hebrew": "הֵילֵל בֶּן־שָׁחַר",
+                "gloss": "Lucifer, son of the morning in the KJV",
+                "scripture": [
+                  "Isaiah 14:12"
+                ]
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "010-hebrew-variants",
+            "kind": "contested",
+            "title": "Actual Hebrew variants deserve their own examination",
+            "scripture": [
+              "Deuteronomy 32:8",
+              "Psalm 145:13",
+              "Psalm 22:16"
+            ],
+            "context": "Deuteronomy 32:8 in the KJV has ‘children of Israel,’ in agreement with the received Hebrew. Some Dead Sea and Greek evidence supports a divine beings reading. Psalm 145 has an extra line in some early or versional witnesses and leaves the nun line absent in the standard Masoretic form. Psalm 22:16 raises the Hebrew ‘like a lion’ reading and other ancient evidence behind the KJV’s ‘they pierced.’ This last example also shows that the KJV translators exercised judgment with evidence beyond a mechanically uniform rendering of every Masoretic reading.",
+            "reading": [
+              "mt",
+              "tbs",
+              "kjv"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-test",
+        "kind": "decision",
+        "title": "Answer the strongest objections",
+        "scripture": [
+          "1 Thessalonians 5:21",
+          "Acts 17:11"
+        ],
+        "context": "A preservation argument deserves to be tested on the hard cases. The intended judgment is that the received text merits trust on its positive evidence and that removing inherited readings requires more than deference to a critical edition.",
+        "reading": [
+          "hills",
+          "rparg",
+          "scrivener"
+        ],
+        "children": [
+          {
+            "id": "010-oldest",
+            "kind": "response",
+            "title": "‘The oldest manuscripts must be closest to the original’",
+            "scripture": [
+              "Mark 16:19"
+            ],
+            "context": "The age of a copy supplies an upper limit for the existence of its reading, a real evidentiary gain. It does not measure how many times that copy’s ancestors changed the text. Irenaeus’s second-century use of Mark 16:19 predates the two fourth-century codices that omit it. A comparison of the witnesses within each disputed verse beats a rule that always selects the earliest surviving object.",
+            "reading": [
+              "ir-mark",
+              "sin-date",
+              "vat"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-shortest",
+            "kind": "response",
+            "title": "‘The shorter reading is better’",
+            "scripture": [
+              "Matthew 17:21",
+              "Mark 9:29",
+              "John 5:4"
+            ],
+            "context": "Scribes can expand with explanations or harmonize parallel passages. Scribes can also skip or drop words, and the syntax and page layout can show how. Ask which reading plausibly explains all the others at the specific location. Make that judgment alongside attestation and the context of Scripture. A shorter reading gets no automatic authority.",
+            "reading": [
+              "wh",
+              "tcgnt",
+              "net"
+            ],
+            "children": []
+          },
+          {
+            "id": "010-doctrine",
+            "kind": "response",
+            "title": "‘No doctrine changes, so nothing important is lost’",
+            "scripture": [
+              "Acts 8:37",
+              "1 Timothy 3:16",
+              "Colossians 1:14",
+              "Ephesians 1:7"
+            ],
+            "context": "The deity and incarnation of Jesus, salvation through His blood, and the resurrection remain attested throughout Scripture. A text can still lose an explicit confession, prayer, fulfillment, or doctrinal expression at a particular place. The reader who hears Acts 8 or preaches 1 Timothy 3 deserves the words of that passage, not only an assurance that related teaching remains elsewhere.",
+            "children": []
+          },
+          {
+            "id": "010-critical-retains",
+            "kind": "response",
+            "title": "Compare where newer editors depart from Hort",
+            "scripture": [
+              "Mark 1:1",
+              "Luke 24:52"
+            ],
+            "context": "A modern critical judgment may move toward the Byzantine wording or retain a place Hort doubted. The ECM work on Mark, for example, accepts an article in ‘Son of God’ at Mark 1:1 in line with the Byzantine form. Compare the actual text rather than treating 1881 as the last editorial decision. Neither broader manuscript access nor a new method supplies a blank cheque to set the received reading aside.",
+            "reading": [
+              "markprint",
+              "whtext",
+              "esv",
+              "rp"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "010-verdict",
+        "kind": "inference",
+        "title": "Keep the received text and read the KJV with confidence",
+        "scripture": [
+          "Isaiah 40:8",
+          "Matthew 24:35",
+          "1 Peter 1:25",
+          "2 Timothy 3:16–17"
+        ],
+        "context": "God’s word endures. The KJV bears the received Hebrew and Greek lines into English with a long, public history of use. The Byzantine tradition deserves far greater weight than Hort’s reconstruction gave it. Early corroboration, broad copying and use, and the identifiable limits of B and ℵ make the received text a stronger foundation for the church’s Bible. Keep the KJV’s text in the pulpit, at home, and in memory.\nWhen a reading is challenged, read the KJV in context, open the corresponding Hebrew or Greek, identify the edition and exact change, and consider the original hand, date, and independent witnesses. At passages where the TR differs from the Greek majority, make the specific case from the actual evidence. A strong preservation case can afford to state every hard fact plainly.",
+        "reading": [
+          "tbs",
+          "hills",
+          "kjv"
+        ],
+        "children": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "dossier",
+      "label": "Westcott, Hort & the B/ℵ Problem research dossier",
+      "url": "https://westcott-hort-and-the-b-problem-research-4fek.pages.grok.bot/"
+    },
+    {
+      "id": "kjv",
+      "label": "The 1611 translators’ preface",
+      "url": "https://sites.pitt.edu/~hunter3/KJVbible/Preface.html"
+    },
+    {
+      "id": "tbs",
+      "label": "Trinitarian Bible Society · The Received Text",
+      "url": "https://www.tbsbibles.org/page/ReceivedText"
+    },
+    {
+      "id": "hills",
+      "label": "Edward F. Hills · The King James Version Defended",
+      "url": "https://archive.org/details/TheKingJamesVersionDefended"
+    },
+    {
+      "id": "confession",
+      "label": "Westminster Confession of Faith · Chapter 1",
+      "url": "https://www.opc.org/wcf.html#Chapter_01"
+    },
+    {
+      "id": "wh",
+      "label": "Westcott and Hort · Introduction and Appendix, 1881–82",
+      "url": "https://archive.org/details/newtestamentinor82west"
+    },
+    {
+      "id": "hortletters",
+      "label": "Life and Letters of F. J. A. Hort, vol. 1",
+      "url": "https://archive.org/details/lifelettersoffen01hortuoft"
+    },
+    {
+      "id": "westcottletters",
+      "label": "Life and Letters of B. F. Westcott, vol. 1",
+      "url": "https://archive.org/details/a613719001westuoft"
+    },
+    {
+      "id": "burgon",
+      "label": "John William Burgon · The Revision Revised, 1883",
+      "url": "https://archive.org/details/revisionrevisedt00burg"
+    },
+    {
+      "id": "scrivener",
+      "label": "F. H. A. Scrivener · A Plain Introduction, 4th ed., vol. 2",
+      "url": "https://archive.org/details/plainintroductio02scri"
+    },
+    {
+      "id": "hoskier",
+      "label": "H. C. Hoskier · Codex B and Its Allies, part II",
+      "url": "https://archive.org/details/codexbanditsalli02hoskuoft"
+    },
+    {
+      "id": "sturz",
+      "label": "Harry A. Sturz · The Byzantine Text-Type",
+      "url": "https://archive.org/details/harry-a.-sturz-the-byzantine-text-type-and-new-testament-textual-criticism"
+    },
+    {
+      "id": "miller",
+      "label": "Burgon and Miller · The Traditional Text",
+      "url": "https://archive.org/details/traditionaltexto00burgrich"
+    },
+    {
+      "id": "rp",
+      "label": "Robinson–Pierpont · 2018 Byzantine Textform",
+      "url": "https://byzantinetext.com/wp-content/uploads/2021/03/robinson-pierpont-2018-gnt-edition.pdf"
+    },
+    {
+      "id": "rparg",
+      "label": "Maurice Robinson · The Case for Byzantine Priority",
+      "url": "https://byzantinetext.com/wp-content/uploads/2016/11/editions-rp-11-appendix.pdf"
+    },
+    {
+      "id": "whdata",
+      "label": "Maurice Robinson · Westcott–Hort digital text",
+      "url": "https://github.com/byztxt/greektext-westcott-hort"
+    },
+    {
+      "id": "trdata",
+      "label": "Maurice Robinson · Scrivener 1894 digital text",
+      "url": "https://github.com/byztxt/greektext-scrivener"
+    },
+    {
+      "id": "rpdata",
+      "label": "Robinson–Pierpont · Byzantine edition files",
+      "url": "https://github.com/byztxt/byzantine-majority-text"
+    },
+    {
+      "id": "sbl",
+      "label": "Society of Biblical Literature and Logos Bible Software · SBLGNT plain-text files",
+      "url": "https://github.com/Faithlife/SBLGNT/tree/master/data/sblgnt/text"
+    },
+    {
+      "id": "tcgnt",
+      "label": "Text-Critical Greek New Testament · parallel editions and apparatus",
+      "url": "https://ebible.org/grctcgnt/"
+    },
+    {
+      "id": "net",
+      "label": "NET Bible · verse-level textual notes",
+      "url": "https://netbible.org/"
+    },
+    {
+      "id": "whtext",
+      "label": "Westcott–Hort · text and marginal readings",
+      "url": "https://ntarchive.org/bible/wh/"
+    },
+    {
+      "id": "esv",
+      "label": "ESV preface · stated textual basis",
+      "url": "https://www.esv.org/preface/"
+    },
+    {
+      "id": "niv",
+      "label": "NIV preface · stated textual basis",
+      "url": "https://www.biblegateway.com/versions/New-International-Version-NIV-Bible/"
+    },
+    {
+      "id": "niv-samples",
+      "label": "NIV and KJV comparison · Acts 8:37 and Mark 16:9–20",
+      "url": "https://www.biblegateway.com/passage/?search=Acts+8%3A37%2CMark+16%3A9-20&version=NIV%3BKJV"
+    },
+    {
+      "id": "esv-mark",
+      "label": "ESV · the bracketed heading at Mark 16:9",
+      "url": "https://www.esv.org/Mk16.9-11/"
+    },
+    {
+      "id": "markprint",
+      "label": "INTF · Editio Critica Maior, Mark",
+      "url": "https://www.uni-muenster.de/INTF/ECM.html"
+    },
+    {
+      "id": "sinaiticus",
+      "label": "Codex Sinaiticus Project · searchable transcriptions and images",
+      "url": "https://www.codexsinaiticus.org/en/"
+    },
+    {
+      "id": "sin-significance",
+      "label": "Codex Sinaiticus Project · corrections and contents",
+      "url": "https://www.codexsinaiticus.org/en/codex/significance.aspx"
+    },
+    {
+      "id": "sin-history",
+      "label": "Codex Sinaiticus Project · documented history",
+      "url": "https://www.codexsinaiticus.org/en/codex/history.aspx"
+    },
+    {
+      "id": "sin-date",
+      "label": "Brent Nongbri · The Date of Codex Sinaiticus",
+      "url": "https://academic.oup.com/jts/article/73/2/516/6652265"
+    },
+    {
+      "id": "vat",
+      "label": "Vatican Library · Vat.gr.1209 facsimile",
+      "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1209"
+    },
+    {
+      "id": "vat-index",
+      "label": "CSNTM · GA 03 Vaticanus catalog and page index",
+      "url": "https://manuscripts.csntm.org/Manuscript/Group/GA_03"
+    },
+    {
+      "id": "p75",
+      "label": "Brent Nongbri · Reconsidering the Date of P75",
+      "url": "https://researchers.mq.edu.au/en/publications/reconsidering-the-place-of-papyrus-bodmer-xiv-xv-p75-in-the-textu/"
+    },
+    {
+      "id": "p75-catalog",
+      "label": "Codex catalog · proposed dates for P75",
+      "url": "https://codex.mf.no/codex_show/1058"
+    },
+    {
+      "id": "p52",
+      "label": "Brent Nongbri · The Use and Abuse of P52",
+      "url": "https://doi.org/10.1017/S0017816005000842"
+    },
+    {
+      "id": "ir-mark",
+      "label": "Irenaeus · Against Heresies 3.10.5",
+      "url": "https://www.newadvent.org/fathers/0103310.htm"
+    },
+    {
+      "id": "ir-acts",
+      "label": "Irenaeus · Against Heresies 3.12.8",
+      "url": "https://www.newadvent.org/fathers/0103312.htm"
+    },
+    {
+      "id": "eusebius",
+      "label": "Eusebius · Gospel Problems and Solutions, ‘To Marinus’",
+      "url": "https://bibletranslation.ws/down/Eusebius_Gospel_problems_and_solutions_2010.pdf#page=114"
+    },
+    {
+      "id": "mark-end",
+      "label": "Manuscript evidence for the endings of Mark",
+      "url": "https://www.mdpi.com/2077-1444/13/6/548"
+    },
+    {
+      "id": "burgon-mark",
+      "label": "John William Burgon · The Last Twelve Verses of Mark",
+      "url": "https://archive.org/details/lasttwelveverses00burg"
+    },
+    {
+      "id": "didache",
+      "label": "Didache 8 · early Christian use of the Lord’s Prayer",
+      "url": "https://www.earlychristianwritings.com/text/didache-roberts.html"
+    },
+    {
+      "id": "jerome",
+      "label": "Jerome · Against the Pelagians, Book 2",
+      "url": "https://www.newadvent.org/fathers/30112.htm"
+    },
+    {
+      "id": "cyprian",
+      "label": "Cyprian · On the Unity of the Church, section 6",
+      "url": "https://www.newadvent.org/fathers/050701.htm"
+    },
+    {
+      "id": "isaiah",
+      "label": "Israel Museum · Great Isaiah Scroll",
+      "url": "https://dss.collections.imj.org.il/isaiah"
+    },
+    {
+      "id": "aleppo",
+      "label": "The Aleppo Codex · facsimile and history",
+      "url": "https://www.aleppocodex.org/"
+    },
+    {
+      "id": "mt",
+      "label": "Open Scriptures · Westminster Leningrad Hebrew text",
+      "url": "https://github.com/openscriptures/morphhb"
+    },
+    {
+      "id": "case006",
+      "label": "The Heavenly Witnesses · Case 006",
+      "url": "/apologetics/challenge/case-006/"
+    },
+    {
+      "id": "case008",
+      "label": "The New Testament Canon · Case 008",
+      "url": "/apologetics/challenge/case-008/"
+    }
+  ]
+}

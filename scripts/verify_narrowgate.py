@@ -33,7 +33,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CASE_LIST_ROUTE = "/apologetics/challenge/"
-CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 10)}
+CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 11)}
 CASE_001_ROUTE = CASE_ROUTES["case-001"]
 CASE_009_ROUTE = CASE_ROUTES["case-009"]
 MOVED_CASES = {
@@ -385,6 +385,19 @@ def check_browser(fail, shots: Path | None) -> None:
                         fail("case-009@desktop: missing message when Case 009 data fails to load")
                     check_rendered_json_links(failed_case, "case-009@desktop with unavailable data", fail)
                     failed_case.close()
+
+                    register_route = CASE_ROUTES["case-010"]
+                    page.goto(f"http://127.0.0.1:{port}{register_route}#variant-register", wait_until="networkidle")
+                    register = page.locator("#variant-register[open]")
+                    if not register.locator("#variant-status").inner_text().endswith("Mark 16"):
+                        fail("case-010@desktop: variant register did not open at Mark 16")
+                    register.get_by_label("Book", exact=True).select_option("Acts")
+                    register.get_by_label("Chapter", exact=True).select_option("8")
+                    register.get_by_label("Show", exact=True).select_option("omissions")
+                    omission = register.get_by_role("listitem").filter(has_text="Acts 8:37")
+                    omission.wait_for(state="visible")
+                    if omission.get_by_text("Absent from numbered text", exact=True).count() != 3:
+                        fail("case-010@desktop: Acts 8:37 did not show the three edition absences")
 
                 ctx.close()
             browser.close()
