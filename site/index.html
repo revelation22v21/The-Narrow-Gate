@@ -47,11 +47,11 @@
         imagesrcset="/assets/hero-phone-450.webp 450w, /assets/hero-phone-720.webp 720w, /assets/hero-phone-900.webp 900w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="/tokens.css?v=homepage-verse-6">
-  <link rel="stylesheet" href="/styles.css?v=homepage-verse-6">
-  <link rel="stylesheet" href="/home-intro.css?v=centered-verses-1">
+  <link rel="stylesheet" href="/styles.css?v=intro-opening-1">
+  <link rel="stylesheet" href="/home-intro.css?v=intro-opening-1">
   <script src="/nav.js" defer></script>
   <script src="/daily-verse.js" defer></script>
-  <script src="/home-intro.js?v=centered-verses-1" defer></script>
+  <script src="/home-intro.js?v=intro-opening-1" defer></script>
 </head>
 <body class="page-home">
   <dialog class="home-intro" id="homeIntro" aria-label="Genesis 1:1–3 opening animation">
@@ -127,7 +127,13 @@
                  alt="A cloaked figure climbing stone steps toward a narrow gate pouring radiant golden light into a dark canyon, opening onto a heavenly sky."
                  fetchpriority="high" decoding="async">
           </picture>
-          <button class="home-intro-launch" id="playHomeIntro" type="button" aria-haspopup="dialog" hidden>Intro</button>
+        </div>
+      </div>
+      <div class="hero-intro-stage">
+        <div class="hero-intro-area">
+          <button class="home-intro-launch" id="playHomeIntro" type="button" aria-haspopup="dialog" hidden>
+            <span class="home-intro-launch-label">Intro</span>
+          </button>
         </div>
       </div>
 

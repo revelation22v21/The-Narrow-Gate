@@ -600,7 +600,8 @@ html:has(body.page-home) {
   background: var(--bg-hero);
 }
 
-.hero-stage {
+.hero-stage,
+.hero-intro-stage {
   position: absolute;
   inset: 0 0 auto;
   height: var(--hero-stage-height);
@@ -609,14 +610,21 @@ html:has(body.page-home) {
   pointer-events: none;
 }
 
-.hero-art {
+.hero-intro-stage {
+  z-index: calc(var(--z-overlay) + 1);
+}
+
+.hero-art,
+.hero-intro-area {
   --hero-artwork: landscape;
   --hero-art-width: max(100cqw, calc(100cqh * 16 / 9));
   --hero-art-height: max(100cqh, calc(100cqw * 9 / 16));
   --hero-art-x: 0.62;
   --hero-art-y: 0.5;
-  --hero-intro-x: 79.7%;
-  --hero-intro-y: 66.1%;
+  /* Trace the illuminated opening in the landscape artwork. */
+  --hero-intro-inset: 29.65% 17.125% 29.65% 76%;
+  --hero-intro-opening: polygon(0 5%, 98% 0, 98% 48%, 100% 65%, 95% 97.5%, 20% 100%, 18% 12%);
+  --hero-intro-label-x: 58%;
   position: absolute;
   left: calc((100cqw - var(--hero-art-width)) * var(--hero-art-x));
   top: calc((100cqh - var(--hero-art-height)) * var(--hero-art-y));
@@ -624,12 +632,24 @@ html:has(body.page-home) {
   height: var(--hero-art-height);
 }
 
-.hero-art .home-intro-launch {
+.hero-intro-area .home-intro-launch {
   position: absolute;
-  left: var(--hero-intro-x);
-  top: var(--hero-intro-y);
+  inset: var(--hero-intro-inset);
+}
+
+.hero-intro-area .home-intro-launch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--hero-intro-opening);
+  pointer-events: auto;
+}
+
+.hero-intro-area .home-intro-launch-label {
+  position: absolute;
+  left: var(--hero-intro-label-x);
+  top: 50%;
   translate: -50% -50%;
-  z-index: 2;
 }
 
 .hero-media {
@@ -811,14 +831,16 @@ html:has(body.page-home) {
 }
 
 @media (max-width: 720px), (max-aspect-ratio: 9/10) {
-  .hero-art {
+  .hero-art,
+  .hero-intro-area {
     --hero-artwork: portrait;
     --hero-art-width: max(100cqw, calc(100cqh * 6 / 13));
     --hero-art-height: max(100cqh, calc(100cqw * 13 / 6));
     --hero-art-x: 0.5;
     --hero-art-y: 0.62;
-    --hero-intro-x: 53.4%;
-    --hero-intro-y: 49.4%;
+    --hero-intro-inset: 37.4% 42.22% 48.46% 49%;
+    --hero-intro-opening: polygon(4% 0, 100% 0, 97% 17%, 98% 100%, 3% 100%, 0 45%);
+    --hero-intro-label-x: 50%;
   }
 
   .hero-stage::before {

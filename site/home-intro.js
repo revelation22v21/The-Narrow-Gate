@@ -410,7 +410,18 @@
     frame = requestAnimationFrame(draw);
   }
 
-  launch.addEventListener("click", () => play(launch));
+  // Touch browsers can move a tap on the stone to the nearest button.
+  let pointerInOpening = true;
+  const hitsOpening = ({ clientX, clientY }) => launch.contains(document.elementFromPoint(clientX, clientY));
+  launch.addEventListener("pointerdown", event => {
+    pointerInOpening = hitsOpening(event);
+  });
+  launch.addEventListener("pointerup", event => {
+    pointerInOpening &&= hitsOpening(event);
+  });
+  launch.addEventListener("click", event => {
+    if (event.detail === 0 || pointerInOpening) play(launch);
+  });
   launch.hidden = false;
   if (root.hasAttribute("data-intro-pending") && !reducedMotion.matches) play();
   root.removeAttribute("data-intro-pending");
