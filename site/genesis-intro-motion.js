@@ -31,7 +31,8 @@
   const ivory = token("--intro-light");
   const clear = token("--intro-clear");
   const darkSea = { src: "/assets/genesis-intro-deep.jpg", image: null, readyAt: null };
-  const dawnSea = { src: "/assets/genesis-intro-dawn.jpg", image: null, readyAt: null };
+  const spiritMist = { src: "/assets/genesis-spirit-mist.png", image: null, readyAt: null };
+  const dawnSea = { src: "/assets/genesis-dawn-sunrise.jpg", image: null, readyAt: null };
   const seaHorizon = 0.455;
   const readingHold = 4.4;
   const captionCues = [
@@ -89,6 +90,11 @@
   let floatingVerse;
   let matthewFlights = [];
   let currentCaption = -1;
+  let trailParticles = [];
+  let trailFrame = 0;
+  let lastTrailFrame = 0;
+  let trailTime = 0;
+  let trailInView = true;
 
   function sizeCanvas(surface, context, box) {
     const scale = Math.min(devicePixelRatio || 1, 1.5);
@@ -141,55 +147,49 @@
     ctx.restore();
   }
 
-  function loadSeaImage(plate, priority) {
+  function loadPlate(plate, priority) {
     if (plate.image) return;
     const image = new Image();
     image.fetchPriority = priority;
     plate.image = image;
     image.src = plate.src;
     image.decode().then(() => {
-      if (plate === dawnSea) plate.sky = enlargedSunSky(image);
       plate.readyAt = performance.now();
     }, () => {
       plate.image = null;
     });
   }
 
-  function enlargedSunSky(image) {
-    const sourceWidth = image.naturalWidth;
-    const sourceHeight = image.naturalHeight;
-    const x = sourceWidth * 0.5075;
-    const y = sourceHeight * 0.397;
-    const radius = Math.round(sourceHeight * 0.13);
-    const detail = radius / 2.45;
-    const patch = document.createElement("canvas");
-    patch.width = patch.height = radius * 2;
-    const patchCtx = patch.getContext("2d");
-    patchCtx.drawImage(image, x - detail, y - detail, detail * 2, detail * 2,
-      0, 0, patch.width, patch.height);
-
-    // Feather the enlarged sun into the original clouds above the waterline.
-    const feather = patchCtx.createRadialGradient(radius, radius, radius * 0.35, radius, radius, radius);
-    feather.addColorStop(0, black);
-    feather.addColorStop(1, clear);
-    patchCtx.globalCompositeOperation = "destination-in";
-    patchCtx.fillStyle = feather;
-    patchCtx.fillRect(0, 0, patch.width, patch.height);
-
-    const sky = document.createElement("canvas");
-    sky.width = sourceWidth;
-    sky.height = Math.ceil(sourceHeight * seaHorizon);
-    const skyCtx = sky.getContext("2d");
-    skyCtx.drawImage(image, 0, 0);
-    skyCtx.drawImage(patch, x - radius, y - radius);
-    return sky;
-  }
-
   function seaBand(image, alpha, sourceY, sourceHeight, x, y, bandWidth, bandHeight) {
     if (alpha <= 0) return;
     ctx.globalAlpha = alpha;
-    ctx.drawImage(image, 0, sourceY, image.naturalWidth ?? image.width, sourceHeight,
+    ctx.drawImage(image, 0, sourceY, image.naturalWidth, sourceHeight,
       x, y, bandWidth, bandHeight);
+  }
+
+  function hoverOverWaters(time, now, exposure) {
+    if (spiritMist.readyAt === null) return;
+    const { from, until } = captionCues[1];
+    const appearing = ease(from + 0.25, from + 1.5, time);
+    const departing = 1 - ease(until - 1.2, until, time);
+    const loaded = ease(spiritMist.readyAt, spiritMist.readyAt + 350, now);
+    const opacity = appearing * departing * loaded * exposure;
+    if (!opacity) return;
+
+    const portrait = width / height < 0.88;
+    const mistWidth = span * (portrait ? 1.02 : 0.78);
+    const mistHeight = mistWidth * spiritMist.image.naturalHeight / spiritMist.image.naturalWidth;
+    const drift = ease(from, until, time) - 0.5;
+    const x = center - mistWidth * 0.5 + drift * span * 0.16;
+    const y = height * (portrait ? 0.82 : 0.68) - mistHeight * 0.5 + Math.sin(time * 1.2) * height * 0.008;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    glow(x + mistWidth * 0.34, y + mistHeight * 0.85, mistWidth * 0.38, mistHeight * 0.42,
+      mist, opacity * 0.12);
+    ctx.globalAlpha = opacity * 0.76;
+    ctx.drawImage(spiritMist.image, x, y, mistWidth, mistHeight);
+    ctx.restore();
   }
 
   function creation(time, sceneTime, now) {
@@ -212,7 +212,7 @@
     const left = (width - imageWidth) / 2 + Math.sin(time * 0.62) * span * 0.004;
     const top = horizon - sky * scale;
     seaBand(darkSea.image, darkness, 0, sky, left, top, imageWidth, horizon - top);
-    seaBand(dawnSea.sky, dawn * firstLight, 0, sky, left, top, imageWidth, horizon - top);
+    seaBand(dawnSea.image, dawn * firstLight, 0, sky, left, top, imageWidth, horizon - top);
 
     // Keep the horizon still while the foreground swells move and catch the dawn light.
     const rows = 48;
@@ -236,6 +236,7 @@
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
     ctx.globalAlpha = 1;
+    hoverOverWaters(time, now, exposure);
   }
 
   function pathPoint(path, depth) {
@@ -305,11 +306,44 @@
     if (!box.width || !box.height) return;
     sizeCanvas(trail, trailCtx, box);
     const guide = measureLanding(box);
-    for (const grain of dust) {
-      const [x, y, pixel, opacity] = stairParticle(guide, grain, settleAt);
-      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity, 1);
+    trailParticles = dust.map(grain => ({ grain, settled: stairParticle(guide, grain, settleAt) }));
+    paintHomepageTrail();
+    syncTrailMotion();
+  }
+
+  function paintHomepageTrail() {
+    trailCtx.clearRect(0, 0, trail.width, trail.height);
+    for (const { grain, settled: [x, y, pixel, opacity] } of trailParticles) {
+      const phase = grain.drift * Math.PI * 8;
+      const speed = 0.62 + 0.66 * grain.size;
+      const twinkle = grain.size > 0.62
+        ? 1 + 0.28 * (Math.sin(phase + trailTime * speed) - Math.sin(phase))
+        : 1;
+      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle, 1);
     }
     trailCtx.globalAlpha = 1;
+  }
+
+  function animateHomepageTrail(now) {
+    const elapsed = now - lastTrailFrame;
+    if (elapsed >= 1000 / 18) {
+      trailTime += Math.min(elapsed, 100) / 1000;
+      lastTrailFrame = now;
+      paintHomepageTrail();
+    }
+    trailFrame = requestAnimationFrame(animateHomepageTrail);
+  }
+
+  function syncTrailMotion() {
+    const canPlay = trailCtx && !trail.hidden && !intro.open && trailInView
+      && !document.hidden && !reducedMotion.matches;
+    if (canPlay && !trailFrame) {
+      lastTrailFrame = performance.now();
+      trailFrame = requestAnimationFrame(animateHomepageTrail);
+    } else if (!canPlay && trailFrame) {
+      cancelAnimationFrame(trailFrame);
+      trailFrame = 0;
+    }
   }
 
   function particles(time) {
@@ -472,11 +506,14 @@
 
   function play(initiator = null) {
     if (intro.open) return;
-    loadSeaImage(darkSea, "high");
-    loadSeaImage(dawnSea, "auto");
+    loadPlate(darkSea, "high");
+    loadPlate(spiritMist, "auto");
+    loadPlate(dawnSea, "auto");
     returnFocus = initiator;
     intro.showModal();
     if (trail) trail.hidden = true;
+    syncTrailMotion();
+    trailTime = 0;
     resize();
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
@@ -513,5 +550,14 @@
   window.addEventListener("pagehide", () => finish());
   reducedMotion.addEventListener("change", event => {
     if (event.matches) finish();
+    syncTrailMotion();
   });
+  document.addEventListener("visibilitychange", syncTrailMotion);
+  if (trail && typeof IntersectionObserver === "function") {
+    const observer = new IntersectionObserver(([entry]) => {
+      trailInView = entry.isIntersecting;
+      syncTrailMotion();
+    });
+    observer.observe(trail);
+  }
 })();
