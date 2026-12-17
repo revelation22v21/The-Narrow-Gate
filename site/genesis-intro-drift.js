@@ -14,6 +14,8 @@
 
   const canvas = intro.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  const mistBuffer = document.createElement("canvas");
+  const mistCtx = mistBuffer.getContext("2d");
   const trail = document.querySelector(".hero-stair-particles");
   const trailCtx = trail?.getContext("2d");
   if (!ctx) {
@@ -90,7 +92,7 @@
   let floatingVerse;
   let matthewFlights = [];
   let currentCaption = -1;
-  let trailParticles = [];
+  let trailLanding;
   let trailFrame = 0;
   let lastTrailFrame = 0;
   let trailTime = 0;
@@ -167,8 +169,47 @@
       x, y, bandWidth, bandHeight);
   }
 
+  function mistRibbon(x, y, length, angle, time, opacity) {
+    const image = spiritMist.image;
+    const sections = 20;
+    const bufferWidth = Math.max(sections, Math.min(840, Math.ceil(span)));
+    const thickness = bufferWidth * image.naturalHeight / image.naturalWidth;
+    const bufferHeight = Math.ceil(thickness * 2);
+    // Warp on an integer grid, then rotate the assembled mist as a single image.
+    if (mistBuffer.width !== bufferWidth || mistBuffer.height !== bufferHeight) {
+      mistBuffer.width = bufferWidth;
+      mistBuffer.height = bufferHeight;
+    }
+    mistCtx.clearRect(0, 0, bufferWidth, bufferHeight);
+    const bend = u => thickness * (
+      0.28 * Math.sin(u * 7.6 - time * 2.25) + 0.1 * Math.sin(u * 14 + time * 1.35)
+    ) * Math.sin(Math.PI * u);
+    const sourceScale = image.naturalWidth / bufferWidth;
+    let start = 0;
+    let leading = bend(0);
+    for (let section = 1; section <= sections; section++) {
+      const end = Math.round(section * bufferWidth / sections);
+      const band = end - start;
+      const trailing = bend(end / bufferWidth);
+      mistCtx.setTransform(1, (trailing - leading) / band, 0, 1, start, (bufferHeight - thickness) / 2 + leading);
+      mistCtx.drawImage(image, start * sourceScale, 0, band * sourceScale, image.naturalHeight,
+        0, 0, band, thickness);
+      start = end;
+      leading = trailing;
+    }
+    mistCtx.resetTransform();
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.globalAlpha = opacity;
+    const ribbonHeight = length * bufferHeight / bufferWidth;
+    ctx.drawImage(mistBuffer, -length * 0.5, -ribbonHeight * 0.5, length, ribbonHeight);
+    ctx.restore();
+  }
+
   function hoverOverWaters(time, now, exposure) {
-    if (spiritMist.readyAt === null) return;
+    if (!mistCtx || spiritMist.readyAt === null) return;
     const { from, until } = captionCues[1];
     const appearing = ease(from + 0.25, from + 1.5, time);
     const departing = 1 - ease(until - 1.2, until, time);
@@ -177,18 +218,22 @@
     if (!opacity) return;
 
     const portrait = width / height < 0.88;
-    const mistWidth = span * (portrait ? 1.02 : 0.78);
-    const mistHeight = mistWidth * spiritMist.image.naturalHeight / spiritMist.image.naturalWidth;
-    const drift = ease(from, until, time) - 0.5;
-    const x = center - mistWidth * 0.5 + drift * span * 0.16;
-    const y = height * (portrait ? 0.82 : 0.68) - mistHeight * 0.5 + Math.sin(time * 1.2) * height * 0.008;
+    const elapsed = time - from;
+    const orbit = elapsed * 1.06 - 1.55;
+    const reach = span * (portrait ? 0.29 : 0.38);
+    const waterline = height * (portrait ? 0.82 : 0.70);
+    const rise = height * (portrait ? 0.045 : 0.065);
+    const length = span * (portrait ? 1.05 : 0.77);
+    const x = center + Math.sin(orbit) * reach;
+    const y = waterline + Math.sin(orbit * 2) * rise;
+    const wake = orbit - 0.9;
 
     ctx.save();
     ctx.globalCompositeOperation = "screen";
-    glow(x + mistWidth * 0.34, y + mistHeight * 0.85, mistWidth * 0.38, mistHeight * 0.42,
-      mist, opacity * 0.12);
-    ctx.globalAlpha = opacity * 0.76;
-    ctx.drawImage(spiritMist.image, x, y, mistWidth, mistHeight);
+    glow(x - length * 0.14, y + height * 0.045, length * 0.36, height * 0.065, mist, opacity * 0.16);
+    mistRibbon(center + Math.sin(wake) * reach, waterline + Math.sin(wake * 2) * rise + height * 0.04,
+      length * 0.77, Math.sin(wake) * 0.19, elapsed - 0.65, opacity * 0.31);
+    mistRibbon(x, y, length, Math.sin(orbit) * 0.18 - 0.04, elapsed, opacity * 0.77);
     ctx.restore();
   }
 
@@ -202,6 +247,7 @@
     if (!image) {
       glow(center, horizon, width * 0.58, height * 0.25, water, exposure * 0.25);
       glow(center, height * 0.397, span * 0.24, height * 0.13, amber, exposure * firstLight * 0.58);
+      hoverOverWaters(time, now, exposure);
       return;
     }
 
@@ -280,15 +326,20 @@
     ctx.globalAlpha = 1;
   }
 
-  function stairParticle(guide, grain, time) {
-    const travel = Math.max(0, time - 7.85) * (0.035 + grain.drift * 0.067);
+  function stairParticle(guide, grain, time, floatTime = 0) {
+    const travel = Math.max(0, time - 7.85) * (0.035 + grain.drift * 0.067)
+      + floatTime * (0.027 + 0.027 * grain.drift);
     const depth = (grain.depth + travel) % 1;
     const [x, y] = pathPoint(guide.path, depth);
+    const phase = grain.drift * Math.PI * 8;
+    const hover = ease(0, 1.8, floatTime);
+    const swayX = Math.sin(phase + floatTime * (0.78 + 0.56 * grain.drift)) * (3 + 9 * depth);
+    const lift = (1 + Math.cos(phase + floatTime * (0.94 + 0.52 * grain.size))) * (1.5 + 3.5 * depth);
     return [
-      x + grain.spread * (guide.doorWidth * 0.48 + guide.pathWidth * depth ** 1.35),
-      y + grain.origin * guide.pathHeight * 0.048 * depth,
+      x + grain.spread * (guide.doorWidth * 0.48 + guide.pathWidth * depth ** 1.35) + hover * swayX,
+      y + grain.origin * guide.pathHeight * 0.048 * depth - hover * lift,
       0.9 + grain.size * 2.8 * depth,
-      trailOpacity * (1 - ease(0.58, 0.96, depth)),
+      trailOpacity * ease(0, 0.085, depth) * (1 - ease(0.58, 0.96, depth)),
     ];
   }
 
@@ -305,28 +356,29 @@
     const box = trail.getBoundingClientRect();
     if (!box.width || !box.height) return;
     sizeCanvas(trail, trailCtx, box);
-    const guide = measureLanding(box);
-    trailParticles = dust.map(grain => ({ grain, settled: stairParticle(guide, grain, settleAt) }));
+    trailLanding = measureLanding(box);
     paintHomepageTrail();
     syncTrailMotion();
   }
 
   function paintHomepageTrail() {
     trailCtx.clearRect(0, 0, trail.width, trail.height);
-    for (const { grain, settled: [x, y, pixel, opacity] } of trailParticles) {
+    for (const grain of dust) {
+      const [x, y, pixel, opacity] = stairParticle(trailLanding, grain, settleAt, trailTime);
+      if (!opacity) continue;
       const phase = grain.drift * Math.PI * 8;
       const speed = 0.62 + 0.66 * grain.size;
       const twinkle = grain.size > 0.62
         ? 1 + 0.28 * (Math.sin(phase + trailTime * speed) - Math.sin(phase))
         : 1;
-      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle, 1);
+      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle, 0.25);
     }
     trailCtx.globalAlpha = 1;
   }
 
   function animateHomepageTrail(now) {
     const elapsed = now - lastTrailFrame;
-    if (elapsed >= 1000 / 18) {
+    if (elapsed >= 1000 / 24) {
       trailTime += Math.min(elapsed, 100) / 1000;
       lastTrailFrame = now;
       paintHomepageTrail();
@@ -335,7 +387,7 @@
   }
 
   function syncTrailMotion() {
-    const canPlay = trailCtx && !trail.hidden && !intro.open && trailInView
+    const canPlay = trailLanding && !trail.hidden && !intro.open && trailInView
       && !document.hidden && !reducedMotion.matches;
     if (canPlay && !trailFrame) {
       lastTrailFrame = performance.now();
@@ -357,11 +409,11 @@
       const drift = released * (0.32 + grain.drift);
       const dustX = center + grain.origin * span * (0.42 + 1.12 * drift);
       const dustY = height * (0.39 + grain.depth * 0.27 + grain.spread * drift * 0.72);
-      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime);
+      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime, trailTime);
       const pixel = mix(2.6 + grain.size * grain.size * 4.1, starSize, gather);
       const x = mix(dustX, starX, gather);
       const y = mix(dustY, starY, gather);
-      paintParticle(ctx, grain, stairTime, x, y, pixel, released * mix(1, opacity, settle), 2 - gather);
+      paintParticle(ctx, grain, stairTime, x, y, pixel, released * mix(1, opacity, settle), mix(2, 0.25, gather));
     }
     ctx.globalAlpha = 1;
   }
@@ -486,9 +538,14 @@
       finish();
       return;
     }
-    if (time >= fadeAt && !intro.hasAttribute("data-ending")) {
-      drawHomepageTrail();
-      intro.setAttribute("data-ending", "");
+    if (time >= fadeAt) {
+      trailTime = reducedMotion.matches ? 0 : time - fadeAt;
+      if (intro.hasAttribute("data-ending")) {
+        if (trailLanding) paintHomepageTrail();
+      } else {
+        drawHomepageTrail();
+        intro.setAttribute("data-ending", "");
+      }
     }
 
     const sceneTime = time - readingHold;
