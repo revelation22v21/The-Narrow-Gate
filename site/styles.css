@@ -600,7 +600,8 @@ html:has(body.page-home) {
   background: var(--bg-hero);
 }
 
-.hero-stage {
+.hero-stage,
+.hero-intro-stage {
   position: absolute;
   inset: 0 0 auto;
   height: var(--hero-stage-height);
@@ -609,14 +610,21 @@ html:has(body.page-home) {
   pointer-events: none;
 }
 
-.hero-art {
+.hero-intro-stage {
+  z-index: calc(var(--z-overlay) + 1);
+}
+
+.hero-art,
+.hero-intro-area {
   --hero-artwork: landscape;
   --hero-art-width: max(100cqw, calc(100cqh * 16 / 9));
   --hero-art-height: max(100cqh, calc(100cqw * 9 / 16));
   --hero-art-x: 0.62;
   --hero-art-y: 0.5;
-  --hero-intro-x: 79.7%;
-  --hero-intro-y: 66.1%;
+  /* The button covers the stone frame. Its label sits in the lit opening. */
+  --hero-intro-inset: 14.5% 11.5% 27.5% 69.75%;
+  --hero-intro-label-x: 46.6%;
+  --hero-intro-label-y: 61%;
   position: absolute;
   left: calc((100cqw - var(--hero-art-width)) * var(--hero-art-x));
   top: calc((100cqh - var(--hero-art-height)) * var(--hero-art-y));
@@ -624,12 +632,16 @@ html:has(body.page-home) {
   height: var(--hero-art-height);
 }
 
-.hero-art .home-intro-launch {
+.hero-intro-area .home-intro-launch {
   position: absolute;
-  left: var(--hero-intro-x);
-  top: var(--hero-intro-y);
+  inset: var(--hero-intro-inset);
+}
+
+.hero-intro-area .home-intro-launch-label {
+  position: absolute;
+  left: var(--hero-intro-label-x);
+  top: var(--hero-intro-label-y);
   translate: -50% -50%;
-  z-index: 2;
 }
 
 .hero-media {
@@ -811,14 +823,16 @@ html:has(body.page-home) {
 }
 
 @media (max-width: 720px), (max-aspect-ratio: 9/10) {
-  .hero-art {
+  .hero-art,
+  .hero-intro-area {
     --hero-artwork: portrait;
     --hero-art-width: max(100cqw, calc(100cqh * 6 / 13));
     --hero-art-height: max(100cqh, calc(100cqw * 13 / 6));
     --hero-art-x: 0.5;
     --hero-art-y: 0.62;
-    --hero-intro-x: 53.4%;
-    --hero-intro-y: 49.4%;
+    --hero-intro-inset: 31.9% 32% 46.2% 39%;
+    --hero-intro-label-x: 48.7%;
+    --hero-intro-label-y: 57.8%;
   }
 
   .hero-stage::before {
