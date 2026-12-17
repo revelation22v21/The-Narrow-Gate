@@ -14,6 +14,8 @@
 
   const canvas = intro.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  const trail = document.querySelector(".hero-stair-particles");
+  const trailCtx = trail?.getContext("2d");
   if (!ctx) {
     root.removeAttribute("data-intro-pending");
     return;
@@ -31,10 +33,11 @@
   const darkSea = { src: "/assets/genesis-intro-deep.jpg", image: null, readyAt: null };
   const dawnSea = { src: "/assets/genesis-intro-dawn.jpg", image: null, readyAt: null };
   const seaHorizon = 0.455;
+  const readingHold = 4.4;
   const captionCues = [
     { from: 0.35, until: 2.25 },
-    { from: 2.25, until: 4.35 },
-    { from: 4.35, until: 6.75 },
+    { from: 2.25, until: 4.35 + readingHold },
+    { from: 4.35 + readingHold, until: 6.75 + readingHold },
   ];
   const captions = [...intro.querySelectorAll(".home-intro-caption")];
   // Door corners and stair centerlines measured in the uncropped hero images.
@@ -50,9 +53,11 @@
       pathWidth: 0.52,
     },
   };
-  const fadeAt = 9.55;
-  const finishAt = 10.4;
-  const matthewAt = 7.25;
+  const settleAt = 9.55;
+  const trailOpacity = 0.62;
+  const fadeAt = settleAt + readingHold;
+  const finishAt = 10.4 + readingHold;
+  const matthewAt = 7.25 + readingHold;
   const matthewFlightDuration = (fadeAt - matthewAt) * 1000;
   const clamp = n => Math.max(0, Math.min(1, n));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -85,34 +90,40 @@
   let matthewFlights = [];
   let currentCaption = -1;
 
-  function resize() {
-    if (!intro.open) return;
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    if (!width || !height) return;
+  function sizeCanvas(surface, context, box) {
     const scale = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    span = Math.min(width, height * 1.3);
-    center = width / 2;
+    surface.width = Math.round(box.width * scale);
+    surface.height = Math.round(box.height * scale);
+    context.setTransform(surface.width / box.width, 0, 0, surface.height / box.height, 0, 0);
+  }
 
+  function measureLanding(box) {
     const art = artwork.getBoundingClientRect();
-    const frame = canvas.getBoundingClientRect();
     const variant = getComputedStyle(artwork).getPropertyValue("--hero-artwork").trim();
     const guide = landmarks[variant] ?? landmarks.landscape;
-    const map = ([x, y]) => [art.left - frame.left + x * art.width, art.top - frame.top + y * art.height];
+    const map = ([x, y]) => [art.left - box.left + x * art.width, art.top - box.top + y * art.height];
     const door = guide.door.map(map);
     const threshold = [(door[2][0] + door[3][0]) / 2, (door[2][1] + door[3][1]) / 2];
     const lintel = [(door[0][0] + door[1][0]) / 2, (door[0][1] + door[1][1]) / 2];
-    landing = {
+    return {
       threshold,
       lintel,
       doorWidth: door[2][0] - door[3][0],
       doorHeight: threshold[1] - lintel[1],
       path: [threshold, ...guide.steps.map(map)],
       pathWidth: art.width * guide.pathWidth,
+      pathHeight: Math.min(box.height, document.documentElement.clientHeight),
     };
+  }
+
+  function resize() {
+    const box = canvas.getBoundingClientRect();
+    ({ width, height } = box);
+    if (!width || !height) return;
+    sizeCanvas(canvas, ctx, box);
+    span = Math.min(width, height * 1.3);
+    center = width / 2;
+    landing = measureLanding(box);
     if (floatingVerse) positionMatthew(performance.now());
   }
 
@@ -137,22 +148,53 @@
     plate.image = image;
     image.src = plate.src;
     image.decode().then(() => {
+      if (plate === dawnSea) plate.sky = enlargedSunSky(image);
       plate.readyAt = performance.now();
     }, () => {
       plate.image = null;
     });
   }
 
-  function seaBand(plate, alpha, sourceY, sourceHeight, x, y, bandWidth, bandHeight) {
+  function enlargedSunSky(image) {
+    const sourceWidth = image.naturalWidth;
+    const sourceHeight = image.naturalHeight;
+    const x = sourceWidth * 0.5075;
+    const y = sourceHeight * 0.397;
+    const radius = Math.round(sourceHeight * 0.13);
+    const detail = radius / 2.45;
+    const patch = document.createElement("canvas");
+    patch.width = patch.height = radius * 2;
+    const patchCtx = patch.getContext("2d");
+    patchCtx.drawImage(image, x - detail, y - detail, detail * 2, detail * 2,
+      0, 0, patch.width, patch.height);
+
+    // Feather the enlarged sun into the original clouds above the waterline.
+    const feather = patchCtx.createRadialGradient(radius, radius, radius * 0.35, radius, radius, radius);
+    feather.addColorStop(0, black);
+    feather.addColorStop(1, clear);
+    patchCtx.globalCompositeOperation = "destination-in";
+    patchCtx.fillStyle = feather;
+    patchCtx.fillRect(0, 0, patch.width, patch.height);
+
+    const sky = document.createElement("canvas");
+    sky.width = sourceWidth;
+    sky.height = Math.ceil(sourceHeight * seaHorizon);
+    const skyCtx = sky.getContext("2d");
+    skyCtx.drawImage(image, 0, 0);
+    skyCtx.drawImage(patch, x - radius, y - radius);
+    return sky;
+  }
+
+  function seaBand(image, alpha, sourceY, sourceHeight, x, y, bandWidth, bandHeight) {
     if (alpha <= 0) return;
     ctx.globalAlpha = alpha;
-    ctx.drawImage(plate.image, 0, sourceY, plate.image.naturalWidth, sourceHeight,
+    ctx.drawImage(image, 0, sourceY, image.naturalWidth ?? image.width, sourceHeight,
       x, y, bandWidth, bandHeight);
   }
 
-  function creation(time, now) {
-    const exposure = ease(0.3, 1.85, time) * (1 - ease(5.65, 7.2, time));
-    const firstLight = ease(4.15, 5.21, time);
+  function creation(time, sceneTime, now) {
+    const exposure = ease(0.3, 1.85, time) * (1 - ease(5.65, 7.2, sceneTime));
+    const firstLight = ease(4.15, 5.21, sceneTime);
     const horizon = height * seaHorizon;
     const darkness = darkSea.readyAt === null ? 0 : ease(darkSea.readyAt, darkSea.readyAt + 300, now);
     const dawn = dawnSea.readyAt === null ? 0 : ease(dawnSea.readyAt, dawnSea.readyAt + 300, now);
@@ -169,8 +211,8 @@
     const sea = image.naturalHeight - sky;
     const left = (width - imageWidth) / 2 + Math.sin(time * 0.62) * span * 0.004;
     const top = horizon - sky * scale;
-    seaBand(darkSea, darkness, 0, sky, left, top, imageWidth, horizon - top);
-    seaBand(dawnSea, dawn * firstLight, 0, sky, left, top, imageWidth, horizon - top);
+    seaBand(darkSea.image, darkness, 0, sky, left, top, imageWidth, horizon - top);
+    seaBand(dawnSea.sky, dawn * firstLight, 0, sky, left, top, imageWidth, horizon - top);
 
     // Keep the horizon still while the foreground swells move and catch the dawn light.
     const rows = 48;
@@ -184,9 +226,9 @@
       const nextY = swellY((row + 1) / rows);
       const x = left + Math.sin(depth * 11.6 - time * 1.4) * span * depth * 0.011;
       const sourceY = sky + depth * sea;
-      const glint = dawn * ease(4.16 + depth * 0.26, 5.23 + depth * 0.24, time);
-      seaBand(darkSea, darkness, sourceY, sea / rows, x, y, imageWidth, nextY - y);
-      seaBand(dawnSea, glint, sourceY, sea / rows, x, y, imageWidth, nextY - y);
+      const glint = dawn * ease(4.16 + depth * 0.26, 5.23 + depth * 0.24, sceneTime);
+      seaBand(darkSea.image, darkness, sourceY, sea / rows, x, y, imageWidth, nextY - y);
+      seaBand(dawnSea.image, glint, sourceY, sea / rows, x, y, imageWidth, nextY - y);
       y = nextY;
     }
 
@@ -196,8 +238,8 @@
     ctx.globalAlpha = 1;
   }
 
-  function pathPoint(depth) {
-    const [a, b, c, d] = landing.path;
+  function pathPoint(path, depth) {
+    const [a, b, c, d] = path;
     const back = 1 - depth;
     const startWeight = back ** 3;
     const upperWeight = 3 * back ** 2 * depth;
@@ -229,7 +271,7 @@
       ctx.beginPath();
       for (let row = 0; row <= 48; row++) {
         const depth = row / 48;
-        const [x, y] = pathPoint(depth);
+        const [x, y] = pathPoint(landing.path, depth);
         ctx.lineTo(x + (thread - 2) * landing.pathWidth * 0.18 * depth, y);
       }
       ctx.stroke();
@@ -237,7 +279,42 @@
     ctx.globalAlpha = 1;
   }
 
+  function stairParticle(guide, grain, time) {
+    const travel = Math.max(0, time - 7.85) * (0.035 + grain.drift * 0.067);
+    const depth = (grain.depth + travel) % 1;
+    const [x, y] = pathPoint(guide.path, depth);
+    return [
+      x + grain.spread * (guide.doorWidth * 0.48 + guide.pathWidth * depth ** 1.35),
+      y + grain.origin * guide.pathHeight * 0.048 * depth,
+      0.9 + grain.size * 2.8 * depth,
+      trailOpacity * (1 - ease(0.58, 0.96, depth)),
+    ];
+  }
+
+  function paintParticle(context, grain, time, x, y, pixel, opacity, snap) {
+    const shimmer = 0.82 + 0.18 * Math.sin(time * 3.1 + grain.drift * 45);
+    context.globalAlpha = opacity * shimmer * (0.32 + 0.68 * grain.size);
+    context.fillStyle = grain.size > 0.55 ? ivory : grain.size > 0.22 ? amber : mist;
+    context.fillRect(Math.round(x / snap) * snap, Math.round(y / snap) * snap, pixel, pixel);
+  }
+
+  function drawHomepageTrail() {
+    if (!trailCtx) return;
+    trail.hidden = false;
+    const box = trail.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    sizeCanvas(trail, trailCtx, box);
+    const guide = measureLanding(box);
+    for (const grain of dust) {
+      const [x, y, pixel, opacity] = stairParticle(guide, grain, settleAt);
+      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity, 1);
+    }
+    trailCtx.globalAlpha = 1;
+  }
+
   function particles(time) {
+    const stairTime = Math.min(time, settleAt);
+    const settle = ease(8.65, settleAt, time);
     for (const grain of dust) {
       const released = ease(5.25 + grain.delay, 6.16 + grain.delay, time);
       if (!released) continue;
@@ -246,19 +323,11 @@
       const drift = released * (0.32 + grain.drift);
       const dustX = center + grain.origin * span * (0.42 + 1.12 * drift);
       const dustY = height * (0.39 + grain.depth * 0.27 + grain.spread * drift * 0.72);
-      const travel = Math.max(0, time - 7.85) * (0.035 + grain.drift * 0.067);
-      const depth = (grain.depth + travel) % 1;
-      const [pathX, pathY] = pathPoint(depth);
-      const starX = pathX + grain.spread * (landing.doorWidth * 0.48 + landing.pathWidth * depth ** 1.35);
-      const starY = pathY + grain.origin * height * 0.048 * depth;
-      const pixel = mix(2.6 + grain.size * grain.size * 4.1, 0.9 + grain.size * 2.8 * depth, gather);
-      const shimmer = 0.82 + 0.18 * Math.sin(time * 3.1 + grain.drift * 45);
+      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime);
+      const pixel = mix(2.6 + grain.size * grain.size * 4.1, starSize, gather);
       const x = mix(dustX, starX, gather);
       const y = mix(dustY, starY, gather);
-      ctx.globalAlpha = released * shimmer * (0.32 + 0.68 * grain.size);
-      ctx.fillStyle = grain.size > 0.55 ? ivory : grain.size > 0.22 ? amber : mist;
-      const snap = 2 - gather;
-      ctx.fillRect(Math.round(x / snap) * snap, Math.round(y / snap) * snap, pixel, pixel);
+      paintParticle(ctx, grain, stairTime, x, y, pixel, released * mix(1, opacity, settle), 2 - gather);
     }
     ctx.globalAlpha = 1;
   }
@@ -286,7 +355,7 @@
       doorHeight * mix(0.55, 1.48, doorReveal), black, doorReveal * 0.96);
     for (let step = 0; step <= 5; step++) {
       const depth = step / 5;
-      const [stepX, stepY] = pathPoint(depth);
+      const [stepX, stepY] = pathPoint(landing.path, depth);
       glow(stepX, stepY, doorWidth * 0.8 + depth * pathWidth * 0.85,
         doorHeight * 0.47, black, pathReveal * 0.62);
     }
@@ -359,6 +428,7 @@
     root.setAttribute("data-intro-complete", "");
     intro.close();
     intro.removeAttribute("data-ending");
+    drawHomepageTrail();
     updateCaptions(0);
     if (returnFocus) {
       returnFocus.focus({ preventScroll: true });
@@ -382,15 +452,19 @@
       finish();
       return;
     }
-    if (time >= fadeAt && !intro.hasAttribute("data-ending")) intro.setAttribute("data-ending", "");
+    if (time >= fadeAt && !intro.hasAttribute("data-ending")) {
+      drawHomepageTrail();
+      intro.setAttribute("data-ending", "");
+    }
 
+    const sceneTime = time - readingHold;
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
-    if (time >= 0.3 && time < 7.2) creation(time, now);
-    if (time >= 5.85) stars(time);
-    if (time >= 5.25) particles(time);
-    if (time >= 7.15) gate(time);
-    if (time >= 8.3) revealArtwork(time);
+    if (time >= 0.3 && sceneTime < 7.2) creation(time, sceneTime, now);
+    if (sceneTime >= 5.85) stars(sceneTime);
+    if (sceneTime >= 5.25) particles(sceneTime);
+    if (sceneTime >= 7.15) gate(sceneTime);
+    if (sceneTime >= 8.3) revealArtwork(sceneTime);
     updateCaptions(time);
     floatMatthew(time, now);
     frame = requestAnimationFrame(draw);
@@ -402,6 +476,7 @@
     loadSeaImage(dawnSea, "auto");
     returnFocus = initiator;
     intro.showModal();
+    if (trail) trail.hidden = true;
     resize();
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
@@ -424,13 +499,17 @@
   });
   launch.hidden = false;
   if (root.hasAttribute("data-intro-pending") && !reducedMotion.matches) play();
+  else drawHomepageTrail();
   root.removeAttribute("data-intro-pending");
   intro.querySelector("button").addEventListener("click", () => finish(true));
   intro.addEventListener("cancel", event => {
     event.preventDefault();
     finish(true);
   });
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => {
+    if (intro.open) resize();
+    if (trail && !trail.hidden) drawHomepageTrail();
+  });
   window.addEventListener("pagehide", () => finish());
   reducedMotion.addEventListener("change", event => {
     if (event.matches) finish();
