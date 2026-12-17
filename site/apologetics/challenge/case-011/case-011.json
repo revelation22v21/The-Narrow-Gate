@@ -1,0 +1,1287 @@
+{
+  "project": "Advanced Bible Questions & Topics",
+  "case_id": "CTB-011",
+  "version": "0.1",
+  "text_basis": "English Scripture uses the King James Version. Standard links pair the KJV with the Westminster Leningrad Hebrew text for the Old Testament or Scrivener’s Greek Textus Receptus (1894) for the New Testament. Septuagint and Dead Sea Scroll excerpts are identified by witness inside the argument branches. Selected Greek Old Testament links use Swete’s text with English numbering in the online reader.",
+  "conclusion_id": "011-verdict",
+  "root": {
+    "id": "CTB-011",
+    "kind": "challenge",
+    "title": "What do the Hebrew and Greek witnesses tell us?",
+    "scripture": [
+      "Isaiah 40:8",
+      "Luke 24:44",
+      "Romans 15:4"
+    ],
+    "context": "Do the Dead Sea Scrolls confirm the Hebrew behind the KJV, vindicate alternative readings reflected in the Greek, or do both at different passages? Follow the evidence from the transmission history to the actual words, then compare how the apostles use the Old Testament.",
+    "reading": [
+      "tov",
+      "nets",
+      "iaa"
+    ],
+    "children": [
+      {
+        "id": "011-foundation",
+        "kind": "decision",
+        "title": "Identify the two traditions before comparing them",
+        "scripture": [
+          "Romans 3:1–2",
+          "Luke 24:44"
+        ],
+        "context": "The Masoretic Text is a Hebrew transmission. The Septuagint is a collection of ancient Greek translations and revisions of Jewish Scripture. The Dead Sea Scrolls preserve early copies and fragments in several languages. A Hebrew scroll, a Greek translation, and a later codex each answer a different historical question.",
+        "reading": [
+          "tov",
+          "nets",
+          "iaa"
+        ],
+        "children": [
+          {
+            "id": "011-masoretes",
+            "kind": "text",
+            "title": "The Masoretes transmitted an older Hebrew text",
+            "scripture": [
+              "Isaiah 40:8"
+            ],
+            "context": "The consonantal text is the main line of comparison. The Masoretes supplied an exacting system of vowels, accents, reading notes, and checks. The Aleppo Codex is from about AD 930 and is now incomplete. The Leningrad Codex is a complete Hebrew Bible from AD 1008 or 1009. Those are dates of copies. Hebrew readings recognizable as ancestors or close relatives of the Masoretic tradition survive much earlier in the Judean Desert.",
+            "reading": [
+              "aleppo",
+              "leningrad",
+              "tov",
+              "wlc"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-kjv-base",
+            "kind": "supported",
+            "title": "The KJV’s Hebrew base and the purpose of the WLC links",
+            "scripture": [
+              "Psalm 8:5",
+              "Psalm 22:16"
+            ],
+            "context": "The KJV Old Testament stands in the received Hebrew tradition associated with the Bomberg Second Rabbinic Bible, edited by Jacob ben Ḥayyim and printed in 1524–25. The 1611 translators also consulted Greek, Latin, and other aids. The Hebrew links in this case point to the Westminster Leningrad text, a convenient Masoretic witness. Comparing it with the KJV can show where translation decisions, another witness, or a difference in printed Hebrew matters.",
+            "reading": [
+              "bomberg",
+              "preface",
+              "wlc",
+              "case010"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-greek-origin",
+            "kind": "text",
+            "title": "The Greek Torah came first",
+            "scripture": [
+              "Deuteronomy 25:1–3"
+            ],
+            "context": "Jewish translators began rendering the Torah into Greek in the third century BC, usually associated with Alexandria. The Letter of Aristeas tells the story of seventy-two translators and concerns the Law. Other books were translated and revised over time. Rylands Papyrus 458, preserving Greek Deuteronomy, gives physical evidence of pre-Christian Greek Scripture. It does not contain the entire Torah or establish the wording of chapters it does not preserve.",
+            "reading": [
+              "aristeas",
+              "rylands",
+              "nets"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-greek-editions",
+            "kind": "decision",
+            "title": "Ask which Greek witness and which verse number",
+            "scripture": [
+              "Psalm 22:16",
+              "Psalm 145:13",
+              "Daniel 3:23–25"
+            ],
+            "context": "Old Greek refers to the earliest recoverable translation of a given book. Greek copies can preserve different forms of that translation, and some have been revised toward a Hebrew text. Daniel even survives in Old Greek and the distinct form traditionally attributed to Theodotion. The flowchart labels its Greek excerpts and gives traditional Greek Psalm numbers where relevant. Some online Greek readers display English numbering.",
+            "reading": [
+              "nets",
+              "daniel",
+              "greek-reader"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-scrolls",
+        "kind": "evidence",
+        "title": "What did the Dead Sea Scrolls actually establish?",
+        "scripture": [
+          "Isaiah 40:8",
+          "1 Peter 1:24–25"
+        ],
+        "context": "The discoveries gave us physical evidence of Scripture circulating long before the medieval codices. They establish substantial Hebrew continuity across centuries and document ancient alternatives. Both findings matter for a fair defense of the received text.",
+        "reading": [
+          "iaa",
+          "tov",
+          "imj"
+        ],
+        "children": [
+          {
+            "id": "011-what-survives",
+            "kind": "evidence",
+            "title": "About 230 biblical manuscripts, many incomplete",
+            "scripture": [],
+            "context": "The Israel Antiquities Authority describes about 230 biblical scroll manuscripts. The category includes small fragments. Several manuscripts may preserve the same book, and only some preserve any particular verse. Its introductory catalogue reports no Esther among the biblical scrolls. A library’s surviving contents are shaped by use, deposition, decay, and discovery. Absence from the surviving fragments cannot decide canon.",
+            "reading": [
+              "iaa",
+              "tov"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-date",
+            "kind": "evidence",
+            "title": "Date the object before making claims about the words",
+            "scripture": [],
+            "context": "Many scrolls belong to the centuries before Christ or the first century AD. Palaeography compares handwriting while radiocarbon measures the age of the writing material within a range. Neither supplies an exact year when a biblical book was composed or a variant first arose. The Great Isaiah Scroll is conventionally dated around the late second century BC. A 2025 study used radiocarbon and handwriting analysis to reconsider a number of dates, with uncertainty reported for the individual samples.",
+            "reading": [
+              "imj",
+              "dating",
+              "iaa"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-families",
+            "kind": "decision",
+            "title": "Read the collection witness by witness",
+            "scripture": [
+              "Exodus 20:18–21",
+              "Deuteronomy 5:22–27"
+            ],
+            "context": "Some Hebrew witnesses are close to the received consonantal text. Other fragments agree at particular points with the Hebrew underlying Greek readings, or show the kinds of expansions associated with pre-Samaritan manuscripts. Some resist simple classification. The same scroll can corroborate the Masoretic reading here and an alternative there. At Exodus, 4Q22 provides a concrete example of a Hebrew text with harmonizing features linked to pre-Samaritan transmission.",
+            "reading": [
+              "tov",
+              "d-exodus",
+              "samaritan"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-counts",
+            "kind": "response",
+            "title": "Manuscript counts are one kind of evidence",
+            "scripture": [],
+            "context": "When comparing copies, count the witnesses that actually cover the passage. Then ask whether they are independent, whether the letters are legible, whether an editor has restored gaps, and whether spelling or meaning changes. The largest surviving group can be historically significant without giving a mathematical probability that a given word is original. Neither a global ‘credibility percentage’ nor a percentage derived from a handful of disputed verses can do that work.",
+            "reading": [
+              "iaa",
+              "tov",
+              "tov-isaiah"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-calendar",
+            "kind": "response",
+            "title": "The calendar material is a different question",
+            "scripture": [
+              "Matthew 24:36",
+              "Acts 1:7"
+            ],
+            "context": "Qumran also preserved calendars and writings outside the biblical manuscripts. Those documents help explain ancient Jewish practice. Their presence alongside Isaiah says nothing by itself about the authority of a particular calendar, a modern creation-year calculation, or a timetable for Christ’s return.",
+            "reading": [
+              "iaa"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-isaiah",
+        "kind": "supported",
+        "title": "Test continuity with the Great Isaiah Scroll",
+        "scripture": [
+          "Isaiah 40:8",
+          "Isaiah 53:4–6",
+          "Isaiah 53:10–12"
+        ],
+        "context": "The Great Isaiah Scroll (1QIsaᵃ) preserves all 66 chapters. It is roughly a millennium older than the great medieval Masoretic codices. Its overall agreement with the received Hebrew is striking evidence for transmission across that span. Its spelling and some substantive readings also differ. Read Isaiah 53 closely enough to see both.",
+        "reading": [
+          "imj",
+          "isaiah-images",
+          "tov-isaiah"
+        ],
+        "children": [
+          {
+            "id": "011-isaiah-same",
+            "kind": "supported",
+            "title": "The suffering servant was already in a pre-Christian Hebrew copy",
+            "scripture": [
+              "Isaiah 53:4",
+              "Isaiah 53:5",
+              "Isaiah 53:6",
+              "Acts 8:30–35",
+              "1 Peter 2:24–25"
+            ],
+            "context": "The Servant bears griefs and is wounded for transgressions in the received Hebrew behind the KJV, and the Great Isaiah Scroll preserves this same central argument before the rise of Christianity. The scroll is direct evidence against an accusation that Christians inserted the suffering servant into Isaiah. It does not settle the interpretive question of the Servant’s identity by itself. The New Testament applies this text to Christ.",
+            "reading": [
+              "imj",
+              "tov-isaiah",
+              "isaiah-images"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-isaiah-light",
+            "kind": "contested",
+            "title": "Isaiah 53:11 · ‘he shall see’ and ‘he shall see light’",
+            "scripture": [
+              "Isaiah 53:10",
+              "Isaiah 53:11",
+              "Isaiah 53:12"
+            ],
+            "context": "The received Hebrew and KJV leave the object of ‘see’ unstated. The Great Isaiah Scroll and other Qumran Isaiah witnesses attest ‘light.’ Greek Isaiah also has ‘light,’ expressed as showing him light. The scrolls give evidence that this Greek difference has a Hebrew counterpart. The KJV still preserves the vital sequence of suffering, satisfaction, and vindication in context.",
+            "reading": [
+              "tov-isaiah",
+              "g-isaiah53",
+              "ct-isaiah"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Isaiah 53:11",
+                "text": "He shall see of the travail of his soul, and shall be satisfied",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · Isaiah 53:11",
+                "text": "מֵעֲמַל נַפְשׁוֹ יִרְאֶה יִשְׂבָּע",
+                "lang": "he"
+              },
+              {
+                "label": "1QIsaᵃ · the disputed words",
+                "text": "יראה אור",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · Isaiah 53:11",
+                "text": "δεῖξαι αὐτῷ φῶς",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-isaiah-sign",
+            "kind": "text",
+            "title": "Isaiah 7:14 · the sign and Matthew’s quotation",
+            "scripture": [
+              "Isaiah 7:13",
+              "Isaiah 7:14",
+              "Matthew 1:18",
+              "Matthew 1:23"
+            ],
+            "context": "The Hebrew uses ʿalmāh, a word for a young woman of marriageable age. The ancient Greek uses parthenos. The KJV renders the sign ‘a virgin,’ and Matthew explicitly sets it in the context of Mary’s conception by the Holy Ghost. The Hebrew and Greek readings can be compared without claiming a change to the Hebrew consonants. Isaiah addresses the house of David in its own historical crisis and Matthew teaches the sign’s fulfillment in Christ.",
+            "reading": [
+              "g-isaiah7",
+              "tov-isaiah"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Isaiah 7:14",
+                "text": "Behold, a virgin shall conceive, and bear a son",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · Isaiah 7:14",
+                "text": "הִנֵּה הָעַלְמָה",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · Isaiah 7:14",
+                "text": "ἰδοὺ ἡ παρθένος",
+                "lang": "grc"
+              },
+              {
+                "label": "Greek NT · Matthew 1:23",
+                "text": "ἰδοὺ ἡ παρθένος",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-isaiah-agreement",
+            "kind": "response",
+            "title": "Say ‘substantially agrees’ and specify the comparison",
+            "scripture": [
+              "Isaiah 53:11"
+            ],
+            "context": "Spelling conventions, copy corrections, added words, and meaningful readings are different units of comparison. Isaiah 53:11 by itself rules out a letter-for-letter claim. It does not erase the continuity of this long book. A percentage has meaning only after naming both transcriptions and saying what is counted and how damaged text or spelling is treated.",
+            "reading": [
+              "imj",
+              "tov-isaiah"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-torah",
+        "kind": "evidence",
+        "title": "Compare the Torah’s disputed readings and chronology",
+        "scripture": [
+          "Genesis 5:3",
+          "Genesis 11:12",
+          "Deuteronomy 32:8"
+        ],
+        "context": "Different ages, geographical details, and variant clauses have real effects. Start by locating the words at issue and identifying which ancient copies actually support them.",
+        "reading": [
+          "g-genesis",
+          "gen-chron",
+          "g-deut"
+        ],
+        "children": [
+          {
+            "id": "011-genesis-ages",
+            "kind": "contested",
+            "title": "Genesis 5 · different begetting ages",
+            "scripture": [
+              "Genesis 5:3",
+              "Genesis 5:4",
+              "Genesis 5:5",
+              "Genesis 5:25–27",
+              "Genesis 7:6"
+            ],
+            "context": "The KJV and received Hebrew place Adam at 130 when Seth was born. Swete’s Greek Genesis has 230. Both give Adam’s total life as 930 because the remaining years differ by a corresponding amount. Similar changes for other patriarchs shift the arithmetic from Adam to the Flood. Compare the entire table and note that Greek manuscripts and the Samaritan Pentateuch have their own readings. A single Greek number does not settle the textual reliability of Isaiah or Deuteronomy.",
+            "reading": [
+              "g-gen5",
+              "g-genesis",
+              "gen-chron"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Genesis 5:3",
+                "text": "an hundred and thirty years",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · Genesis 5:3",
+                "text": "שְׁלֹשִׁים וּמְאַת שָׁנָה",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · Genesis 5:3",
+                "text": "διακόσια καὶ τριάκοντα ἔτη",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-genesis-cainan",
+            "kind": "contested",
+            "title": "Genesis 11 and Luke 3 · Cainan and the generations",
+            "scripture": [
+              "Genesis 5:9",
+              "Genesis 11:10–13",
+              "1 Chronicles 1:24",
+              "Luke 3:35",
+              "Luke 3:36",
+              "Luke 3:37"
+            ],
+            "context": "KJV Genesis gives Arphaxad as the father of Salah with no intervening Cainan. The KJV at Luke 3:36 includes Cainan in this line, as does a prominent form of Greek Genesis. This Cainan is distinct from the earlier one in Genesis 5. The available Qumran Genesis fragments leave gaps, so readers cannot use the discovery to reconstruct a continuous Genesis 5 and 11 chronology. Let each passage speak in context before choosing a chronographic total or a theory of how the name entered the lists.",
+            "reading": [
+              "g-genesis",
+              "gen-chron",
+              "iaa"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-sojourn",
+            "kind": "contested",
+            "title": "Exodus 12:40 · 430 years, Egypt and Canaan",
+            "scripture": [
+              "Genesis 15:13",
+              "Exodus 12:40",
+              "Exodus 12:41",
+              "Galatians 3:16–17"
+            ],
+            "context": "The KJV and Masoretic Hebrew locate the sojourning in Egypt. Greek and Samaritan forms include Canaan in the wording. Swete’s Greek text also gives 435 years here, while 430 is attested in other witnesses. This is a different question from adding up the patriarchal ages. Compare when each reckoning begins and what Paul measures from the promise to the law. A longer phrase in one witness can make an interpretation explicit. Its length alone cannot decide which form is original.",
+            "reading": [
+              "samaritan",
+              "g-exodus"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Exodus 12:40",
+                "text": "who dwelt in Egypt",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · location",
+                "text": "בְּמִצְרָיִם",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · the two lands in this reading",
+                "text": "ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χανάαν",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-deut8",
+            "kind": "contested",
+            "title": "Deuteronomy 32:8 · Israel or heavenly beings?",
+            "scripture": [
+              "Deuteronomy 32:8",
+              "Deuteronomy 32:9",
+              "Deuteronomy 4:19",
+              "Deuteronomy 4:20"
+            ],
+            "context": "The KJV and received Hebrew read ‘children of Israel.’ In this reading the division of the nations leads into the LORD’s special inheritance in verse 9. A Hebrew Deuteronomy scroll from Qumran, 4Q37, supports the ‘sons of God’ reading. The common Greek text speaks of angels of God. The surviving Hebrew evidence gives that alternative independent weight. Which wording came first remains a judgment about this passage, and verse 9 identifies Jacob as the LORD’s portion in either case.",
+            "reading": [
+              "d-deut8",
+              "deut-tov",
+              "g-deut"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Deuteronomy 32:8",
+                "text": "according to the number of the children of Israel",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · the disputed expression",
+                "text": "בְּנֵי יִשְׂרָאֵל",
+                "lang": "he"
+              },
+              {
+                "label": "4Q37 · sons of God",
+                "text": "בני אלוהים",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · angels of God",
+                "text": "ἀγγέλων θεοῦ",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-deut43",
+            "kind": "contested",
+            "title": "Deuteronomy 32:43 · worship in the longer Song",
+            "scripture": [
+              "Deuteronomy 32:43",
+              "Psalm 97:7",
+              "Hebrews 1:5",
+              "Hebrews 1:6"
+            ],
+            "context": "The KJV Old Testament follows the shorter Masoretic ending. The Hebrew scroll 4Q44 and Greek Deuteronomy attest longer forms, including a summons to heavenly worship. They do not agree word for word. Hebrews 1:6 uses the worship language with ‘all the angels of God.’ The longer Song is an important parallel, and Greek Psalm 96:7 is also a possible source or echo. The case for Christ’s supremacy is explicit in Hebrews and does not depend on resolving the citation’s exact route.",
+            "reading": [
+              "d-deut43",
+              "g-deut",
+              "deut-tov"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Deuteronomy 32:43",
+                "text": "Rejoice, O ye nations, with his people",
+                "lang": "en"
+              },
+              {
+                "label": "Septuagint · the clause calling for worship",
+                "text": "καὶ προσκυνησάτωσαν αὐτῷ υἱοὶ θεοῦ",
+                "lang": "grc"
+              },
+              {
+                "label": "Greek NT · Hebrews 1:6",
+                "text": "καὶ προσκυνησάτωσαν αὐτῷ πάντες ἄγγελοι θεοῦ",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-firmament",
+            "kind": "text",
+            "title": "Genesis 1:6 · compare the word before alleging a variant",
+            "scripture": [
+              "Genesis 1:6",
+              "Genesis 1:7",
+              "Genesis 1:8",
+              "Psalm 19:1"
+            ],
+            "context": "The KJV’s ‘firmament’ and an English rendering such as ‘expanse’ can translate the same Hebrew rāqîaʿ. The Greek στερέωμα explains part of the historic translation vocabulary. This is a question about how Hebrew and Greek words were understood and how they function in context. A manuscript difference requires evidence that the underlying words differ.",
+            "reading": [
+              "g-genesis",
+              "preface",
+              "case001"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Genesis 1:6",
+                "text": "Let there be a firmament",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · firmament",
+                "text": "רָקִיעַ",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · firmament",
+                "text": "στερέωμα",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-editions",
+        "kind": "evidence",
+        "title": "Distinguish one disputed word from a different edition of a book",
+        "scripture": [
+          "Jeremiah 25:13",
+          "1 Samuel 17:4",
+          "Psalm 145:13"
+        ],
+        "context": "Jeremiah, Samuel, and the Psalms let us test differences at three scales. Readings can differ at a word, at a paragraph, or in the order of a whole set of material.",
+        "reading": [
+          "tov",
+          "nets",
+          "d-jer",
+          "d-sam",
+          "d-psalms"
+        ],
+        "children": [
+          {
+            "id": "011-jeremiah",
+            "kind": "evidence",
+            "title": "Jeremiah · shorter Greek, different order, Hebrew evidence for both",
+            "scripture": [
+              "Jeremiah 25:13",
+              "Jeremiah 25:15",
+              "Jeremiah 46:1",
+              "Jeremiah 51:64"
+            ],
+            "context": "Greek Jeremiah is roughly one-seventh shorter than the received Hebrew and places the oracles against the nations in a different part of the book. The KJV follows the received order with the oracles in chapters 46–51. Fragments such as 4QJerᵇ and 4QJerᵈ support some characteristics of the shorter Hebrew form, while 4QJerᵃ and 4QJerᶜ are closer to the longer form. The limited overlaps cannot reconstruct either entire edition. They do show that a difference this large cannot be explained as Greek translators trimming the book on their own.",
+            "reading": [
+              "jer-compare",
+              "nets",
+              "d-jer",
+              "d-jer-long",
+              "tov"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-goliath",
+            "kind": "contested",
+            "title": "1 Samuel 17:4 · six cubits or four?",
+            "scripture": [
+              "1 Samuel 17:4",
+              "1 Samuel 17:45",
+              "1 Samuel 17:47"
+            ],
+            "context": "The KJV and Masoretic Hebrew give six cubits and a span. The Hebrew scroll 4QSamᵃ, Codex Vaticanus in Greek, and Josephus support four cubits and a span. That convergence makes four a serious alternative. The height of Goliath matters to the wording of the scene. David’s refusal to rely on armour and his testimony that the battle is the LORD’s remain in the narrative.",
+            "reading": [
+              "sam-height",
+              "d-sam",
+              "g-sam"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · 1 Samuel 17:4",
+                "text": "six cubits and a span",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · the height",
+                "text": "שֵׁשׁ אַמּוֹת וָזָרֶת",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · 1 Kingdoms 17:4",
+                "text": "τεσσάρων πήχεων καὶ σπιθαμῆς",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-nahash",
+            "kind": "evidence",
+            "title": "Samuel’s account of Nahash has more than two witnesses",
+            "scripture": [
+              "1 Samuel 10:27",
+              "1 Samuel 11:1",
+              "1 Samuel 11:2"
+            ],
+            "context": "At the transition from 1 Samuel 10 to 11, 4QSamᵃ supplies background about Nahash’s attacks east of the Jordan. The received Hebrew and the standard Greek form lack that whole paragraph. Josephus recounts similar background in his own account. This shows why each witness must be read on its own terms. Qumran evidence sometimes preserves a third form, beyond a simple Hebrew-versus-Greek choice.",
+            "reading": [
+              "d-sam",
+              "nahash",
+              "tov"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-psalm145",
+            "kind": "contested",
+            "title": "Psalm 145 · the missing nun line",
+            "scripture": [
+              "Psalm 145:13",
+              "Psalm 145:14",
+              "Psalm 145:17"
+            ],
+            "context": "Psalm 145 is alphabetic. The standard Masoretic text, followed by the KJV, moves from the mem line at verse 13 to the samekh line at verse 14. The Great Psalms Scroll and Greek Psalm 144 supply a line beginning with the Hebrew letter nun, celebrating God’s faithfulness. The wording varies between them. An acrostic can help identify a loss, and it can also invite a skilled scribe to restore a missing line. The character of the witnesses and their wording matter.",
+            "reading": [
+              "d-psalms",
+              "psalm145",
+              "g-psalm145"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-psalm151",
+            "kind": "response",
+            "title": "Psalm 151 · compare a composition before deciding canon",
+            "scripture": [
+              "1 Samuel 16:11–13",
+              "1 Samuel 17:49–51"
+            ],
+            "context": "Greek collections include Psalm 151. The Great Psalms Scroll preserves two related forms, often called 151A and 151B, in Hebrew. Their discovery shows the antiquity of the material. The standard Masoretic Psalter has 150 psalms, and ancient manuscript contents and orders vary. Finding a psalm or book in a collection is evidence for circulation. Canon requires a separate argument about what was received as Scripture.",
+            "reading": [
+              "d-psalms",
+              "psalm151",
+              "case008"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-apostles",
+        "kind": "evidence",
+        "title": "Follow the New Testament’s actual quotations",
+        "scripture": [
+          "Romans 15:4",
+          "Acts 17:11",
+          "Hebrews 1:1–2"
+        ],
+        "context": "The New Testament often uses Greek wording familiar to its readers. Some quotations are closer to the Hebrew, and some adapt a passage to the apostolic argument. The wording of an inspired New Testament citation carries its own authority. That fact does not identify the original reading of an unrelated Old Testament verse.",
+        "reading": [
+          "nets",
+          "nt-amos",
+          "heb-psalm40"
+        ],
+        "children": [
+          {
+            "id": "011-psalm22",
+            "kind": "contested",
+            "title": "Psalm 22:16 · the KJV’s ‘they pierced’ and its ancient witnesses",
+            "scripture": [
+              "Psalm 22:16",
+              "Psalm 22:18",
+              "John 19:23–24",
+              "John 20:25–27"
+            ],
+            "context": "The pointed Masoretic text has ‘like a lion’ where the KJV has a verb. The Greek reads ‘dug’ or ‘bored.’ A Judean Desert Psalms fragment from Naḥal Ḥever, 5/6ḤevPs, is commonly transcribed with final waw, kāʾărû, and is important evidence for a verbal reading. The spelling is unusual and the reading has been debated. The KJV’s wording has ancient support from beyond the standard pointed Hebrew. This fragment is from Naḥal Ḥever, a different findspot from Qumran.",
+            "reading": [
+              "psalm22",
+              "g-psalm22"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Psalm 22:16",
+                "text": "they pierced my hands and my feet",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · Psalm 22:17",
+                "text": "כָּאֲרִי יָדַי וְרַגְלָי",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · Psalm 21:17",
+                "text": "ὤρυξαν χεῖράς μου καὶ πόδας",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-psalm8",
+            "kind": "text",
+            "title": "Psalm 8 and Hebrews 2 · a Greek rendering the KJV retains",
+            "scripture": [
+              "Psalm 8:4",
+              "Psalm 8:5",
+              "Hebrews 2:6",
+              "Hebrews 2:7",
+              "Hebrews 2:9"
+            ],
+            "context": "In the received Hebrew the expression uses ʾelōhîm, which can be read in relation to God or heavenly beings depending on the context. The Greek Psalter uses ‘angels.’ The KJV uses ‘angels’ in Psalm 8 and Hebrews 2. This shows how a Greek rendering and a New Testament citation can illuminate an English choice even when the Old Testament translation is grounded in Hebrew.",
+            "reading": [
+              "g-psalm8",
+              "preface"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Psalm 8:5",
+                "text": "a little lower than the angels",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · Psalm 8:6",
+                "text": "מְעַט מֵאֱלֹהִים",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · Psalm 8:6",
+                "text": "βραχύ τι παρ᾽ ἀγγέλους",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-psalm40",
+            "kind": "text",
+            "title": "Psalm 40 and Hebrews 10 · ears and a prepared body",
+            "scripture": [
+              "Psalm 40:6",
+              "Psalm 40:7",
+              "Psalm 40:8",
+              "Hebrews 10:5",
+              "Hebrews 10:10"
+            ],
+            "context": "KJV Psalm 40 has ‘mine ears hast thou opened.’ Hebrews 10 has ‘a body hast thou prepared me.’ Major Greek Psalter witnesses support ‘body’ at Greek Psalm 39:7, while Rahlfs’s edition prints ‘ears.’ Printed Greek editions can therefore differ at precisely the place being quoted. Hebrews uses the prepared body in its argument for Christ’s once-for-all offering. Earlier Greek evidence is worth weighing before assuming the apostle altered a fixed uniform Septuagint.",
+            "reading": [
+              "g-psalm40",
+              "heb-psalm40"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Psalm 40:6",
+                "text": "mine ears hast thou opened",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · Psalm 40:7",
+                "text": "אָזְנַיִם כָּרִיתָ לִּי",
+                "lang": "he"
+              },
+              {
+                "label": "Greek Psalter in Swete · Psalm 39:7",
+                "text": "σῶμα δὲ κατηρτίσω μοι",
+                "lang": "grc"
+              },
+              {
+                "label": "Greek NT · Hebrews 10:5",
+                "text": "σῶμα δὲ κατηρτίσω μοι",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-amos",
+            "kind": "text",
+            "title": "Amos 9 and Acts 15 · Edom and the remnant of men",
+            "scripture": [
+              "Amos 9:11",
+              "Amos 9:12",
+              "Acts 15:14",
+              "Acts 15:16",
+              "Acts 15:17"
+            ],
+            "context": "The KJV in Amos follows the Hebrew ‘possess the remnant of Edom.’ At the Jerusalem council, Acts follows Greek wording close to ‘the remnant of men might seek,’ and explicitly supplies ‘the Lord.’ Amos speaks of the restored house of David and the nations called by God’s name. James applies that restoration to the Gentiles coming to God. The difference is real and the two contexts must both be heard.",
+            "reading": [
+              "g-amos",
+              "nt-amos"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Amos 9:12",
+                "text": "possess the remnant of Edom",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · remnant of Edom",
+                "text": "שְׁאֵרִית אֱדוֹם",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · remnant of men",
+                "text": "οἱ κατάλοιποι τῶν ἀνθρώπων",
+                "lang": "grc"
+              },
+              {
+                "label": "Greek NT · remnant of men in Acts 15:17",
+                "text": "οἱ κατάλοιποι τῶν ἀνθρώπων",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-hosea",
+            "kind": "evidence",
+            "title": "Hosea 11 and Matthew 2 · ‘my son’ in the Hebrew line",
+            "scripture": [
+              "Hosea 11:1",
+              "Exodus 4:22–23",
+              "Matthew 2:14",
+              "Matthew 2:15"
+            ],
+            "context": "Hosea looks back to Israel called out of Egypt. Matthew applies that pattern to Christ and writes ‘my son,’ close to the received Hebrew. The standard Greek Hosea has ‘his children.’ This example keeps the rule honest. The Gospel authors use Greek, but it does not follow that every quotation is copied from the same Greek Old Testament wording.",
+            "reading": [
+              "g-hosea",
+              "nets"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Hosea 11:1",
+                "text": "called my son out of Egypt",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · my son",
+                "text": "לִבְנִי",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · his children",
+                "text": "τὰ τέκνα αὐτοῦ",
+                "lang": "grc"
+              },
+              {
+                "label": "Greek NT · my son in Matthew 2:15",
+                "text": "τὸν υἱόν μου",
+                "lang": "grc"
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "011-bed-staff",
+            "kind": "text",
+            "title": "Genesis 47 and Hebrews 11 · bed or staff?",
+            "scripture": [
+              "Genesis 47:29",
+              "Genesis 47:31",
+              "Hebrews 11:21"
+            ],
+            "context": "KJV Genesis has bed. KJV Hebrews has staff, in agreement with Greek Genesis. The same Hebrew consonants, mṭh, can be pointed as miṭṭāh (bed) or maṭṭeh (staff). This is a plausible case of two readings of the same consonants. Keep the likely mechanism distinct from instances such as Isaiah 53:11 where a written Hebrew word is present in one witness and absent in another.",
+            "reading": [
+              "g-gen47",
+              "wlc"
+            ],
+            "witnesses": [
+              {
+                "label": "KJV · Genesis 47:31",
+                "text": "upon the bed’s head",
+                "lang": "en"
+              },
+              {
+                "label": "Masoretic Hebrew · the bed",
+                "text": "הַמִּטָּה",
+                "lang": "he"
+              },
+              {
+                "label": "Septuagint · his staff",
+                "text": "τῆς ῥάβδου αὐτοῦ",
+                "lang": "grc"
+              },
+              {
+                "label": "KJV · Hebrews 11:21",
+                "text": "leaning upon the top of his staff",
+                "lang": "en"
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-objections",
+        "kind": "decision",
+        "title": "Test the shortcuts people use to settle the whole question",
+        "scripture": [
+          "Matthew 5:18",
+          "Acts 17:11",
+          "2 Timothy 3:15–17"
+        ],
+        "context": "Start with the KJV and its Hebrew base for this study. Use Greek and Judean Desert witnesses to test individual claims, and separate genuine textual differences from English translation choices and questions of canon.",
+        "reading": [
+          "preface",
+          "tov",
+          "nets"
+        ],
+        "children": [
+          {
+            "id": "011-older",
+            "kind": "response",
+            "title": "‘The Greek is older, so it wins every time’",
+            "scripture": [
+              "Deuteronomy 32:8",
+              "Isaiah 53:11"
+            ],
+            "context": "The Greek Torah is ancient, and a Greek reading coupled with an early Hebrew scroll is strong evidence. The received Hebrew line likewise has antiquity that a medieval copy date can conceal. Besides age, test whether the witness has the verse, whether the translator is literal at this point, and which reading best explains the others. The value of the evidence depends on the actual verse.",
+            "reading": [
+              "tov",
+              "rylands",
+              "d-deut8",
+              "tov-isaiah"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-tampering",
+            "kind": "response",
+            "title": "‘The Masoretes removed the evidence for Christ’",
+            "scripture": [
+              "Isaiah 7:14",
+              "Isaiah 53:5",
+              "Isaiah 53:11",
+              "Acts 8:32–35"
+            ],
+            "context": "Pre-Christian Hebrew Isaiah already contains the suffering-servant passage and many Hebrew readings later found in the Masoretic tradition. The Masoretic text still preserves Isaiah 53 and the Hebrew underlying the sign in Isaiah 7. A difference at a disputed word can be meaningful. Assigning a later anti-Christian motive requires actual evidence of when, how, and why that word was changed.",
+            "reading": [
+              "imj",
+              "tov-isaiah"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-nt-use",
+            "kind": "response",
+            "title": "‘An apostolic quotation settles the entire Greek collection’",
+            "scripture": [
+              "Acts 15:17",
+              "Hebrews 10:5",
+              "Matthew 2:15"
+            ],
+            "context": "Hebrews and Acts sometimes give wording close to the Greek. Matthew sometimes gives wording close to the Hebrew. An apostolic citation matters at its actual location. It cannot fix the order of Jeremiah, adjudicate every genealogical number, or establish the contents of a later bound Bible. Likewise, a problem in one Greek chronology cannot undo the Greek evidence behind those apostolic quotations.",
+            "reading": [
+              "nt-amos",
+              "g-hosea",
+              "heb-psalm40",
+              "case008"
+            ],
+            "children": []
+          },
+          {
+            "id": "011-bibles",
+            "kind": "evidence",
+            "title": "Which English Bibles follow which Old Testament source?",
+            "scripture": [],
+            "context": "The KJV is the English text on this site and its Old Testament is rooted in the received Hebrew. Many modern Protestant Old Testaments also begin from a Masoretic edition while weighing evidence from ancient versions and scrolls. The ESV preface explicitly names its Masoretic base. The Legacy Standard Bible’s foreword describes its NASB heritage and original-language aims. The Orthodox Study Bible uses a Septuagint-based Old Testament. Check an edition’s preface and its decisions at the actual verse. The New Testament base is a separate question treated in Case 010.",
+            "reading": [
+              "bomberg",
+              "esv",
+              "lsb",
+              "orthodox",
+              "case010"
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "011-verdict",
+        "kind": "inference",
+        "title": "Read the KJV with confidence and weigh ancient witnesses by passage",
+        "scripture": [
+          "Isaiah 40:8",
+          "Matthew 24:35",
+          "Romans 15:4"
+        ],
+        "context": "The Dead Sea Scrolls confirm that a Hebrew text recognizably close to the Masoretic tradition circulated long before the medieval codices. They also preserve genuine alternatives. Some explain readings found in the Septuagint, and some have no exact match in either standard line. The Septuagint remains valuable as an ancient Jewish translation and a witness to the language of the apostles. The received Hebrew remains the sound base of the KJV Old Testament.\nFor any disputed verse, open the KJV in context, read the Hebrew and identify the Greek edition, check whether the scroll actually preserves the disputed words, and then weigh the possible explanation. Record where the evidence is strong and where the question remains open. The ancient evidence deserves that precision.",
+        "reading": [
+          "preface",
+          "tov",
+          "nets",
+          "imj"
+        ],
+        "children": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "preface",
+      "label": "The KJV translators’ 1611 preface",
+      "url": "https://sites.pitt.edu/~hunter3/KJVbible/Preface.html"
+    },
+    {
+      "id": "bomberg",
+      "label": "Trinitarian Bible Society · The Hebrew text of the Authorized Version",
+      "url": "https://www.tbsbibles.org/page/BombergBible"
+    },
+    {
+      "id": "leningrad",
+      "label": "USC West Semitic Research Project · Leningrad Codex facsimile",
+      "url": "https://dornsife.usc.edu/wsrp/biblical-manuscripts-2/"
+    },
+    {
+      "id": "aleppo",
+      "label": "The Aleppo Codex · Facsimile and history",
+      "url": "https://www.aleppocodex.org/"
+    },
+    {
+      "id": "wlc",
+      "label": "Open Scriptures Hebrew Bible · Westminster Leningrad text",
+      "url": "https://github.com/openscriptures/morphhb"
+    },
+    {
+      "id": "aristeas",
+      "label": "Karen Jobes and Moisés Silva · The Greek Pentateuch and Aristeas",
+      "url": "https://bibleinterp.arizona.edu/articles/2000/job248001"
+    },
+    {
+      "id": "nets",
+      "label": "NETS · Book introductions and Greek edition notes",
+      "url": "https://ccat.sas.upenn.edu/nets/edition/"
+    },
+    {
+      "id": "greek-reader",
+      "label": "Hellenic Bible Society and Greek Orthodox Archdiocese · Greek Septuagint",
+      "url": "https://septuagint.bible/"
+    },
+    {
+      "id": "rylands",
+      "label": "UCL · Greek Deuteronomy papyri, including comparison with Rylands 458",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10077139/1/1-20.pdf#page=9"
+    },
+    {
+      "id": "iaa",
+      "label": "Israel Antiquities Authority · What the Dead Sea Scrolls contain",
+      "url": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/introduction?locale=en_US"
+    },
+    {
+      "id": "dating",
+      "label": "Popović et al. · Radiocarbon and handwriting analysis of the scrolls",
+      "url": "https://doi.org/10.1371/journal.pone.0323185"
+    },
+    {
+      "id": "tov",
+      "label": "Emanuel Tov · Biblical texts in the Judean Desert",
+      "url": "https://academic.oup.com/edited-volume/62249/chapter-abstract/551365410"
+    },
+    {
+      "id": "imj",
+      "label": "Israel Museum · Great Isaiah Scroll, manuscript and dating",
+      "url": "https://museum.imj.org.il/pdf/dss-english.pdf#page=10"
+    },
+    {
+      "id": "isaiah-images",
+      "label": "Israel Museum · Digital image of the Great Isaiah Scroll",
+      "url": "https://artsandculture.google.com/asset/the-great-isaiah-scroll-ms-a-1qisa-unknown/NAEMzlf5AD5yOQ?hl=en"
+    },
+    {
+      "id": "tov-isaiah",
+      "label": "Emanuel Tov · The Hebrew and Greek witnesses to Isaiah",
+      "url": "https://www.emanueltov.info/docs/papers/05.isaiah.2008.pdf?v=1.0"
+    },
+    {
+      "id": "ct-isaiah",
+      "label": "Text & Canon Institute · Isaiah 53:11 and the word ‘light’",
+      "url": "https://textandcanon.org/recovering-the-resurrection-textual-criticism-and-easter/"
+    },
+    {
+      "id": "g-isaiah53",
+      "label": "Swete · Greek Isaiah 53",
+      "url": "https://biblehub.com/sepd/isaiah/53.htm"
+    },
+    {
+      "id": "g-isaiah7",
+      "label": "Swete · Greek Isaiah 7",
+      "url": "https://biblehub.com/sepd/isaiah/7.htm"
+    },
+    {
+      "id": "samaritan",
+      "label": "Robert Anderson and Terry Giles · The Samaritan Pentateuch",
+      "url": "https://www.sbl-site.org/wp-content/uploads/2024/11/SamaritanPentateuch_SBL_Anderson-Giles.pdf"
+    },
+    {
+      "id": "d-exodus",
+      "label": "Israel Antiquities Authority · 4Q22, paleo-Hebrew Exodus",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q22-1?locale=en_US"
+    },
+    {
+      "id": "g-exodus",
+      "label": "Swete · Greek Exodus 12",
+      "url": "https://biblehub.com/sepd/exodus/12.htm"
+    },
+    {
+      "id": "gen-chron",
+      "label": "Paul Tanner · Genesis 5 and 11 comparison tables",
+      "url": "https://paultanner.org/English%20Docs/OT%201/Extra/Tanner_Geneal%20of%20Genesis%205%20and%2011_Ver%207_Full%20Table.pdf"
+    },
+    {
+      "id": "g-gen5",
+      "label": "Swete · Greek Genesis 5",
+      "url": "https://biblehub.com/sepd/genesis/5.htm"
+    },
+    {
+      "id": "g-genesis",
+      "label": "NETS · Genesis and notes on the Greek edition",
+      "url": "https://ccat.sas.upenn.edu/nets/edition/01-gen-nets.pdf"
+    },
+    {
+      "id": "g-gen47",
+      "label": "Swete · Greek Genesis 47",
+      "url": "https://biblehub.com/sepd/genesis/47.htm"
+    },
+    {
+      "id": "d-deut8",
+      "label": "Israel Antiquities Authority · 4Q37, Deuteronomyʲ",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q37-1?locale=en_US"
+    },
+    {
+      "id": "d-deut43",
+      "label": "Israel Antiquities Authority · 4Q44, Deuteronomyᵠ",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q44-1?locale=en_US"
+    },
+    {
+      "id": "deut-tov",
+      "label": "Crawford · Deuteronomy in the Dead Sea Scrolls",
+      "url": "https://www.academia.edu/44369046/Deuteronomy_in_the_Dead_Sea_Scrolls_Pre_publication_version_"
+    },
+    {
+      "id": "g-deut",
+      "label": "Swete · Greek Deuteronomy 32",
+      "url": "https://biblehub.com/sepd/deuteronomy/32.htm"
+    },
+    {
+      "id": "d-jer",
+      "label": "Israel Antiquities Authority · 4Q71, Jeremiahᵇ",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q71-1?locale=en_US"
+    },
+    {
+      "id": "d-jer-long",
+      "label": "Israel Antiquities Authority · 4Q70, Jeremiahᵃ",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q70-1?locale=en_US"
+    },
+    {
+      "id": "jer-compare",
+      "label": "Hermann-Josef Stipp’s synopsis · Jeremiah in two editions",
+      "url": "https://martijnnaaijer.github.io/mt_greek_jeremiah/index.html"
+    },
+    {
+      "id": "d-sam",
+      "label": "Israel Antiquities Authority · 4Q51, Samuelᵃ",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q51-1?locale=en_US"
+    },
+    {
+      "id": "g-sam",
+      "label": "Swete · Greek 1 Samuel 17",
+      "url": "https://biblehub.com/sepd/1_samuel/17.htm"
+    },
+    {
+      "id": "sam-height",
+      "label": "J. Daniel Hays · The evidence for Goliath’s height",
+      "url": "https://www.otgateway.com/files/JETS-PDFs/48/48-4/JETS_48-4_701-714.pdf"
+    },
+    {
+      "id": "nahash",
+      "label": "Reinhard Kratz · Nahash in Samuel, Qumran, and Josephus",
+      "url": "https://bibliographie.uni-tuebingen.de/xmlui/bitstream/handle/10900/172621/Kratz_047.pdf?isAllowed=y&sequence=1"
+    },
+    {
+      "id": "d-psalms",
+      "label": "Israel Antiquities Authority · 11Q5, Great Psalms Scroll",
+      "url": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q5-1?locale=en_US"
+    },
+    {
+      "id": "psalm145",
+      "label": "Textual witnesses to the nun line in Psalm 145",
+      "url": "https://cf.sbts.edu/equip/uploads/2021/07/SBJT-24.3-Complete.pdf#page=72"
+    },
+    {
+      "id": "g-psalm145",
+      "label": "Swete · Greek Psalm 144 (English Psalm 145)",
+      "url": "https://biblehub.com/sepd/psalms/145.htm"
+    },
+    {
+      "id": "psalm151",
+      "label": "Jens Høgenhaven · Psalms beyond the Masoretic Psalter",
+      "url": "https://academic.oup.com/edited-volume/35006/chapter/298748176"
+    },
+    {
+      "id": "psalm22",
+      "label": "JETS · Psalm 22 in Hebrew, Greek, and the Judean Desert",
+      "url": "https://etsjets.org/wp-content/uploads/2010/06/files_JETS-PDFs_48_48-2_48-2-pp283-299_JETS.pdf"
+    },
+    {
+      "id": "g-psalm22",
+      "label": "Swete · Greek Psalm 21 (English Psalm 22)",
+      "url": "https://biblehub.com/sepd/psalms/22.htm"
+    },
+    {
+      "id": "g-psalm8",
+      "label": "Swete · Greek Psalm 8",
+      "url": "https://biblehub.com/sepd/psalms/8.htm"
+    },
+    {
+      "id": "g-psalm40",
+      "label": "Swete · Greek Psalm 39 (English Psalm 40)",
+      "url": "https://biblehub.com/sepd/psalms/40.htm"
+    },
+    {
+      "id": "heb-psalm40",
+      "label": "Martin Karrer · The Greek Psalter and its use in Hebrews",
+      "url": "https://publikationen.uni-tuebingen.de/xmlui/bitstream/handle/10900/131542/Karrer_078.pdf?isAllowed=y&sequence=1"
+    },
+    {
+      "id": "g-amos",
+      "label": "Swete · Greek Amos 9",
+      "url": "https://biblehub.com/sepd/amos/9.htm"
+    },
+    {
+      "id": "nt-amos",
+      "label": "Martin Meiser · Septuagint quotations in Acts",
+      "url": "https://hsbiblio.uni-tuebingen.de/xmlui/bitstream/handle/10900/162332/Meiser_171a.pdf?isAllowed=y&sequence=1"
+    },
+    {
+      "id": "g-hosea",
+      "label": "Swete · Greek Hosea 11",
+      "url": "https://biblehub.com/sepd/hosea/11.htm"
+    },
+    {
+      "id": "daniel",
+      "label": "Oxford · The Old Greek and Theodotion forms of Daniel",
+      "url": "https://academic.oup.com/edited-volume/34470/chapter-abstract/292459447"
+    },
+    {
+      "id": "esv",
+      "label": "Crossway · Stated Old Testament source text",
+      "url": "https://www.esv.org/preface/"
+    },
+    {
+      "id": "lsb",
+      "label": "Legacy Standard Bible · Translation foreword",
+      "url": "https://lsbible.org/foreword/"
+    },
+    {
+      "id": "orthodox",
+      "label": "Orthodox Study Bible · Septuagint source",
+      "url": "https://store.ancientfaith.com/orthodox-study-bible/"
+    },
+    {
+      "id": "case001",
+      "label": "Case 001 · Genesis 1:1 and Creation ex Nihilo",
+      "url": "/apologetics/challenge/case-001/"
+    },
+    {
+      "id": "case008",
+      "label": "Case 008 · The New Testament Canon",
+      "url": "/apologetics/challenge/case-008/"
+    },
+    {
+      "id": "case010",
+      "label": "Case 010 · Westcott & Hort and the Case for the KJV",
+      "url": "/apologetics/challenge/case-010/"
+    }
+  ]
+}

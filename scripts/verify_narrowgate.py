@@ -33,7 +33,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CASE_LIST_ROUTE = "/apologetics/challenge/"
-CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 11)}
+CASE_ROUTES = {f"case-{number:03}": f"{CASE_LIST_ROUTE}case-{number:03}/" for number in range(1, 12)}
 CASE_001_ROUTE = CASE_ROUTES["case-001"]
 CASE_009_ROUTE = CASE_ROUTES["case-009"]
 MOVED_CASES = {
@@ -398,6 +398,14 @@ def check_browser(fail, shots: Path | None) -> None:
                     omission.wait_for(state="visible")
                     if omission.get_by_text("Absent from numbered text", exact=True).count() != 3:
                         fail("case-010@desktop: Acts 8:37 did not show the three edition absences")
+
+                    isaiah_route = CASE_ROUTES["case-011"]
+                    page.goto(f"http://127.0.0.1:{port}{isaiah_route}#case-011-isaiah-light", wait_until="networkidle")
+                    witnesses = page.locator("#case-011-isaiah-light[open] figure.word-map")
+                    if witnesses.locator('dd span[lang="he"][dir="rtl"]').count() != 2:
+                        fail("case-011@desktop: Hebrew witness comparison did not render right to left")
+                    if witnesses.locator('dd span[lang="grc"]').count() != 1:
+                        fail("case-011@desktop: the Septuagint reading did not render")
 
                 ctx.close()
             browser.close()
