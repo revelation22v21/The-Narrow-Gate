@@ -92,6 +92,7 @@
   let floatingVerse;
   let matthewFlights = [];
   let currentCaption = -1;
+  let spiritOrbit;
   let trailLanding;
   let trailFrame = 0;
   let lastTrailFrame = 0;
@@ -132,6 +133,7 @@
     span = Math.min(width, height * 1.3);
     center = width / 2;
     landing = measureLanding(box);
+    if (currentCaption === 1) spiritOrbit = measureSpiritOrbit();
     if (floatingVerse) positionMatthew(performance.now());
   }
 
@@ -208,32 +210,73 @@
     ctx.restore();
   }
 
+  function measureSpiritOrbit() {
+    const frameBox = canvas.getBoundingClientRect();
+    const caption = captions[1].getBoundingClientRect();
+    const edge = Math.min(18, width * 0.024);
+    const sideGap = Math.min(36, width * 0.055);
+    const verticalGap = Math.min(35, height * 0.055);
+    const left = Math.max(edge, caption.left - frameBox.left - sideGap);
+    const right = Math.min(width - edge, caption.right - frameBox.left + sideGap);
+    const top = Math.max(edge, caption.top - frameBox.top - verticalGap);
+    const bottom = Math.min(height - edge, caption.bottom - frameBox.top + verticalGap);
+    const radius = Math.min(70, (right - left) * 0.145, (bottom - top) * 0.18);
+    const first = [(left + right) / 2, bottom];
+    const points = [first];
+    const corners = [
+      [left + radius, bottom - radius], [left + radius, top + radius],
+      [right - radius, top + radius], [right - radius, bottom - radius],
+    ];
+    for (const [index, [x, y]] of corners.entries()) {
+      for (let step = 0; step <= 12; step++) {
+        const angle = (1 + index + step / 12) * Math.PI / 2;
+        points.push([x + Math.cos(angle) * radius, y + Math.sin(angle) * radius]);
+      }
+    }
+    points.push(first);
+
+    // Measure the loop by distance so the mist doesn't speed up along its sides.
+    let length = 0;
+    const segments = points.slice(1).map(([x, y], index) => {
+      const [fromX, fromY] = points[index];
+      const start = length;
+      length += Math.hypot(x - fromX, y - fromY);
+      return { fromX, fromY, x, y, start, end: length };
+    });
+    return { length, segments };
+  }
+
+  function spiritOrbitPoint(distance) {
+    const { length, segments } = spiritOrbit;
+    const offset = ((distance % length) + length) % length;
+    const segment = segments.find(segment => offset < segment.end);
+    const progress = (offset - segment.start) / (segment.end - segment.start);
+    return [mix(segment.fromX, segment.x, progress), mix(segment.fromY, segment.y, progress)];
+  }
+
   function hoverOverWaters(time, now, exposure) {
-    if (!mistCtx || spiritMist.readyAt === null) return;
+    if (!mistCtx || spiritMist.readyAt === null || !spiritOrbit) return;
     const { from, until } = captionCues[1];
-    const appearing = ease(from + 0.25, from + 1.5, time);
-    const departing = 1 - ease(until - 1.2, until, time);
+    const appearing = ease(from + 0.18, from + 0.85, time);
+    const departing = 1 - ease(until - 0.65, until, time);
     const loaded = ease(spiritMist.readyAt, spiritMist.readyAt + 350, now);
     const opacity = appearing * departing * loaded * exposure;
     if (!opacity) return;
 
-    const portrait = width / height < 0.88;
     const elapsed = time - from;
-    const orbit = elapsed * 1.06 - 1.55;
-    const reach = span * (portrait ? 0.29 : 0.38);
-    const waterline = height * (portrait ? 0.82 : 0.70);
-    const rise = height * (portrait ? 0.045 : 0.065);
-    const length = span * (portrait ? 1.05 : 0.77);
-    const x = center + Math.sin(orbit) * reach;
-    const y = waterline + Math.sin(orbit * 2) * rise;
-    const wake = orbit - 0.9;
+    const distance = spiritOrbit.length * (elapsed - 0.62) / 4.85;
+    const length = Math.min(250, span * 0.33, spiritOrbit.length * 0.14);
 
     ctx.save();
     ctx.globalCompositeOperation = "screen";
-    glow(x - length * 0.14, y + height * 0.045, length * 0.36, height * 0.065, mist, opacity * 0.16);
-    mistRibbon(center + Math.sin(wake) * reach, waterline + Math.sin(wake * 2) * rise + height * 0.04,
-      length * 0.77, Math.sin(wake) * 0.19, elapsed - 0.65, opacity * 0.31);
-    mistRibbon(x, y, length, Math.sin(orbit) * 0.18 - 0.04, elapsed, opacity * 0.77);
+    for (let wisp = 2; wisp >= 0; wisp--) {
+      const position = distance - length * 0.57 * wisp;
+      const [x, y] = spiritOrbitPoint(position);
+      const [backX, backY] = spiritOrbitPoint(position - length * 0.08);
+      const [aheadX, aheadY] = spiritOrbitPoint(position + length * 0.08);
+      const angle = Math.atan2(aheadY - backY, aheadX - backX);
+      mistRibbon(x, y, length * (1 - wisp * 0.14), angle, elapsed - wisp * 0.38, opacity * (0.84 - wisp * 0.25));
+    }
     ctx.restore();
   }
 
@@ -530,6 +573,7 @@
     if (currentCaption !== -1) captions[currentCaption].hidden = true;
     if (next !== -1) captions[next].hidden = false;
     currentCaption = next;
+    spiritOrbit = next === 1 ? measureSpiritOrbit() : null;
   }
 
   function draw(now) {
@@ -548,6 +592,7 @@
       }
     }
 
+    updateCaptions(time);
     const sceneTime = time - readingHold;
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
@@ -556,7 +601,6 @@
     if (sceneTime >= 5.25) particles(sceneTime);
     if (sceneTime >= 7.15) gate(sceneTime);
     if (sceneTime >= 8.3) revealArtwork(sceneTime);
-    updateCaptions(time);
     floatMatthew(time, now);
     frame = requestAnimationFrame(draw);
   }
@@ -610,6 +654,12 @@
     syncTrailMotion();
   });
   document.addEventListener("visibilitychange", syncTrailMotion);
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(() => {
+      if (currentCaption === 1) spiritOrbit = measureSpiritOrbit();
+    });
+    observer.observe(captions[1]);
+  }
   if (trail && typeof IntersectionObserver === "function") {
     const observer = new IntersectionObserver(([entry]) => {
       trailInView = entry.isIntersecting;
