@@ -32,6 +32,7 @@
   const clear = token("--intro-clear");
   const darkSea = { src: "/assets/genesis-intro-deep.jpg", image: null, readyAt: null };
   const spiritOrb = { src: "/assets/genesis-spirit-orb.png", image: null, readyAt: null };
+  const spiritWake = { src: "/assets/genesis-spirit-mist.png", image: null, readyAt: null };
   const dawnSea = { src: "/assets/genesis-dawn-sunrise.jpg", image: null, readyAt: null };
   const seaHorizon = 0.455;
   const readingHold = 2.7;
@@ -40,6 +41,7 @@
     { from: 2.25, until: 4.35 + readingHold },
     { from: 4.35 + readingHold, until: 6.75 + readingHold },
   ];
+  const spiritLap = captionCues[1].until - captionCues[1].from - 1.3;
   const captions = [...intro.querySelectorAll(".home-intro-caption")];
   // Door corners and stair centerlines measured in the uncropped hero images.
   const landmarks = {
@@ -90,7 +92,6 @@
   let floatingVerse;
   let matthewFlights = [];
   let currentCaption = -1;
-  let spiritOrbit;
   let trailLanding;
   let trailFrame = 0;
   let lastTrailFrame = 0;
@@ -131,7 +132,6 @@
     span = Math.min(width, height * 1.3);
     center = width / 2;
     landing = measureLanding(box);
-    if (currentCaption === 1) spiritOrbit = measureSpiritOrbit();
     if (floatingVerse) positionMatthew(performance.now());
   }
 
@@ -169,54 +169,48 @@
       x, y, bandWidth, bandHeight);
   }
 
-  function measureSpiritOrbit() {
-    const frameBox = canvas.getBoundingClientRect();
-    const caption = captions[1].getBoundingClientRect();
+  function spiritPosition(elapsed) {
+    const angle = (elapsed - 0.62) * Math.PI * 2 / spiritLap;
+    const across = Math.sin(angle);
+    const depth = Math.cos(angle);
     const diameter = Math.min(270, span * 0.34, height * 0.45);
-    const compact = width < height * 0.9;
-    const edge = diameter * (compact ? 0.34 : 0.49);
-    const sideGap = diameter * 0.6;
-    const verticalGap = diameter * 0.58;
-    const left = Math.max(edge, caption.left - frameBox.left - sideGap);
-    const right = Math.min(width - edge, caption.right - frameBox.left + sideGap);
-    const top = Math.max(diameter * 0.5, caption.top - frameBox.top - verticalGap);
-    const bottom = Math.min(height - diameter * 0.5, caption.bottom - frameBox.top + verticalGap);
-    const radius = Math.min(70, (right - left) * 0.145, (bottom - top) * 0.18);
-    const first = [(left + right) / 2, bottom];
-    const points = [first];
-    const corners = [
-      [left + radius, bottom - radius], [left + radius, top + radius],
-      [right - radius, top + radius], [right - radius, bottom - radius],
-    ];
-    for (const [index, [x, y]] of corners.entries()) {
-      for (let step = 0; step <= 12; step++) {
-        const angle = (1 + index + step / 12) * Math.PI / 2;
-        points.push([x + Math.cos(angle) * radius, y + Math.sin(angle) * radius]);
-      }
-    }
-    points.push(first);
-
-    // Measure the loop by distance so the mist doesn't speed up along its sides.
-    let length = 0;
-    const segments = points.slice(1).map(([x, y], index) => {
-      const [fromX, fromY] = points[index];
-      const start = length;
-      length += Math.hypot(x - fromX, y - fromY);
-      return { fromX, fromY, x, y, start, end: length };
-    });
-    return { length, segments, diameter, compact };
+    const reach = Math.min(width * 0.32, span * 0.41);
+    return {
+      x: center - reach * across + width * 0.015 * Math.sin(2 * angle + 0.5),
+      y: height * (0.52 + 0.205 * depth - 0.048 * across + 0.012 * Math.sin(elapsed * 2.7)),
+      diameter: diameter * (0.86 + 0.14 * depth + 0.025 * Math.sin(elapsed * 2.7)),
+      depth,
+    };
   }
 
-  function spiritOrbitPoint(distance) {
-    const { length, segments } = spiritOrbit;
-    const offset = ((distance % length) + length) % length;
-    const segment = segments.find(segment => offset < segment.end);
-    const progress = (offset - segment.start) / (segment.end - segment.start);
-    return [mix(segment.fromX, segment.x, progress), mix(segment.fromY, segment.y, progress)];
+  function drawSpiritWake(elapsed, now, opacity) {
+    if (spiritWake.readyAt === null) return;
+    const loaded = ease(spiritWake.readyAt, spiritWake.readyAt + 300, now);
+    // Older vapor drifts farther from the flight path, spreads out, and fades.
+    const wisps = 19;
+    for (let index = wisps - 1; index >= 1; index--) {
+      const age = index / wisps;
+      const emitted = elapsed - age * 0.94;
+      const density = opacity * loaded * 0.34 * (1 - age) ** 1.65 * ease(0.12, 0.68, emitted);
+      if (!density) continue;
+      const source = spiritPosition(emitted);
+      const ahead = spiritPosition(emitted + 0.025);
+      const angle = Math.atan2(ahead.y - source.y, ahead.x - source.x);
+      const curl = Math.sin(emitted * 5.3 + age * 6.2) * age * 0.28;
+      const length = source.diameter * (0.58 + 0.47 * age);
+      const thickness = source.diameter * (0.25 + 0.3 * age);
+      ctx.save();
+      ctx.translate(source.x, source.y - source.diameter * age * 0.16);
+      ctx.rotate(angle + Math.PI + curl);
+      ctx.translate(0, source.diameter * curl * 0.62);
+      ctx.globalAlpha = density;
+      ctx.drawImage(spiritWake.image, -length / 2, -thickness / 2, length, thickness);
+      ctx.restore();
+    }
   }
 
   function hoverOverWaters(time, now, exposure) {
-    if (spiritOrb.readyAt === null || !spiritOrbit) return;
+    if (spiritOrb.readyAt === null || currentCaption !== 1) return;
     const { from, until } = captionCues[1];
     const appearing = ease(from + 0.18, from + 0.85, time);
     const departing = 1 - ease(until - 0.65, until, time);
@@ -225,20 +219,13 @@
     if (!opacity) return;
 
     const elapsed = time - from;
-    const lapDuration = until - from - 1.3;
-    const distance = spiritOrbit.length * (elapsed - 0.62) / lapDuration;
-    const [orbitX, orbitY] = spiritOrbitPoint(distance);
-    const [backX, backY] = spiritOrbitPoint(distance - 8);
-    const [aheadX, aheadY] = spiritOrbitPoint(distance + 8);
-    const side = Math.abs(aheadY - backY) / Math.hypot(aheadX - backX, aheadY - backY);
+    const { x, y, diameter, depth } = spiritPosition(elapsed);
     const air = Math.sin(elapsed * 2.7);
-    const diameter = spiritOrbit.diameter * mix(1, spiritOrbit.compact ? 0.71 : 0.91, side) * (1 + 0.035 * air);
-    const x = orbitX + diameter * 0.025 * Math.sin(elapsed * 1.9);
-    const y = orbitY + diameter * 0.036 * air;
-    const veil = spiritOrbit.compact ? mix(1, 0.8, side) : 1;
+    const veil = 0.8 + 0.2 * depth;
 
     ctx.save();
     ctx.globalCompositeOperation = "screen";
+    drawSpiritWake(elapsed, now, opacity);
     const waterGlowY = Math.max(height * (seaHorizon + 0.05), y + diameter * 0.57);
     glow(x, waterGlowY, diameter * 0.82, diameter * 0.24, mist, opacity * 0.18);
     glow(x, y, diameter * 0.8, diameter * 0.8, mist, opacity * 0.26 * veil);
@@ -549,7 +536,6 @@
     if (currentCaption !== -1) captions[currentCaption].hidden = true;
     if (next !== -1) captions[next].hidden = false;
     currentCaption = next;
-    spiritOrbit = next === 1 ? measureSpiritOrbit() : null;
   }
 
   function draw(now) {
@@ -585,6 +571,7 @@
     if (intro.open) return;
     loadPlate(darkSea, "high");
     loadPlate(spiritOrb, "auto");
+    loadPlate(spiritWake, "auto");
     loadPlate(dawnSea, "auto");
     returnFocus = initiator;
     intro.showModal();
@@ -630,12 +617,6 @@
     syncTrailMotion();
   });
   document.addEventListener("visibilitychange", syncTrailMotion);
-  if (typeof ResizeObserver === "function") {
-    const observer = new ResizeObserver(() => {
-      if (currentCaption === 1) spiritOrbit = measureSpiritOrbit();
-    });
-    observer.observe(captions[1]);
-  }
   if (trail && typeof IntersectionObserver === "function") {
     const observer = new IntersectionObserver(([entry]) => {
       trailInView = entry.isIntersecting;
