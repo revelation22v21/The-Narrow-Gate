@@ -14,6 +14,8 @@
 
   const canvas = intro.querySelector("canvas");
   const ctx = canvas.getContext("2d");
+  const mistBuffer = document.createElement("canvas");
+  const mistCtx = mistBuffer.getContext("2d");
   const trail = document.querySelector(".hero-stair-particles");
   const trailCtx = trail?.getContext("2d");
   if (!ctx) {
@@ -169,38 +171,45 @@
 
   function mistRibbon(x, y, length, angle, time, opacity) {
     const image = spiritMist.image;
-    const thickness = length * image.naturalHeight / image.naturalWidth;
     const sections = 20;
-    // Shear neighboring strips along the same wave so the mist curls without seams.
+    const bufferWidth = Math.max(sections, Math.min(840, Math.ceil(span)));
+    const thickness = bufferWidth * image.naturalHeight / image.naturalWidth;
+    const bufferHeight = Math.ceil(thickness * 2);
+    // Warp on an integer grid, then rotate the assembled mist as a single image.
+    if (mistBuffer.width !== bufferWidth || mistBuffer.height !== bufferHeight) {
+      mistBuffer.width = bufferWidth;
+      mistBuffer.height = bufferHeight;
+    }
+    mistCtx.clearRect(0, 0, bufferWidth, bufferHeight);
     const bend = u => thickness * (
       0.28 * Math.sin(u * 7.6 - time * 2.25) + 0.1 * Math.sin(u * 14 + time * 1.35)
     ) * Math.sin(Math.PI * u);
+    const sourceScale = image.naturalWidth / bufferWidth;
+    let start = 0;
+    let leading = bend(0);
+    for (let section = 1; section <= sections; section++) {
+      const end = Math.round(section * bufferWidth / sections);
+      const band = end - start;
+      const trailing = bend(end / bufferWidth);
+      mistCtx.setTransform(1, (trailing - leading) / band, 0, 1, start, (bufferHeight - thickness) / 2 + leading);
+      mistCtx.drawImage(image, start * sourceScale, 0, band * sourceScale, image.naturalHeight,
+        0, 0, band, thickness);
+      start = end;
+      leading = trailing;
+    }
+    mistCtx.resetTransform();
 
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
     ctx.globalAlpha = opacity;
-    const band = length / sections;
-    const sourceScale = image.naturalWidth / length;
-    const overlap = 0.45;
-    let leading = bend(0);
-    for (let section = 0; section < sections; section++) {
-      const trailing = bend((section + 1) / sections);
-      const inset = section === 0 ? 0 : overlap;
-      const outset = section === sections - 1 ? 0 : overlap;
-      const stripWidth = band + inset + outset;
-      ctx.save();
-      ctx.transform(1, (trailing - leading) / band, 0, 1, section * band - length * 0.5, leading);
-      ctx.drawImage(image, (section * band - inset) * sourceScale, 0, stripWidth * sourceScale, image.naturalHeight,
-        -inset, -thickness * 0.5, stripWidth, thickness);
-      ctx.restore();
-      leading = trailing;
-    }
+    const ribbonHeight = length * bufferHeight / bufferWidth;
+    ctx.drawImage(mistBuffer, -length * 0.5, -ribbonHeight * 0.5, length, ribbonHeight);
     ctx.restore();
   }
 
   function hoverOverWaters(time, now, exposure) {
-    if (spiritMist.readyAt === null) return;
+    if (!mistCtx || spiritMist.readyAt === null) return;
     const { from, until } = captionCues[1];
     const appearing = ease(from + 0.25, from + 1.5, time);
     const departing = 1 - ease(until - 1.2, until, time);
