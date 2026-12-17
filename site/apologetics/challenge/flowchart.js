@@ -70,6 +70,24 @@ import { readingLinks } from "/scripture.js";
     return figure;
   }
 
+  function witnessReadings(witnesses) {
+    const figure = create("figure", "word-map");
+    figure.append(create("figcaption", "", "Readings by witness"));
+    const entries = create("dl");
+    for (const witness of witnesses) {
+      const row = create("div");
+      const text = create("span", "", witness.text);
+      text.lang = witness.lang;
+      if (witness.lang === "he") text.dir = "rtl";
+      const reading = create("dd");
+      reading.append(text);
+      row.append(create("dt", "", witness.label), reading);
+      entries.append(row);
+    }
+    figure.append(entries);
+    return figure;
+  }
+
   function drawNode(node, guide, stage) {
     const item = create("li");
     const branch = create("details", stage ? "argument-node argument-stage" : "argument-node");
@@ -91,6 +109,7 @@ import { readingLinks } from "/scripture.js";
     for (const paragraph of (node.context || "").split(/\n+/).filter(Boolean)) {
       content.append(create("p", "", paragraph));
     }
+    if (node.witnesses?.length) content.append(witnessReadings(node.witnesses));
     if (node.forms?.length) content.append(wordMap(node.forms, node.forms_caption ?? node.title));
     if (node.question) content.append(create("p", "argument-question", node.question));
     if (node.reading?.length) {
