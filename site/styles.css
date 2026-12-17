@@ -621,10 +621,10 @@ html:has(body.page-home) {
   --hero-art-height: max(100cqh, calc(100cqw * 9 / 16));
   --hero-art-x: 0.62;
   --hero-art-y: 0.5;
-  /* The button covers the stone frame. Its label sits in the lit opening. */
-  --hero-intro-inset: 14.5% 11.5% 27.5% 69.75%;
-  --hero-intro-label-x: 46.6%;
-  --hero-intro-label-y: 61%;
+  /* Trace the illuminated opening in the landscape artwork. */
+  --hero-intro-inset: 29.65% 17.125% 29.65% 76%;
+  --hero-intro-opening: polygon(0 5%, 98% 0, 98% 48%, 100% 65%, 95% 97.5%, 20% 100%, 18% 12%);
+  --hero-intro-label-x: 58%;
   position: absolute;
   left: calc((100cqw - var(--hero-art-width)) * var(--hero-art-x));
   top: calc((100cqh - var(--hero-art-height)) * var(--hero-art-y));
@@ -637,10 +637,18 @@ html:has(body.page-home) {
   inset: var(--hero-intro-inset);
 }
 
+.hero-intro-area .home-intro-launch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--hero-intro-opening);
+  pointer-events: auto;
+}
+
 .hero-intro-area .home-intro-launch-label {
   position: absolute;
   left: var(--hero-intro-label-x);
-  top: var(--hero-intro-label-y);
+  top: 50%;
   translate: -50% -50%;
 }
 
@@ -830,9 +838,9 @@ html:has(body.page-home) {
     --hero-art-height: max(100cqh, calc(100cqw * 13 / 6));
     --hero-art-x: 0.5;
     --hero-art-y: 0.62;
-    --hero-intro-inset: 31.9% 32% 46.2% 39%;
-    --hero-intro-label-x: 48.7%;
-    --hero-intro-label-y: 57.8%;
+    --hero-intro-inset: 37.4% 42.22% 48.46% 49%;
+    --hero-intro-opening: polygon(4% 0, 100% 0, 97% 17%, 98% 100%, 3% 100%, 0 45%);
+    --hero-intro-label-x: 50%;
   }
 
   .hero-stage::before {
