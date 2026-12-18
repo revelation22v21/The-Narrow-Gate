@@ -156,16 +156,27 @@
 }
 
 .home-intro-launch-label {
+  isolation: isolate;
   padding: var(--space-1) var(--space-3);
-  background: var(--bg-intro-button);
   pointer-events: none;
+}
+
+.home-intro-launch-label::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--space-1));
+  z-index: -1;
+  background: var(--bg-intro-button);
+  opacity: 0.68;
 }
 
 .home-intro-launch-label:lang(grc) {
   padding-inline: var(--space-2);
+  color: var(--intro-light);
   font-family: var(--font-greek);
-  font-size: clamp(var(--text-16), 1.55vw, calc(var(--text-16) * 1.5));
+  font-size: clamp(calc(var(--text-16) * 1.125), 1.55vw, calc(var(--text-16) * 1.5));
   font-style: normal;
+  text-shadow: 0 1px 2px var(--bg-hero), 0 2px 7px var(--bg-hero);
   white-space: nowrap;
 }
 

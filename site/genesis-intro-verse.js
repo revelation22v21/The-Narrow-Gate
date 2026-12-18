@@ -90,7 +90,7 @@
   let width, height, span, center, landing;
   let start, frame, timeout, returnFocus;
   let floatingVerse;
-  let matthewFlights = [];
+  let matthewFlight;
   let currentCaption = -1;
   let trailLanding;
   let trailFrame = 0;
@@ -477,41 +477,42 @@
     ctx.restore();
   }
 
-  function verseFlight(element, keyframes) {
-    const flight = element.animate(keyframes, { duration: matthewFlightDuration, fill: "both" });
-    flight.pause();
-    flight.currentTime = 0;
-    return flight;
-  }
-
   function advanceMatthew(time) {
-    const elapsed = clamp((time - matthewAt) * 1000 / matthewFlightDuration) * matthewFlightDuration;
-    for (const flight of matthewFlights) flight.currentTime = elapsed;
+    matthewFlight.currentTime = Math.max(0, Math.min(matthewFlightDuration, (time - matthewAt) * 1000));
   }
 
   function positionMatthew(now) {
-    for (const flight of matthewFlights) flight.cancel();
-    const target = homepageVerse.getBoundingClientRect();
+    matthewFlight?.cancel();
+    const target = homepageVerse.querySelector("p").getBoundingClientRect();
     const copy = floatingVerse.getBoundingClientRect();
+    const frameBox = canvas.getBoundingClientRect();
     const words = floatingVerse.querySelector("p");
     const reference = floatingVerse.querySelector("footer");
-    const finalAlign = getComputedStyle(homepageVerse).textAlign;
-    const settle = "cubic-bezier(0.4, 0, 0.24, 1)";
-    const resizeText = (element, large) => verseFlight(element, [
-      { fontSize: large },
-      { fontSize: large, offset: 0.38, easing: settle },
-      { fontSize: getComputedStyle(element).fontSize },
-    ]);
-    matthewFlights = [resizeText(words, "var(--intro-verse-size)"), resizeText(reference, "var(--intro-reference-size)")];
-    const groupMiddle = (words.getBoundingClientRect().top + reference.getBoundingClientRect().bottom) / 2;
-    const from = canvas.getBoundingClientRect().top + height / 2 - groupMiddle;
-    const x = target.left - copy.left;
-    matthewFlights.push(verseFlight(floatingVerse, [
-      { opacity: 0, textAlign: "center", transform: `translate(${x}px, ${from + 10}px)`, easing: "ease-out" },
-      { opacity: 1, textAlign: "center", transform: `translate(${x}px, ${from}px)`, offset: 0.38, easing: settle },
-      { textAlign: "center", offset: 0.77 },
-      { opacity: 1, textAlign: finalAlign, transform: `translate(${x}px, ${target.top - copy.top}px)` },
-    ]));
+    const wordsBox = words.getBoundingClientRect();
+    const referenceBox = reference.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(words);
+    const ink = range.getBoundingClientRect();
+    range.selectNodeContents(reference);
+    const citation = range.getBoundingClientRect();
+    const left = Math.min(ink.left, citation.left);
+    const right = Math.max(ink.right, citation.right);
+    const middleX = (left + right) / 2;
+    const middleY = (wordsBox.top + referenceBox.bottom) / 2;
+    const margin = Math.min(24, width * 0.025);
+    const scale = Math.max(1, Math.min(2, (width - 2 * margin) / (right - left),
+      (height - 2 * margin) / (referenceBox.bottom - wordsBox.top)));
+    const origin = `${middleX - copy.left}px ${middleY - copy.top}px`;
+    const from = `translate(${frameBox.left + width / 2 - middleX}px, ${frameBox.top + height / 2 - middleY}px) scale(${scale})`;
+    const to = `translate(${target.left - wordsBox.left}px, ${target.top - wordsBox.top}px) scale(1)`;
+
+    // Use the homepage line breaks throughout and scale the whole passage once.
+    matthewFlight = floatingVerse.animate([
+      { opacity: 0, transform: from, transformOrigin: origin },
+      { opacity: 1, transform: from, transformOrigin: origin, offset: 0.26, easing: "cubic-bezier(0.4, 0, 0.24, 1)" },
+      { opacity: 1, transform: to, transformOrigin: origin },
+    ], { duration: matthewFlightDuration, fill: "both" });
+    matthewFlight.pause();
     advanceMatthew((now - start) / 1000);
   }
 
@@ -536,9 +537,9 @@
     if (!intro.open) return;
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
-    for (const flight of matthewFlights) flight.cancel();
+    matthewFlight?.cancel();
     floatingVerse?.remove();
-    matthewFlights = [];
+    matthewFlight = null;
     floatingVerse = null;
     root.setAttribute("data-intro-complete", "");
     intro.close();
