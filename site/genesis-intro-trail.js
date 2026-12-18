@@ -96,7 +96,6 @@
   let trailFrame = 0;
   let lastTrailFrame = 0;
   let trailTime = 0;
-  let trailInView = true;
 
   function sizeCanvas(surface, context, box) {
     const scale = Math.min(devicePixelRatio || 1, 1.5);
@@ -392,13 +391,15 @@
 
   function paintHomepageTrail() {
     trailCtx.clearRect(0, 0, trail.width, trail.height);
+    const floatTime = reducedMotion.matches ? 0 : trailTime;
+    const twinkleStrength = reducedMotion.matches ? 0.12 : 0.28;
     for (const grain of dust) {
-      const [x, y, pixel, opacity] = stairParticle(trailLanding, grain, settleAt, trailTime);
+      const [x, y, pixel, opacity] = stairParticle(trailLanding, grain, settleAt, floatTime);
       if (!opacity) continue;
       const phase = grain.drift * Math.PI * 8;
       const speed = 0.62 + 0.66 * grain.size;
       const twinkle = grain.size > 0.62
-        ? 1 + 0.28 * (Math.sin(phase + trailTime * speed) - Math.sin(phase))
+        ? 1 + twinkleStrength * (Math.sin(phase + trailTime * speed) - Math.sin(phase))
         : 1;
       paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle * 1.18, 0.25);
     }
@@ -416,8 +417,7 @@
   }
 
   function syncTrailMotion() {
-    const canPlay = trailLanding && !trail.hidden && !intro.open && trailInView
-      && !document.hidden && !reducedMotion.matches;
+    const canPlay = trailLanding && !trail.hidden && !document.hidden;
     if (canPlay && !trailFrame) {
       lastTrailFrame = performance.now();
       trailFrame = requestAnimationFrame(animateHomepageTrail);
@@ -430,6 +430,7 @@
   function particles(time) {
     const stairTime = Math.min(time, settleAt);
     const settle = ease(8.65, settleAt, time);
+    const floatTime = reducedMotion.matches ? 0 : trailTime;
     for (const grain of dust) {
       const released = ease(5.25 + grain.delay, 6.16 + grain.delay, time);
       if (!released) continue;
@@ -438,7 +439,7 @@
       const drift = released * (0.32 + grain.drift);
       const dustX = center + grain.origin * span * (0.42 + 1.12 * drift);
       const dustY = height * (0.39 + grain.depth * 0.27 + grain.spread * drift * 0.72);
-      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime, trailTime);
+      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime, floatTime);
       const pixel = mix(2.6 + grain.size * grain.size * 4.1, starSize, gather);
       const x = mix(dustX, starX, gather);
       const y = mix(dustY, starY, gather);
@@ -568,14 +569,9 @@
       finish();
       return;
     }
-    if (time >= fadeAt) {
-      trailTime = reducedMotion.matches ? 0 : time - fadeAt;
-      if (intro.hasAttribute("data-ending")) {
-        if (trailLanding) paintHomepageTrail();
-      } else {
-        drawHomepageTrail();
-        intro.setAttribute("data-ending", "");
-      }
+    if (time >= fadeAt && !intro.hasAttribute("data-ending")) {
+      drawHomepageTrail();
+      intro.setAttribute("data-ending", "");
     }
 
     updateCaptions(time);
@@ -601,7 +597,6 @@
     intro.showModal();
     if (trail) trail.hidden = true;
     syncTrailMotion();
-    trailTime = 0;
     resize();
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
@@ -636,16 +631,12 @@
     if (trail && !trail.hidden) drawHomepageTrail();
   });
   window.addEventListener("pagehide", () => finish());
+  window.addEventListener("pageshow", event => {
+    if (event.persisted && !intro.open) drawHomepageTrail();
+  });
   reducedMotion.addEventListener("change", event => {
     if (event.matches) finish();
-    syncTrailMotion();
+    if (trailLanding && !trail.hidden) paintHomepageTrail();
   });
   document.addEventListener("visibilitychange", syncTrailMotion);
-  if (trail && typeof IntersectionObserver === "function") {
-    const observer = new IntersectionObserver(([entry]) => {
-      trailInView = entry.isIntersecting;
-      syncTrailMotion();
-    });
-    observer.observe(trail);
-  }
 })();
