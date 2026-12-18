@@ -361,8 +361,8 @@
     const [x, y] = pathPoint(guide.path, depth);
     const phase = grain.drift * Math.PI * 8;
     // Reduced motion keeps each light close to its own step.
-    const hover = ease(0, 1.8, floatTime) * (gentleMotion ? 0.68 : 1);
-    const hoverTime = floatTime * (gentleMotion ? 0.8 : 1);
+    const hover = ease(0, 1.8, floatTime) * (gentleMotion ? 0.84 : 1.2);
+    const hoverTime = floatTime * (gentleMotion ? 0.67 : 0.86);
     const swayX = Math.sin(phase + hoverTime * (0.78 + 0.56 * grain.drift)) * (3 + 9 * depth);
     const lift = (1 + Math.cos(phase + hoverTime * (0.94 + 0.52 * grain.size))) * (1.5 + 3.5 * depth);
     return [
