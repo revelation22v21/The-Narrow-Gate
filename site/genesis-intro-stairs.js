@@ -354,15 +354,17 @@
     ctx.globalAlpha = 1;
   }
 
-  function stairParticle(guide, grain, time, floatTime = 0) {
+  function stairParticle(guide, grain, time, floatTime, gentleMotion) {
     const travel = Math.max(0, time - 7.85) * (0.035 + grain.drift * 0.067)
-      + floatTime * (0.027 + 0.027 * grain.drift);
+      + (gentleMotion ? 0 : floatTime * (0.027 + 0.027 * grain.drift));
     const depth = (grain.depth + travel) % 1;
     const [x, y] = pathPoint(guide.path, depth);
     const phase = grain.drift * Math.PI * 8;
-    const hover = ease(0, 1.8, floatTime);
-    const swayX = Math.sin(phase + floatTime * (0.78 + 0.56 * grain.drift)) * (3 + 9 * depth);
-    const lift = (1 + Math.cos(phase + floatTime * (0.94 + 0.52 * grain.size))) * (1.5 + 3.5 * depth);
+    // Reduced motion keeps each light close to its own step.
+    const hover = ease(0, 1.8, floatTime) * (gentleMotion ? 0.68 : 1);
+    const hoverTime = floatTime * (gentleMotion ? 0.8 : 1);
+    const swayX = Math.sin(phase + hoverTime * (0.78 + 0.56 * grain.drift)) * (3 + 9 * depth);
+    const lift = (1 + Math.cos(phase + hoverTime * (0.94 + 0.52 * grain.size))) * (1.5 + 3.5 * depth);
     return [
       x + grain.spread * (guide.doorWidth * 0.48 + guide.pathWidth * depth ** 1.35) + hover * swayX,
       y + grain.origin * guide.pathHeight * 0.048 * depth - hover * lift,
@@ -391,17 +393,19 @@
 
   function paintHomepageTrail() {
     trailCtx.clearRect(0, 0, trail.width, trail.height);
-    const floatTime = reducedMotion.matches ? 0 : trailTime;
-    const twinkleStrength = reducedMotion.matches ? 0.12 : 0.28;
+    const gentleMotion = reducedMotion.matches;
+    const twinkleStrength = gentleMotion ? 0.24 : 0.28;
     for (const grain of dust) {
-      const [x, y, pixel, opacity] = stairParticle(trailLanding, grain, settleAt, floatTime);
+      const [x, y, pixel, opacity] = stairParticle(trailLanding, grain, settleAt, trailTime, gentleMotion);
       if (!opacity) continue;
       const phase = grain.drift * Math.PI * 8;
       const speed = 0.62 + 0.66 * grain.size;
       const twinkle = grain.size > 0.62
         ? 1 + twinkleStrength * (Math.sin(phase + trailTime * speed) - Math.sin(phase))
         : 1;
-      paintParticle(trailCtx, grain, settleAt, x, y, pixel, opacity * twinkle * 1.18, 0.25);
+      const highlight = grain.size ** 3;
+      paintParticle(trailCtx, grain, settleAt, x, y, pixel * (1 + 0.24 * highlight),
+        opacity * twinkle * (1.18 + 0.44 * highlight), 0.25);
     }
     trailCtx.globalAlpha = 1;
   }
@@ -430,7 +434,7 @@
   function particles(time) {
     const stairTime = Math.min(time, settleAt);
     const settle = ease(8.65, settleAt, time);
-    const floatTime = reducedMotion.matches ? 0 : trailTime;
+    const gentleMotion = reducedMotion.matches;
     for (const grain of dust) {
       const released = ease(5.25 + grain.delay, 6.16 + grain.delay, time);
       if (!released) continue;
@@ -439,7 +443,7 @@
       const drift = released * (0.32 + grain.drift);
       const dustX = center + grain.origin * span * (0.42 + 1.12 * drift);
       const dustY = height * (0.39 + grain.depth * 0.27 + grain.spread * drift * 0.72);
-      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime, floatTime);
+      const [starX, starY, starSize, opacity] = stairParticle(landing, grain, stairTime, trailTime, gentleMotion);
       const pixel = mix(2.6 + grain.size * grain.size * 4.1, starSize, gather);
       const x = mix(dustX, starX, gather);
       const y = mix(dustY, starY, gather);

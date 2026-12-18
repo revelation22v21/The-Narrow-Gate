@@ -2,14 +2,15 @@
 /home-intro.css /genesis-intro-label.css 200
 /genesis-intro.css /genesis-intro-label.css 200
 /genesis-intro-gate.css /genesis-intro-label.css 200
-/home-intro.js /genesis-intro-trail.js 200
-/genesis-intro.js /genesis-intro-trail.js 200
-/genesis-intro-motion.js /genesis-intro-trail.js 200
-/genesis-intro-drift.js /genesis-intro-trail.js 200
-/genesis-intro-orbit.js /genesis-intro-trail.js 200
-/genesis-intro-orb.js /genesis-intro-trail.js 200
-/genesis-intro-dawn.js /genesis-intro-trail.js 200
-/genesis-intro-verse.js /genesis-intro-trail.js 200
+/home-intro.js /genesis-intro-stairs.js 200
+/genesis-intro.js /genesis-intro-stairs.js 200
+/genesis-intro-motion.js /genesis-intro-stairs.js 200
+/genesis-intro-drift.js /genesis-intro-stairs.js 200
+/genesis-intro-orbit.js /genesis-intro-stairs.js 200
+/genesis-intro-orb.js /genesis-intro-stairs.js 200
+/genesis-intro-dawn.js /genesis-intro-stairs.js 200
+/genesis-intro-verse.js /genesis-intro-stairs.js 200
+/genesis-intro-trail.js /genesis-intro-stairs.js 200
 
 # Former standalone archive canonical paths -> /bible/ (Cloudflare Pages / Netlify)
 /articles/* /bible/articles/:splat 301
