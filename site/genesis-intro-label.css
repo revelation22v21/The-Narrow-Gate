@@ -26,6 +26,9 @@
   --intro-verse-size: min(calc(var(--text-28) * 2), 12svh);
   --intro-reference-size: min(calc(var(--text-12) * 2), 5svh);
   --intro-hebrew-size: min(calc(var(--text-20) * 2), 8svh);
+  --intro-door-x: 78%;
+  --intro-door-y: 38%;
+  --intro-dive-scale: 1;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -54,6 +57,8 @@
   display: block;
   width: 100%;
   height: 100%;
+  transform: scale(var(--intro-dive-scale));
+  transform-origin: var(--intro-door-x) var(--intro-door-y);
 }
 
 .hero-stair-particles {
@@ -135,7 +140,7 @@
 
 .home-intro-narrow-scripture {
   position: absolute;
-  top: max(2.8vh, calc(env(safe-area-inset-top) + var(--space-4)));
+  top: max(8vh, calc(env(safe-area-inset-top) + var(--space-10)));
   left: var(--gutter);
   right: var(--gutter);
   z-index: 1;
@@ -180,13 +185,12 @@
   margin-block-start: var(--space-2);
 }
 
-.home-intro-word {
-  opacity: 0;
-  transition: opacity var(--duration-reveal) ease-in-out;
+.home-intro-char {
+  color: inherit;
 }
 
-.home-intro-word.is-written {
-  opacity: 1;
+.home-intro-char.is-fresh {
+  color: var(--ink-hero-accent);
 }
 
 .home-intro[data-intro="genesis"] .home-intro-narrow-scripture,
@@ -280,7 +284,7 @@
 
 @media (max-width: 720px) {
   .home-intro-narrow-scripture {
-    top: max(2.2vh, calc(env(safe-area-inset-top) + var(--space-3)));
+    top: max(6vh, calc(env(safe-area-inset-top) + var(--space-8)));
     max-inline-size: min(100%, 34rem);
   }
 
@@ -291,7 +295,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-intro-word,
+  .home-intro-char,
   .home-intro-narrow-verse {
     transition: none;
   }
