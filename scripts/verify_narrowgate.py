@@ -191,6 +191,24 @@ def check_static_structure(fail) -> None:
         ):
             if required_rule not in rd_text:
                 fail(f"site/_redirects missing rule: {required_rule}")
+        # Cloudflare Pages applies _redirects even when a matching static file
+        # exists, so a leftover rewrite can hide a newly published asset.
+        for line_no, line in enumerate(rd_text.splitlines(), 1):
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            parts = stripped.split()
+            if len(parts) < 2:
+                continue
+            src = parts[0]
+            if "*" in src or ":" in src:
+                continue
+            shadowed = SITE / src.lstrip("/")
+            if shadowed.is_file():
+                fail(
+                    f"site/_redirects line {line_no} shadows existing file "
+                    f"{shadowed.relative_to(ROOT)}: {stripped}"
+                )
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

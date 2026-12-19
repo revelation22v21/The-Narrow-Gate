@@ -1,8 +1,10 @@
 # Compatibility for cached copies of the homepage.
+# Do not rewrite /home-intro.js: that file is the intro controller fallback.
+# The homepage loads /home-intro-switcher.js so cached copies of an older
+# /home-intro.js rewrite cannot hide the Εἰσέλθετε replay button.
 /home-intro.css /genesis-intro-label.css 200
 /genesis-intro.css /genesis-intro-label.css 200
 /genesis-intro-gate.css /genesis-intro-label.css 200
-/home-intro.js /genesis-intro-stair-drift.js 200
 /genesis-intro.js /genesis-intro-stair-drift.js 200
 /genesis-intro-motion.js /genesis-intro-stair-drift.js 200
 /genesis-intro-drift.js /genesis-intro-stair-drift.js 200
