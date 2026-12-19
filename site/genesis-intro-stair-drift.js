@@ -540,6 +540,7 @@
 
   function finish(focusContent = false) {
     if (!intro.open) return;
+    window.NarrowGateNarrowPathIntro?.stop();
     cancelAnimationFrame(frame);
     clearTimeout(timeout);
     matthewFlight?.cancel();
@@ -593,6 +594,10 @@
 
   function play(initiator = null) {
     if (intro.open) return;
+    intro.dataset.intro = "genesis";
+    intro.setAttribute("aria-label", "Genesis 1:1–3 opening animation");
+    const scripture = intro.querySelector(".home-intro-narrow-scripture");
+    if (scripture) scripture.hidden = true;
     loadPlate(darkSea, "high");
     loadPlate(spiritOrb, "auto");
     loadPlate(spiritWake, "auto");
@@ -609,32 +614,29 @@
     frame = requestAnimationFrame(draw);
   }
 
-  // Touch browsers can move a tap on the stone to the nearest button.
-  let pointerInOpening = true;
-  const hitsOpening = ({ clientX, clientY }) => launch.contains(document.elementFromPoint(clientX, clientY));
-  launch.addEventListener("pointerdown", event => {
-    pointerInOpening = hitsOpening(event);
-  });
-  launch.addEventListener("pointerup", event => {
-    pointerInOpening &&= hitsOpening(event);
-  });
-  launch.addEventListener("click", event => {
-    if (event.detail === 0 || pointerInOpening) play(launch);
-  });
-  launch.hidden = false;
-  if (root.hasAttribute("data-intro-pending") && !reducedMotion.matches) play();
-  else drawHomepageTrail();
-  root.removeAttribute("data-intro-pending");
-  intro.querySelector("button").addEventListener("click", () => finish(true));
-  intro.addEventListener("cancel", event => {
-    event.preventDefault();
-    finish(true);
-  });
+  window.NarrowGateGenesisIntro = {
+    play,
+    finish,
+    resize,
+    drawHomepageTrail,
+    hideTrail() {
+      if (trail) trail.hidden = true;
+      syncTrailMotion();
+    },
+    canvas,
+    ctx,
+    intro,
+    launch,
+    artwork,
+    reducedMotion,
+    tokens: { black, night, water, mist, amber, ivory, clear },
+    measureLanding,
+  };
+
   window.addEventListener("resize", () => {
-    if (intro.open) resize();
+    if (intro.open && intro.dataset.intro !== "narrow-path") resize();
     if (trail && !trail.hidden) drawHomepageTrail();
   });
-  window.addEventListener("pagehide", () => finish());
   window.addEventListener("pageshow", event => {
     if (event.persisted && !intro.open) drawHomepageTrail();
   });
