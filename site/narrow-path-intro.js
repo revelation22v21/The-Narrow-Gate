@@ -7,7 +7,6 @@
   const { canvas, ctx, intro, artwork, reducedMotion, tokens } = genesis;
   const { black, night, mist, amber, ivory, clear } = tokens;
   const scripture = intro.querySelector(".home-intro-narrow-scripture");
-  const words = [];
   const clamp = n => Math.max(0, Math.min(1, n));
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = (from, to, time) => {
@@ -15,14 +14,14 @@
     return t * t * (3 - 2 * t);
   };
 
-  const writeStart = 0.38;
-  const writeEnd = 10.95;
+  const writeStart = 0.42;
+  const writeEnd = 11.18;
   const pathsStart = 0.18;
   const pathsFormed = 1.85;
   const walkersStart = 1.35;
-  const alignStart = 8.45;
-  const alignEnd = 10.95;
-  const revealStart = 9.55;
+  const alignStart = 8.55;
+  const alignEnd = 11.18;
+  const revealStart = 10.82;
   const fadeAt = 11.18;
   const finishAt = 12;
   const reducedHold = 3.4;
@@ -81,21 +80,22 @@
     const lead = detail === "lead";
     const n = lead ? 1 : 0.58;
     const robe = lead ? 1.16 : 1.04;
+    const build = 1.26;
     return [
-      ...fillEllipse(0.000, 0.070, 0.044 * robe, 0.054, Math.round(130 * n), { part: "head" }),
-      ...fillCapsule(0.000, 0.118, 0.000, 0.170, 0.022, Math.round(42 * n), { part: "neck" }),
-      ...fillEllipse(0.000, 0.196, 0.132 * robe, 0.032, Math.round(100 * n), { part: "shoulders" }),
-      ...fillEllipse(0.000, 0.286, 0.112 * robe, 0.088, Math.round(140 * n), { part: "chest" }),
-      ...fillCapsule(-0.012, 0.246, 0.008, 0.508, 0.096 * robe, Math.round(180 * n), { part: "torso" }),
-      ...fillEllipse(0.000, 0.512, 0.124 * robe, 0.050, Math.round(86 * n), { part: "hem" }),
-      ...fillCapsule(-0.122, 0.210, -0.170, 0.458, 0.024, Math.round(78 * n), { part: "armL", side: -1 }),
-      ...fillCapsule(0.122, 0.210, 0.174, 0.452, 0.024, Math.round(78 * n), { part: "armR", side: 1 }),
-      ...fillEllipse(-0.178, 0.470, 0.020, 0.026, Math.round(22 * n), { part: "handL", side: -1 }),
-      ...fillEllipse(0.182, 0.464, 0.020, 0.026, Math.round(22 * n), { part: "handR", side: 1 }),
-      ...fillCapsule(-0.044, 0.518, -0.056, 0.952, 0.028, Math.round(92 * n), { part: "legL", side: -1 }),
-      ...fillCapsule(0.044, 0.518, 0.058, 0.952, 0.028, Math.round(92 * n), { part: "legR", side: 1 }),
-      ...fillEllipse(-0.060, 0.978, 0.036, 0.016, Math.round(26 * n), { part: "footL", side: -1 }),
-      ...fillEllipse(0.064, 0.978, 0.036, 0.016, Math.round(26 * n), { part: "footR", side: 1 }),
+      ...fillEllipse(0.000, 0.070, 0.048 * robe, 0.054, Math.round(130 * n), { part: "head" }),
+      ...fillCapsule(0.000, 0.118, 0.000, 0.170, 0.026, Math.round(42 * n), { part: "neck" }),
+      ...fillEllipse(0.000, 0.196, 0.162 * robe * build, 0.036, Math.round(118 * n), { part: "shoulders" }),
+      ...fillEllipse(0.000, 0.286, 0.140 * robe * build, 0.092, Math.round(158 * n), { part: "chest" }),
+      ...fillCapsule(-0.012, 0.246, 0.008, 0.508, 0.122 * robe * build, Math.round(200 * n), { part: "torso" }),
+      ...fillEllipse(0.000, 0.512, 0.154 * robe * build, 0.054, Math.round(104 * n), { part: "hem" }),
+      ...fillCapsule(-0.148, 0.210, -0.204, 0.458, 0.033, Math.round(90 * n), { part: "armL", side: -1 }),
+      ...fillCapsule(0.148, 0.210, 0.208, 0.452, 0.033, Math.round(90 * n), { part: "armR", side: 1 }),
+      ...fillEllipse(-0.204, 0.470, 0.024, 0.028, Math.round(24 * n), { part: "handL", side: -1 }),
+      ...fillEllipse(0.208, 0.464, 0.024, 0.028, Math.round(24 * n), { part: "handR", side: 1 }),
+      ...fillCapsule(-0.054, 0.518, -0.068, 0.952, 0.038, Math.round(108 * n), { part: "legL", side: -1 }),
+      ...fillCapsule(0.054, 0.518, 0.070, 0.952, 0.038, Math.round(108 * n), { part: "legR", side: 1 }),
+      ...fillEllipse(-0.070, 0.978, 0.042, 0.017, Math.round(28 * n), { part: "footL", side: -1 }),
+      ...fillEllipse(0.074, 0.978, 0.042, 0.017, Math.round(28 * n), { part: "footR", side: 1 }),
     ];
   }
 
@@ -146,37 +146,44 @@
   let height = 0;
   let landing = null;
   let pilgrim = null;
+  let doorTarget = null;
   let start = 0;
   let frame = 0;
   let timeout = 0;
   let written = 0;
   let playing = false;
+  const verseTexts = [];
 
   function wrapScripture() {
-    if (!scripture || words.length) return;
+    if (!scripture || verseTexts.length) return;
     for (const verse of scripture.querySelectorAll(".home-intro-narrow-verse")) {
-      const tokens = verse.textContent.trim().split(/\s+/);
+      verseTexts.push(verse.textContent);
       verse.textContent = "";
-      tokens.forEach((token, index) => {
-        const span = document.createElement("span");
-        span.className = "home-intro-word";
-        span.textContent = token;
-        verse.append(span);
-        if (index < tokens.length - 1) verse.append(" ");
-        words.push(span);
-      });
     }
   }
 
   function revealWords(time, instant, finishAtTime) {
-    if (!words.length) return;
+    if (!scripture || !verseTexts.length) return;
+    const total = verseTexts.reduce((sum, text) => sum + text.length, 0);
     const next = instant
-      ? words.length
-      : Math.round(clamp((time - writeStart) / (finishAtTime - writeStart)) * words.length);
+      ? total
+      : Math.round(clamp((time - writeStart) / (finishAtTime - writeStart)) * total);
     if (next === written && !instant) return;
-    for (let i = 0; i < words.length; i++) {
-      words[i].classList.toggle("is-written", i < next);
-    }
+    let remaining = next;
+    const verses = scripture.querySelectorAll(".home-intro-narrow-verse");
+    verses.forEach((verse, index) => {
+      const text = verseTexts[index] ?? "";
+      const take = Math.max(0, Math.min(text.length, remaining));
+      remaining -= take;
+      verse.replaceChildren();
+      for (let i = 0; i < take; i++) {
+        const span = document.createElement("span");
+        const writing = !instant && take < text.length && i === take - 1;
+        span.className = writing ? "home-intro-char is-fresh" : "home-intro-char";
+        span.textContent = text[i];
+        verse.append(span);
+      }
+    });
     written = next;
   }
 
@@ -206,6 +213,25 @@
     ctx.setTransform(canvas.width / box.width, 0, 0, canvas.height / box.height, 0, 0);
     landing = genesis.measureLanding(box);
     pilgrim = measurePilgrim(box);
+    doorTarget = measureDoor(box);
+  }
+
+  function measureDoor(box) {
+    const launch = document.getElementById("playHomeIntro");
+    const rect = launch?.getBoundingClientRect();
+    if (rect && rect.width > 8 && rect.height > 8) {
+      return {
+        x: rect.left - box.left + rect.width * 0.5,
+        y: rect.top - box.top + rect.height * 0.48,
+      };
+    }
+    if (landing) {
+      return {
+        x: landing.threshold[0],
+        y: (landing.threshold[1] + landing.lintel[1]) / 2,
+      };
+    }
+    return { x: width * 0.78, y: height * 0.34 };
   }
 
   function glow(x, y, radiusX, radiusY, tint, opacity, core = 0) {
@@ -236,9 +262,48 @@
   }
 
   function camera(time, gentle) {
-    const align = gentle ? 1 : ease(alignStart, alignEnd, time);
+    const mobile = width < 720;
     const formed = gentle ? 1 : ease(pathsStart, pathsFormed, time);
-    return { align, formed };
+    const startScale = mobile ? 0.82 : 0.76;
+    const restFocus = { x: width * 0.50, y: height * 0.54 };
+    if (gentle) {
+      return {
+        align: 0,
+        formed: 1,
+        scale: startScale,
+        focusX: restFocus.x,
+        focusY: restFocus.y,
+        worldX: restFocus.x,
+        worldY: restFocus.y,
+      };
+    }
+    const align = ease(alignStart, alignEnd, time);
+    const cruise = ease(0.15, fadeAt, time);
+    const dive = ease(fadeAt - 0.72, finishAt, time);
+    const narrowEnd = {
+      x: width * (mobile ? 0.82 : 0.86),
+      y: height * (mobile ? 0.28 : 0.22),
+    };
+    const door = doorTarget ?? narrowEnd;
+    const worldX = mix(mix(restFocus.x, narrowEnd.x, cruise), door.x, Math.max(align, dive));
+    const worldY = mix(mix(restFocus.y, narrowEnd.y, cruise), door.y, Math.max(align, dive));
+    const focusX = mix(mix(restFocus.x, width * 0.64, cruise), door.x, Math.max(align * 0.7, dive));
+    const focusY = mix(mix(restFocus.y, height * 0.36, cruise), door.y, Math.max(align * 0.7, dive));
+    const scale = mix(mix(startScale, mobile ? 1.10 : 1.26, cruise), mobile ? 2.20 : 2.55, dive);
+    return { align, formed, scale, focusX, focusY, worldX, worldY };
+  }
+
+  function applyCamera(cam) {
+    ctx.translate(cam.focusX, cam.focusY);
+    ctx.scale(cam.scale, cam.scale);
+    ctx.translate(-cam.worldX, -cam.worldY);
+  }
+
+  function toWorld(cam, x, y) {
+    return [
+      cam.worldX + (x - cam.focusX) / cam.scale,
+      cam.worldY + (y - cam.focusY) / cam.scale,
+    ];
   }
 
   function point(pair) {
@@ -248,7 +313,9 @@
   function layout(cam) {
     const mobile = width < 720;
     const path = landing?.path ?? [];
-    const door = landing ? point(landing.threshold) : { x: width * 0.78, y: height * 0.24 };
+    const door = doorTarget
+      ? { x: doorTarget.x, y: doorTarget.y }
+      : landing ? point(landing.threshold) : { x: width * 0.78, y: height * 0.24 };
     const stair = path[1] ? point(path[1]) : { x: door.x, y: door.y + height * 0.08 };
     const midStair = path[2] ? point(path[2]) : { x: mix(door.x, width * 0.5, 0.45), y: mix(door.y, height * 0.86, 0.55) };
     const stairFoot = path[path.length - 1]
@@ -256,9 +323,9 @@
       : { x: width * 0.50, y: height * 0.98 };
 
     const introOrigin = { x: width * 0.50, y: height * (mobile ? 0.985 : 0.975) };
-    const introFork = { x: width * (mobile ? 0.50 : 0.48), y: height * (mobile ? 0.62 : 0.56) };
-    const introBroad = { x: width * (mobile ? 0.12 : 0.09), y: height * (mobile ? 0.34 : 0.30) };
-    const introNarrow = { x: width * (mobile ? 0.76 : 0.80), y: height * (mobile ? 0.30 : 0.26) };
+    const introFork = { x: width * (mobile ? 0.50 : 0.47), y: height * (mobile ? 0.66 : 0.60) };
+    const introBroad = { x: width * (mobile ? 0.07 : 0.04), y: height * (mobile ? 0.34 : 0.30) };
+    const introNarrow = { x: width * (mobile ? 0.82 : 0.86), y: height * (mobile ? 0.28 : 0.22) };
 
     const origin = {
       x: mix(introOrigin.x, stairFoot.x, cam.align),
@@ -277,12 +344,12 @@
       y: mix(introNarrow.y, door.y, cam.align),
     };
     const narrowCtrlA = {
-      x: mix(fork.x + width * 0.11, mix(fork.x, stair.x, 0.55), cam.align),
-      y: mix(fork.y - height * 0.07, mix(fork.y, stair.y, 0.55), cam.align),
+      x: mix(fork.x + width * 0.16, mix(fork.x, stair.x, 0.55), cam.align),
+      y: mix(fork.y - height * 0.09, mix(fork.y, stair.y, 0.55), cam.align),
     };
     const narrowCtrlB = {
-      x: mix(introNarrow.x - width * 0.05, mix(stair.x, door.x, 0.7), cam.align),
-      y: mix(introNarrow.y + height * 0.09, mix(stair.y, door.y, 0.55), cam.align),
+      x: mix(introNarrow.x - width * 0.04, mix(stair.x, door.x, 0.7), cam.align),
+      y: mix(introNarrow.y + height * 0.10, mix(stair.y, door.y, 0.55), cam.align),
     };
     return {
       origin,
@@ -301,8 +368,8 @@
       ],
       broad: [
         fork,
-        { x: mix(fork.x, broadEnd.x, 0.30) - width * 0.035, y: mix(fork.y, broadEnd.y, 0.24) },
-        { x: mix(fork.x, broadEnd.x, 0.70) - width * 0.015, y: mix(fork.y, broadEnd.y, 0.72) },
+        { x: mix(fork.x, broadEnd.x, 0.28) - width * 0.07, y: mix(fork.y, broadEnd.y, 0.22) },
+        { x: mix(fork.x, broadEnd.x, 0.68) - width * 0.03, y: mix(fork.y, broadEnd.y, 0.70) },
         broadEnd,
       ],
       narrow: [fork, narrowCtrlA, narrowCtrlB, narrowEnd],
@@ -344,32 +411,32 @@
     if (item.part === "legL" || item.part === "footL") {
       const hipY = 0.518;
       const angle = swing * 0.46;
-      const dx = x + 0.044;
+      const dx = x + 0.052;
       const dy = y - hipY;
-      x = -0.044 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      x = -0.052 + dx * Math.cos(angle) - dy * Math.sin(angle);
       y = hipY + dx * Math.sin(angle) + dy * Math.cos(angle);
       if (item.part === "footL") y -= Math.max(0, swing) * 0.018;
     } else if (item.part === "legR" || item.part === "footR") {
       const hipY = 0.518;
       const angle = -swing * 0.46;
-      const dx = x - 0.044;
+      const dx = x - 0.052;
       const dy = y - hipY;
-      x = 0.044 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      x = 0.052 + dx * Math.cos(angle) - dy * Math.sin(angle);
       y = hipY + dx * Math.sin(angle) + dy * Math.cos(angle);
       if (item.part === "footR") y -= Math.max(0, -swing) * 0.018;
     } else if (item.part === "armL" || item.part === "handL") {
       const shoulderY = 0.210;
       const angle = -swing * 0.38;
-      const dx = x + 0.122;
+      const dx = x + 0.148;
       const dy = y - shoulderY;
-      x = -0.122 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      x = -0.148 + dx * Math.cos(angle) - dy * Math.sin(angle);
       y = shoulderY + dx * Math.sin(angle) + dy * Math.cos(angle);
     } else if (item.part === "armR" || item.part === "handR") {
       const shoulderY = 0.210;
       const angle = swing * 0.38;
-      const dx = x - 0.122;
+      const dx = x - 0.148;
       const dy = y - shoulderY;
-      x = 0.122 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      x = 0.148 + dx * Math.cos(angle) - dy * Math.sin(angle);
       y = shoulderY + dx * Math.sin(angle) + dy * Math.cos(angle);
     } else if (item.part === "torso" || item.part === "chest" || item.part === "hem" || item.part === "shoulders") {
       x += swing * 0.012;
@@ -397,11 +464,13 @@
       const startDepth = kind === "stem" ? 0 : forkDepth;
       const endDepth = kind === "stem" ? forkDepth : 1;
       for (let i = 0; i <= samples; i++) {
-        const depth = mix(startDepth, endDepth, i / samples);
+        const along = i / samples;
+        const depth = mix(startDepth, endDepth, along);
         const [x, y, half] = pathPoint(kind === "stem" ? "stem" : kind, depth, 0, cam);
         const strength = kind === "narrow" ? 0.32 : kind === "broad" ? 0.20 : 0.22;
-        glow(x, y, half * (kind === "narrow" ? 3.1 : 2.5), half * 1.45, amber, opacity * strength);
-        glow(x, y, half * 1.15, half * 0.72, ivory, opacity * (kind === "narrow" ? 0.14 : 0.08));
+        const forkSoft = kind === "stem" ? 1 : mix(0.28, 1, clamp(along / 0.26));
+        glow(x, y, half * (kind === "narrow" ? 2.4 : 2.05) * forkSoft, half * 1.2, amber, opacity * strength * forkSoft);
+        glow(x, y, half * 1.05, half * 0.64, ivory, opacity * (kind === "narrow" ? 0.14 : 0.08) * forkSoft);
       }
     }
   }
@@ -445,10 +514,11 @@
     const far = walker.lead ? (mobile ? 26 : 34) : (mobile ? 12 : 15);
     let scale = mix(near, far, depth ** 0.92) * walker.size;
     if (walker.lead && pilgrim) {
-      const land = reducedMotion.matches ? 1 : ease(alignStart, fadeAt, time);
-      x = mix(x, pilgrim.x, land);
-      y = mix(y, pilgrim.feetY, land);
-      scale = mix(scale, pilgrim.height, land);
+      const land = reducedMotion.matches ? 0 : ease(alignStart, fadeAt, time);
+      const [pilgrimX, pilgrimY] = toWorld(cam, pilgrim.x, pilgrim.feetY);
+      x = mix(x, pilgrimX, land);
+      y = mix(y, pilgrimY, land);
+      scale = mix(scale, pilgrim.height / Math.max(0.35, cam.scale), land);
     }
     const phase = walker.phase + time * walker.cadence;
     const walking = !reducedMotion.matches;
@@ -462,7 +532,7 @@
       paintGrain(
         item,
         time,
-        x + lx * scale * 0.58 + sway,
+        x + lx * scale * 0.88 + sway,
         y - (1 - ly) * scale,
         pixelBase + item.size * (walker.lead ? 1.6 : 1.2),
         appear * fade * (walker.lane === "narrow" || walker.lead ? 0.98 : 0.88),
@@ -528,13 +598,21 @@
 
     revealWords(time, gentle, gentle ? 0.2 : writeEnd);
     const cam = camera(time, gentle);
+    const dive = gentle ? 0 : ease(fadeAt - 0.72, finishAt, time);
+    const door = doorTarget ?? { x: width * 0.78, y: height * 0.36 };
+    intro.style.setProperty("--intro-door-x", `${(door.x / Math.max(1, width)) * 100}%`);
+    intro.style.setProperty("--intro-door-y", `${(door.y / Math.max(1, height)) * 100}%`);
+    intro.style.setProperty("--intro-dive-scale", String(1 + dive * 0.62));
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
+    ctx.save();
+    applyCamera(cam);
     drawAtmosphere(time, cam);
-    revealArtwork(time, gentle);
     drawPaths(time, cam);
     drawWalkers(time, cam);
+    ctx.restore();
+    revealArtwork(time, gentle);
     frame = requestAnimationFrame(draw);
   }
 
@@ -544,13 +622,20 @@
     clearTimeout(timeout);
     frame = 0;
     timeout = 0;
+    intro.style.removeProperty("--intro-door-x");
+    intro.style.removeProperty("--intro-door-y");
+    intro.style.removeProperty("--intro-dive-scale");
     if (scripture) {
       scripture.hidden = true;
       scripture.classList.remove("is-settling");
       scripture.getAnimations().forEach(animation => animation.cancel());
     }
     written = 0;
-    for (const word of words) word.classList.remove("is-written");
+    if (scripture) {
+      scripture.querySelectorAll(".home-intro-narrow-verse").forEach((verse, index) => {
+        verse.textContent = verseTexts[index] ?? verse.textContent;
+      });
+    }
   }
 
   function play() {
