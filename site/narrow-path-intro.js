@@ -7,7 +7,6 @@
   const { canvas, ctx, intro, artwork, reducedMotion, tokens } = genesis;
   const { black, night, mist, amber, ivory, clear } = tokens;
   const scripture = intro.querySelector(".home-intro-narrow-scripture");
-  const homepageVerse = document.querySelector(".hero > .hero-verse");
   const words = [];
   const clamp = n => Math.max(0, Math.min(1, n));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -16,25 +15,21 @@
     return t * t * (3 - 2 * t);
   };
 
-  const writeStart = 0.45;
-  const zoomStart = 6.35;
-  const zoomEnd = 8.55;
-  const pathsStart = 8.15;
-  const pathsEnd = 10.7;
-  const walkStart = 10.9;
-  const revealStart = 12.55;
-  const writeEnd = 13.55;
-  const arriveAt = 13.7;
-  const settleStart = 13.55;
-  const fadeAt = 15.15;
-  const finishAt = 16.05;
-  const reducedHold = 3.6;
-  const reducedSettle = 0.35;
-  const reducedFade = 4.7;
-  const reducedFinish = 5.55;
+  const writeStart = 0.38;
+  const writeEnd = 10.95;
+  const pathsStart = 0.18;
+  const pathsFormed = 1.85;
+  const walkersStart = 1.35;
+  const alignStart = 8.45;
+  const alignEnd = 10.95;
+  const revealStart = 9.55;
+  const fadeAt = 11.18;
+  const finishAt = 12;
+  const reducedHold = 3.4;
+  const reducedFade = 4.55;
+  const reducedFinish = 5.4;
+  const forkDepth = 0.42;
 
-  // Cloaked figure measured in the landscape hero. The portrait hero has no
-  // painted figure, so the particle man lands on the stair approach to the gate.
   const pilgrims = {
     landscape: { x: 0.698, head: 0.652, feet: 0.812 },
     portrait: { x: 0.528, head: 0.575, feet: 0.692 },
@@ -67,64 +62,85 @@
     return grains;
   }
 
-  function fillBox(x0, y0, x1, y1, count, extra) {
+  function fillCapsule(x0, y0, x1, y1, radius, count, extra) {
     const grains = [];
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const length = Math.hypot(dx, dy) || 1;
+    const nx = -dy / length;
+    const ny = dx / length;
     for (let i = 0; i < count; i++) {
-      grains.push(grain(mix(x0, x1, random()), mix(y0, y1, random()), extra));
+      const along = random();
+      const across = (random() * 2 - 1) * radius * (0.42 + 0.58 * random());
+      grains.push(grain(x0 + dx * along + nx * across, y0 + dy * along + ny * across, extra));
     }
     return grains;
   }
 
-  const figure = [
-    ...fillEllipse(0.02, 0.11, 0.13, 0.12, 420, { part: "head" }),
-    ...fillBox(-0.05, 0.20, 0.08, 0.27, 70, { part: "neck" }),
-    ...fillEllipse(0.04, 0.33, 0.34, 0.09, 380, { part: "shoulders" }),
-    ...fillEllipse(-0.30, 0.50, 0.08, 0.22, 180, { part: "arm" }),
-    ...fillEllipse(0.36, 0.48, 0.09, 0.23, 210, { part: "arm" }),
-    ...fillBox(-0.18, 0.36, 0.24, 0.68, 460, { part: "torso" }),
-    ...fillBox(-0.16, 0.66, -0.02, 0.97, 200, { part: "leg" }),
-    ...fillBox(0.06, 0.66, 0.22, 0.97, 200, { part: "leg" }),
-    ...fillBox(-0.18, 0.95, -0.01, 1.00, 50, { part: "foot" }),
-    ...fillBox(0.05, 0.95, 0.24, 1.00, 50, { part: "foot" }),
-  ];
+  function buildSilhouette(detail) {
+    const lead = detail === "lead";
+    const n = lead ? 1 : 0.58;
+    const robe = lead ? 1.16 : 1.04;
+    return [
+      ...fillEllipse(0.000, 0.070, 0.044 * robe, 0.054, Math.round(130 * n), { part: "head" }),
+      ...fillCapsule(0.000, 0.118, 0.000, 0.170, 0.022, Math.round(42 * n), { part: "neck" }),
+      ...fillEllipse(0.000, 0.196, 0.132 * robe, 0.032, Math.round(100 * n), { part: "shoulders" }),
+      ...fillEllipse(0.000, 0.286, 0.112 * robe, 0.088, Math.round(140 * n), { part: "chest" }),
+      ...fillCapsule(-0.012, 0.246, 0.008, 0.508, 0.096 * robe, Math.round(180 * n), { part: "torso" }),
+      ...fillEllipse(0.000, 0.512, 0.124 * robe, 0.050, Math.round(86 * n), { part: "hem" }),
+      ...fillCapsule(-0.122, 0.210, -0.170, 0.458, 0.024, Math.round(78 * n), { part: "armL", side: -1 }),
+      ...fillCapsule(0.122, 0.210, 0.174, 0.452, 0.024, Math.round(78 * n), { part: "armR", side: 1 }),
+      ...fillEllipse(-0.178, 0.470, 0.020, 0.026, Math.round(22 * n), { part: "handL", side: -1 }),
+      ...fillEllipse(0.182, 0.464, 0.020, 0.026, Math.round(22 * n), { part: "handR", side: 1 }),
+      ...fillCapsule(-0.044, 0.518, -0.056, 0.952, 0.028, Math.round(92 * n), { part: "legL", side: -1 }),
+      ...fillCapsule(0.044, 0.518, 0.058, 0.952, 0.028, Math.round(92 * n), { part: "legR", side: 1 }),
+      ...fillEllipse(-0.060, 0.978, 0.036, 0.016, Math.round(26 * n), { part: "footL", side: -1 }),
+      ...fillEllipse(0.064, 0.978, 0.036, 0.016, Math.round(26 * n), { part: "footR", side: 1 }),
+    ];
+  }
 
-  const miniFigure = [
-    ...fillEllipse(0.00, 0.12, 0.20, 0.14, 34),
-    ...fillEllipse(0.00, 0.30, 0.28, 0.10, 22),
-    ...fillBox(-0.18, 0.28, 0.18, 0.64, 40),
-    ...fillBox(-0.22, 0.34, -0.12, 0.62, 10),
-    ...fillBox(0.12, 0.34, 0.22, 0.62, 10),
-    ...fillBox(-0.16, 0.62, -0.02, 1.00, 14),
-    ...fillBox(0.02, 0.62, 0.16, 1.00, 14),
-  ];
+  const leadCloud = buildSilhouette("lead");
+  const crowdCloud = buildSilhouette("crowd");
+  const ambient = Array.from({ length: 170 }, () => grain(random(), random()));
+  const pathDust = Array.from({ length: 2400 }, (_, index) => {
+    const lane = index < 520 ? "stem" : index < 1120 ? "narrow" : "broad";
+    return {
+      lane,
+      depth: random(),
+      spread: (random() ** 0.78) * (random() < 0.5 ? -1 : 1),
+      size: random(),
+      drift: random(),
+      delay: random() * 0.9,
+      originX: random(),
+      originY: random(),
+    };
+  });
 
-  const ambient = Array.from({ length: 180 }, () => grain(random(), random()));
-  const pathDust = Array.from({ length: 1500 }, (_, index) => ({
-    lane: index < 520 ? "narrow" : "broad",
-    depth: random(),
-    spread: random() * 2 - 1,
-    size: random(),
-    drift: random(),
-    delay: random() * 0.85,
-    originX: random(),
-    originY: random(),
-  }));
-  const broadWalkers = Array.from({ length: 22 }, (_, index) => ({
-    lane: "broad",
-    offset: index / 22,
-    speed: 0.028 + random() * 0.018,
-    spread: (random() - 0.5) * 0.72,
-    size: 0.72 + random() * 0.28,
-    phase: random() * Math.PI * 2,
-  }));
-  const narrowWalkers = Array.from({ length: 3 }, (_, index) => ({
+  function makeWalkers(lane, count, extras = {}) {
+    return Array.from({ length: count }, (_, index) => ({
+      lane,
+      offset: (index + 0.18 + random() * 0.5) / count,
+      speed: (extras.speed ?? 0.046) + random() * 0.016,
+      spread: (random() - 0.5) * (extras.spread ?? 0.62),
+      size: (extras.size ?? 0.86) + random() * 0.22,
+      phase: random() * Math.PI * 2,
+      cadence: 6.4 + random() * 1.8,
+    }));
+  }
+
+  const stemWalkers = makeWalkers("stem", 10, { spread: 0.62, size: 0.96, speed: 0.040 });
+  const broadWalkers = makeWalkers("broad", 36, { spread: 0.76, size: 0.82, speed: 0.050 });
+  const narrowWalkers = makeWalkers("narrow", 3, { spread: 0.18, size: 0.92, speed: 0.042 });
+  const leadWalker = {
     lane: "narrow",
-    offset: 0.18 + index * 0.22,
-    speed: 0.034 + random() * 0.012,
-    spread: (random() - 0.5) * 0.28,
-    size: 0.78 + random() * 0.18,
-    phase: random() * Math.PI * 2,
-  }));
+    offset: 0.62,
+    speed: 0.038,
+    spread: 0.02,
+    size: 1.16,
+    phase: 0.4,
+    cadence: 6.1,
+    lead: true,
+  };
 
   let width = 0;
   let height = 0;
@@ -135,7 +151,6 @@
   let timeout = 0;
   let written = 0;
   let playing = false;
-  let scriptureFlight = null;
 
   function wrapScripture() {
     if (!scripture || words.length) return;
@@ -215,148 +230,256 @@
     ctx.fillRect(x, y, pixel, pixel);
   }
 
-  function camera(time, gentle) {
-    const zoomOut = gentle ? 1 : ease(zoomStart, zoomEnd, time);
-    const walk = gentle ? 1 : ease(walkStart, arriveAt, time);
-    const closeHeight = width < 560
-      ? Math.max(height * 0.92, width * 1.78)
-      : Math.min(height * 1.18, width * 1.08);
-    const farHeight = Math.min(height * 0.36, width * 0.54);
-    const standingHeight = mix(closeHeight, farHeight, zoomOut);
-    const figureHeight = mix(standingHeight, pilgrim?.height ?? standingHeight, walk);
-    const figureX = mix(
-      mix(width * 0.38, width * (width < 560 ? 0.34 : 0.40), zoomOut),
-      pilgrim?.x ?? width * 0.5,
-      walk,
-    );
-    const closeTop = width < 560 ? height * 0.50 : height * 0.34;
-    const standingTop = mix(closeTop, height * (width < 560 ? 0.66 : 0.58), zoomOut);
-    const figureTop = mix(standingTop, pilgrim?.headY ?? standingTop, walk);
-    const rise = gentle ? 1 : ease(settleStart, fadeAt, time);
-    return { zoomOut, walk, rise, figureHeight, figureX, figureTop };
+  function bezier(p0, p1, p2, p3, t) {
+    const u = 1 - t;
+    return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
   }
 
-  function projectFigure(cam, item) {
-    const bob = cam.walk > 0 && cam.walk < 1 ? Math.sin(cam.walk * Math.PI * 10) * cam.figureHeight * 0.012 : 0;
-    return [
-      cam.figureX + item.x * cam.figureHeight * 0.52,
-      cam.figureTop + item.y * cam.figureHeight + bob,
-    ];
+  function camera(time, gentle) {
+    const align = gentle ? 1 : ease(alignStart, alignEnd, time);
+    const formed = gentle ? 1 : ease(pathsStart, pathsFormed, time);
+    return { align, formed };
+  }
+
+  function point(pair) {
+    return Array.isArray(pair) ? { x: pair[0], y: pair[1] } : pair;
+  }
+
+  function layout(cam) {
+    const mobile = width < 720;
+    const path = landing?.path ?? [];
+    const door = landing ? point(landing.threshold) : { x: width * 0.78, y: height * 0.24 };
+    const stair = path[1] ? point(path[1]) : { x: door.x, y: door.y + height * 0.08 };
+    const midStair = path[2] ? point(path[2]) : { x: mix(door.x, width * 0.5, 0.45), y: mix(door.y, height * 0.86, 0.55) };
+    const stairFoot = path[path.length - 1]
+      ? { x: point(path[path.length - 1]).x, y: Math.min(height * 0.985, point(path[path.length - 1]).y) }
+      : { x: width * 0.50, y: height * 0.98 };
+
+    const introOrigin = { x: width * 0.50, y: height * (mobile ? 0.985 : 0.975) };
+    const introFork = { x: width * (mobile ? 0.50 : 0.48), y: height * (mobile ? 0.62 : 0.56) };
+    const introBroad = { x: width * (mobile ? 0.12 : 0.09), y: height * (mobile ? 0.34 : 0.30) };
+    const introNarrow = { x: width * (mobile ? 0.76 : 0.80), y: height * (mobile ? 0.30 : 0.26) };
+
+    const origin = {
+      x: mix(introOrigin.x, stairFoot.x, cam.align),
+      y: mix(introOrigin.y, stairFoot.y, cam.align),
+    };
+    const fork = {
+      x: mix(introFork.x, midStair.x, cam.align),
+      y: mix(introFork.y, midStair.y, cam.align),
+    };
+    const broadEnd = {
+      x: mix(introBroad.x, width * 0.08, cam.align * 0.4),
+      y: mix(introBroad.y, height * 0.36, cam.align * 0.3),
+    };
+    const narrowEnd = {
+      x: mix(introNarrow.x, door.x, cam.align),
+      y: mix(introNarrow.y, door.y, cam.align),
+    };
+    const narrowCtrlA = {
+      x: mix(fork.x + width * 0.11, mix(fork.x, stair.x, 0.55), cam.align),
+      y: mix(fork.y - height * 0.07, mix(fork.y, stair.y, 0.55), cam.align),
+    };
+    const narrowCtrlB = {
+      x: mix(introNarrow.x - width * 0.05, mix(stair.x, door.x, 0.7), cam.align),
+      y: mix(introNarrow.y + height * 0.09, mix(stair.y, door.y, 0.55), cam.align),
+    };
+    return {
+      origin,
+      fork,
+      broadEnd,
+      narrowEnd,
+      door,
+      stair,
+      midStair,
+      stairFoot,
+      stem: [
+        origin,
+        { x: mix(origin.x, fork.x, 0.34), y: mix(origin.y, fork.y, 0.40) },
+        { x: mix(origin.x, fork.x, 0.74), y: mix(origin.y, fork.y, 0.78) },
+        fork,
+      ],
+      broad: [
+        fork,
+        { x: mix(fork.x, broadEnd.x, 0.30) - width * 0.035, y: mix(fork.y, broadEnd.y, 0.24) },
+        { x: mix(fork.x, broadEnd.x, 0.70) - width * 0.015, y: mix(fork.y, broadEnd.y, 0.72) },
+        broadEnd,
+      ],
+      narrow: [fork, narrowCtrlA, narrowCtrlB, narrowEnd],
+    };
+  }
+
+  function curvePoint(curve, t) {
+    return {
+      x: bezier(curve[0].x, curve[1].x, curve[2].x, curve[3].x, t),
+      y: bezier(curve[0].y, curve[1].y, curve[2].y, curve[3].y, t),
+    };
   }
 
   function pathPoint(kind, depth, spread, cam) {
-    const feetY = Math.min(height * 0.94, cam.figureTop + cam.figureHeight * 1.02);
-    const doorX = landing ? landing.threshold[0] : width * 0.68;
-    const doorY = landing ? landing.threshold[1] : height * 0.36;
-    const align = cam.rise;
-    if (kind === "narrow") {
-      const startX = mix(cam.figureX, landing ? landing.path[landing.path.length - 1][0] : cam.figureX, align * 0.35);
-      const startY = mix(feetY, landing ? landing.path[landing.path.length - 1][1] : feetY, align);
-      const endX = mix(doorX, doorX, align);
-      const introHorizon = height * (width < 560 ? 0.62 : 0.60);
-      const endY = mix(introHorizon, doorY, align);
-      const x = mix(startX, endX, depth);
-      const y = mix(startY, endY, depth ** 0.92);
-      const half = mix(Math.max(9, width * 0.018), Math.max(3, width * 0.005), depth);
-      return [x + spread * half, y, half];
+    const geo = layout(cam);
+    const mobile = width < 720;
+    let pointOnPath;
+    let half;
+    if (kind === "stem" || depth <= forkDepth) {
+      const t = kind === "stem" ? clamp(depth / forkDepth) : depth / forkDepth;
+      pointOnPath = curvePoint(geo.stem, t);
+      half = mix(width * (mobile ? 0.18 : 0.155), width * (mobile ? 0.10 : 0.088), t);
+    } else if (kind === "broad") {
+      const t = (depth - forkDepth) / (1 - forkDepth);
+      pointOnPath = curvePoint(geo.broad, t);
+      half = mix(width * (mobile ? 0.125 : 0.112), width * (mobile ? 0.068 : 0.060), t);
+    } else {
+      const t = (depth - forkDepth) / (1 - forkDepth);
+      pointOnPath = curvePoint(geo.narrow, t);
+      half = mix(width * (mobile ? 0.032 : 0.026), width * (mobile ? 0.013 : 0.010), t);
     }
-    const startX = cam.figureX - cam.figureHeight * 0.22;
-    const endX = width * 0.12;
-    const horizonY = mix(height * (width < 560 ? 0.64 : 0.62), height * 0.40, align);
-    const x = mix(startX, endX, depth);
-    const y = mix(feetY, horizonY, depth ** 0.9);
-    const half = mix(width * 0.23, width * 0.09, depth);
-    return [x + spread * half, y, half];
+    return [pointOnPath.x + spread * half, pointOnPath.y, half];
+  }
+
+  function posePoint(item, phase, walking) {
+    let x = item.x;
+    let y = item.y;
+    const swing = walking ? Math.sin(phase) : 0.18;
+    if (item.part === "legL" || item.part === "footL") {
+      const hipY = 0.518;
+      const angle = swing * 0.46;
+      const dx = x + 0.044;
+      const dy = y - hipY;
+      x = -0.044 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      y = hipY + dx * Math.sin(angle) + dy * Math.cos(angle);
+      if (item.part === "footL") y -= Math.max(0, swing) * 0.018;
+    } else if (item.part === "legR" || item.part === "footR") {
+      const hipY = 0.518;
+      const angle = -swing * 0.46;
+      const dx = x - 0.044;
+      const dy = y - hipY;
+      x = 0.044 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      y = hipY + dx * Math.sin(angle) + dy * Math.cos(angle);
+      if (item.part === "footR") y -= Math.max(0, -swing) * 0.018;
+    } else if (item.part === "armL" || item.part === "handL") {
+      const shoulderY = 0.210;
+      const angle = -swing * 0.38;
+      const dx = x + 0.122;
+      const dy = y - shoulderY;
+      x = -0.122 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      y = shoulderY + dx * Math.sin(angle) + dy * Math.cos(angle);
+    } else if (item.part === "armR" || item.part === "handR") {
+      const shoulderY = 0.210;
+      const angle = swing * 0.38;
+      const dx = x - 0.122;
+      const dy = y - shoulderY;
+      x = 0.122 + dx * Math.cos(angle) - dy * Math.sin(angle);
+      y = shoulderY + dx * Math.sin(angle) + dy * Math.cos(angle);
+    } else if (item.part === "torso" || item.part === "chest" || item.part === "hem" || item.part === "shoulders") {
+      x += swing * 0.012;
+    }
+    const bob = walking ? Math.abs(Math.sin(phase)) * 0.014 : 0;
+    return [x, y - bob];
   }
 
   function drawAtmosphere(time, cam) {
-    glow(width * 0.5, height * 0.16, width * 0.72, height * 0.26, night, 0.46);
-    glow(cam.figureX, cam.figureTop + cam.figureHeight * 0.38, cam.figureHeight * 0.42, cam.figureHeight * 0.55, amber, 0.16);
+    glow(width * 0.5, height * 0.14, width * 0.78, height * 0.28, night, 0.50);
+    const geo = layout(cam);
+    glow(geo.narrowEnd.x, geo.narrowEnd.y, width * 0.16, height * 0.12, amber, 0.10 + cam.align * 0.16);
     for (const item of ambient) {
       const drift = reducedMotion.matches ? 0 : time;
       const x = ((item.x + drift * 0.008 * item.drift) % 1) * width;
-      const y = item.y * height * 0.92;
-      paintGrain(item, time, x, y, 0.8 + item.size * 1.5, 0.14 + item.size * 0.16);
+      const y = item.y * height * 0.94;
+      paintGrain(item, time, x, y, 0.8 + item.size * 1.5, 0.12 + item.size * 0.14);
     }
   }
 
   function drawPathLight(time, cam, opacity) {
     if (opacity <= 0) return;
-    for (const kind of ["broad", "narrow"]) {
-      const samples = kind === "broad" ? 28 : 22;
+    for (const kind of ["stem", "broad", "narrow"]) {
+      const samples = kind === "broad" ? 26 : kind === "stem" ? 18 : 24;
+      const startDepth = kind === "stem" ? 0 : forkDepth;
+      const endDepth = kind === "stem" ? forkDepth : 1;
       for (let i = 0; i <= samples; i++) {
-        const depth = i / samples;
-        const [x, y, half] = pathPoint(kind, depth, 0, cam);
-        const strength = kind === "narrow" ? 0.34 : 0.22;
-        glow(x, y, half * (kind === "broad" ? 2.4 : 2.8), half * 1.35, amber, opacity * strength);
-        glow(x, y, half * 1.1, half * 0.7, ivory, opacity * (kind === "narrow" ? 0.16 : 0.08));
+        const depth = mix(startDepth, endDepth, i / samples);
+        const [x, y, half] = pathPoint(kind === "stem" ? "stem" : kind, depth, 0, cam);
+        const strength = kind === "narrow" ? 0.32 : kind === "broad" ? 0.20 : 0.22;
+        glow(x, y, half * (kind === "narrow" ? 3.1 : 2.5), half * 1.45, amber, opacity * strength);
+        glow(x, y, half * 1.15, half * 0.72, ivory, opacity * (kind === "narrow" ? 0.14 : 0.08));
       }
     }
-  }
-
-  function drawFigure(time, cam) {
-    const appear = ease(0.16, 0.8, time);
-    if (!appear) return;
-    const fade = 1 - ease(arriveAt + 0.25, fadeAt, time);
-    const closeBoost = mix(1.15, 0.78, cam.zoomOut) * mix(1, 0.72, cam.walk);
-    for (const item of figure) {
-      const [x, y] = projectFigure(cam, item);
-      if (y < (width < 560 ? height * 0.46 : height * 0.30) && cam.zoomOut < 0.35) continue;
-      const hover = reducedMotion.matches ? 0.22 : 1;
-      const sway = Math.sin(item.phase + time * (0.7 + item.drift)) * hover * mix(1.5, 0.6, cam.walk);
-      const lift = Math.cos(item.phase * 1.3 + time * 0.9) * hover * 0.6;
-      const pixel = (1.7 + item.size * 2.4) * closeBoost;
-      paintGrain(item, time, x + sway, y + lift, pixel, appear * fade * (0.62 + item.size * 0.38));
-    }
-    ctx.globalAlpha = 1;
   }
 
   function drawPaths(time, cam) {
-    if (!reducedMotion.matches && time < pathsStart) return;
-    const formed = reducedMotion.matches ? 1 : ease(pathsStart, pathsEnd, time);
-    const fade = 1 - ease(arriveAt, fadeAt, time);
+    const formed = cam.formed;
+    const fade = 1 - ease(fadeAt - 0.15, finishAt, time);
     drawPathLight(time, cam, formed * fade);
     for (const item of pathDust) {
-      const released = reducedMotion.matches ? 1 : ease(pathsStart + item.delay * 0.4, pathsStart + 0.65 + item.delay * 0.35, time);
+      const released = reducedMotion.matches ? 1 : ease(pathsStart + item.delay * 0.35, pathsStart + 0.55 + item.delay * 0.3, time);
       if (!released) continue;
-      const gather = reducedMotion.matches ? 1 : ease(pathsStart + 0.28 + item.delay * 0.25, pathsEnd + item.delay * 0.12, time);
-      const travel = cam.walk * (item.lane === "narrow" ? 0.55 : 0.08);
-      const depth = clamp(item.depth * 0.94 + travel);
+      const gather = reducedMotion.matches ? 1 : ease(pathsStart + 0.2 + item.delay * 0.22, pathsFormed + item.delay * 0.1, time);
+      const travel = reducedMotion.matches ? 0 : cam.align * (item.lane === "narrow" ? 0.16 : 0.03);
+      const depth = item.lane === "stem"
+        ? clamp(item.depth * forkDepth)
+        : clamp(forkDepth + item.depth * (1 - forkDepth) * 0.98 + travel);
       const [pathX, pathY] = pathPoint(item.lane, depth, item.spread, cam);
       const originX = item.originX * width;
-      const originY = mix(height * 0.48, Math.min(height * 0.94, cam.figureTop + cam.figureHeight), item.originY);
+      const originY = mix(height * 0.42, height * 0.96, item.originY);
       const x = mix(originX, pathX, gather);
       const y = mix(originY, pathY, gather);
-      const pixel = mix(2.2 + item.size * 2.0, (item.lane === "narrow" ? 1.6 : 1.2) + item.size * 1.9, gather);
-      const laneOpacity = item.lane === "narrow" ? 0.96 : 0.78;
-      paintGrain(item, time, x, y, pixel, released * fade * laneOpacity * mix(0.28, 1, gather));
+      const pixel = mix(2.0 + item.size * 1.8, (item.lane === "narrow" ? 1.45 : 1.2) + item.size * 1.7, gather);
+      const laneOpacity = item.lane === "narrow" ? 0.96 : item.lane === "broad" ? 0.76 : 0.82;
+      paintGrain(item, time, x, y, pixel, released * fade * laneOpacity * mix(0.22, 1, gather));
     }
     ctx.globalAlpha = 1;
   }
 
-  function drawWalkers(time, cam) {
-    if (!reducedMotion.matches && time < pathsEnd - 0.4) return;
-    const appear = reducedMotion.matches ? 1 : ease(pathsEnd - 0.4, pathsEnd + 0.5, time);
-    const fade = 1 - ease(arriveAt, fadeAt, time);
-    const walkers = [...broadWalkers, ...narrowWalkers];
-    for (const walker of walkers) {
-      const travel = reducedMotion.matches ? 0 : time * walker.speed;
-      const depth = (walker.offset + travel) % 1;
-      const [x, y] = pathPoint(walker.lane, depth, walker.spread, cam);
-      const scale = mix(width < 560 ? 26 : 34, width < 560 ? 13 : 17, depth) * walker.size;
-      const bob = reducedMotion.matches ? 0 : Math.sin(time * 7 + walker.phase) * 1.4;
-      glow(x, y - scale * 0.45, scale * 0.55, scale * 0.85, amber, appear * fade * 0.22);
-      for (const item of miniFigure) {
-        paintGrain(
-          item,
-          time,
-          x + item.x * scale * 0.62,
-          y - (1 - item.y) * scale + bob,
-          1.25 + item.size * 1.5,
-          appear * fade * (walker.lane === "narrow" ? 0.98 : 0.88),
-        );
-      }
+  function drawWalkerFigure(walker, time, cam, appear, fade, cloud) {
+    const travel = reducedMotion.matches ? 0 : time * walker.speed;
+    let depth = (walker.offset + travel) % 1;
+    if (walker.lane === "stem") depth *= forkDepth;
+    else depth = forkDepth + depth * (1 - forkDepth);
+    if (walker.lead) {
+      const arrive = reducedMotion.matches ? 0.94 : mix(0.62, 0.985, ease(alignStart, fadeAt, time));
+      depth = mix(depth, arrive, ease(alignStart - 0.4, fadeAt, time));
     }
+    let [x, y] = pathPoint(walker.lane, depth, walker.spread, cam);
+    const mobile = width < 720;
+    const near = walker.lead ? (mobile ? 72 : 102) : (mobile ? 32 : 44);
+    const far = walker.lead ? (mobile ? 26 : 34) : (mobile ? 12 : 15);
+    let scale = mix(near, far, depth ** 0.92) * walker.size;
+    if (walker.lead && pilgrim) {
+      const land = reducedMotion.matches ? 1 : ease(alignStart, fadeAt, time);
+      x = mix(x, pilgrim.x, land);
+      y = mix(y, pilgrim.feetY, land);
+      scale = mix(scale, pilgrim.height, land);
+    }
+    const phase = walker.phase + time * walker.cadence;
+    const walking = !reducedMotion.matches;
+    glow(x, y + scale * 0.02, scale * 0.42, scale * 0.10, amber, appear * fade * 0.30);
+    glow(x, y - scale * 0.48, scale * 0.38, scale * 0.62, amber, appear * fade * (walker.lead ? 0.20 : 0.12));
+    const pixelBase = walker.lead ? 1.2 : 1.02;
+    for (const item of cloud) {
+      const [lx, ly] = posePoint(item, phase, walking);
+      const hover = reducedMotion.matches ? 0.12 : 0.55;
+      const sway = Math.sin(item.phase + time * (0.8 + item.drift)) * hover * (walker.lead ? 0.7 : 0.35);
+      paintGrain(
+        item,
+        time,
+        x + lx * scale * 0.58 + sway,
+        y - (1 - ly) * scale,
+        pixelBase + item.size * (walker.lead ? 1.6 : 1.2),
+        appear * fade * (walker.lane === "narrow" || walker.lead ? 0.98 : 0.88),
+      );
+    }
+  }
+
+  function drawWalkers(time, cam) {
+    if (!reducedMotion.matches && time < walkersStart) return;
+    const appear = reducedMotion.matches ? 1 : ease(walkersStart, walkersStart + 0.7, time);
+    const fade = 1 - ease(fadeAt, finishAt, time);
+    const crowdFade = fade * (1 - cam.align * 0.12);
+    for (const walker of stemWalkers) drawWalkerFigure(walker, time, cam, appear, crowdFade, crowdCloud);
+    for (const walker of broadWalkers) drawWalkerFigure(walker, time, cam, appear, crowdFade, crowdCloud);
+    for (const walker of narrowWalkers) drawWalkerFigure(walker, time, cam, appear, fade, crowdCloud);
+    const leadFade = 1 - ease(fadeAt + 0.12, finishAt, time);
+    drawWalkerFigure(leadWalker, time, cam, appear, leadFade, leadCloud);
     ctx.globalAlpha = 1;
   }
 
@@ -370,7 +493,7 @@
     glow(x, middle, doorWidth * 2.8, doorHeight * 1.1, amber, revealed * 0.30);
     ctx.save();
     ctx.globalCompositeOperation = "destination-out";
-    glow(x, middle, doorWidth * mix(1.1, 3.6, revealed), doorHeight * mix(0.7, 1.7, revealed), black, revealed * 0.97, 0.42);
+    glow(x, middle, doorWidth * mix(1.1, 3.2, revealed), doorHeight * mix(0.7, 1.55, revealed), black, revealed * 0.97, 0.42);
     if (pilgrim) {
       glow(pilgrim.x, (pilgrim.headY + pilgrim.feetY) / 2, pilgrim.height * 0.55, pilgrim.height * 0.72, black, revealed * 0.94, 0.38);
     }
@@ -382,39 +505,10 @@
       const c = path[Math.min(2, path.length - 1)];
       const px = mix(mix(a[0], b[0], depth), c[0], depth * 0.45);
       const py = mix(mix(a[1], b[1], depth), c[1], depth * 0.45);
-      glow(px, py, doorWidth * 0.9 + depth * pathWidth * 0.95, doorHeight * 0.52, black, revealed * 0.78);
+      glow(px, py, doorWidth * 0.9 + depth * pathWidth * 0.72, doorHeight * 0.42, black, revealed * 0.82);
     }
-    glow(width * 0.5, height * 0.55, width * mix(0.2, 0.85, revealed), height * mix(0.2, 0.8, revealed), black, revealed * 0.55);
+    glow(width * 0.5, height * 0.58, width * mix(0.08, 0.28, revealed), height * mix(0.08, 0.22, revealed), black, revealed * 0.18);
     ctx.restore();
-  }
-
-  function settleScripture(time, gentle) {
-    if (!scripture || !homepageVerse) return;
-    const startAt = gentle ? reducedSettle : settleStart;
-    if (time < startAt) return;
-    if (!scriptureFlight) {
-      scripture.classList.add("is-settling");
-      const from = scripture.getBoundingClientRect();
-      const landingVerse = scripture.querySelectorAll(".home-intro-narrow-verse")[1] || scripture;
-      const fromVerse = landingVerse.getBoundingClientRect();
-      const target = (homepageVerse.querySelector("p") || homepageVerse).getBoundingClientRect();
-      const introSize = parseFloat(getComputedStyle(landingVerse).fontSize) || 1;
-      const homeSize = parseFloat(getComputedStyle(homepageVerse.querySelector("p") || homepageVerse).fontSize) || introSize;
-      const scale = Math.min(1, Math.max(0.58, homeSize / introSize));
-      const originX = from.left + from.width / 2;
-      const originY = from.top + from.height / 2;
-      const scaledX = originX + ((fromVerse.left + fromVerse.width / 2) - originX) * scale;
-      const scaledY = originY + ((fromVerse.top + fromVerse.height / 2) - originY) * scale;
-      const dx = (target.left + target.width / 2) - scaledX;
-      const dy = (target.top + target.height / 2) - scaledY;
-      scriptureFlight = scripture.animate([
-        { transform: "translate(0px, 0px) scale(1)" },
-        { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
-      ], { duration: (gentle ? reducedFade - reducedSettle : fadeAt - settleStart) * 1000, fill: "both", easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-      scriptureFlight.pause();
-    }
-    const duration = (gentle ? reducedFade - reducedSettle : fadeAt - settleStart) * 1000;
-    scriptureFlight.currentTime = Math.max(0, Math.min(duration, (time - startAt) * 1000));
   }
 
   function draw(now) {
@@ -438,11 +532,9 @@
     ctx.fillStyle = black;
     ctx.fillRect(0, 0, width, height);
     drawAtmosphere(time, cam);
-    if (gentle || time >= pathsStart) drawPaths(time, cam);
-    if (gentle || time >= pathsEnd - 0.4) drawWalkers(time, cam);
     revealArtwork(time, gentle);
-    drawFigure(time, cam);
-    settleScripture(time, gentle);
+    drawPaths(time, cam);
+    drawWalkers(time, cam);
     frame = requestAnimationFrame(draw);
   }
 
@@ -452,8 +544,6 @@
     clearTimeout(timeout);
     frame = 0;
     timeout = 0;
-    scriptureFlight?.cancel();
-    scriptureFlight = null;
     if (scripture) {
       scripture.hidden = true;
       scripture.classList.remove("is-settling");
@@ -489,8 +579,6 @@
     if (!playing) return;
     genesis.resize();
     sizeCanvas();
-    scriptureFlight?.cancel();
-    scriptureFlight = null;
   }
 
   wrapScripture();

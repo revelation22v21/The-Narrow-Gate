@@ -135,13 +135,13 @@
 
 .home-intro-narrow-scripture {
   position: absolute;
-  top: max(18vh, calc(env(safe-area-inset-top) + var(--space-12)));
+  top: max(2.8vh, calc(env(safe-area-inset-top) + var(--space-4)));
   left: var(--gutter);
   right: var(--gutter);
   z-index: 1;
-  max-inline-size: min(100%, 52rem);
+  max-inline-size: min(100%, 68rem);
   margin-inline: auto;
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-2) var(--space-2);
   text-align: center;
   pointer-events: none;
   isolation: isolate;
@@ -162,28 +162,22 @@
   font-variant-caps: all-small-caps;
   letter-spacing: var(--tracking-wide);
   color: var(--ink-hero-accent);
-  transition: opacity var(--duration-intro-fade) ease-in-out;
+  opacity: 1;
 }
 
 .home-intro-narrow-verse {
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(var(--text-28), 3.2vw, var(--text-36));
+  font-size: clamp(var(--text-20), 1.85vw, var(--text-28));
   line-height: var(--leading-verse);
   color: var(--ink-hero-primary);
   text-wrap: pretty;
   text-shadow: 0 2px 12px var(--bg-hero), 0 0 32px var(--bg-hero);
-  transition: opacity var(--duration-intro-fade) ease-in-out;
 }
 
 .home-intro-narrow-verse + .home-intro-narrow-verse {
   margin-block-start: var(--space-2);
-}
-
-.home-intro-narrow-scripture.is-settling .home-intro-narrow-ref,
-.home-intro-narrow-scripture.is-settling .home-intro-narrow-verse:not(:last-child) {
-  opacity: 0;
 }
 
 .home-intro-word {
@@ -284,19 +278,20 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .home-intro-narrow-scripture {
-    top: max(12vh, calc(env(safe-area-inset-top) + var(--space-6)));
+    top: max(2.2vh, calc(env(safe-area-inset-top) + var(--space-3)));
+    max-inline-size: min(100%, 34rem);
   }
 
   .home-intro-narrow-verse {
-    font-size: clamp(var(--text-28), 6.2vw, var(--text-36));
+    font-size: clamp(var(--text-16), 4.15vw, var(--text-20));
+    line-height: var(--leading-heading);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-intro-word,
-  .home-intro-narrow-ref,
   .home-intro-narrow-verse {
     transition: none;
   }
