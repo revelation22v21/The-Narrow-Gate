@@ -26,9 +26,6 @@
   --intro-verse-size: min(calc(var(--text-28) * 2), 12svh);
   --intro-reference-size: min(calc(var(--text-12) * 2), 5svh);
   --intro-hebrew-size: min(calc(var(--text-20) * 2), 8svh);
-  --intro-door-x: 78%;
-  --intro-door-y: 38%;
-  --intro-dive-scale: 1;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -57,8 +54,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  transform: scale(var(--intro-dive-scale));
-  transform-origin: var(--intro-door-x) var(--intro-door-y);
 }
 
 .hero-stair-particles {
@@ -138,70 +133,6 @@
   text-shadow: 0 2px 12px var(--bg-hero), 0 0 32px var(--bg-hero);
 }
 
-.home-intro-narrow-scripture {
-  position: absolute;
-  top: max(8vh, calc(env(safe-area-inset-top) + var(--space-10)));
-  left: var(--gutter);
-  right: var(--gutter);
-  z-index: 1;
-  max-inline-size: min(100%, 68rem);
-  margin-inline: auto;
-  padding: var(--space-2) var(--space-2);
-  text-align: center;
-  pointer-events: none;
-  isolation: isolate;
-  transform-origin: 50% 50%;
-}
-
-.home-intro-narrow-scripture::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--space-6)) calc(-1 * var(--space-4));
-  z-index: -1;
-  background: var(--scrim-intro-text);
-}
-
-.home-intro-narrow-ref {
-  margin: 0 0 var(--space-2);
-  font: normal var(--text-14) var(--font-sans);
-  font-variant-caps: all-small-caps;
-  letter-spacing: var(--tracking-wide);
-  color: var(--ink-hero-accent);
-  opacity: 1;
-}
-
-.home-intro-narrow-verse {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(var(--text-20), 1.85vw, var(--text-28));
-  line-height: var(--leading-verse);
-  color: var(--ink-hero-primary);
-  text-wrap: pretty;
-  text-shadow: 0 2px 12px var(--bg-hero), 0 0 32px var(--bg-hero);
-}
-
-.home-intro-narrow-verse + .home-intro-narrow-verse {
-  margin-block-start: var(--space-2);
-}
-
-.home-intro-char {
-  color: inherit;
-}
-
-.home-intro-char.is-fresh {
-  color: var(--ink-hero-accent);
-}
-
-.home-intro[data-intro="genesis"] .home-intro-narrow-scripture,
-.home-intro:not([data-intro="narrow-path"]) .home-intro-narrow-scripture {
-  display: none;
-}
-
-.home-intro[data-intro="narrow-path"] .home-intro-captions {
-  display: none;
-}
-
 .home-intro-skip {
   min-block-size: 44px;
   padding: var(--space-2) var(--space-4);
@@ -279,25 +210,6 @@
     --intro-verse-size: min(calc(var(--text-28) * 2), 9svh);
     --intro-reference-size: min(calc(var(--text-12) * 2), 4.6svh);
     --intro-hebrew-size: min(calc(var(--text-20) * 2), 7.8svh);
-  }
-}
-
-@media (max-width: 720px) {
-  .home-intro-narrow-scripture {
-    top: max(6vh, calc(env(safe-area-inset-top) + var(--space-8)));
-    max-inline-size: min(100%, 34rem);
-  }
-
-  .home-intro-narrow-verse {
-    font-size: clamp(var(--text-16), 4.15vw, var(--text-20));
-    line-height: var(--leading-heading);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-intro-char,
-  .home-intro-narrow-verse {
-    transition: none;
   }
 }
 

@@ -1,7 +1,6 @@
 # Compatibility for cached copies of the homepage.
-# Do not rewrite /home-intro.js: that file is the intro controller fallback.
-# The homepage loads /home-intro-switcher.js so cached copies of an older
-# /home-intro.js rewrite cannot hide the Εἰσέλθετε replay button.
+# Do not rewrite /home-intro.js onto another file: a leftover rewrite can
+# shadow a real asset on Cloudflare Pages.
 /home-intro.css /genesis-intro-label.css 200
 /genesis-intro.css /genesis-intro-label.css 200
 /genesis-intro-gate.css /genesis-intro-label.css 200
