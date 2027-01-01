@@ -49,6 +49,7 @@ PAGES = [
     ("blog", "/blog/", "blog/index.html"),
     ("sermons", "/sermons/", "sermons/index.html"),
     ("apologetics", "/apologetics/", "apologetics/index.html"),
+    ("interactive", "/interactive/", "interactive/index.html"),
     ("case-list", CASE_LIST_ROUTE, "apologetics/challenge/index.html"),
     *((key, route, f"apologetics/challenge/{key}/index.html") for key, route in CASE_ROUTES.items()),
     ("bible", "/bible/", "bible/index.html"),
@@ -122,7 +123,7 @@ def check_static_structure(fail) -> None:
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
-        if key in ("bible", "case-list") or key in CASE_ROUTES:
+        if key in ("bible", "case-list", "interactive") or key in CASE_ROUTES:
             expected_active = "/apologetics/"
         elif key == "support":
             expected_active = "/contact/"

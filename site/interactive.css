@@ -1,0 +1,263 @@
+/* Interactive Scripture studies — tokens only. */
+
+.interactive-page {
+  width: min(100%, var(--measure-wide));
+  margin-inline: auto;
+  padding: var(--space-page-top) var(--gutter) var(--space-20);
+}
+
+.interactive-heading {
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.study-menu {
+  margin: 0 0 var(--space-8);
+}
+
+.study-menu-label {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-muted);
+}
+
+.study-menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-menu-btn {
+  appearance: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-16);
+  cursor: pointer;
+}
+
+.study-menu-btn[aria-current="true"] {
+  border-color: var(--ink-accent);
+  color: var(--ink-accent);
+}
+
+.study-passage {
+  margin: 0 0 var(--space-8);
+  border-top: var(--border-width) solid var(--hairline);
+  border-bottom: var(--border-width) solid var(--hairline);
+  padding-block: var(--space-4);
+}
+
+.study-passage summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-accent);
+}
+
+.study-passage .verse-list {
+  margin-top: var(--space-4);
+}
+
+.study-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, var(--interactive-panel-width));
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.study-viewport {
+  position: relative;
+  min-block-size: var(--interactive-stage-min);
+  block-size: var(--interactive-stage-height);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: var(--scene-bg);
+}
+
+.study-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.study-canvas:active {
+  cursor: grabbing;
+}
+
+.study-canvas.is-hot {
+  cursor: pointer;
+}
+
+.study-fallback {
+  margin: 0;
+  padding: var(--gutter);
+  color: var(--ink-secondary);
+}
+
+.study-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.study-tool {
+  appearance: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  cursor: pointer;
+}
+
+.study-hint {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-muted);
+}
+
+.piece-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.piece-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--hairline);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-16);
+  text-align: left;
+  cursor: pointer;
+}
+
+.piece-btn[aria-pressed="true"],
+.piece-btn:is(:hover, :focus-visible) {
+  color: var(--ink-accent);
+}
+
+.piece-panel {
+  min-block-size: 12rem;
+}
+
+.piece-panel-empty {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.piece-kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-muted);
+}
+
+.piece-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+}
+
+.piece-verse {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-20);
+  line-height: var(--leading-verse);
+  color: var(--ink-primary);
+}
+
+.piece-greek {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-greek);
+  font-size: var(--text-20);
+  line-height: var(--leading-greek);
+  color: var(--ink-secondary);
+}
+
+.piece-translit,
+.piece-gloss {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-16);
+  color: var(--ink-secondary);
+}
+
+.piece-context p {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-secondary);
+}
+
+.piece-xrefs {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.piece-xrefs li {
+  margin: 0 0 var(--space-3);
+}
+
+.piece-xref-ref {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-accent);
+}
+
+.interactive-page .page-back,
+.interactive-home {
+  margin-top: var(--space-10);
+}
+
+.subpage-home {
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-accent);
+}
+
+@media (max-width: 56rem) {
+  .study-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-viewport {
+    block-size: min(58vh, 28rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-canvas {
+    cursor: default;
+  }
+}
