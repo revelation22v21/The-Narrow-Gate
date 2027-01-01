@@ -99,10 +99,23 @@
   cursor: pointer;
 }
 
-.study-fallback {
+.study-fallback,
+.study-loading {
   margin: 0;
   padding: var(--gutter);
   color: var(--ink-secondary);
+}
+
+.study-loading[hidden],
+.study-fallback[hidden] {
+  display: none;
+}
+
+.study-credit {
+  margin: var(--space-8) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-muted);
 }
 
 .study-toolbar {

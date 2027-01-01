@@ -1,0 +1,22 @@
+Armor of God interactive model
+==============================
+
+Body
+- MakeHuman hm08 base mesh (body and eyes only)
+- Source: https://github.com/makehumancommunity/makehuman
+- License: CC0 1.0
+- The MakeHuman core assets were released as CC0 in September 2020.
+
+Armour, weapons, tunic, cloak, sandals, and prayer stand
+- Original geometry modelled in Blender for The Narrow Gate.
+- License: same as this repository's site content.
+
+Environment
+- studio_small_09, 1K HDRI
+- Source: https://polyhaven.com/a/studio_small_09
+- Author: Poly Haven
+- License: CC0
+
+Runtime
+- Three.js r160, MIT License
+- See site/vendor/THREE-LICENSE.txt

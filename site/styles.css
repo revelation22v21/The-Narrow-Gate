@@ -1395,14 +1395,16 @@ html:has(body.page-home) {
 
 .potter-wheel,
 .potter-wheel-top,
-.potter-axle,
+.potter-wheel-hub,
+.potter-wheel-spoke,
 .potter-clay,
 .potter-clay-lip,
 .potter-clay-belly,
 .potter-arm,
 .potter-hand,
 .potter-finger,
-.potter-thumb {
+.potter-thumb,
+.potter-wrist {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -1410,7 +1412,9 @@ html:has(body.page-home) {
 }
 
 .potter-wheel,
-.potter-wheel-top {
+.potter-wheel-top,
+.potter-wheel-hub,
+.potter-wheel-spoke {
   stroke-width: 1.6;
 }
 
@@ -1418,16 +1422,18 @@ html:has(body.page-home) {
 .potter-clay-lip,
 .potter-clay-belly,
 .potter-hand,
-.potter-arm {
+.potter-arm,
+.potter-wrist {
   stroke-width: 1.8;
 }
 
 .potter-finger,
 .potter-thumb {
-  stroke-width: 1.4;
+  stroke-width: 1.5;
 }
 
-.potter-clay {
+.potter-clay,
+.potter-hand {
   fill: var(--bg-surface-hover);
 }
 
