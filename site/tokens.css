@@ -217,7 +217,32 @@
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
   --apologetics-choice-height: 23rem;
   --apologetics-art-width: 12rem;
+  --apologetics-interactive-art-width: 16rem;
   --case-art-width: clamp(4rem, 10vw, 7.5rem);
+  --interactive-stage-min: 16rem;
+  --interactive-panel-width: 24rem;
+
+  /* ---------- Interactive relief study (Armor of God) ---------- */
+  --scene-bg: #1a1c20;
+  --scene-key: #c5d0dc;
+  --relief-frame: #c7a475;
+  --relief-bevel: #e4c48a;
+  --relief-spec: #e4c48a;
+  --relief-frame-width: 2px;
+  --relief-tilt-x: 0deg;
+  --relief-tilt-y: 0deg;
+  --callout-bg: rgba(10, 10, 10, 0.78);
+  --callout-line: #c7a475;
+  --callout-pill: #1a1612;
+  --callout-ink: #f3ede4;
+  --callout-accent: #e4c48a;
+  --callout-y: 50%;
+  --callout-opacity: 1;
+  --leader-opacity: 0.9;
+  --hotspot-x: 50%;
+  --hotspot-y: 50%;
+  --hotspot-dot: #e4c48a;
+  --hotspot-ring: rgba(228, 196, 138, 0.55);
 
   --measure-narrow: 44rem;
   --measure-daily-verse: 38rem;
@@ -313,4 +338,21 @@
   --cbc-foot-bg: #efe5d1;
   --cbc-selection: rgba(115, 77, 32, 0.18);
   --cbc-shadow: 0 18px 40px -18px rgba(74, 48, 18, 0.34);
+  --scene-bg: #1a1c20;
+  --scene-key: #c5d0dc;
+  --relief-frame: #8c6328;
+  --relief-bevel: #6d471c;
+  --relief-spec: #e4c48a;
+  --callout-bg: rgba(10, 10, 10, 0.78);
+  --callout-line: #c7a475;
+  --callout-pill: #1a1612;
+  --callout-ink: #f3ede4;
+  --callout-accent: #e4c48a;
+  --callout-y: 50%;
+  --callout-opacity: 1;
+  --leader-opacity: 0.9;
+  --hotspot-x: 50%;
+  --hotspot-y: 50%;
+  --hotspot-dot: #e4c48a;
+  --hotspot-ring: rgba(228, 196, 138, 0.55);
 }

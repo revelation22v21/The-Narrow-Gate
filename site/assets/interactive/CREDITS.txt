@@ -1,0 +1,18 @@
+Armor of God interactive scene
+==============================
+
+Scene art
+- armor-scene-clean.jpg was painted for The Narrow Gate and is free to use
+  on this site. The labels were removed from the owner's reference scene.
+- The plate was upscaled on CPU with Real-ESRGAN x4plus (BSD 3-Clause),
+  then written as responsive WebP files at 960, 1600, and 2560 pixels wide.
+
+Depth map
+- Generated with Depth Anything V2 Small (Apache License 2.0).
+- Source model: Depth Anything V2, Yang et al.
+- The grayscale map drives the 2.5D relief, parallax, and specular sweep.
+
+Card art
+- potter-hands-clay.jpg was painted for this site and is used with the
+  owner's permission. The apologetics Interactive card uses a WebP crop
+  of that painting.

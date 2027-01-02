@@ -1383,6 +1383,15 @@ html:has(body.page-home) {
   margin: var(--space-4) auto 0;
 }
 
+.apologetics-choice--interactive {
+  grid-column: 1 / -1;
+  min-block-size: auto;
+}
+
+.apologetics-choice--interactive .apologetics-choice-art {
+  inline-size: min(100%, var(--apologetics-interactive-art-width));
+}
+
 .apologetics-choice-summary {
   margin: var(--space-4) 0 0;
   font-size: var(--text-16);
@@ -1415,6 +1424,10 @@ html:has(body.page-home) {
   .apologetics-choice {
     min-block-size: auto;
     padding: var(--space-8) var(--space-6);
+  }
+
+  .apologetics-choice--interactive {
+    grid-column: auto;
   }
 }
 

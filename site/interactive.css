@@ -1,0 +1,466 @@
+/* Interactive Scripture studies — tokens only. */
+
+.interactive-page {
+  width: min(100%, var(--measure-wide));
+  margin-inline: auto;
+  padding: var(--space-page-top) var(--gutter) var(--space-20);
+}
+
+.interactive-heading {
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.study-menu {
+  margin: 0 0 var(--space-8);
+}
+
+.study-menu-label {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-muted);
+}
+
+.study-menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-menu-btn {
+  appearance: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-16);
+  cursor: pointer;
+}
+
+.study-menu-btn[aria-current="true"] {
+  border-color: var(--ink-accent);
+  color: var(--ink-accent);
+}
+
+.study-passage {
+  margin: 0 0 var(--space-8);
+  border-top: var(--border-width) solid var(--hairline);
+  border-bottom: var(--border-width) solid var(--hairline);
+  padding-block: var(--space-4);
+}
+
+.study-passage summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-accent);
+}
+
+.study-passage .verse-list {
+  margin-top: var(--space-4);
+}
+
+.study-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.study-viewport {
+  position: relative;
+  min-block-size: var(--interactive-stage-min);
+}
+
+.relief-plaque {
+  padding: var(--space-2);
+  border: var(--relief-frame-width) solid var(--relief-frame);
+  outline: var(--border-width) solid var(--relief-bevel);
+  outline-offset: calc(var(--space-1) * -1);
+  background: var(--scene-bg);
+}
+
+.relief-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--scene-bg);
+  transform: perspective(56rem) rotateX(var(--relief-tilt-x)) rotateY(var(--relief-tilt-y));
+  transform-origin: center center;
+}
+
+.relief-fallback,
+.study-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.study-canvas {
+  touch-action: none;
+  cursor: default;
+}
+
+.study-canvas[hidden],
+.relief-fallback[hidden] {
+  display: none;
+}
+
+.study-fallback,
+.study-loading {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-secondary);
+}
+
+.study-loading[hidden],
+.study-fallback[hidden] {
+  display: none;
+}
+
+.armor-leaders,
+.armor-hotspots,
+.armor-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.armor-leaders {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.armor-leader {
+  fill: none;
+  stroke: var(--callout-line);
+  stroke-width: 1;
+  opacity: var(--leader-opacity, 0.9);
+}
+
+.armor-hotspot {
+  position: absolute;
+  left: var(--hotspot-x);
+  top: var(--hotspot-y);
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width) solid var(--callout-accent);
+  border-radius: var(--radius-circle);
+  background: var(--hotspot-dot);
+  box-shadow: 0 0 0 0.28rem var(--hotspot-ring);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: hotspot-pulse 2.8s var(--ease-out) infinite;
+}
+
+.armor-hotspot[aria-pressed="true"],
+.armor-hotspot:is(:hover, :focus-visible) {
+  background: var(--callout-accent);
+}
+
+.armor-callout {
+  position: absolute;
+  top: var(--callout-y, 50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: min(17.5rem, 36%);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--callout-line);
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-14);
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: var(--callout-opacity, 1);
+  transform: translateY(-50%);
+}
+
+.armor-callout[data-side="left"] {
+  left: var(--space-2);
+}
+
+.armor-callout[data-side="right"] {
+  right: var(--space-2);
+}
+
+.armor-callout[aria-pressed="true"],
+.armor-callout:is(:hover, :focus-visible) {
+  color: var(--callout-accent);
+  border-color: var(--callout-accent);
+}
+
+.armor-callout-icon {
+  flex: 0 0 auto;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  color: var(--callout-accent);
+}
+
+.armor-callout-name {
+  flex: 1 1 auto;
+  white-space: normal;
+}
+
+.armor-callout-ref {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--callout-pill);
+  color: var(--callout-accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  white-space: nowrap;
+}
+
+.scene-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--callout-accent);
+  font-family: var(--font-serif);
+  font-size: var(--text-16);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.scene-laurel {
+  display: inline-block;
+  inline-size: 2.8rem;
+  block-size: 0.95rem;
+  fill: currentColor;
+  opacity: 0.9;
+}
+
+.scene-laurel path:first-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+
+.scene-laurel ellipse {
+  fill: currentColor;
+}
+
+.scene-laurel--flip {
+  transform: scaleX(-1);
+}
+
+.study-credit {
+  margin: var(--space-8) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-muted);
+}
+
+.study-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.study-tool {
+  appearance: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  cursor: pointer;
+}
+
+.study-hint {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-muted);
+}
+
+.piece-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.piece-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--hairline);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-16);
+  text-align: left;
+  cursor: pointer;
+}
+
+.piece-btn[aria-pressed="true"],
+.piece-btn:is(:hover, :focus-visible) {
+  color: var(--ink-accent);
+}
+
+.piece-panel {
+  min-block-size: 12rem;
+}
+
+.piece-panel-empty {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.piece-kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-muted);
+}
+
+.piece-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-28);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  color: var(--ink-primary);
+}
+
+.piece-verse {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-20);
+  line-height: var(--leading-verse);
+  color: var(--ink-primary);
+}
+
+.piece-greek {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-greek);
+  font-size: var(--text-20);
+  line-height: var(--leading-greek);
+  color: var(--ink-secondary);
+}
+
+.piece-translit,
+.piece-gloss {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-16);
+  color: var(--ink-secondary);
+}
+
+.piece-context p {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-secondary);
+}
+
+.piece-xrefs {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.piece-xrefs li {
+  margin: 0 0 var(--space-3);
+}
+
+.piece-xref-ref {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  color: var(--ink-accent);
+}
+
+.piece-close {
+  margin-top: var(--space-4);
+}
+
+.interactive-page .page-back,
+.interactive-home {
+  margin-top: var(--space-10);
+}
+
+.subpage-home {
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-smallcaps);
+  color: var(--ink-accent);
+}
+
+@keyframes hotspot-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+}
+
+@media (min-width: 64rem) {
+  .study-stage {
+    grid-template-columns: minmax(0, 1fr) var(--interactive-panel-width);
+  }
+}
+
+@media (max-width: 56rem) {
+  .armor-callout {
+    max-inline-size: none;
+    padding: var(--space-1);
+  }
+
+  .armor-callout-name {
+    display: none;
+  }
+
+  .scene-title {
+    font-size: var(--text-14);
+  }
+
+  .scene-laurel {
+    inline-size: 2.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relief-stage {
+    transform: none;
+  }
+
+  .armor-hotspot {
+    animation: none;
+  }
+}

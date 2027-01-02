@@ -225,12 +225,16 @@ def iter_narrowgate_files() -> tuple[list[Path], list[Path], list[Path]]:
     html_files: list[Path] = []
     js_files: list[Path] = []
     bible_dir = (SITE / "bible").resolve()
+    vendor_dir = (SITE / "vendor").resolve()
 
     for path in sorted(SITE.rglob("*")):
         if not path.is_file():
             continue
         resolved = path.resolve()
         if resolved == TOKENS_FILE.resolve():
+            continue
+        # Third-party libraries (e.g. Three.js) ship their own color literals.
+        if vendor_dir in resolved.parents or resolved == vendor_dir:
             continue
         if bible_dir in resolved.parents or resolved == bible_dir:
             # Lint the unified Bible archive stylesheet too so zero hardcoded colors/fonts slip in.
