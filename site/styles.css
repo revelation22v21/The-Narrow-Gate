@@ -1376,20 +1376,15 @@ html:has(body.page-home) {
   color: var(--ink-primary);
 }
 
+.apologetics-choices .apologetics-choice-title {
+  min-block-size: calc(2em * var(--leading-heading));
+}
+
 .apologetics-choice-art {
   display: block;
   inline-size: min(100%, var(--apologetics-art-width));
   block-size: auto;
   margin: var(--space-4) auto 0;
-}
-
-.apologetics-choice--interactive {
-  grid-column: 1 / -1;
-  min-block-size: auto;
-}
-
-.apologetics-choice--interactive .apologetics-choice-art {
-  inline-size: min(100%, var(--apologetics-interactive-art-width));
 }
 
 .apologetics-choice-summary {
@@ -1404,13 +1399,22 @@ html:has(body.page-home) {
   color: var(--ink-accent);
 }
 
-.apologetics-choice:is(:hover, :focus-visible) {
+.apologetics-choice-status {
+  font-size: var(--text-14);
+  color: var(--ink-muted);
+}
+
+.apologetics-choice--static {
+  cursor: default;
+}
+
+a.apologetics-choice:is(:hover, :focus-visible) {
   border-color: var(--ink-accent);
   background: var(--bg-surface-hover);
   text-decoration: none;
 }
 
-.apologetics-choice:is(:hover, :focus-visible) .apologetics-choice-action {
+a.apologetics-choice:is(:hover, :focus-visible) .apologetics-choice-action {
   text-decoration: underline;
   text-underline-offset: var(--space-1);
 }
@@ -1424,10 +1428,6 @@ html:has(body.page-home) {
   .apologetics-choice {
     min-block-size: auto;
     padding: var(--space-8) var(--space-6);
-  }
-
-  .apologetics-choice--interactive {
-    grid-column: auto;
   }
 }
 
