@@ -272,6 +272,7 @@
     "varying vec2 vUv;",
     "uniform sampler2D uColor;",
     "uniform sampler2D uDepth;",
+    "uniform sampler2D uParallaxDepth;",
     "uniform vec2 uPointer;",
     "uniform vec2 uFocus;",
     "uniform float uFocusAmt;",
@@ -289,18 +290,23 @@
     "  float raised = smoothstep(0.10, 0.42, d);",
     "  return d * raised;",
     "}",
+    "float parallaxDepth(vec2 uv) {",
+    "  return texture2D(uParallaxDepth, mirrorUv(uv)).r;",
+    "}",
     "void main() {",
     "  vec2 uv = vUv;",
     "  float zoom = mix(1.0, 1.16, uFocusAmt);",
     "  uv = uFocus + (uv - uFocus) / zoom;",
     "  float depth = reliefDepth(uv);",
-    "  vec2 shift = uPointer * depth * 0.022;",
-    "  shift = clamp(shift, vec2(-0.024), vec2(0.024));",
+    "  float pdepth = parallaxDepth(uv);",
+    "  float parallaxScale = 0.022 / (zoom * mix(1.0, 1.8, uFocusAmt));",
+    "  vec2 shift = uPointer * pdepth * parallaxScale;",
+    "  shift = clamp(shift, vec2(-0.010), vec2(0.010));",
     "  vec2 sampleUv = mirrorUv(uv - shift);",
     "  vec3 color = texture2D(uColor, sampleUv).rgb;",
     "  float px = 1.5 / 1280.0;",
-    "  float dx = reliefDepth(uv + vec2(px, 0.0)) - reliefDepth(uv - vec2(px, 0.0));",
-    "  float dy = reliefDepth(uv + vec2(0.0, px)) - reliefDepth(uv - vec2(0.0, px));",
+    "  float dx = parallaxDepth(uv + vec2(px, 0.0)) - parallaxDepth(uv - vec2(px, 0.0));",
+    "  float dy = parallaxDepth(uv + vec2(0.0, px)) - parallaxDepth(uv - vec2(0.0, px));",
     "  vec3 n = normalize(vec3(-dx * 16.0, -dy * 16.0, 1.0));",
     "  float sweep = uTime * 0.22 * uMotion;",
     "  vec3 lightDir = normalize(vec3(sin(sweep) * 0.55 + uPointer.x * 0.35, 0.42 + uPointer.y * 0.2, 0.82));",
@@ -310,8 +316,9 @@
     "  float metal = smoothstep(0.28, 0.72, depth);",
     "  float shade = 0.86 + 0.22 * max(dot(n, lightDir), 0.0);",
     "  color *= shade;",
-    "  color += uGold * spec * metal * 0.58;",
-    "  color += uLight * spec * metal * 0.16;",
+    "  float specAmt = mix(1.0, 0.22, uFocusAmt);",
+    "  color += uGold * spec * metal * 0.58 * specAmt;",
+    "  color += uLight * spec * metal * 0.16 * specAmt;",
     "  float dist = distance(vUv, uFocus);",
     "  float glow = exp(-dist * dist / 0.018) * uFocusAmt;",
     "  color = mix(color, color * 0.70, uFocusAmt * (1.0 - glow));",
@@ -328,6 +335,77 @@
       throw new Error(gl.getShaderInfoLog(shader) || "shader");
     }
     return shader;
+  }
+
+  function smoothstep(edge0, edge1, value) {
+    const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function blurDepth(src, w, h, radius) {
+    const tmp = new Float32Array(w * h);
+    const out = new Float32Array(w * h);
+    const span = radius * 2 + 1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sum = 0;
+        for (let dx = -radius; dx <= radius; dx++) {
+          const xx = Math.max(0, Math.min(w - 1, x + dx));
+          sum += src[y * w + xx];
+        }
+        tmp[y * w + x] = sum / span;
+      }
+    }
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sum = 0;
+        for (let dy = -radius; dy <= radius; dy++) {
+          const yy = Math.max(0, Math.min(h - 1, y + dy));
+          sum += tmp[yy * w + x];
+        }
+        out[y * w + x] = sum / span;
+      }
+    }
+    return out;
+  }
+
+  function buildParallaxDepth(pixels, w, h) {
+    const raw = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) raw[i] = pixels[i * 4] / 255;
+    const dilated = new Float32Array(w * h);
+    const radius = 6;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let peak = 0;
+        for (let dy = -radius; dy <= radius; dy++) {
+          const yy = Math.max(0, Math.min(h - 1, y + dy));
+          for (let dx = -radius; dx <= radius; dx++) {
+            const xx = Math.max(0, Math.min(w - 1, x + dx));
+            peak = Math.max(peak, raw[yy * w + xx]);
+          }
+        }
+        dilated[y * w + x] = peak;
+      }
+    }
+    const blurred = blurDepth(blurDepth(dilated, w, h, 10), w, h, 10);
+    const values = new Float32Array(w * h);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      const raised = smoothstep(0.10, 0.42, blurred[i]);
+      const depth = blurred[i] * raised;
+      values[i] = depth;
+      const byte = Math.round(depth * 255);
+      image.data[i * 4] = byte;
+      image.data[i * 4 + 1] = byte;
+      image.data[i * 4 + 2] = byte;
+      image.data[i * 4 + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    return { values: values, canvas: canvas };
   }
 
   function makeTexture(gl, image) {
@@ -395,12 +473,18 @@
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false, idleAt: 0 };
     const focus = { x: 0.5, y: 0.5, amt: 0, goal: 0 };
     let depthPixels = null;
+    let parallaxDepth = null;
     let depthSize = { w: 1, h: 1 };
     let gl = null;
     let program = null;
     let uniforms = {};
     let colorTex = null;
     let depthTex = null;
+    let parallaxTex = null;
+    const PARALLAX = 0.022;
+    const PARALLAX_CLAMP = 0.010;
+    const ZOOM_AMOUNT = 0.16;
+    const ZOOM_PARALLAX_DAMP = 1.8;
     let startTime = performance.now();
     let raf = 0;
 
@@ -408,13 +492,23 @@
       return currentStudy.pieces.find(function (item) { return item.id === id; }) || null;
     }
 
-    function sampleDepth(xPct, yPct) {
-      if (!depthPixels) return 0.6;
-      const x = Math.max(0, Math.min(depthSize.w - 1, Math.round(xPct / 100 * (depthSize.w - 1))));
-      const y = Math.max(0, Math.min(depthSize.h - 1, Math.round(yPct / 100 * (depthSize.h - 1))));
-      const d = depthPixels[(y * depthSize.w + x) * 4] / 255;
-      const raised = d <= 0.10 ? 0 : d >= 0.42 ? 1 : (d - 0.10) / 0.32;
-      return d * raised;
+    function sampleParallaxDepth(u, v) {
+      if (!parallaxDepth) return 0.6;
+      const x = Math.max(0, Math.min(depthSize.w - 1, u * (depthSize.w - 1)));
+      const y = Math.max(0, Math.min(depthSize.h - 1, v * (depthSize.h - 1)));
+      const x0 = Math.floor(x);
+      const y0 = Math.floor(y);
+      const x1 = Math.min(depthSize.w - 1, x0 + 1);
+      const y1 = Math.min(depthSize.h - 1, y0 + 1);
+      const tx = x - x0;
+      const ty = y - y0;
+      const d00 = parallaxDepth[y0 * depthSize.w + x0];
+      const d10 = parallaxDepth[y0 * depthSize.w + x1];
+      const d01 = parallaxDepth[y1 * depthSize.w + x0];
+      const d11 = parallaxDepth[y1 * depthSize.w + x1];
+      const top = d00 + (d10 - d00) * tx;
+      const bot = d01 + (d11 - d01) * tx;
+      return top + (bot - top) * ty;
     }
 
     function layoutLeaders() {
@@ -443,20 +537,27 @@
     }
 
     function clampShift(value) {
-      return Math.max(-0.024, Math.min(0.024, value));
+      return Math.max(-PARALLAX_CLAMP, Math.min(PARALLAX_CLAMP, value));
     }
 
     function placeHotspots() {
+      const zoom = 1 + ZOOM_AMOUNT * focus.amt;
       currentStudy.pieces.forEach(function (piece) {
         const spot = piece.hotspot || { x: 50, y: 50 };
         const px = spot.x / 100;
         const py = spot.y / 100;
-        const depth = sampleDepth(spot.x, spot.y);
-        const shiftX = clampShift(pointer.x * depth * 0.022);
-        const shiftY = clampShift(pointer.y * depth * 0.022);
-        const zoom = 1 + 0.16 * focus.amt;
-        const x = focus.x + (px + shiftX - focus.x) * zoom;
-        const y = focus.y + (py + shiftY - focus.y) * zoom;
+        let ux = px;
+        let uy = py;
+        const parallaxScale = PARALLAX / (zoom * (1 + ZOOM_PARALLAX_DAMP * focus.amt));
+        for (let i = 0; i < 3; i++) {
+          const depth = sampleParallaxDepth(ux, uy);
+          const shiftX = clampShift(pointer.x * depth * parallaxScale);
+          const shiftY = clampShift(pointer.y * depth * parallaxScale);
+          ux = px + shiftX;
+          uy = py + shiftY;
+        }
+        const x = focus.x + (ux - focus.x) * zoom;
+        const y = focus.y + (uy - focus.y) * zoom;
         hotspots[piece.id].style.setProperty("--hotspot-x", (x * 100) + "%");
         hotspots[piece.id].style.setProperty("--hotspot-y", (y * 100) + "%");
       });
@@ -502,6 +603,8 @@
       gl.bindTexture(gl.TEXTURE_2D, colorTex);
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, depthTex);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, parallaxTex);
       gl.uniform2f(uniforms.pointer, pointer.x, pointer.y);
       gl.uniform2f(uniforms.focus, focus.x, focus.y);
       gl.uniform1f(uniforms.focusAmt, focus.amt);
@@ -582,6 +685,7 @@
       gl.useProgram(program);
       gl.uniform1i(gl.getUniformLocation(program, "uColor"), 0);
       gl.uniform1i(gl.getUniformLocation(program, "uDepth"), 1);
+      gl.uniform1i(gl.getUniformLocation(program, "uParallaxDepth"), 2);
       const gold = rgbFromToken("--relief-spec");
       const light = rgbFromToken("--scene-key");
       gl.uniform3f(uniforms.gold, gold[0], gold[1], gold[2]);
@@ -598,6 +702,9 @@
       depthCtx.drawImage(depthImg, 0, 0);
       depthPixels = depthCtx.getImageData(0, 0, depthCanvas.width, depthCanvas.height).data;
       depthSize = { w: depthCanvas.width, h: depthCanvas.height };
+      const prepared = buildParallaxDepth(depthPixels, depthSize.w, depthSize.h);
+      parallaxDepth = prepared.values;
+      parallaxTex = makeTexture(gl, prepared.canvas);
       canvas.hidden = false;
       canvas.setAttribute("data-ready", "true");
       if (fallbackImg) fallbackImg.hidden = true;
