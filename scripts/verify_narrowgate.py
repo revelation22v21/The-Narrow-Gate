@@ -10,6 +10,7 @@ Checks:
      desktop (1440x900) and mobile (390x844) widths for zero console/page/request errors,
      zero horizontal overflow, loaded images, and optional screenshot capture.
   5. Static HTML and rendered pages have no clickable JSON file links.
+  6. Interactive asset versions match their contents, and armour selections show the matching Scripture.
 
 Usage:
     /usr/bin/python3 scripts/verify_narrowgate.py [--shots DIR]
@@ -29,6 +30,8 @@ import threading
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from version_interactive_assets import versioned_html
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -120,6 +123,13 @@ def check_static_structure(fail) -> None:
         html = path.read_text(encoding="utf-8")
         col = LinkCollector()
         col.feed(html)
+
+        if key == "interactive":
+            try:
+                if html != versioned_html(html):
+                    fail(f"{rel}: stale asset versions. Run python3 scripts/version_interactive_assets.py")
+            except (OSError, ValueError) as error:
+                fail(f"{rel}: {error}")
 
         if col.nav_hrefs != NAV_LINKS:
             fail(f"{rel}: nav links {col.nav_hrefs} != expected {NAV_LINKS}")
@@ -229,6 +239,45 @@ def check_rendered_json_links(page, label: str, fail) -> None:
             fail(f"{label}: clickable JSON file link '{url}'")
 
 
+def check_interactive(page, label: str, fail) -> None:
+    layout = page.evaluate("""() => {
+        const stage = document.querySelector(".study-stage");
+        return {
+            enlargement: getComputedStyle(stage).getPropertyValue("--relief-enlarge").trim(),
+            columns: getComputedStyle(stage).gridTemplateColumns.split(" ").length,
+            plaque: document.querySelector(".relief-plaque").getBoundingClientRect().width,
+            aside: getComputedStyle(document.querySelector(".study-aside")).display,
+            wide: matchMedia("(min-width: 64rem)").matches,
+        };
+    }""")
+    if layout["enlargement"] != "1.5" or layout["columns"] != 1 or layout["aside"] != "grid":
+        fail(f"{label}: interactive styles are missing or stale: {layout}")
+    if layout["wide"] and abs(layout["plaque"] - 936) > 1:
+        fail(f"{label}: expected a 936px relief plaque, got {layout['plaque']}px")
+
+    shield_callout = page.locator('.armor-callout[data-piece="shield"]')
+    shield_item = page.locator('.piece-btn[data-piece="shield"]')
+    passage = page.locator("#studyVerses .verse-item").filter(
+        has=page.locator(".verse-num").get_by_text("16", exact=True)
+    )
+    if shield_callout.count() != 1 or shield_item.count() != 1 or passage.count() != 1:
+        fail(f"{label}: the shield controls or Ephesians 6:16 did not render")
+        return
+    shield = shield_callout if layout["wide"] else shield_item
+    shield.click(timeout=5000)
+
+    panel = page.locator("#piecePanel")
+    passage_text = passage.locator(".verse-text").evaluate("verse => verse.lastChild.textContent")
+    if (
+        panel.locator(".piece-kicker").text_content() != "Ephesians 6:16 (KJV)"
+        or panel.locator(":scope > .piece-verse").text_content() != passage_text
+        or not panel.locator('.piece-greek[lang="grc"]').text_content().strip()
+        or shield_item.get_attribute("aria-pressed") != "true"
+        or shield_callout.get_attribute("aria-pressed") != "true"
+    ):
+        fail(f"{label}: the selected shield did not show matching KJV and Greek Scripture")
+
+
 def check_browser(fail, shots: Path | None) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -301,6 +350,9 @@ def check_browser(fail, shots: Path | None) -> None:
                     )
                     if broken_imgs:
                         fail(f"{key}@{tag}: broken images {broken_imgs}")
+
+                    if key == "interactive":
+                        check_interactive(page, f"{key}@{tag}", fail)
 
                     if key == "case-list":
                         cards = page.get_by_role("list", name="Cases").get_by_role("link")
