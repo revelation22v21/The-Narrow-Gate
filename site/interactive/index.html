@@ -83,7 +83,7 @@
         <div class="study-viewport" id="studyViewport">
           <div class="relief-plaque">
             <div class="relief-stage" id="reliefStage">
-              <img class="relief-fallback" id="reliefFallback" src="/assets/interactive/armor-scene-1600.webp" srcset="/assets/interactive/armor-scene-960.webp 960w, /assets/interactive/armor-scene-1600.webp 1600w, /assets/interactive/armor-scene-2560.webp 2560w" sizes="(max-width: 56rem) 100vw, min(72rem, 100vw)" width="1600" height="900" alt="A warrior in the armour of God standing on a rocky outcrop beneath a stormy sky, with angels at the left and dark hosts at the right.">
+              <img class="relief-fallback" id="reliefFallback" src="/assets/interactive/armor-scene-1600.webp" srcset="/assets/interactive/armor-scene-960.webp 960w, /assets/interactive/armor-scene-1600.webp 1600w, /assets/interactive/armor-scene-2560.webp 2560w" sizes="(max-width: 64rem) 100vw, min(58.5rem, 100vw)" width="1600" height="900" alt="A warrior in the armour of God standing on a rocky outcrop beneath a stormy sky, with angels at the left and dark hosts at the right.">
               <canvas class="study-canvas" id="armorCanvas" tabindex="0" hidden aria-label="Embossed scene of a warrior in the armour of God. Move the pointer to tilt the relief, and select an armour piece."></canvas>
               <svg class="armor-leaders" id="armorLeaders" aria-hidden="true"></svg>
               <div class="armor-hotspots" id="armorHotspots"></div>
@@ -100,9 +100,11 @@
         <p class="study-hint">Move the pointer to tilt the relief. Select a piece on the image or from the list. Press Escape to return to the full view.</p>
       </div>
 
-      <div>
-        <p class="study-menu-label" id="piece-list-label">Armour and prayer</p>
-        <ul class="piece-list" id="pieceList" aria-labelledby="piece-list-label"></ul>
+      <div class="study-aside">
+        <div>
+          <p class="study-menu-label" id="piece-list-label">Armour and prayer</p>
+          <ul class="piece-list" id="pieceList" aria-labelledby="piece-list-label"></ul>
+        </div>
         <section class="piece-panel" id="piecePanel" aria-live="polite">
           <p class="piece-panel-empty">Select a piece of the armour, or praying always in the Spirit, to read the verse and its context.</p>
         </section>

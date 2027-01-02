@@ -221,6 +221,7 @@
   --case-art-width: clamp(4rem, 10vw, 7.5rem);
   --interactive-stage-min: 16rem;
   --interactive-panel-width: 24rem;
+  --relief-enlarge: 1.5;
 
   /* ---------- Interactive relief study (Armor of God) ---------- */
   --scene-bg: #1a1c20;

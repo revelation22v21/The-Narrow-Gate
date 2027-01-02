@@ -430,9 +430,20 @@
   }
 }
 
+.study-aside {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
 @media (min-width: 64rem) {
-  .study-stage {
-    grid-template-columns: minmax(0, 1fr) var(--interactive-panel-width);
+  .relief-plaque {
+    width: min(100%, calc(var(--relief-enlarge) * (100% - var(--interactive-panel-width) - var(--space-8))));
+    margin-inline: auto;
+  }
+
+  .study-aside {
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
   }
 }
 

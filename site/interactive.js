@@ -442,17 +442,21 @@
       });
     }
 
+    function clampShift(value) {
+      return Math.max(-0.024, Math.min(0.024, value));
+    }
+
     function placeHotspots() {
       currentStudy.pieces.forEach(function (piece) {
         const spot = piece.hotspot || { x: 50, y: 50 };
-        let x = spot.x / 100;
-        let y = spot.y / 100;
-        const zoom = 1 + 0.16 * focus.amt;
-        x = focus.x + (x - focus.x) * zoom;
-        y = focus.y + (y - focus.y) * zoom;
+        const px = spot.x / 100;
+        const py = spot.y / 100;
         const depth = sampleDepth(spot.x, spot.y);
-        x += pointer.x * depth * 0.022;
-        y += pointer.y * depth * 0.022;
+        const shiftX = clampShift(pointer.x * depth * 0.022);
+        const shiftY = clampShift(pointer.y * depth * 0.022);
+        const zoom = 1 + 0.16 * focus.amt;
+        const x = focus.x + (px + shiftX - focus.x) * zoom;
+        const y = focus.y + (py + shiftY - focus.y) * zoom;
         hotspots[piece.id].style.setProperty("--hotspot-x", (x * 100) + "%");
         hotspots[piece.id].style.setProperty("--hotspot-y", (y * 100) + "%");
       });
