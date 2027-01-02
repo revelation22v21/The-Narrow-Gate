@@ -1,22 +1,18 @@
-Armor of God interactive model
+Armor of God interactive scene
 ==============================
 
-Body
-- MakeHuman hm08 base mesh (body and eyes only)
-- Source: https://github.com/makehumancommunity/makehuman
-- License: CC0 1.0
-- The MakeHuman core assets were released as CC0 in September 2020.
+Scene art
+- armor-scene-clean.jpg was painted for The Narrow Gate and is free to use
+  on this site. The labels were removed from the owner's reference scene.
+- The plate was upscaled on CPU with Real-ESRGAN x4plus (BSD 3-Clause),
+  then written as responsive WebP files at 960, 1600, and 2560 pixels wide.
 
-Armour, weapons, tunic, cloak, sandals, and prayer stand
-- Original geometry modelled in Blender for The Narrow Gate.
-- License: same as this repository's site content.
+Depth map
+- Generated with Depth Anything V2 Small (Apache License 2.0).
+- Source model: Depth Anything V2, Yang et al.
+- The grayscale map drives the 2.5D relief, parallax, and specular sweep.
 
-Environment
-- studio_small_09, 1K HDRI
-- Source: https://polyhaven.com/a/studio_small_09
-- Author: Poly Haven
-- License: CC0
-
-Runtime
-- Three.js r160, MIT License
-- See site/vendor/THREE-LICENSE.txt
+Card art
+- potter-hands-clay.jpg was painted for this site and is used with the
+  owner's permission. The apologetics Interactive card uses a WebP crop
+  of that painting.

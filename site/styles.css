@@ -1388,53 +1388,8 @@ html:has(body.page-home) {
   min-block-size: auto;
 }
 
-.apologetics-potter {
+.apologetics-choice--interactive .apologetics-choice-art {
   inline-size: min(100%, var(--apologetics-interactive-art-width));
-  color: var(--ink-accent);
-}
-
-.potter-wheel,
-.potter-wheel-top,
-.potter-wheel-hub,
-.potter-wheel-spoke,
-.potter-clay,
-.potter-clay-lip,
-.potter-clay-belly,
-.potter-arm,
-.potter-hand,
-.potter-finger,
-.potter-thumb,
-.potter-wrist {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.potter-wheel,
-.potter-wheel-top,
-.potter-wheel-hub,
-.potter-wheel-spoke {
-  stroke-width: 1.6;
-}
-
-.potter-clay,
-.potter-clay-lip,
-.potter-clay-belly,
-.potter-hand,
-.potter-arm,
-.potter-wrist {
-  stroke-width: 1.8;
-}
-
-.potter-finger,
-.potter-thumb {
-  stroke-width: 1.5;
-}
-
-.potter-clay,
-.potter-hand {
-  fill: var(--bg-surface-hover);
 }
 
 .apologetics-choice-summary {

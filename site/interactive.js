@@ -10,8 +10,10 @@
   const panelEl = document.getElementById("piecePanel");
   const canvas = document.getElementById("armorCanvas");
   const fallbackEl = document.getElementById("studyFallback");
+  const fallbackImg = document.getElementById("reliefFallback");
   const resetBtn = document.getElementById("resetView");
   const viewport = document.getElementById("studyViewport");
+  const stage = document.getElementById("reliefStage");
 
   if (!studies.length || !menuEl) return;
 
@@ -107,7 +109,7 @@
     kicker.textContent = pieceCitation(currentStudy, piece);
     const title = document.createElement("h2");
     title.className = "piece-title";
-    title.textContent = piece.name;
+    title.textContent = piece.calloutTitle || piece.name;
     const verse = document.createElement("blockquote");
     verse.className = "piece-verse";
     verse.textContent = piece.kjv;
@@ -145,6 +147,13 @@
       li.appendChild(text);
       xrefs.appendChild(li);
     });
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "study-tool piece-close";
+    close.textContent = "Close";
+    close.addEventListener("click", function () {
+      clearSelection();
+    });
 
     panelEl.appendChild(kicker);
     panelEl.appendChild(title);
@@ -154,14 +163,28 @@
     panelEl.appendChild(gloss);
     panelEl.appendChild(context);
     panelEl.appendChild(xrefs);
+    panelEl.appendChild(close);
   }
 
-  function selectPiece(id, focusCamera) {
+  function selectPiece(id, focusView) {
     selectedId = id;
     const piece = currentStudy.pieces.find(function (item) { return item.id === id; }) || null;
     renderPieceList(currentStudy);
     renderPanel(piece);
-    if (sceneApi) sceneApi.select(id, focusCamera);
+    if (sceneApi) sceneApi.select(id, focusView);
+    if (piece && window.matchMedia("(max-width: 56rem)").matches) {
+      panelEl.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "nearest"
+      });
+    }
+  }
+
+  function clearSelection() {
+    selectedId = null;
+    renderPieceList(currentStudy);
+    renderPanel(null);
+    if (sceneApi) sceneApi.select(null, false);
   }
 
   function renderStudy() {
@@ -174,10 +197,6 @@
 
   function token(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  }
-
-  function tokenHex(name) {
-    return parseInt(token(name).replace("#", ""), 16);
   }
 
   function prefersReducedMotion() {
@@ -195,649 +214,446 @@
 
   function showFallback() {
     canvas.hidden = true;
+    if (fallbackImg) fallbackImg.hidden = false;
     fallbackEl.hidden = false;
     const loadingEl = document.getElementById("studyLoading");
     if (loadingEl) loadingEl.hidden = true;
   }
 
-  function mesh(THREE, geometry, material, position, rotation, scale) {
-    const item = new THREE.Mesh(geometry, material);
-    if (position) item.position.set(position[0], position[1], position[2]);
-    if (rotation) item.rotation.set(rotation[0], rotation[1], rotation[2]);
-    if (scale) item.scale.set(scale[0], scale[1], scale[2]);
-    return item;
-  }
+  const CALLOUT_ICONS = {
+    helmet: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 13c0-5 3-8 7-8s7 3 7 8"/><path d="M4 13h16v2H4z"/><path d="M8 15v3M16 15v3"/><path d="M12 5V3"/></svg>',
+    breastplate: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4h10l2 4v8c0 3-3 5-7 5s-7-2-7-5V8z"/><path d="M9 9h6M9 12h6"/></svg>',
+    girdle: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="1"/><rect x="10" y="8" width="4" height="8"/></svg>',
+    shield: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v8M9 11h6"/></svg>',
+    sword: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4l6 6-9 9-3-1-1-3z"/><path d="M5 19l3-3"/></svg>',
+    feet: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4v8c0 2-1 3-1 5v3h8v-4c0-2 1-3 1-6V4"/><path d="M7 20h10"/></svg>',
+    prayer: '<svg class="armor-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 11c0-3 1-6 2-7 1 2 1 5 1 7"/><path d="M16 11c0-3-1-6-2-7-1 2-1 5-1 7"/><path d="M7 12c0 4 2 7 5 8 3-1 5-4 5-8"/></svg>'
+  };
 
-  function lathe(THREE, points, segments) {
-    return new THREE.LatheGeometry(points.map(function (pt) {
-      return new THREE.Vector2(pt[0], pt[1]);
-    }), segments || 32);
-  }
-
-  function taperedLimb(THREE, rTop, rBot, length, material) {
-    return lathe(THREE, [
-      [0.001, 0],
-      [rBot * 0.92, 0.012],
-      [rBot, length * 0.18],
-      [(rTop + rBot) * 0.52, length * 0.5],
-      [rTop, length * 0.82],
-      [rTop * 0.94, length - 0.012],
-      [0.001, length]
-    ], 22);
-  }
-
-  function buildWarrior(THREE, colors) {
-    const root = new THREE.Group();
-    const body = new THREE.Group();
-    const pieces = {};
-
-    const skin = new THREE.MeshStandardMaterial({ color: colors.skin, roughness: 0.56, metalness: 0.03 });
-    const tunic = new THREE.MeshStandardMaterial({ color: colors.tunic, roughness: 0.76, metalness: 0.04 });
-    const cloak = new THREE.MeshStandardMaterial({ color: colors.cloak, roughness: 0.8, metalness: 0.03, side: THREE.DoubleSide });
-    const stone = new THREE.MeshStandardMaterial({
-      color: colors.stone,
-      roughness: 0.78,
-      metalness: 0.06,
-      emissive: colors.metal,
-      emissiveIntensity: 0
-    });
-    const metal = function () {
-      return new THREE.MeshStandardMaterial({
-        color: colors.metal,
-        roughness: 0.28,
-        metalness: 0.78,
-        emissive: colors.metal,
-        emissiveIntensity: 0
-      });
-    };
-    const leather = function () {
-      return new THREE.MeshStandardMaterial({
-        color: colors.leather,
-        roughness: 0.7,
-        metalness: 0.08,
-        emissive: colors.metal,
-        emissiveIntensity: 0
-      });
-    };
-    const bladeMat = new THREE.MeshStandardMaterial({
-      color: colors.blade,
-      roughness: 0.24,
-      metalness: 0.84,
-      emissive: colors.metal,
-      emissiveIntensity: 0
-    });
-    const hiltMat = new THREE.MeshStandardMaterial({
-      color: colors.hilt,
-      roughness: 0.58,
-      metalness: 0.16,
-      emissive: colors.metal,
-      emissiveIntensity: 0
-    });
-    const crestMat = new THREE.MeshStandardMaterial({
-      color: colors.crest,
-      roughness: 0.5,
-      metalness: 0.1,
-      emissive: colors.metal,
-      emissiveIntensity: 0
-    });
-    const scrollMat = new THREE.MeshStandardMaterial({
-      color: colors.blade,
-      roughness: 0.74,
-      metalness: 0.04,
-      emissive: colors.metal,
-      emissiveIntensity: 0
-    });
-
-    body.add(mesh(THREE, lathe(THREE, [
-      [0.05, 0.9], [0.145, 0.92], [0.162, 1.04], [0.17, 1.18], [0.182, 1.32], [0.168, 1.42], [0.11, 1.48], [0.055, 1.52]
-    ], 40), tunic));
-    body.add(mesh(THREE, lathe(THREE, [
-      [0.168, 0.7], [0.182, 0.8], [0.176, 0.9], [0.15, 0.96]
-    ], 36), tunic));
-    body.add(mesh(THREE, new THREE.SphereGeometry(0.108, 32, 24), skin, [0, 1.665, 0.01], [0, 0, 0], [0.9, 1.06, 0.94]));
-    body.add(mesh(THREE, new THREE.CylinderGeometry(0.046, 0.056, 0.09, 20), skin, [0, 1.54, 0]));
-    body.add(mesh(THREE, new THREE.SphereGeometry(0.02, 14, 10), skin, [-0.102, 1.66, 0.008]));
-    body.add(mesh(THREE, new THREE.SphereGeometry(0.02, 14, 10), skin, [0.102, 1.66, 0.008]));
-    body.add(mesh(THREE, new THREE.SphereGeometry(0.016, 12, 10), skin, [0, 1.642, 0.1], [0, 0, 0], [0.7, 0.5, 0.75]));
-
-    const cape = mesh(
-      THREE,
-      new THREE.CylinderGeometry(0.22, 0.36, 0.9, 28, 1, true, Math.PI * 0.62, Math.PI * 0.76),
-      cloak,
-      [0, 1.06, -0.02]
-    );
-    body.add(cape);
-    body.add(mesh(THREE, new THREE.SphereGeometry(0.028, 14, 10), metal(), [-0.12, 1.44, 0.08]));
-    body.add(mesh(THREE, new THREE.SphereGeometry(0.028, 14, 10), metal(), [0.12, 1.44, 0.08]));
-
-    function addArm(sign, pose) {
-      const shoulder = new THREE.Group();
-      shoulder.position.set(sign * 0.205, 1.405, 0.01);
-      shoulder.rotation.set(pose.shoulderX, pose.shoulderY, pose.shoulderZ);
-      shoulder.add(mesh(THREE, new THREE.SphereGeometry(0.052, 16, 12), tunic, [0, 0, 0]));
-      const upper = mesh(THREE, taperedLimb(THREE, 0.046, 0.04, 0.26, tunic), tunic, [0, -0.26, 0]);
-      shoulder.add(upper);
-      shoulder.add(mesh(THREE, lathe(THREE, [
-        [0.05, 0], [0.054, 0.04], [0.05, 0.16], [0.044, 0.2]
-      ], 18), tunic, [0, -0.2, 0]));
-      const elbow = new THREE.Group();
-      elbow.position.set(0, -0.26, 0);
-      elbow.rotation.set(pose.elbowX, 0, pose.elbowZ);
-      elbow.add(mesh(THREE, new THREE.SphereGeometry(0.038, 14, 12), skin));
-      elbow.add(mesh(THREE, taperedLimb(THREE, 0.038, 0.032, 0.24, skin), skin, [0, -0.24, 0]));
-      const hand = mesh(THREE, new THREE.SphereGeometry(0.036, 14, 12), skin, [0, -0.27, 0.01], [0, 0, 0], [0.85, 1.15, 0.7]);
-      elbow.add(hand);
-      shoulder.add(elbow);
-      body.add(shoulder);
-      return { shoulder: shoulder, elbow: elbow, hand: hand };
+  function rgbFromToken(name) {
+    const raw = token(name);
+    if (raw.charAt(0) === "#" && raw.length === 7) {
+      const n = parseInt(raw.slice(1), 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
     }
-
-    const leftArm = addArm(-1, { shoulderX: -0.72, shoulderY: 0.18, shoulderZ: 0.42, elbowX: -0.85, elbowZ: 0.12 });
-    const rightArm = addArm(1, { shoulderX: 0.18, shoulderY: -0.08, shoulderZ: -0.28, elbowX: -0.22, elbowZ: -0.06 });
-
-    function addLeg(x) {
-      body.add(mesh(THREE, new THREE.SphereGeometry(0.062, 16, 12), tunic, [x, 0.9, 0]));
-      body.add(mesh(THREE, taperedLimb(THREE, 0.058, 0.05, 0.28, tunic), tunic, [x, 0.6, 0.01]));
-      body.add(mesh(THREE, new THREE.SphereGeometry(0.046, 14, 12), skin, [x, 0.58, 0.015]));
-      body.add(mesh(THREE, taperedLimb(THREE, 0.046, 0.038, 0.28, skin), skin, [x, 0.28, 0.015]));
-    }
-    addLeg(-0.09);
-    addLeg(0.09);
-
-    root.add(body);
-
-    const girdle = new THREE.Group();
-    girdle.userData.pieceId = "girdle";
-    girdle.add(mesh(THREE, new THREE.TorusGeometry(0.178, 0.024, 14, 40), leather(), [0, 1.035, 0], [Math.PI / 2, 0, 0]));
-    girdle.add(mesh(THREE, new THREE.BoxGeometry(0.078, 0.052, 0.022), metal(), [0, 1.035, 0.188]));
-    girdle.add(mesh(THREE, new THREE.CylinderGeometry(0.03, 0.03, 0.02, 16), metal(), [0, 1.035, 0.2], [Math.PI / 2, 0, 0]));
-    for (let i = 0; i < 9; i += 1) {
-      const angle = (i / 9) * Math.PI * 2;
-      girdle.add(mesh(
-        THREE,
-        lathe(THREE, [[0.022, 0], [0.026, 0.02], [0.02, 0.14], [0.012, 0.16]], 10),
-        leather(),
-        [Math.sin(angle) * 0.168, 0.86, Math.cos(angle) * 0.168],
-        [0.12, angle, 0]
-      ));
-    }
-    pieces.girdle = girdle;
-    root.add(girdle);
-
-    const breastplate = new THREE.Group();
-    breastplate.userData.pieceId = "breastplate";
-    breastplate.add(mesh(THREE, lathe(THREE, [
-      [0.1, 1.12], [0.188, 1.14], [0.208, 1.22], [0.214, 1.3], [0.2, 1.38], [0.16, 1.45], [0.1, 1.49], [0.065, 1.505]
-    ], 40), metal()));
-    [1.18, 1.24, 1.3, 1.36, 1.42].forEach(function (y, index) {
-      breastplate.add(mesh(THREE, new THREE.TorusGeometry(0.2 - index * 0.004, 0.01, 10, 36), metal(), [0, y, 0], [Math.PI / 2, 0, 0]));
-    });
-    breastplate.add(mesh(THREE, new THREE.TorusGeometry(0.088, 0.014, 10, 24), metal(), [0, 1.485, 0], [Math.PI / 2, 0, 0]));
-    breastplate.add(mesh(THREE, lathe(THREE, [[0.03, 0], [0.055, 0.02], [0.05, 0.08], [0.03, 0.1]], 16), metal(), [-0.2, 1.4, 0.01], [0.2, 0, 0.7]));
-    breastplate.add(mesh(THREE, lathe(THREE, [[0.03, 0], [0.055, 0.02], [0.05, 0.08], [0.03, 0.1]], 16), metal(), [0.2, 1.4, 0.01], [0.2, 0, -0.7]));
-    pieces.breastplate = breastplate;
-    root.add(breastplate);
-
-    const feet = new THREE.Group();
-    feet.userData.pieceId = "feet";
-    [-0.09, 0.09].forEach(function (x) {
-      feet.add(mesh(THREE, lathe(THREE, [
-        [0.04, 0.22], [0.05, 0.26], [0.052, 0.4], [0.048, 0.52], [0.042, 0.56]
-      ], 20), metal(), [x, 0, 0.015]));
-      feet.add(mesh(THREE, new THREE.SphereGeometry(0.058, 16, 12), leather(), [x, 0.05, 0.05], [0, 0, 0], [1.02, 0.46, 1.9]));
-      feet.add(mesh(THREE, new THREE.CylinderGeometry(0.046, 0.05, 0.1, 16), leather(), [x, 0.12, 0.015]));
-      feet.add(mesh(THREE, new THREE.TorusGeometry(0.048, 0.008, 8, 16), leather(), [x, 0.16, 0.015], [Math.PI / 2, 0, 0]));
-      feet.add(mesh(THREE, new THREE.BoxGeometry(0.016, 0.1, 0.01), leather(), [x, 0.13, 0.055]));
-    });
-    pieces.feet = feet;
-    root.add(feet);
-
-    const shield = new THREE.Group();
-    shield.userData.pieceId = "shield";
-    const scutum = new THREE.Shape();
-    scutum.moveTo(-0.2, -0.34);
-    scutum.lineTo(0.2, -0.34);
-    scutum.quadraticCurveTo(0.24, -0.34, 0.24, -0.28);
-    scutum.lineTo(0.24, 0.28);
-    scutum.quadraticCurveTo(0.24, 0.34, 0.2, 0.34);
-    scutum.lineTo(-0.2, 0.34);
-    scutum.quadraticCurveTo(-0.24, 0.34, -0.24, 0.28);
-    scutum.lineTo(-0.24, -0.28);
-    scutum.quadraticCurveTo(-0.24, -0.34, -0.2, -0.34);
-    const shieldGeo = new THREE.ExtrudeGeometry(scutum, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 });
-    shield.add(mesh(THREE, shieldGeo, metal(), [0, 0, -0.02]));
-    shield.add(mesh(THREE, new THREE.SphereGeometry(0.05, 20, 16), metal(), [0, 0, 0.03], [0, 0, 0], [1, 1, 0.38]));
-    shield.position.set(-0.06, -0.08, 0.16);
-    shield.rotation.set(0.1, 0.35, 0.04);
-    pieces.shield = shield;
-    leftArm.hand.add(shield);
-
-    const helmet = new THREE.Group();
-    helmet.userData.pieceId = "helmet";
-    helmet.add(mesh(THREE, new THREE.SphereGeometry(0.122, 32, 22, 0, Math.PI * 2, 0, Math.PI * 0.56), metal(), [0, 1.682, 0.006], [0, 0, 0], [0.98, 0.94, 1.05]));
-    helmet.add(mesh(THREE, new THREE.CylinderGeometry(0.126, 0.132, 0.028, 28), metal(), [0, 1.612, 0.008]));
-    helmet.add(mesh(THREE, new THREE.BoxGeometry(0.188, 0.022, 0.044), metal(), [0, 1.586, 0.096]));
-    helmet.add(mesh(THREE, lathe(THREE, [[0.018, 0], [0.028, 0.02], [0.026, 0.12], [0.016, 0.15]], 12), metal(), [-0.108, 1.46, 0.03], [0.1, 0.2, 0.12]));
-    helmet.add(mesh(THREE, lathe(THREE, [[0.018, 0], [0.028, 0.02], [0.026, 0.12], [0.016, 0.15]], 12), metal(), [0.108, 1.46, 0.03], [0.1, -0.2, -0.12]));
-    helmet.add(mesh(THREE, new THREE.BoxGeometry(0.14, 0.075, 0.038), metal(), [0, 1.542, -0.096], [0.42, 0, 0]));
-    helmet.add(mesh(THREE, new THREE.BoxGeometry(0.026, 0.2, 0.28), crestMat, [0, 1.86, 0.008]));
-    helmet.add(mesh(THREE, new THREE.BoxGeometry(0.02, 0.07, 0.08), crestMat, [0, 1.93, 0.13]));
-    pieces.helmet = helmet;
-    root.add(helmet);
-
-    const sword = new THREE.Group();
-    sword.userData.pieceId = "sword";
-    sword.add(mesh(THREE, new THREE.BoxGeometry(0.038, 0.7, 0.014), bladeMat, [0, -0.32, 0]));
-    sword.add(mesh(THREE, new THREE.ConeGeometry(0.017, 0.085, 12), bladeMat, [0, -0.7, 0], [Math.PI, 0, 0]));
-    sword.add(mesh(THREE, new THREE.BoxGeometry(0.145, 0.02, 0.026), metal(), [0, 0.035, 0]));
-    sword.add(mesh(THREE, new THREE.CylinderGeometry(0.015, 0.017, 0.12, 12), hiltMat, [0, 0.11, 0]));
-    sword.add(mesh(THREE, new THREE.SphereGeometry(0.024, 14, 12), metal(), [0, 0.185, 0]));
-    sword.position.set(0.37, 0.86, 0.2);
-    sword.rotation.set(0.04, 0.1, -0.1);
-    pieces.sword = sword;
-    root.add(sword);
-
-    const prayer = new THREE.Group();
-    prayer.userData.pieceId = "prayer";
-    prayer.add(mesh(THREE, new THREE.CylinderGeometry(0.11, 0.13, 0.08, 20), stone, [0, 0.04, 0]));
-    prayer.add(mesh(THREE, new THREE.CylinderGeometry(0.07, 0.09, 0.42, 20), stone, [0, 0.29, 0]));
-    prayer.add(mesh(THREE, new THREE.CylinderGeometry(0.12, 0.1, 0.05, 20), stone, [0, 0.525, 0]));
-    prayer.add(mesh(THREE, new THREE.CylinderGeometry(0.02, 0.02, 0.16, 16), scrollMat, [-0.09, 0.58, 0], [Math.PI / 2, 0, 0]));
-    prayer.add(mesh(THREE, new THREE.CylinderGeometry(0.02, 0.02, 0.16, 16), scrollMat, [0.09, 0.58, 0], [Math.PI / 2, 0, 0]));
-    prayer.add(mesh(THREE, new THREE.BoxGeometry(0.16, 0.12, 0.006), scrollMat, [0, 0.58, 0.012]));
-    prayer.position.set(0.72, 0, 0.16);
-    pieces.prayer = prayer;
-    root.add(prayer);
-
-    leftArm.hand.position.z = 0.02;
-    root.position.y = 0.02;
-    return { root: root, pieces: pieces, body: body };
+    const m = raw.match(/(\d+(?:\.\d+)?)/g);
+    if (m && m.length >= 3) return [Number(m[0]) / 255, Number(m[1]) / 255, Number(m[2]) / 255];
+    return [0.89, 0.77, 0.54];
   }
 
-  function readColors() {
-    return {
-      metal: token("--armor-metal"),
-      metalHot: token("--armor-metal-hot"),
-      leather: token("--armor-leather"),
-      skin: token("--armor-skin"),
-      tunic: token("--armor-tunic"),
-      cloak: token("--armor-cloak"),
-      stone: token("--armor-stone"),
-      crest: token("--armor-crest"),
-      blade: token("--armor-blade"),
-      hilt: token("--armor-hilt"),
-      ground: token("--scene-ground"),
-      key: token("--scene-key"),
-      fill: token("--scene-fill"),
-      rim: token("--scene-rim"),
-      hemiSky: token("--scene-hemi-sky"),
-      hemiGround: token("--scene-hemi-ground"),
-      bg: token("--scene-bg")
-    };
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = function () { resolve(img); };
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function sceneSrc() {
+    const wide = Math.max(stage.clientWidth, 1) * Math.min(window.devicePixelRatio || 1, 2);
+    if (wide > 1700) return "/assets/interactive/armor-scene-2560.webp";
+    if (wide > 1000) return "/assets/interactive/armor-scene-1600.webp";
+    return "/assets/interactive/armor-scene-960.webp";
+  }
+
+  const VERT = [
+    "attribute vec2 aPos;",
+    "varying vec2 vUv;",
+    "void main() {",
+    "  vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);",
+    "  gl_Position = vec4(aPos, 0.0, 1.0);",
+    "}"
+  ].join("\n");
+
+  const FRAG = [
+    "precision highp float;",
+    "varying vec2 vUv;",
+    "uniform sampler2D uColor;",
+    "uniform sampler2D uDepth;",
+    "uniform vec2 uPointer;",
+    "uniform vec2 uFocus;",
+    "uniform float uFocusAmt;",
+    "uniform float uTime;",
+    "uniform float uMotion;",
+    "uniform vec3 uGold;",
+    "uniform vec3 uLight;",
+    "vec2 mirrorUv(vec2 uv) {",
+    "  vec2 m = abs(uv);",
+    "  m = mod(m, 2.0);",
+    "  return mix(m, 2.0 - m, step(vec2(1.0), m));",
+    "}",
+    "float reliefDepth(vec2 uv) {",
+    "  float d = texture2D(uDepth, mirrorUv(uv)).r;",
+    "  float raised = smoothstep(0.10, 0.42, d);",
+    "  return d * raised;",
+    "}",
+    "void main() {",
+    "  vec2 uv = vUv;",
+    "  float zoom = mix(1.0, 1.16, uFocusAmt);",
+    "  uv = uFocus + (uv - uFocus) / zoom;",
+    "  float depth = reliefDepth(uv);",
+    "  vec2 shift = uPointer * depth * 0.022;",
+    "  shift = clamp(shift, vec2(-0.024), vec2(0.024));",
+    "  vec2 sampleUv = mirrorUv(uv - shift);",
+    "  vec3 color = texture2D(uColor, sampleUv).rgb;",
+    "  float px = 1.5 / 1280.0;",
+    "  float dx = reliefDepth(uv + vec2(px, 0.0)) - reliefDepth(uv - vec2(px, 0.0));",
+    "  float dy = reliefDepth(uv + vec2(0.0, px)) - reliefDepth(uv - vec2(0.0, px));",
+    "  vec3 n = normalize(vec3(-dx * 16.0, -dy * 16.0, 1.0));",
+    "  float sweep = uTime * 0.22 * uMotion;",
+    "  vec3 lightDir = normalize(vec3(sin(sweep) * 0.55 + uPointer.x * 0.35, 0.42 + uPointer.y * 0.2, 0.82));",
+    "  vec3 viewDir = vec3(0.0, 0.0, 1.0);",
+    "  vec3 halfDir = normalize(lightDir + viewDir);",
+    "  float spec = pow(max(dot(n, halfDir), 0.0), 36.0);",
+    "  float metal = smoothstep(0.28, 0.72, depth);",
+    "  float shade = 0.86 + 0.22 * max(dot(n, lightDir), 0.0);",
+    "  color *= shade;",
+    "  color += uGold * spec * metal * 0.58;",
+    "  color += uLight * spec * metal * 0.16;",
+    "  float dist = distance(vUv, uFocus);",
+    "  float glow = exp(-dist * dist / 0.018) * uFocusAmt;",
+    "  color = mix(color, color * 0.70, uFocusAmt * (1.0 - glow));",
+    "  color += uGold * glow * 0.34;",
+    "  gl_FragColor = vec4(color, 1.0);",
+    "}"
+  ].join("\n");
+
+  function compile(gl, type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(shader) || "shader");
+    }
+    return shader;
+  }
+
+  function makeTexture(gl, image) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    return tex;
   }
 
   async function startScene() {
-    if (!webglAvailable()) {
-      showFallback();
-      return;
-    }
+    const calloutRoot = document.getElementById("armorCallouts");
+    const leaderSvg = document.getElementById("armorLeaders");
+    const hotspotRoot = document.getElementById("armorHotspots");
+    const callouts = {};
+    const leaders = {};
+    const hotspots = {};
 
-    let THREE;
-    try {
-      THREE = await import("/vendor/three.module.js");
-    } catch (err) {
-      showFallback();
-      return;
-    }
-
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.7;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-    const colors = readColors();
-    renderer.setClearColor(tokenHex("--scene-bg"), 1);
-    scene.background = null;
-
-    const hemi = new THREE.HemisphereLight(colors.hemiSky, colors.hemiGround, 0.55);
-    const key = new THREE.DirectionalLight(colors.key, 1.15);
-    key.position.set(2.2, 3.6, 2.4);
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    const fill = new THREE.DirectionalLight(colors.fill, 0.4);
-    fill.position.set(-2.4, 1.6, 1.4);
-    const rim = new THREE.DirectionalLight(colors.rim, 0.7);
-    rim.position.set(-0.6, 2.4, -2.4);
-    scene.add(hemi, key, fill, rim);
-
-    const ground = new THREE.Mesh(
-      new THREE.CircleGeometry(1.7, 64),
-      new THREE.MeshStandardMaterial({ color: colors.ground, roughness: 0.92, metalness: 0.02 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    ground.receiveShadow = true;
-    scene.add(ground);
-
-    let warrior;
-    try {
-      const [{ GLTFLoader }, { RGBELoader }] = await Promise.all([
-        import("/vendor/three-addons/loaders/GLTFLoader.js"),
-        import("/vendor/three-addons/loaders/RGBELoader.js")
-      ]);
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const hdr = await new RGBELoader().loadAsync("/assets/interactive/studio_small_09_1k.hdr");
-      const env = pmrem.fromEquirectangular(hdr).texture;
-      scene.environment = env;
-      hdr.dispose();
-      pmrem.dispose();
-
-      const gltf = await new GLTFLoader().loadAsync("/assets/interactive/roman-legionary.glb");
-      const root = gltf.scene;
-      const pieces = {};
-      const nameMap = {
-        piece_girdle: "girdle",
-        piece_breastplate: "breastplate",
-        piece_feet: "feet",
-        piece_shield: "shield",
-        piece_helmet: "helmet",
-        piece_sword: "sword",
-        piece_prayer: "prayer"
-      };
-      root.traverse(function (node) {
-        if (!node.isMesh) return;
-        node.castShadow = true;
-        node.receiveShadow = true;
-        if (node.material) {
-          const mats = Array.isArray(node.material) ? node.material : [node.material];
-          mats.forEach(function (mat) {
-            if (mat.emissive && mat.emissiveIntensity === 0) mat.emissiveIntensity = 0;
-            if (mat.emissive) mat.emissive.set(colors.metalHot);
-            mat.emissiveIntensity = 0;
-          });
-        }
+    currentStudy.pieces.forEach(function (piece) {
+      const side = (piece.callout && piece.callout.side) || "left";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "armor-callout";
+      btn.dataset.piece = piece.id;
+      btn.dataset.side = side;
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", (piece.calloutTitle || piece.shortName) + ", " + (piece.refPill || ""));
+      btn.innerHTML = (CALLOUT_ICONS[piece.id] || "") +
+        '<span class="armor-callout-name"></span>' +
+        '<span class="armor-callout-ref"></span>';
+      btn.querySelector(".armor-callout-name").textContent = piece.calloutTitle || piece.shortName;
+      btn.querySelector(".armor-callout-ref").textContent = piece.refPill || "";
+      btn.style.setProperty("--callout-y", ((piece.callout && piece.callout.y) || 50) + "%");
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        selectPiece(piece.id, true);
       });
-      Object.keys(nameMap).forEach(function (nodeName) {
-        const node = root.getObjectByName(nodeName);
-        if (node) {
-          node.userData.pieceId = nameMap[nodeName];
-          pieces[nameMap[nodeName]] = node;
-        }
+      calloutRoot.appendChild(btn);
+      callouts[piece.id] = btn;
+
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("class", "armor-leader");
+      leaderSvg.appendChild(line);
+      leaders[piece.id] = line;
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "armor-hotspot";
+      dot.dataset.piece = piece.id;
+      dot.setAttribute("aria-label", piece.calloutTitle || piece.shortName);
+      dot.style.setProperty("--hotspot-x", ((piece.hotspot && piece.hotspot.x) || 50) + "%");
+      dot.style.setProperty("--hotspot-y", ((piece.hotspot && piece.hotspot.y) || 50) + "%");
+      dot.addEventListener("click", function (event) {
+        event.stopPropagation();
+        selectPiece(piece.id, true);
       });
-      warrior = { root: root, pieces: pieces, body: root.getObjectByName("body") || root };
-      scene.add(root);
-    } catch (err) {
-      showFallback();
-      return;
+      hotspotRoot.appendChild(dot);
+      hotspots[piece.id] = dot;
+    });
+
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false, idleAt: 0 };
+    const focus = { x: 0.5, y: 0.5, amt: 0, goal: 0 };
+    let depthPixels = null;
+    let depthSize = { w: 1, h: 1 };
+    let gl = null;
+    let program = null;
+    let uniforms = {};
+    let colorTex = null;
+    let depthTex = null;
+    let startTime = performance.now();
+    let raf = 0;
+
+    function pieceById(id) {
+      return currentStudy.pieces.find(function (item) { return item.id === id; }) || null;
     }
-    const loadingEl = document.getElementById("studyLoading");
-    if (loadingEl) loadingEl.hidden = true;
 
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    const defaultView = { theta: 0.35, phi: 1.18, radius: 3.35, target: new THREE.Vector3(0.02, 0.95, 0) };
-    const view = {
-      theta: defaultView.theta,
-      phi: defaultView.phi,
-      radius: defaultView.radius,
-      target: defaultView.target.clone()
-    };
-    const goal = {
-      theta: view.theta,
-      phi: view.phi,
-      radius: view.radius,
-      target: view.target.clone()
-    };
+    function sampleDepth(xPct, yPct) {
+      if (!depthPixels) return 0.6;
+      const x = Math.max(0, Math.min(depthSize.w - 1, Math.round(xPct / 100 * (depthSize.w - 1))));
+      const y = Math.max(0, Math.min(depthSize.h - 1, Math.round(yPct / 100 * (depthSize.h - 1))));
+      const d = depthPixels[(y * depthSize.w + x) * 4] / 255;
+      const raised = d <= 0.10 ? 0 : d >= 0.42 ? 1 : (d - 0.10) / 0.32;
+      return d * raised;
+    }
 
-    let hoverId = null;
-    let dragging = false;
-    let moved = false;
-    let lastX = 0;
-    let lastY = 0;
-    let pinchStart = 0;
-    let pinchRadius = view.radius;
-    const pointers = new Map();
+    function layoutLeaders() {
+      const rect = stage.getBoundingClientRect();
+      leaderSvg.setAttribute("viewBox", "0 0 " + rect.width + " " + rect.height);
+      currentStudy.pieces.forEach(function (piece) {
+        const btn = callouts[piece.id];
+        const dot = hotspots[piece.id];
+        const line = leaders[piece.id];
+        const b = btn.getBoundingClientRect();
+        const d = dot.getBoundingClientRect();
+        const side = btn.dataset.side;
+        const x1 = (side === "left" ? b.right : b.left) - rect.left;
+        const y1 = b.top + b.height / 2 - rect.top;
+        const x2 = d.left + d.width / 2 - rect.left;
+        const y2 = d.top + d.height / 2 - rect.top;
+        line.setAttribute("x1", String(x1));
+        line.setAttribute("y1", String(y1));
+        line.setAttribute("x2", String(x2));
+        line.setAttribute("y2", String(y2));
+        const selected = selectedId === piece.id;
+        line.style.setProperty("--leader-opacity", !selectedId || selected ? "0.9" : "0.28");
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        dot.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    }
 
-    function applyCamera() {
-      const sinPhi = Math.sin(view.phi);
-      camera.position.set(
-        view.target.x + view.radius * sinPhi * Math.sin(view.theta),
-        view.target.y + view.radius * Math.cos(view.phi),
-        view.target.z + view.radius * sinPhi * Math.cos(view.theta)
-      );
-      camera.lookAt(view.target);
+    function placeHotspots() {
+      currentStudy.pieces.forEach(function (piece) {
+        const spot = piece.hotspot || { x: 50, y: 50 };
+        let x = spot.x / 100;
+        let y = spot.y / 100;
+        const zoom = 1 + 0.16 * focus.amt;
+        x = focus.x + (x - focus.x) * zoom;
+        y = focus.y + (y - focus.y) * zoom;
+        const depth = sampleDepth(spot.x, spot.y);
+        x += pointer.x * depth * 0.022;
+        y += pointer.y * depth * 0.022;
+        hotspots[piece.id].style.setProperty("--hotspot-x", (x * 100) + "%");
+        hotspots[piece.id].style.setProperty("--hotspot-y", (y * 100) + "%");
+      });
     }
 
     function resize() {
-      const width = viewport.clientWidth;
-      const height = viewport.clientHeight;
-      renderer.setSize(width, height, false);
-      camera.aspect = width / Math.max(height, 1);
-      camera.updateProjectionMatrix();
-    }
-
-    function setHighlight(id, on, selected) {
-      const group = warrior.pieces[id];
-      if (!group) return;
-      group.traverse(function (node) {
-        if (!node.isMesh || !node.material || node.material.emissiveIntensity === undefined) return;
-        node.material.emissiveIntensity = on ? (selected ? 0.38 : 0.2) : 0;
-        if (node.material.color && selected && on) {
-          node.material.emissive.set(colors.metalHot);
-        } else if (node.material.emissive) {
-          node.material.emissive.set(colors.metal);
-        }
-      });
-    }
-
-    function refreshHighlights() {
-      Object.keys(warrior.pieces).forEach(function (id) {
-        setHighlight(id, id === selectedId || id === hoverId, id === selectedId);
-      });
-    }
-
-    function pieceFromObject(object) {
-      let node = object;
-      while (node) {
-        if (node.userData && node.userData.pieceId) return node.userData.pieceId;
-        node = node.parent;
+      if (!gl) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(stage.clientWidth * dpr));
+      const h = Math.max(1, Math.round(stage.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
       }
-      return null;
+      layoutLeaders();
     }
 
-    function hitTest(clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObject(warrior.root, true);
-      for (let i = 0; i < hits.length; i += 1) {
-        const id = pieceFromObject(hits[i].object);
-        if (id) return id;
+    function draw(now) {
+      if (!gl) return;
+      const motion = prefersReducedMotion() ? 0 : 1;
+      const t = (now - startTime) / 1000;
+      if (!pointer.active && motion && now - pointer.idleAt > 1400) {
+        pointer.tx = Math.sin(t * 0.35) * 0.28;
+        pointer.ty = Math.cos(t * 0.27) * 0.16;
       }
-      return null;
-    }
-
-    function focusPiece(id) {
-      const group = warrior.pieces[id];
-      if (!group) return;
-      const box = new THREE.Box3().setFromObject(group);
-      const center = box.getCenter(new THREE.Vector3());
-      const size = box.getSize(new THREE.Vector3()).length();
-      goal.target.copy(center);
-      goal.radius = Math.max(2.05, Math.min(2.9, size * 3.1));
-      if (id === "shield") goal.theta = -0.45;
-      else if (id === "sword") goal.theta = 0.72;
-      else if (id === "prayer") {
-        goal.theta = 0.95;
-        goal.phi = 1.18;
-      }
-      else if (id === "feet") {
-        goal.theta = 0.22;
-        goal.phi = 1.32;
+      const ease = motion ? 0.08 : 1;
+      pointer.x += (pointer.tx - pointer.x) * ease;
+      pointer.y += (pointer.ty - pointer.y) * ease;
+      focus.amt += (focus.goal - focus.amt) * (motion ? 0.08 : 1);
+      placeHotspots();
+      layoutLeaders();
+      if (motion) {
+        stage.style.setProperty("--relief-tilt-x", (pointer.y * -1.6).toFixed(3) + "deg");
+        stage.style.setProperty("--relief-tilt-y", (pointer.x * 1.8).toFixed(3) + "deg");
       } else {
-        goal.theta = 0.3;
-        goal.phi = 1.16;
+        stage.style.setProperty("--relief-tilt-x", "0deg");
+        stage.style.setProperty("--relief-tilt-y", "0deg");
       }
-    }
 
-    function resetView() {
-      goal.theta = defaultView.theta;
-      goal.phi = defaultView.phi;
-      goal.radius = defaultView.radius;
-      goal.target.copy(defaultView.target);
-      if (prefersReducedMotion()) {
-        view.theta = goal.theta;
-        view.phi = goal.phi;
-        view.radius = goal.radius;
-        view.target.copy(goal.target);
-      }
-    }
-
-    function applyTheme() {
-      const next = readColors();
-      Object.assign(colors, next);
-      renderer.setClearColor(tokenHex("--scene-bg"), 1);
-      hemi.color.set(colors.hemiSky);
-      hemi.groundColor.set(colors.hemiGround);
-      key.color.set(colors.key);
-      fill.color.set(colors.fill);
-      rim.color.set(colors.rim);
-      ground.material.color.set(colors.ground);
-      warrior.body.traverse(function (node) {
-        if (!node.isMesh) return;
-        if (node.material === warrior.body) return;
-      });
-      refreshHighlights();
-    }
-
-    canvas.addEventListener("pointerdown", function (event) {
-      canvas.setPointerCapture(event.pointerId);
-      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      dragging = true;
-      moved = false;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      if (pointers.size === 2) {
-        const pts = Array.from(pointers.values());
-        pinchStart = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        pinchRadius = goal.radius;
-      }
-    });
-
-    canvas.addEventListener("pointermove", function (event) {
-      if (pointers.has(event.pointerId)) {
-        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      }
-      if (pointers.size === 2) {
-        const pts = Array.from(pointers.values());
-        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (pinchStart > 0) {
-          goal.radius = Math.min(5.6, Math.max(1.6, pinchRadius * (pinchStart / dist)));
-          view.radius = goal.radius;
-        }
-        moved = true;
-        return;
-      }
-      if (dragging) {
-        const dx = event.clientX - lastX;
-        const dy = event.clientY - lastY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-        goal.theta -= dx * 0.008;
-        goal.phi = Math.min(1.45, Math.max(0.55, goal.phi + dy * 0.006));
-        view.theta = goal.theta;
-        view.phi = goal.phi;
-        lastX = event.clientX;
-        lastY = event.clientY;
-        return;
-      }
-      const id = hitTest(event.clientX, event.clientY);
-      if (id !== hoverId) {
-        hoverId = id;
-        canvas.classList.toggle("is-hot", !!id);
-        refreshHighlights();
-      }
-    });
-
-    function endPointer(event) {
-      pointers.delete(event.pointerId);
-      if (pointers.size < 2) pinchStart = 0;
-      if (!dragging) return;
-      dragging = pointers.size > 0;
-      if (!moved) {
-        const id = hitTest(event.clientX, event.clientY);
-        if (id) selectPiece(id, true);
-      }
-    }
-
-    canvas.addEventListener("pointerup", endPointer);
-    canvas.addEventListener("pointercancel", function (event) {
-      pointers.delete(event.pointerId);
-      dragging = false;
-    });
-    canvas.addEventListener("wheel", function (event) {
-      event.preventDefault();
-      goal.radius = Math.min(5.6, Math.max(1.6, goal.radius + event.deltaY * 0.0025));
-      if (prefersReducedMotion()) view.radius = goal.radius;
-    }, { passive: false });
-
-    canvas.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") goal.theta += 0.12;
-      else if (event.key === "ArrowRight") goal.theta -= 0.12;
-      else if (event.key === "ArrowUp") goal.phi = Math.max(0.55, goal.phi - 0.08);
-      else if (event.key === "ArrowDown") goal.phi = Math.min(1.45, goal.phi + 0.08);
-      else if (event.key === "+" || event.key === "=") goal.radius = Math.max(1.6, goal.radius - 0.2);
-      else if (event.key === "-" || event.key === "_") goal.radius = Math.min(5.6, goal.radius + 0.2);
-      else return;
-      event.preventDefault();
-      if (prefersReducedMotion()) {
-        view.theta = goal.theta;
-        view.phi = goal.phi;
-        view.radius = goal.radius;
-      }
-    });
-
-    resetBtn.addEventListener("click", resetView);
-    window.addEventListener("resize", resize);
-    new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-    function tick() {
-      if (!prefersReducedMotion()) {
-        view.theta += (goal.theta - view.theta) * 0.12;
-        view.phi += (goal.phi - view.phi) * 0.12;
-        view.radius += (goal.radius - view.radius) * 0.12;
-        view.target.lerp(goal.target, 0.12);
+      gl.useProgram(program);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, colorTex);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, depthTex);
+      gl.uniform2f(uniforms.pointer, pointer.x, pointer.y);
+      gl.uniform2f(uniforms.focus, focus.x, focus.y);
+      gl.uniform1f(uniforms.focusAmt, focus.amt);
+      gl.uniform1f(uniforms.time, t);
+      gl.uniform1f(uniforms.motion, motion);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (motion || focus.amt > 0.01 || Math.abs(pointer.tx - pointer.x) > 0.002) {
+        raf = requestAnimationFrame(draw);
       } else {
-        view.theta = goal.theta;
-        view.phi = goal.phi;
-        view.radius = goal.radius;
-        view.target.copy(goal.target);
+        raf = 0;
       }
-      applyCamera();
-      renderer.setClearColor(tokenHex("--scene-bg"), 1);
-      renderer.render(scene, camera);
-      requestAnimationFrame(tick);
+    }
+
+    function requestDraw() {
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+
+    function setPointerFromEvent(event) {
+      const rect = stage.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      pointer.tx = Math.max(-1, Math.min(1, x));
+      pointer.ty = Math.max(-1, Math.min(1, y));
+      pointer.active = true;
+      pointer.idleAt = performance.now();
+      requestDraw();
     }
 
     sceneApi = {
-      select: function (id, focusCamera) {
-        selectedId = id;
-        refreshHighlights();
-        if (id && focusCamera) focusPiece(id);
-        if (!id) resetView();
+      select: function (id, focusView) {
+        const piece = pieceById(id);
+        if (piece && piece.hotspot && focusView) {
+          focus.x = piece.hotspot.x / 100;
+          focus.y = piece.hotspot.y / 100;
+          focus.goal = 1;
+        } else {
+          focus.goal = 0;
+          focus.x = 0.5;
+          focus.y = 0.5;
+        }
+        layoutLeaders();
+        requestDraw();
       }
     };
 
+    if (!webglAvailable()) {
+      showFallback();
+      layoutLeaders();
+      window.addEventListener("resize", layoutLeaders);
+      return;
+    }
+
+    try {
+      gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+      if (!gl) throw new Error("webgl");
+      const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+      const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+      program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("link");
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(program, "aPos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      uniforms = {
+        pointer: gl.getUniformLocation(program, "uPointer"),
+        focus: gl.getUniformLocation(program, "uFocus"),
+        focusAmt: gl.getUniformLocation(program, "uFocusAmt"),
+        time: gl.getUniformLocation(program, "uTime"),
+        motion: gl.getUniformLocation(program, "uMotion"),
+        gold: gl.getUniformLocation(program, "uGold"),
+        light: gl.getUniformLocation(program, "uLight")
+      };
+      gl.useProgram(program);
+      gl.uniform1i(gl.getUniformLocation(program, "uColor"), 0);
+      gl.uniform1i(gl.getUniformLocation(program, "uDepth"), 1);
+      const gold = rgbFromToken("--relief-spec");
+      const light = rgbFromToken("--scene-key");
+      gl.uniform3f(uniforms.gold, gold[0], gold[1], gold[2]);
+      gl.uniform3f(uniforms.light, light[0], light[1], light[2]);
+
+      const colorImg = await loadImage(sceneSrc());
+      const depthImg = await loadImage("/assets/interactive/armor-scene-depth.webp");
+      colorTex = makeTexture(gl, colorImg);
+      depthTex = makeTexture(gl, depthImg);
+      const depthCanvas = document.createElement("canvas");
+      depthCanvas.width = depthImg.naturalWidth;
+      depthCanvas.height = depthImg.naturalHeight;
+      const depthCtx = depthCanvas.getContext("2d");
+      depthCtx.drawImage(depthImg, 0, 0);
+      depthPixels = depthCtx.getImageData(0, 0, depthCanvas.width, depthCanvas.height).data;
+      depthSize = { w: depthCanvas.width, h: depthCanvas.height };
+      canvas.hidden = false;
+      canvas.setAttribute("data-ready", "true");
+      if (fallbackImg) fallbackImg.hidden = true;
+      const loadingEl = document.getElementById("studyLoading");
+      if (loadingEl) loadingEl.hidden = true;
+    } catch (err) {
+      showFallback();
+      layoutLeaders();
+      window.addEventListener("resize", layoutLeaders);
+      return;
+    }
+
+    pointer.idleAt = performance.now();
     resize();
-    applyCamera();
-    tick();
-    canvas.dataset.ready = "true";
+    requestDraw();
+
+    stage.addEventListener("pointermove", setPointerFromEvent);
+    stage.addEventListener("pointerleave", function () {
+      pointer.active = false;
+      pointer.idleAt = performance.now();
+      pointer.tx = 0;
+      pointer.ty = 0;
+      requestDraw();
+    });
+    window.addEventListener("resize", function () {
+      resize();
+      requestDraw();
+    });
+    window.addEventListener("deviceorientation", function (event) {
+      if (prefersReducedMotion() || event.gamma == null || event.beta == null) return;
+      pointer.tx = Math.max(-1, Math.min(1, event.gamma / 18));
+      pointer.ty = Math.max(-1, Math.min(1, (event.beta - 45) / 18));
+      pointer.active = true;
+      pointer.idleAt = performance.now();
+      requestDraw();
+    });
+
+    const themeObserver = new MutationObserver(function () {
+      if (!gl) return;
+      const gold = rgbFromToken("--relief-spec");
+      const light = rgbFromToken("--scene-key");
+      gl.useProgram(program);
+      gl.uniform3f(uniforms.gold, gold[0], gold[1], gold[2]);
+      gl.uniform3f(uniforms.light, light[0], light[1], light[2]);
+      requestDraw();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
   renderStudy();
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      clearSelection();
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && selectedId) {
+      event.preventDefault();
+      clearSelection();
+    }
+  });
   startScene();
 })();
