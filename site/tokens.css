@@ -217,7 +217,6 @@
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
   --apologetics-choice-height: 23rem;
   --apologetics-art-width: 12rem;
-  --apologetics-interactive-art-width: 16rem;
   --case-art-width: clamp(4rem, 10vw, 7.5rem);
   --interactive-stage-min: 16rem;
   --interactive-panel-width: 24rem;

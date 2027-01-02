@@ -14,5 +14,9 @@ Depth map
 
 Card art
 - potter-hands-clay.jpg was painted for this site and is used with the
-  owner's permission. The apologetics Interactive card uses a WebP crop
-  of that painting.
+  owner's permission. The apologetics Interactive card uses a WebP of
+  that painting with the cream canvas masked so the hands and wheel sit
+  on the card ground.
+- under-construction-stones.jpg was painted for this site and is used
+  with the owner's permission. The apologetics Under Construction card
+  uses a WebP of that painting with the cream canvas masked the same way.
