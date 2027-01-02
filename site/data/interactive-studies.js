@@ -144,7 +144,7 @@ window.INTERACTIVE_STUDIES = [
         shortName: "Sword of the Spirit",
         calloutTitle: "Sword of the Spirit",
         refPill: "Eph 6:17",
-        hotspot: { x: 28.4, y: 71.2 },
+        hotspot: { x: 27.6, y: 72.2 },
         callout: { side: "left", y: 68 },
         verses: "17",
         citation: "Ephesians 6:17 (KJV)",
